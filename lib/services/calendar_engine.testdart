@@ -1,0 +1,383 @@
+import 'package:flutter/material.dart';
+import '../models/models.dart';
+
+class CalendarEngine {
+  static const _days = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday'
+  ];
+
+  // ── Time helpers ───────────────────────────────────────────────────────
+
+  static String _fmt(TimeOfDay t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+  static int usableMinutes(UserConfig cfg) {
+    final s = cfg.usableStart.hour * 60 + cfg.usableStart.minute;
+    final e = cfg.usableEnd.hour * 60 + cfg.usableEnd.minute;
+    return e - s;
+  }
+
+  static (int min, int max) targetActiveMinutes(
+      UserConfig cfg, ActivationLevel level) {
+    final total = usableMinutes(cfg);
+    return ((total * level.min).round(), (total * level.max).round());
+  }
+
+  // ── Annual event helpers ───────────────────────────────────────────────
+
+  static List<AnnualEvent> eventsOnDate(List<AnnualEvent> events, DateTime d) =>
+      events.where((e) => e.month == d.month && e.day == d.day).toList();
+
+  static List<({AnnualEvent event, int daysUntil})> eventsInPrepWindow(
+      List<AnnualEvent> events, DateTime d) {
+    final result = <({AnnualEvent event, int daysUntil})>[];
+    for (final e in events) {
+      var eventDate = e.dateForYear(d.year);
+      if (eventDate.isBefore(d)) eventDate = e.dateForYear(d.year + 1);
+      final delta = eventDate.difference(d).inDays;
+      if (delta > 0 && delta <= e.prepDays)
+        result.add((event: e, daysUntil: delta));
+    }
+    return result;
+  }
+
+  static List<({AnnualEvent event, int daysSince})> eventsNeedingPostActions(
+      List<AnnualEvent> events, DateTime d) {
+    final result = <({AnnualEvent event, int daysSince})>[];
+    for (final e in events) {
+      if (e.postActions.isEmpty) continue;
+      var eventDate = e.dateForYear(d.year);
+      if (eventDate.isAfter(d)) eventDate = e.dateForYear(d.year - 1);
+      final daysSince = d.difference(eventDate).inDays;
+      final maxDays = e.postActions
+          .map((p) => p.deadlineHours / 24)
+          .reduce((a, b) => a > b ? a : b);
+      if (daysSince > 0 && daysSince <= maxDays + 1) {
+        result.add((event: e, daysSince: daysSince));
+      }
+    }
+    return result;
+  }
+
+  // ── Activation enforcement ─────────────────────────────────────────────
+
+  static ActivationLevel? computeForcedMin(
+      List<AnnualEvent> events, DateTime d) {
+    ActivationLevel? forced;
+    for (final e in [
+      ...eventsOnDate(events, d),
+      ...eventsInPrepWindow(events, d).map((r) => r.event)
+    ]) {
+      if (e.minActivation != null) {
+        forced = forced == null || e.minActivation!.index > forced.index
+            ? e.minActivation!
+            : forced;
+      }
+    }
+    return forced;
+  }
+
+  // ── Context switches ───────────────────────────────────────────────────
+
+  static int countSwitches(List<DayBlock> blocks) {
+    final active = blocks.where((b) => !b.isFree).toList();
+    var switches = 0;
+    for (var i = 0; i < active.length - 1; i++) {
+      if (active[i].action != active[i + 1].action) switches++;
+    }
+    return switches;
+  }
+
+  // ── Indicator pace engine ──────────────────────────────────────────────
+
+  /// How many units per day are needed from today to hit the metric target.
+  static double _requiredDailyPace(Metric ind, DateTime today) {
+    final daysLeft = ind.deadline.difference(today).inDays;
+    if (daysLeft <= 0) return double.infinity; // overdue
+    final remaining = ind.target - ind.current;
+    if (remaining <= 0) return 0; // already done
+    return remaining / daysLeft;
+  }
+
+  /// 0.0 = on track, 1.0 = completely unstarted with no time left.
+  /// Values above 0 mean behind pace; used to weight time allocation.
+  static double _urgency(Metric ind, DateTime today) {
+    final totalDays = ind.deadline.difference(ind.startDate).inDays;
+    if (totalDays <= 0) return 1.0;
+    final elapsed = today.difference(ind.startDate).inDays.clamp(0, totalDays);
+    final expectedProgress = ind.target * (elapsed / totalDays);
+    final gap = expectedProgress - ind.current;
+    if (gap <= 0) return 0.0; // ahead or on track
+    return (gap / ind.target).clamp(0.0, 1.0);
+  }
+
+  /// Distributes [availableMinutes] across metrics weighted by urgency.
+  /// Indicators that are done or overdue with 0 remaining are skipped.
+  static Map<String, int> allocateMinutesToIndicators(
+      List<Objective> Objectives, DateTime today, int availableMinutes) {
+    final allocation = <String, int>{};
+
+    // Flatten all metrics that still need work.
+    final pending = <({Metric ind, double urgency, String ObjectiveName})>[];
+    for (final m in Objectives) {
+      for (final ind in m.metrics) {
+        if (ind.current >= ind.target) continue; // done
+        final u = _urgency(ind, today);
+        pending.add((ind: ind, urgency: u, ObjectiveName: m.name));
+      }
+    }
+
+    if (pending.isEmpty) return allocation;
+
+    // Weight = urgency; if all are on track (urgency == 0), distribute evenly.
+    final totalWeight = pending.fold(0.0, (s, p) => s + p.urgency);
+    final useEvenSplit = totalWeight == 0;
+
+    for (final p in pending) {
+      final weight =
+          useEvenSplit ? 1.0 / pending.length : p.urgency / totalWeight;
+      final minutes = (availableMinutes * weight).round();
+      if (minutes > 0) allocation[p.ind.engineId] = minutes;
+    }
+
+    return allocation;
+  }
+
+  /// Total minutes the user should work today across all behind-pace metrics.
+  /// Useful for the "recommended hours" feature.
+  static int recommendedMinutesToday(
+      List<Objective> Objectives, DateTime today) {
+    var total = 0;
+    for (final m in Objectives) {
+      for (final ind in m.metrics) {
+        if (ind.current >= ind.target) continue;
+        final pace = _requiredDailyPace(ind, today);
+        if (pace == double.infinity || pace <= 0) continue;
+        // Convert required daily units to minutes via the metric's rate.
+        // ind.minutesPerUnit: how many minutes of work yield one unit of progress.
+        total += (pace * ind.timePerAction).ceil();
+      }
+    }
+    return total;
+  }
+
+  // ── Recent plan summariser ─────────────────────────────────────────────
+
+  static List<Map<String, dynamic>> _summariseRecentPlans(
+          List<DayPlan> plans) =>
+      plans.map((p) {
+        final actionMinutes = <String, int>{};
+        for (final b in p.blocks.where((b) => !b.isFree)) {
+          actionMinutes[b.action.name] =
+              (actionMinutes[b.action.name] ?? 0) + b.durationMinutes;
+        }
+        return {
+          'date': p.targetDate.toIso8601String().substring(0, 10),
+          'activation': p.activationLevel.name,
+          'active_minutes': actionMinutes.values.fold(0, (s, v) => s + v),
+          'action_minutes': actionMinutes,
+        };
+      }).toList();
+
+  // ── Objectives + metrics context builder ──────────────────────────────
+
+  static List<Map<String, dynamic>> _buildObjectivesContext(
+      List<Objective> Objectives, DateTime today, int availableMinutes) {
+    final allocation =
+        allocateMinutesToIndicators(Objectives, today, availableMinutes);
+
+    return Objectives.map((m) {
+      final daysLeft = m.deadline.difference(today).inDays;
+
+      final metrics = m.metrics.map((ind) {
+        final urgency = _urgency(ind, today);
+        final dailyPace = _requiredDailyPace(ind, today);
+        final isDone = ind.current >= ind.target;
+
+        return {
+          'id': ind.id,
+          'name': ind.name,
+          'action_description': ind.actionDescription,
+          'unit': ind.unit,
+          'current': ind.current,
+          'target': ind.target,
+          'deadline': ind.deadline.toIso8601String().substring(0, 10),
+          'is_done': isDone,
+          'urgency': urgency.toStringAsFixed(2), // 0.0 on track → 1.0 critical
+          'required_daily_pace': isDone
+              ? 0
+              : dailyPace.isInfinite
+                  ? 'overdue'
+                  : dailyPace.toStringAsFixed(2),
+          'allocated_minutes_today': allocation[ind.id] ?? 0,
+        };
+      }).toList();
+
+      return {
+        'name': m.name,
+        'description': m.description,
+        'current_value': m.currentValue ?? 'no data yet',
+        'goal': m.goal,
+        'unit': m.unit,
+        'deadline': m.deadline.toIso8601String().substring(0, 10),
+        'days_until_deadline': daysLeft,
+        'progress_pct': (m.progressPct * 100).round(),
+        'metrics': metrics,
+      };
+    }).toList();
+  }
+
+  // ── Build AI context ───────────────────────────────────────────────────
+
+  static Map<String, dynamic> buildContext({
+    required DateTime date,
+    required ActivationLevel activation,
+    required UserConfig cfg,
+    required List<AnnualEvent> events,
+    required List<Objective> Objectives,
+    WeekTemplate? template,
+    String? userPrompt,
+    List<DayPlan> recentPlans = const [],
+  }) {
+    final now = DateTime.now();
+    final forced = computeForcedMin(events, date);
+    final warnings = <String>[];
+
+    var effective = activation;
+    if (forced != null && activation.index < forced.index) {
+      effective = forced;
+      warnings
+          .add('Nivel subido a ${effective.label} por evento crítico próximo.');
+    }
+
+    final (minActive, maxActive) = targetActiveMinutes(cfg, effective);
+    final dow = date.weekday - 1;
+    final isToday =
+        date.year == now.year && date.month == now.month && date.day == now.day;
+    final isReplanning = isToday && (userPrompt?.trim().isNotEmpty ?? false);
+
+    // Minutes consumed by fixed template blocks — metrics get the rest.
+    final templateMinutes = template?.blocksForDay(dow).fold(
+            0,
+            (sum, b) =>
+                sum +
+                (b.end.hour * 60 + b.end.minute) -
+                (b.start.hour * 60 + b.start.minute)) ??
+        0;
+    final availableForIndicators =
+        (maxActive - templateMinutes).clamp(0, maxActive);
+    final recommended = recommendedMinutesToday(Objectives, date);
+
+    if (recommended > availableForIndicators) {
+      warnings.add(
+          'Los indicadores requieren ~$recommended min pero solo hay $availableForIndicators min disponibles. '
+          'Considera extender el día o posponer un indicador.');
+    }
+
+    return {
+      'target_date': date.toIso8601String().substring(0, 10),
+      'weekday': _days[dow],
+      'is_weekend': date.weekday >= 6,
+      'current_time': _fmt(TimeOfDay.fromDateTime(now)),
+      'is_replanning': isReplanning,
+
+      'activation_level': effective.name,
+      'activation_label': effective.label,
+
+      'usable_start': _fmt(cfg.usableStart),
+      'usable_end': _fmt(cfg.usableEnd),
+      'usable_total_minutes': usableMinutes(cfg),
+      'target_active_min': minActive,
+      'target_active_max': maxActive,
+      'max_context_switches': cfg.maxContextSwitches,
+      'transition_buffer': cfg.transitionBufferMinutes,
+
+      'energy_peak': {
+        'start': _fmt(cfg.energyPeakStart),
+        'end': _fmt(cfg.energyPeakEnd),
+        'note': 'Schedule cognitively demanding tasks here',
+      },
+      'energy_valley': {
+        'start': _fmt(cfg.energyValleyStart),
+        'end': _fmt(cfg.energyValleyEnd),
+        'note': 'Schedule light or restorative tasks here',
+      },
+
+      'template_blocks': template
+              ?.blocksForDay(dow)
+              .map((b) => {
+                    'start': _fmt(b.start),
+                    'end': _fmt(b.end),
+                    'action': b.action.name,
+                    'description': b.description,
+                    'priority': b.priority,
+                  })
+              .toList() ??
+          [],
+      'template_blocks_note':
+          'Fixed recurring commitments. Never remove, shrink, or move them.',
+
+      'today_events': eventsOnDate(events, date)
+          .map((e) => {
+                'name': e.name,
+                'notes': e.notes,
+                'post_actions': e.postActions
+                    .map((p) => {
+                          'description': p.description,
+                          'deadline_hours': p.deadlineHours
+                        })
+                    .toList(),
+              })
+          .toList(),
+
+      'prep_events': eventsInPrepWindow(events, date)
+          .map((r) => {
+                'name': r.event.name,
+                'days_until': r.daysUntil,
+                'notes': r.event.notes
+              })
+          .toList(),
+
+      'post_action_events': eventsNeedingPostActions(events, date)
+          .map((r) => {
+                'name': r.event.name,
+                'days_since': r.daysSince,
+                'post_actions': r.event.postActions
+                    .map((p) => {
+                          'description': p.description,
+                          'deadline_hours': p.deadlineHours,
+                          'action_type': p.actionType.name,
+                        })
+                    .toList(),
+              })
+          .toList(),
+
+      // ── Objectives & metrics ───────────────────────────────────────
+      // Remaining time after fixed blocks is pre-allocated to metrics
+      // weighted by urgency. The AI should respect allocated_minutes_today
+      // per metric when building blocks.
+      'Objectives':
+          _buildObjectivesContext(Objectives, date, availableForIndicators),
+      'available_minutes_for_metrics': availableForIndicators,
+      'recommended_minutes_today': recommended,
+      'scheduling_note': 'Events and template blocks are scheduled first. '
+          'All remaining time belongs to metrics. '
+          'Use allocated_minutes_today per metric to size blocks. '
+          'Behind-pace metrics (urgency > 0) have been given proportionally more time.',
+
+      'recent_days': _summariseRecentPlans(recentPlans),
+      'recent_days_note':
+          'Avoid scheduling the same action_type every single day. '
+              'Vary the plan while still respecting Objectives and metrics.',
+
+      'user_prompt': userPrompt ?? '',
+      'warnings': warnings,
+    };
+  }
+}
