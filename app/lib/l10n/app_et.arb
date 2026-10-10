@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Sisselogimine pole praegu saadaval. Proovi hiljem uuesti.",
   "signInErrorNetwork": "Serveriga ei saanud ühendust. Kontrolli ühendust.",
   "premiumSignInNeeded": "Logi sisse, et Premiumit kasutada: see jääb sinu kontole, kõigis sinu seadmetes.",
+  "onboardingWelcomeText": "DuaStella korraldab su päeva sinu eesmärkide, kuupäevade, rutiini ja energia põhjal. Plaanide koostamiseks kasutab see tehisintellekti.",
   "howtoWelcomeText": "Nii seda kasutatakse, kolme kiire sammuga: kirjuta oma eesmärgid, lisa oma kindel nädal ja aasta sündmused. Siis planeerib rakendus iga päeva sinu eest.",
   "howtoObjectivesTitle": "1. Kirjuta oma eesmärgid",
   "howtoObjectivesText": "Jaotises „{tab}“ kirjutad, mida tahad saavutada ja mis ajaks, näiteks „loe detsembriks 12 raamatut“. Rakendus arvutab, kui palju igal päeval teha.",

@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Prisijungti šiuo metu negalima. Bandyk vėliau.",
   "signInErrorNetwork": "Nepavyko pasiekti serverio. Patikrink ryšį.",
   "premiumSignInNeeded": "Prisijunk, kad naudotum Premium: jis lieka tavo paskyroje, visuose tavo įrenginiuose.",
+  "onboardingWelcomeText": "DuaStella sudėlioja jūsų dieną pagal jūsų tikslus, datas, rutiną ir energiją. Planams kurti ji naudoja DI.",
   "howtoWelcomeText": "Štai kaip ja naudotis, 3 greitais žingsniais: užrašyk savo tikslus, įrašyk savo pastovią savaitę ir pridėk metų įvykius. Tada programėlė suplanuos kiekvieną tavo dieną.",
   "howtoObjectivesTitle": "1. Užrašyk savo tikslus",
   "howtoObjectivesText": "Skiltyje „{tab}“ užrašai, ką nori pasiekti ir iki kada, pvz., „perskaityti 12 knygų iki gruodžio“. Programėlė apskaičiuoja, kiek daryti kasdien.",

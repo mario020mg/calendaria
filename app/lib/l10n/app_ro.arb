@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Autentificarea nu este disponibilă acum. Încearcă mai târziu.",
   "signInErrorNetwork": "Serverul nu a putut fi contactat. Verifică-ți conexiunea.",
   "premiumSignInNeeded": "Autentifică-te ca să folosești Premium: rămâne în contul tău, pe toate dispozitivele tale.",
+  "onboardingWelcomeText": "DuaStella îți organizează ziua pornind de la obiectivele, datele, rutina și energia ta. Folosește AI pentru a-ți crea planurile.",
   "howtoWelcomeText": "Iată cum se folosește, în 3 pași rapizi: scrie-ți obiectivele, pune-ți săptămâna fixă și adaugă evenimentele anului. Apoi aplicația îți planifică fiecare zi.",
   "howtoObjectivesTitle": "1. Scrie-ți obiectivele",
   "howtoObjectivesText": "În „{tab}” scrii ce vrei să obții și până când, de exemplu „citesc 12 cărți până în decembrie”. Aplicația calculează cât să faci în fiecare zi.",

@@ -6,14 +6,13 @@ import '../services/setup_guide.dart';
 import '../theme/app_theme.dart';
 import 'sign_in_screen.dart';
 
-/// The introduction: a quick "how to use the app", one page per tab in the
-/// order the user sets things up (objectives, fixed week, events of the
-/// year, then Today), each showing the tab's own bottom-bar icon; then the
-/// notification permission and the optional account. "Start setup" hands
-/// over to the step-by-step [SetupGuide], which opens each tab in turn and
-/// waits for the user to write in it. Shown once on first launch
-/// ([OnboardingScreen.isDone]) and again from Settings. [onDone] runs on
-/// "Start setup" or "Skip".
+/// The introduction: a single welcome page (the app plans your day from
+/// your objectives, dates, routine and energy, using AI), then the
+/// notification permission and the optional account. There is no per-tab
+/// tutorial: "Start setup" hands over to the step-by-step [SetupGuide],
+/// which opens each tab in turn and waits for the user to write in it.
+/// Shown once on first launch ([OnboardingScreen.isDone]) and again from
+/// Settings. [onDone] runs on "Start setup" or "Skip".
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onDone;
   const OnboardingScreen({super.key, required this.onDone});
@@ -39,13 +38,12 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-/// One page: the tab's icon (or a symbol), a title and what to do there.
+/// One page: a symbol, a title and its text.
 class _Page {
   final IconData icon;
-  final String? tab;
   final String title;
   final String text;
-  const _Page(this.icon, this.title, this.text, {this.tab});
+  const _Page(this.icon, this.title, this.text);
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
@@ -87,17 +85,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final pages = [
-      _Page(Icons.auto_awesome, l.onboardingWelcomeTitle, l.howtoWelcomeText),
-      _Page(Icons.trending_up, l.howtoObjectivesTitle,
-          l.howtoObjectivesText(l.navObjectives),
-          tab: l.navObjectives),
-      _Page(Icons.view_week, l.howtoWeekTitle, l.howtoWeekText(l.navWeek),
-          tab: l.navWeek),
-      _Page(Icons.event, l.howtoEventsTitle, l.howtoEventsText(l.navEvents),
-          tab: l.navEvents),
-      _Page(Icons.today, l.howtoTodayTitle,
-          l.howtoTodayText(l.navToday, l.generatePlanToday),
-          tab: l.navToday),
+      _Page(Icons.auto_awesome, l.onboardingWelcomeTitle,
+          l.onboardingWelcomeText),
       _Page(Icons.notifications_active, l.howtoNotifTitle, l.howtoNotifText),
       _Page(Icons.person_outline, l.howtoAccountTitle, l.howtoAccountText),
     ];
@@ -191,25 +180,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // A tab page shows the tab as it looks in the bottom bar, so the
-          // user knows where to tap.
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
             decoration: BoxDecoration(
               color: AppColors.surfaceHigh,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                  color: p.tab != null ? AppColors.violet : AppColors.outline),
+              border: Border.all(color: AppColors.outline),
             ),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Icon(p.icon, size: 48, color: AppColors.violet),
-              if (p.tab != null) ...[
-                const SizedBox(height: 6),
-                Text(p.tab!,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.bold, color: AppColors.onBg)),
-              ],
-            ]),
+            child: Icon(p.icon, size: 48, color: AppColors.violet),
           ),
           const SizedBox(height: 28),
           Text(p.title,

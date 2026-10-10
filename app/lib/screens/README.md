@@ -321,14 +321,13 @@ Pushed on top of a tab:
   has its own message. Pops `true` once signed in. Opened from Settings'
   "Cuenta" card, the introduction's last page and `PremiumScreen`.
 
-- `onboarding_screen.dart` — the introduction, a quick "how to use the
-  app": welcome, then one page per tab in setup order (Objetivos, Semana,
-  Eventos, Hoy), each showing that tab's bottom-bar icon and name; then
-  "Permitir notificaciones" (`PlanNotifications.requestPermission`) and the
-  optional account ("Iniciar sesión o crear cuenta"). "Empezar a
-  configurar" starts the step-by-step `SetupGuide`; "Saltar" skips both.
-  Tab names come from the `nav*` strings, so they always match the bottom
-  bar. `main.dart`'s `_StartGate` shows it on first launch
+- `onboarding_screen.dart` — the introduction: one welcome page
+  (`onboardingWelcomeText`: the app plans your day from your objectives,
+  dates, routine and energy, and uses AI), then "Permitir notificaciones"
+  (`PlanNotifications.requestPermission`) and the optional account
+  ("Iniciar sesión o crear cuenta"). There are no per-tab pages: the
+  guided setup covers each tab. "Empezar a configurar" starts the
+  step-by-step `SetupGuide`; "Saltar" skips both. `main.dart`'s `_StartGate` shows it on first launch
   (`onboarding_done` in `shared_preferences`), before `HomeScreen`;
   Settings' "Ver la introducción" opens it again.
 

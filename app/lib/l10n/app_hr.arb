@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Prijava trenutačno nije dostupna. Pokušaj kasnije.",
   "signInErrorNetwork": "Poslužitelj nije dostupan. Provjeri vezu.",
   "premiumSignInNeeded": "Prijavi se za Premium: ostaje na tvom računu, na svim tvojim uređajima.",
+  "onboardingWelcomeText": "DuaStella organizira tvoj dan prema tvojim ciljevima, datumima, rutini i energiji. Za izradu planova koristi umjetnu inteligenciju.",
   "howtoWelcomeText": "Ovako se koristi, u 3 brza koraka: zapiši svoje ciljeve, unesi svoj stalni tjedan i dodaj događaje u godini. Zatim ti aplikacija planira svaki dan.",
   "howtoObjectivesTitle": "1. Zapiši svoje ciljeve",
   "howtoObjectivesText": "U odjeljku „{tab}” zapišeš što želiš postići i do kada, npr. „pročitati 12 knjiga do prosinca”. Aplikacija izračunava koliko raditi svaki dan.",

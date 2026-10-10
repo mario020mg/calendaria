@@ -1230,6 +1230,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Accedi per usare Premium: resta legato al tuo account, su tutti i tuoi dispositivi.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella organizza la tua giornata partendo da obiettivi, date, routine ed energia. Usa l’IA per creare i tuoi piani.';
+
+  @override
   String get howtoWelcomeText =>
       'Ecco come si usa, in 3 passi veloci: scrivi i tuoi obiettivi, inserisci la tua settimana fissa e aggiungi gli eventi dell’anno. Poi l’app pianifica ogni giorno per te.';
 

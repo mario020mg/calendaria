@@ -2171,6 +2171,12 @@ abstract class AppLocalizations {
   /// **'Sign in to use Premium: it stays with your account on all your devices.'**
   String get premiumSignInNeeded;
 
+  /// No description provided for @onboardingWelcomeText.
+  ///
+  /// In en, this message translates to:
+  /// **'DuaStella organizes your day from your objectives, your dates, your routine and your energy. It uses AI to build your plans.'**
+  String get onboardingWelcomeText;
+
   /// No description provided for @howtoWelcomeText.
   ///
   /// In en, this message translates to:

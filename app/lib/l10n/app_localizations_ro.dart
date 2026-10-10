@@ -1239,6 +1239,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Autentifică-te ca să folosești Premium: rămâne în contul tău, pe toate dispozitivele tale.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella îți organizează ziua pornind de la obiectivele, datele, rutina și energia ta. Folosește AI pentru a-ți crea planurile.';
+
+  @override
   String get howtoWelcomeText =>
       'Iată cum se folosește, în 3 pași rapizi: scrie-ți obiectivele, pune-ți săptămâna fixă și adaugă evenimentele anului. Apoi aplicația îți planifică fiecare zi.';
 

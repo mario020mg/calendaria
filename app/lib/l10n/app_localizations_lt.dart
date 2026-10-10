@@ -1232,6 +1232,10 @@ class AppLocalizationsLt extends AppLocalizations {
       'Prisijunk, kad naudotum Premium: jis lieka tavo paskyroje, visuose tavo įrenginiuose.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella sudėlioja jūsų dieną pagal jūsų tikslus, datas, rutiną ir energiją. Planams kurti ji naudoja DI.';
+
+  @override
   String get howtoWelcomeText =>
       'Štai kaip ja naudotis, 3 greitais žingsniais: užrašyk savo tikslus, įrašyk savo pastovią savaitę ir pridėk metų įvykius. Tada programėlė suplanuos kiekvieną tavo dieną.';
 

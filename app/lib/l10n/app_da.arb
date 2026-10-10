@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Login er ikke tilgængeligt lige nu. Prøv igen senere.",
   "signInErrorNetwork": "Kunne ikke nå serveren. Tjek din forbindelse.",
   "premiumSignInNeeded": "Log ind for at bruge Premium: det følger din konto på alle dine enheder.",
+  "onboardingWelcomeText": "DuaStella planlægger din dag ud fra dine mål, dine datoer, din rutine og din energi. Den bruger AI til at lave dine planer.",
   "howtoWelcomeText": "Sådan bruger du den, i 3 hurtige trin: skriv dine mål, sæt din faste uge ind og tilføj årets begivenheder. Så planlægger appen hver dag for dig.",
   "howtoObjectivesTitle": "1. Skriv dine mål",
   "howtoObjectivesText": "Under “{tab}” skriver du, hvad du vil opnå og hvornår, for eksempel “læs 12 bøger inden december”. Appen beregner, hvor meget du skal gøre hver dag.",

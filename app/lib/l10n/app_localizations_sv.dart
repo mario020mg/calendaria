@@ -1223,6 +1223,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Logga in för att använda Premium: det följer ditt konto, på alla dina enheter.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella planerar din dag utifrån dina mål, dina datum, din rutin och din energi. Den använder AI för att skapa dina planer.';
+
+  @override
   String get howtoWelcomeText =>
       'Så här använder du den, i 3 snabba steg: skriv dina mål, lägg in din fasta vecka och lägg till årets händelser. Sedan planerar appen varje dag åt dig.';
 

@@ -1226,6 +1226,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kirjaudu käyttääksesi Premiumia: se pysyy tililläsi kaikilla laitteillasi.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella järjestää päiväsi tavoitteidesi, päivämääriesi, rutiinisi ja energiasi pohjalta. Se käyttää tekoälyä suunnitelmiesi tekemiseen.';
+
+  @override
   String get howtoWelcomeText =>
       'Näin sitä käytetään, kolmessa nopeassa vaiheessa: kirjoita tavoitteesi, lisää kiinteä viikkosi ja vuoden tapahtumat. Sen jälkeen sovellus suunnittelee jokaisen päiväsi.';
 

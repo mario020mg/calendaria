@@ -1235,6 +1235,10 @@ class AppLocalizationsGa extends AppLocalizations {
       'Sínigh isteach chun Premium a úsáid: fanann sé le do chuntas, ar do ghléasanna go léir.';
 
   @override
+  String get onboardingWelcomeText =>
+      'Eagraíonn DuaStella do lá bunaithe ar do chuspóirí, do dhátaí, do ghnáthamh agus do fhuinneamh. Úsáideann sé IS chun do phleananna a chruthú.';
+
+  @override
   String get howtoWelcomeText =>
       'Seo conas é a úsáid, i 3 chéim thapa: scríobh do spriocanna, cuir isteach do sheachtain sheasta agus cuir imeachtaí na bliana leis. Ansin pleanálann an aip gach lá duit.';
 

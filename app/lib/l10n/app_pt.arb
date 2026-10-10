@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "De momento não é possível iniciar sessão. Tenta mais tarde.",
   "signInErrorNetwork": "Não foi possível contactar o servidor. Verifica a tua ligação.",
   "premiumSignInNeeded": "Inicia sessão para usar o Premium: fica na tua conta, em todos os teus dispositivos.",
+  "onboardingWelcomeText": "A DuaStella organiza o teu dia a partir dos teus objetivos, das tuas datas, da tua rotina e da tua energia. Usa IA para criar os teus planos.",
   "howtoWelcomeText": "É assim que se usa, em 3 passos rápidos: escreve os teus objetivos, indica a tua semana fixa e adiciona os teus eventos do ano. Depois a app planeia cada dia por ti.",
   "howtoObjectivesTitle": "1. Escreve os teus objetivos",
   "howtoObjectivesText": "Em «{tab}» escreves o que queres alcançar e até quando, por exemplo «ler 12 livros até dezembro». A app calcula quanto fazer em cada dia.",

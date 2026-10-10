@@ -1223,6 +1223,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign in to use Premium: it stays with your account on all your devices.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella organizes your day from your objectives, your dates, your routine and your energy. It uses AI to build your plans.';
+
+  @override
   String get howtoWelcomeText =>
       'Here’s how to use it in 3 quick steps: write your objectives, put your fixed week and add your events of the year. Then the app plans each day for you.';
 

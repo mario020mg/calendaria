@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Níl síniú isteach ar fáil faoi láthair. Bain triail as níos déanaí.",
   "signInErrorNetwork": "Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí. Seiceáil do cheangal.",
   "premiumSignInNeeded": "Sínigh isteach chun Premium a úsáid: fanann sé le do chuntas, ar do ghléasanna go léir.",
+  "onboardingWelcomeText": "Eagraíonn DuaStella do lá bunaithe ar do chuspóirí, do dhátaí, do ghnáthamh agus do fhuinneamh. Úsáideann sé IS chun do phleananna a chruthú.",
   "howtoWelcomeText": "Seo conas é a úsáid, i 3 chéim thapa: scríobh do spriocanna, cuir isteach do sheachtain sheasta agus cuir imeachtaí na bliana leis. Ansin pleanálann an aip gach lá duit.",
   "howtoObjectivesTitle": "1. Scríobh do spriocanna",
   "howtoObjectivesText": "In “{tab}” scríobhann tú cad ba mhaith leat a bhaint amach agus faoi cén uair, mar shampla “12 leabhar a léamh roimh mhí na Nollag”. Oibríonn an aip amach an méid le déanamh gach lá.",

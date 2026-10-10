@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "A bejelentkezés most nem érhető el. Próbáld később.",
   "signInErrorNetwork": "Nem érhető el a szerver. Ellenőrizd a kapcsolatot.",
   "premiumSignInNeeded": "Jelentkezz be a Premium használatához: a fiókodhoz tartozik, minden eszközödön.",
+  "onboardingWelcomeText": "A DuaStella a céljaid, dátumaid, napirended és energiád alapján szervezi meg a napodat. A tervek elkészítéséhez MI-t használ.",
   "howtoWelcomeText": "Így kell használni, 3 gyors lépésben: írd le a céljaidat, add meg a fix hetedet, és vedd fel az év eseményeit. Ezután az alkalmazás minden napodat megtervezi.",
   "howtoObjectivesTitle": "1. Írd le a céljaidat",
   "howtoObjectivesText": "A(z) „{tab}” részben leírod, mit és mikorra szeretnél elérni, például „12 könyv elolvasása decemberig”. Az alkalmazás kiszámolja, mennyit kell naponta haladnod.",

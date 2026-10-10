@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Die Anmeldung ist gerade nicht verfügbar. Versuch es später noch einmal.",
   "signInErrorNetwork": "Der Server ist nicht erreichbar. Prüfe deine Verbindung.",
   "premiumSignInNeeded": "Melde dich an, um Premium zu nutzen: Es bleibt bei deinem Konto, auf all deinen Geräten.",
+  "onboardingWelcomeText": "DuaStella organisiert deinen Tag anhand deiner Ziele, Termine, Routine und Energie. Für deine Pläne nutzt sie KI.",
   "howtoWelcomeText": "So funktioniert’s in 3 kurzen Schritten: Schreib deine Ziele auf, trag deine feste Woche ein und füge deine Termine des Jahres hinzu. Dann plant die App jeden Tag für dich.",
   "howtoObjectivesTitle": "1. Schreib deine Ziele auf",
   "howtoObjectivesText": "Unter „{tab}“ schreibst du auf, was du bis wann erreichen willst, zum Beispiel „12 Bücher bis Dezember lesen“. Die App berechnet, wie viel du jeden Tag tun solltest.",

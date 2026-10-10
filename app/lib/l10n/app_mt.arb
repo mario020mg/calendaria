@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Id-dħul mhuwiex disponibbli bħalissa. Erġa’ pprova aktar tard.",
   "signInErrorNetwork": "Ma stajniex nilħqu s-server. Iċċekkja l-konnessjoni tiegħek.",
   "premiumSignInNeeded": "Idħol biex tuża Premium: jibqa’ fil-kont tiegħek, fuq l-apparati kollha tiegħek.",
+  "onboardingWelcomeText": "DuaStella torganizza l-jum tiegħek skont l-għanijiet, id-dati, ir-rutina u l-enerġija tiegħek. Tuża l-IA biex toħloq il-pjanijiet tiegħek.",
   "howtoWelcomeText": "Hekk tużaha, fi 3 passi malajr: ikteb l-għanijiet tiegħek, daħħal il-ġimgħa fissa tiegħek u żid l-avvenimenti tas-sena. Imbagħad l-app tippjanalek kull jum.",
   "howtoObjectivesTitle": "1. Ikteb l-għanijiet tiegħek",
   "howtoObjectivesText": "F’“{tab}” tikteb x’trid tikseb u sa meta, pereżempju “naqra 12-il ktieb sa Diċembru”. L-app tikkalkula kemm għandek tagħmel kuljum.",

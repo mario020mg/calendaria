@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Pieteikšanās pašlaik nav pieejama. Mēģini vēlāk.",
   "signInErrorNetwork": "Neizdevās sazināties ar serveri. Pārbaudi savienojumu.",
   "premiumSignInNeeded": "Piesakies, lai izmantotu Premium: tas paliek tavā kontā, visās tavās ierīcēs.",
+  "onboardingWelcomeText": "DuaStella plāno tavu dienu pēc taviem mērķiem, datumiem, rutīnas un enerģijas. Plānu veidošanai tā izmanto MI.",
   "howtoWelcomeText": "Lūk, kā to lietot, 3 ātros soļos: uzraksti savus mērķus, ievadi savu fiksēto nedēļu un pievieno gada notikumus. Pēc tam lietotne plāno katru tavu dienu.",
   "howtoObjectivesTitle": "1. Uzraksti savus mērķus",
   "howtoObjectivesText": "Sadaļā “{tab}” tu uzraksti, ko vēlies sasniegt un līdz kuram laikam, piemēram, “izlasīt 12 grāmatas līdz decembrim”. Lietotne aprēķina, cik daudz darīt katru dienu.",

@@ -1241,6 +1241,10 @@ class AppLocalizationsSl extends AppLocalizations {
       'Prijavi se, da boš lahko uporabljal Premium: ostane na tvojem računu, na vseh tvojih napravah.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella organizira tvoj dan glede na tvoje cilje, datume, rutino in energijo. Za izdelavo načrtov uporablja UI.';
+
+  @override
   String get howtoWelcomeText =>
       'Tako jo uporabljaš, v 3 hitrih korakih: zapiši svoje cilje, vnesi svoj stalni teden in dodaj dogodke v letu. Nato ti aplikacija načrtuje vsak dan.';
 

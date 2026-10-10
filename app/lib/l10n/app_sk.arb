@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Prihlásenie teraz nie je dostupné. Skús to neskôr.",
   "signInErrorNetwork": "Server nie je dostupný. Skontroluj pripojenie.",
   "premiumSignInNeeded": "Prihlás sa, aby si mohol používať Premium: zostane pri tvojom účte, na všetkých tvojich zariadeniach.",
+  "onboardingWelcomeText": "DuaStella organizuje váš deň podľa vašich cieľov, termínov, rutiny a energie. Na tvorbu plánov používa AI.",
   "howtoWelcomeText": "Takto sa používa, v 3 rýchlych krokoch: napíš svoje ciele, zadaj svoj pevný týždeň a pridaj udalosti roka. Potom ti aplikácia naplánuje každý deň.",
   "howtoObjectivesTitle": "1. Napíš svoje ciele",
   "howtoObjectivesText": "V sekcii „{tab}“ napíšeš, čo chceš dosiahnuť a do kedy, napríklad „prečítať 12 kníh do decembra“. Aplikácia vypočíta, koľko robiť každý deň.",

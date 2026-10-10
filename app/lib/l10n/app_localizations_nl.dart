@@ -1228,6 +1228,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Log in om Premium te gebruiken: het blijft bij je account, op al je apparaten.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella plant je dag op basis van je doelen, je datums, je routine en je energie. Voor je planningen gebruikt de app AI.';
+
+  @override
   String get howtoWelcomeText =>
       'Zo gebruik je de app, in 3 snelle stappen: schrijf je doelen op, vul je vaste week in en voeg je gebeurtenissen van het jaar toe. Daarna plant de app elke dag voor je.';
 

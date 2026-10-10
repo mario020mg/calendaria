@@ -1231,6 +1231,10 @@ class AppLocalizationsMt extends AppLocalizations {
       'Idħol biex tuża Premium: jibqa’ fil-kont tiegħek, fuq l-apparati kollha tiegħek.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella torganizza l-jum tiegħek skont l-għanijiet, id-dati, ir-rutina u l-enerġija tiegħek. Tuża l-IA biex toħloq il-pjanijiet tiegħek.';
+
+  @override
   String get howtoWelcomeText =>
       'Hekk tużaha, fi 3 passi malajr: ikteb l-għanijiet tiegħek, daħħal il-ġimgħa fissa tiegħek u żid l-avvenimenti tas-sena. Imbagħad l-app tippjanalek kull jum.';
 

@@ -1224,6 +1224,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Jelentkezz be a Premium használatához: a fiókodhoz tartozik, minden eszközödön.';
 
   @override
+  String get onboardingWelcomeText =>
+      'A DuaStella a céljaid, dátumaid, napirended és energiád alapján szervezi meg a napodat. A tervek elkészítéséhez MI-t használ.';
+
+  @override
   String get howtoWelcomeText =>
       'Így kell használni, 3 gyors lépésben: írd le a céljaidat, add meg a fix hetedet, és vedd fel az év eseményeit. Ezután az alkalmazás minden napodat megtervezi.';
 

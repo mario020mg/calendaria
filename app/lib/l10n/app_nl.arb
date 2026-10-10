@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Inloggen is nu niet beschikbaar. Probeer het later opnieuw.",
   "signInErrorNetwork": "Kan de server niet bereiken. Controleer je verbinding.",
   "premiumSignInNeeded": "Log in om Premium te gebruiken: het blijft bij je account, op al je apparaten.",
+  "onboardingWelcomeText": "DuaStella plant je dag op basis van je doelen, je datums, je routine en je energie. Voor je planningen gebruikt de app AI.",
   "howtoWelcomeText": "Zo gebruik je de app, in 3 snelle stappen: schrijf je doelen op, vul je vaste week in en voeg je gebeurtenissen van het jaar toe. Daarna plant de app elke dag voor je.",
   "howtoObjectivesTitle": "1. Schrijf je doelen op",
   "howtoObjectivesText": "In ‘{tab}’ schrijf je op wat je wilt bereiken en wanneer, bijvoorbeeld ‘12 boeken lezen vóór december’. De app berekent hoeveel je elke dag moet doen.",

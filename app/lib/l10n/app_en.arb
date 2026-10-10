@@ -748,6 +748,7 @@
   "signInErrorUnavailable": "Sign-in isn’t available right now. Try again later.",
   "signInErrorNetwork": "Couldn’t reach the server. Check your connection.",
   "premiumSignInNeeded": "Sign in to use Premium: it stays with your account on all your devices.",
+  "onboardingWelcomeText": "DuaStella organizes your day from your objectives, your dates, your routine and your energy. It uses AI to build your plans.",
   "howtoWelcomeText": "Here’s how to use it in 3 quick steps: write your objectives, put your fixed week and add your events of the year. Then the app plans each day for you.",
   "howtoObjectivesTitle": "1. Write your objectives",
   "howtoObjectivesText": "In “{tab}” you write what you want to achieve and by when, for example “read 12 books by December”. The app works out how much to do each day.",

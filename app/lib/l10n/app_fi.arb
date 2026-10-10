@@ -338,6 +338,7 @@
   "signInErrorUnavailable": "Kirjautuminen ei ole nyt käytettävissä. Yritä myöhemmin.",
   "signInErrorNetwork": "Palvelimeen ei saatu yhteyttä. Tarkista yhteytesi.",
   "premiumSignInNeeded": "Kirjaudu käyttääksesi Premiumia: se pysyy tililläsi kaikilla laitteillasi.",
+  "onboardingWelcomeText": "DuaStella järjestää päiväsi tavoitteidesi, päivämääriesi, rutiinisi ja energiasi pohjalta. Se käyttää tekoälyä suunnitelmiesi tekemiseen.",
   "howtoWelcomeText": "Näin sitä käytetään, kolmessa nopeassa vaiheessa: kirjoita tavoitteesi, lisää kiinteä viikkosi ja vuoden tapahtumat. Sen jälkeen sovellus suunnittelee jokaisen päiväsi.",
   "howtoObjectivesTitle": "1. Kirjoita tavoitteesi",
   "howtoObjectivesText": "Kohdassa ”{tab}” kirjoitat, mitä haluat saavuttaa ja mihin mennessä, esimerkiksi ”lue 12 kirjaa joulukuuhun mennessä”. Sovellus laskee, paljonko tehdä joka päivä.",

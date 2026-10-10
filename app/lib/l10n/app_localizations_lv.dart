@@ -1223,6 +1223,10 @@ class AppLocalizationsLv extends AppLocalizations {
       'Piesakies, lai izmantotu Premium: tas paliek tavā kontā, visās tavās ierīcēs.';
 
   @override
+  String get onboardingWelcomeText =>
+      'DuaStella plāno tavu dienu pēc taviem mērķiem, datumiem, rutīnas un enerģijas. Plānu veidošanai tā izmanto MI.';
+
+  @override
   String get howtoWelcomeText =>
       'Lūk, kā to lietot, 3 ātros soļos: uzraksti savus mērķus, ievadi savu fiksēto nedēļu un pievieno gada notikumus. Pēc tam lietotne plāno katru tavu dienu.';
 
