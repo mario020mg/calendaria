@@ -1,0 +1,1642 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Danish (`da`).
+class AppLocalizationsDa extends AppLocalizations {
+  AppLocalizationsDa([String locale = 'da']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Noget gik galt. Prøv igen.';
+
+  @override
+  String get activationRecovery => 'Restitutionsdag';
+
+  @override
+  String get activationSoft => 'Roligt tempo';
+
+  @override
+  String get activationNormal => 'Normal dag';
+
+  @override
+  String get activationIntense => 'Intens dag';
+
+  @override
+  String get activationSprint => 'Sprinttilstand';
+
+  @override
+  String get actionWork => 'Arbejde';
+
+  @override
+  String get actionMeeting => 'Møde';
+
+  @override
+  String get actionExercise => 'Træning';
+
+  @override
+  String get actionMeal => 'Måltid';
+
+  @override
+  String get actionLearning => 'Læring';
+
+  @override
+  String get actionAdmin => 'Administration';
+
+  @override
+  String get actionCreative => 'Kreativt';
+
+  @override
+  String get actionRest => 'Hvile';
+
+  @override
+  String get actionFree => 'Fri';
+
+  @override
+  String get actionCommute => 'Transport';
+
+  @override
+  String get actionPersonal => 'Personligt';
+
+  @override
+  String get slotMorning => 'Hele formiddagen';
+
+  @override
+  String get slotAfternoon => 'Hele eftermiddagen';
+
+  @override
+  String get slotEvening => 'Hele aftenen';
+
+  @override
+  String get slotAllDay => 'Hele dagen';
+
+  @override
+  String get navToday => 'I dag';
+
+  @override
+  String get navObjectives => 'Mål';
+
+  @override
+  String get navEvents => 'Begivenheder';
+
+  @override
+  String get navWeek => 'Uge';
+
+  @override
+  String get navSettings => 'Indstillinger';
+
+  @override
+  String get discardChangesTitle => 'Kassér ændringer?';
+
+  @override
+  String get discardChangesBody => 'Ikke-gemte ændringer går tabt.';
+
+  @override
+  String get cancel => 'Annuller';
+
+  @override
+  String get discard => 'Kassér';
+
+  @override
+  String get difficultyEasy => 'Let';
+
+  @override
+  String get difficultyModerate => 'Moderat';
+
+  @override
+  String get difficultyHard => 'Svær';
+
+  @override
+  String get difficultyVeryHard => 'Meget svær';
+
+  @override
+  String get difficultyUnreachable => 'Uopnåelig';
+
+  @override
+  String get difficultyTitle => 'Sværhedsgrad';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count indikatorer har passeret deres deadline uden at blive færdige.',
+      one: '$count indikator har passeret sin deadline uden at blive færdig.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'Du har ingen fritid tilbage før $date.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Indtil $date skal du bruge $pct % af din fritid: det kan ikke passe ind.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Indtil $date bruger du $pct % af din fritid.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count begivenheder før dine deadlines',
+      one: '$count begivenhed før dine deadlines',
+      zero: 'Ingen begivenheder før dine deadlines',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count begivenheder før dine deadlines ($time reserveret)',
+      one: '$count begivenhed før dine deadlines ($time reserveret)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Du skal bruge $time om dagen';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Du har $time fri om dagen efter dit faste skema';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/dag';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/dag²';
+  }
+
+  @override
+  String get ofGoal => 'af målet';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dage',
+      one: '$count dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Fremskridtshastighed: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Fremskridtsacceleration: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Krævet:';
+
+  @override
+  String get onTrack => 'På sporet';
+
+  @override
+  String get behind => 'Bagud';
+
+  @override
+  String get breakdownTitle => 'Dagens plan';
+
+  @override
+  String breakdownShort(Object time) {
+    return '$time mangler · det mest presserende først';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Du skal bruge $needed af $free fri';
+  }
+
+  @override
+  String get breakdownStepTime => 'Tilgængelig tid';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: maks. $time aktivt';
+  }
+
+  @override
+  String get breakdownStepReps => 'Dagens gentagelser';
+
+  @override
+  String get breakdownNothingDue => 'Intet i dag';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps ($remaining tilbage, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Nødvendig tid';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'I alt: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Begivenheder';
+
+  @override
+  String get breakdownNoEvents => 'Ingen i dag';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time reserveret';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: ingen varighed, du finder tiden';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Forbered $name (om $count dage)',
+      one: 'Forbered $name (om $count dag)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Ventende handlinger for $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Fast skema';
+
+  @override
+  String get breakdownNoFixed => 'Intet fast skema';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'skulle være færdig $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'færdig i dag';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'indtil $date, $count dage',
+      one: 'indtil $date, $count dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Fri til indikatorer';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time begivenheder';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time fast';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'Ikke nok tid: $time mangler, det mest presserende kommer først';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Alt passer, $time til overs';
+  }
+
+  @override
+  String get blockMarkDone => 'Markér som færdig';
+
+  @override
+  String get blockMoveLater => 'Flyt til senere';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Flyt \"$label\" til senere';
+  }
+
+  @override
+  String get blockSkip => 'Spring denne blok over';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Fjern blokken \"$label\" og udfyld hullet';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Kunne ikke indlæse ugeskabelonerne. Prøv igen.';
+
+  @override
+  String get templatesTitle => 'Ugeskabelon';
+
+  @override
+  String get templatesSubtitle => 'Din referenceuge';
+
+  @override
+  String get templatesNew => 'Ny ugeskabelon';
+
+  @override
+  String get templatesEmpty => 'Ingen ugeskabeloner.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Markér dine faste aftaler; dagsplanen overlapper dem aldrig.';
+
+  @override
+  String get objectivesLoadError => 'Kunne ikke indlæse målene. Prøv igen.';
+
+  @override
+  String get objectivesCreateWithAi => 'Opret med AI';
+
+  @override
+  String get objectivesNew => 'Nyt mål';
+
+  @override
+  String get objectivesEmpty => 'Ingen mål endnu.';
+
+  @override
+  String get objectivesEmptyHint => 'Sæt et målbart mål med en deadline.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Skriv flere med AI';
+
+  @override
+  String get planMonthly => 'Månedlig';
+
+  @override
+  String get planMonthlyPrice => '4,99 € / måned';
+
+  @override
+  String get planMonthlyDetail => 'Opsig når som helst.';
+
+  @override
+  String get planYearly => 'Årlig';
+
+  @override
+  String get planYearlyPrice => '39,99 € / år';
+
+  @override
+  String get planYearlyDetail => 'Svarer til 3,33 € om måneden.';
+
+  @override
+  String get planYearlyBadge => 'Spar 33 %';
+
+  @override
+  String get planLifetime => 'Livstid';
+
+  @override
+  String get planLifetimePrice => '99,99 € én gang';
+
+  @override
+  String get planLifetimeDetail => 'Én betaling, ingen fornyelser.';
+
+  @override
+  String get premiumBenefit1 => 'Ubegrænsede dagsplaner med AI';
+
+  @override
+  String get premiumBenefit2 => 'Forslag når et mål kommer bagud';
+
+  @override
+  String get premiumBenefit3 => 'Ubegrænsede mål og årlige begivenheder';
+
+  @override
+  String get premiumActivated => 'Premium aktiveret! Tak.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Ingen betaling fundet endnu. Hvis du lige har betalt, så vent et par sekunder.';
+
+  @override
+  String get premiumCheckFailed =>
+      'Kunne ikke tjekke abonnementet. Tjek din forbindelse.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Gennemfør betalingen i browseren, og vend tilbage til appen for at aktivere den.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Kunne ikke åbne browseren. Betalingslinket er kopieret til udklipsholderen.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Kunne ikke gennemføre betalingen. Prøv igen.';
+
+  @override
+  String get premiumActive => 'Premium aktiv';
+
+  @override
+  String get premiumThanks => 'Tak fordi du støtter Calendaria Duastella.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Plan $plan. Tak fordi du støtter Calendaria Duastella.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline => 'Gør dine mål til daglige gentagelser.';
+
+  @override
+  String get processing => 'Behandler…';
+
+  @override
+  String get continueLabel => 'Fortsæt';
+
+  @override
+  String get checking => 'Tjekker…';
+
+  @override
+  String get premiumAlreadyPaid => 'Jeg har allerede betalt: tjek abonnementet';
+
+  @override
+  String get aiModelEmpty => 'Modellen må ikke være tom.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Indstillingerne er gemt. Der mangler stadig en API-nøgle for at bruge AI.';
+
+  @override
+  String get settingsSaved => 'Indstillingerne er gemt';
+
+  @override
+  String get saveError => 'Kunne ikke gemme. Prøv igen.';
+
+  @override
+  String get settingsLoadError => 'Kunne ikke indlæse indstillingerne.';
+
+  @override
+  String get retry => 'Prøv igen';
+
+  @override
+  String get aiProviderTitle => 'AI-udbyder';
+
+  @override
+  String get saving => 'Gemmer…';
+
+  @override
+  String get save => 'Gem';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return 'API-nøgle til $provider';
+  }
+
+  @override
+  String get aiModelLabel => 'Model';
+
+  @override
+  String get settingsWindowError =>
+      'Dagens slutning skal være efter dens start.';
+
+  @override
+  String get settingsUsableHours => 'Brugbare timer';
+
+  @override
+  String get settingsDayStart => 'Dagens start';
+
+  @override
+  String get settingsDayEnd => 'Dagens slutning';
+
+  @override
+  String get settingsDefaultActivation => 'Standardaktivering';
+
+  @override
+  String get settingsAdvanced => 'Avancerede indstillinger';
+
+  @override
+  String get settingsContextSwitches => 'Kontekstskift';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Maks. pr. dag: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Overgangsbuffer: $minutes min';
+  }
+
+  @override
+  String get settingsEnergy => 'Energi';
+
+  @override
+  String get settingsPeakStart => 'Top starter';
+
+  @override
+  String get settingsPeakEnd => 'Top slutter';
+
+  @override
+  String get settingsValleyStart => 'Dyk starter';
+
+  @override
+  String get settingsValleyEnd => 'Dyk slutter';
+
+  @override
+  String get active => 'Aktiv';
+
+  @override
+  String get templateWhatTitle => 'Hvad skal du lave?';
+
+  @override
+  String get templateWhatHint => 'f.eks. Læse til eksamen';
+
+  @override
+  String get next => 'Næste';
+
+  @override
+  String get category => 'Kategori';
+
+  @override
+  String get back => 'Tilbage';
+
+  @override
+  String get templateWhenTitle => 'Hvornår?';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get end => 'Slut';
+
+  @override
+  String get endAfterStart => 'Sluttidspunktet skal være efter start';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Overlapper en eksisterende blok: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Gentag på:';
+
+  @override
+  String get confirm => 'Bekræft';
+
+  @override
+  String get templateNameRequired => 'Ugeskabelonens navn er påkrævet.';
+
+  @override
+  String get templateDeleteTitle => 'Slet ugen?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return '\"$name\" og alle dens blokke slettes for altid.';
+  }
+
+  @override
+  String get delete => 'Slet';
+
+  @override
+  String get templateDeleteError =>
+      'Kunne ikke slette ugeskabelonen. Prøv igen.';
+
+  @override
+  String get templateNameHint => 'Ugeskabelonens navn…';
+
+  @override
+  String get templateDeleteTooltip => 'Slet ugeskabelon';
+
+  @override
+  String get templateNoBlocks => 'Ingen blokke denne dag';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Tryk på \"Ny blok\" for at tilføje dine faste aftaler.';
+
+  @override
+  String get templateDeleteBlock => 'Slet blok';
+
+  @override
+  String get templateNewBlock => 'Ny blok';
+
+  @override
+  String get eventsLoadError => 'Kunne ikke indlæse begivenhederne. Prøv igen.';
+
+  @override
+  String get eventsSubtitle => 'Årets vigtige datoer';
+
+  @override
+  String get eventsNew => 'Ny begivenhed';
+
+  @override
+  String get eventsEmpty => 'Ingen årlige begivenheder';
+
+  @override
+  String get eventsEmptyHint =>
+      'Tilføj fødselsdage, mærkedage\nog andre tilbagevendende datoer.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dages forberedelse',
+      one: '$count dags forberedelse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count handlinger',
+      one: '$count handling',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Ny opfølgende handling';
+
+  @override
+  String get description => 'Beskrivelse';
+
+  @override
+  String get eventPostActionHint => 'f.eks. Send et takkekort';
+
+  @override
+  String get eventDeadlineHours => 'Deadline (timer)';
+
+  @override
+  String get enterNumberAboveZero => 'Indtast et tal større end 0';
+
+  @override
+  String get eventActionType => 'Handlingstype';
+
+  @override
+  String get add => 'Tilføj';
+
+  @override
+  String get eventDelete => 'Slet begivenhed';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return 'Slet \"$name\"? Det kan ikke fortrydes.';
+  }
+
+  @override
+  String get remove => 'Slet';
+
+  @override
+  String get deleteError => 'Kunne ikke slette. Prøv igen.';
+
+  @override
+  String get eventEdit => 'Rediger begivenhed';
+
+  @override
+  String get name => 'Navn';
+
+  @override
+  String get eventNameHint => 'f.eks. Årsmøde';
+
+  @override
+  String get requiredField => 'Påkrævet';
+
+  @override
+  String get eventDate => 'Dato';
+
+  @override
+  String get eventAnnual => 'Hvert år';
+
+  @override
+  String get eventOneOff => 'Kun én gang';
+
+  @override
+  String get eventsSearchNow => 'Søg efter begivenheder nu';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Fundne foreslåede begivenheder: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Tilføj først et mål for at søge efter relaterede begivenheder.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Du har nået grænsen for søgninger efter begivenheder. Prøv igen senere.';
+
+  @override
+  String get settingsEventLocation => 'Sted for begivenheder';
+
+  @override
+  String get settingsCity => 'By';
+
+  @override
+  String get settingsCityHint => 'f.eks. København';
+
+  @override
+  String get settingsOnlineOnly => 'Kun onlinebegivenheder';
+
+  @override
+  String get eventsSearchError =>
+      'Kunne ikke søge efter begivenheder. Prøv igen.';
+
+  @override
+  String get eventsSuggested => 'Foreslåede';
+
+  @override
+  String get eventsSuggestedAdd => 'Tilføj';
+
+  @override
+  String get eventsSuggestedAdded =>
+      'Begivenheden er føjet til dine begivenheder';
+
+  @override
+  String get eventsSuggestedAddError => 'Begivenheden kunne ikke tilføjes.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Åbn link';
+
+  @override
+  String get eventsSuggestedOpenError => 'Linket kunne ikke åbnes.';
+
+  @override
+  String get eventSlot => 'Del af dagen';
+
+  @override
+  String get eventSlotHelper => 'Blokerer den del af dagen i planen.';
+
+  @override
+  String get eventNoSlot => 'Ingen del af dagen';
+
+  @override
+  String get duration => 'Varighed';
+
+  @override
+  String get eventDurationHelper =>
+      'Den tid reserveres i dagens plan. Uden varighed: du finder tiden.';
+
+  @override
+  String get noDuration => 'Ingen varighed';
+
+  @override
+  String get eventPrepDaysLabel => 'Forberedelsesdage';
+
+  @override
+  String get enterNumberAtLeastZero => 'Indtast et tal ≥ 0';
+
+  @override
+  String get moreOptions => 'Flere muligheder';
+
+  @override
+  String get eventMinActivation => 'Minimalt aktiveringsniveau';
+
+  @override
+  String get eventNoMinimum => 'Intet minimum';
+
+  @override
+  String get notes => 'Noter';
+
+  @override
+  String get eventPostActions => 'Opfølgende handlinger';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours t efter';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Slet opfølgende handling';
+
+  @override
+  String get eventAddPostAction => 'Tilføj opfølgende handling';
+
+  @override
+  String get upcomingLoadError =>
+      'Kunne ikke indlæse de kommende måneder. Prøv igen.';
+
+  @override
+  String get upcomingTitle => 'Kommende måneder';
+
+  @override
+  String get upcomingLegendEvent => 'Begivenhed';
+
+  @override
+  String get upcomingLegendPlan => 'Gemt plan';
+
+  @override
+  String get upcomingLegendFinish => 'Indikator fuldført';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Fuldfører sine gentagelser $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Ingen begivenheder denne måned';
+
+  @override
+  String get builderNoneFound =>
+      'Jeg fandt ingen mål i teksten. Prøv at fortælle lidt mere om hvert enkelt.';
+
+  @override
+  String get builderIntro =>
+      'Skriv dine mål, som de falder dig ind: ét pr. linje eller alle sammen. AI\'en opretter hvert mål med dets indikatorer.';
+
+  @override
+  String get builderHint =>
+      'Tabe 5 kg før sommer\nLæse 12 bøger i år\nLære at svømme crawl';
+
+  @override
+  String get builderCreating => 'Opretter…';
+
+  @override
+  String get builderCreate => 'Opret mål';
+
+  @override
+  String get builderReviewIntro =>
+      'Fjern dem, du ikke vil have. Du kan redigere hvert enkelt senere.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Opret $count mål',
+      one: 'Opret $count mål',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Skriv igen';
+
+  @override
+  String get builderRemove => 'Fjern mål';
+
+  @override
+  String untilDate(Object date) {
+    return 'indtil $date';
+  }
+
+  @override
+  String get stepByStep => 'Trin for trin';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Deadline overskredet — du mangler stadig $amount af \"$name\".';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return 'Du skal bruge $amount/dag på \"$name\" for at nå det i tide.';
+  }
+
+  @override
+  String get reloadError => 'Kunne ikke genindlæse. Prøv igen.';
+
+  @override
+  String get valueLogged => 'Værdi registreret';
+
+  @override
+  String get invalidNumber => 'Ugyldigt tal';
+
+  @override
+  String get indicatorUpdated => 'Indikator opdateret';
+
+  @override
+  String get objectiveDelete => 'Slet mål';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return 'Slet \"$name\", dets indikatorer og hele historikken?';
+  }
+
+  @override
+  String get objectiveEdit => 'Rediger mål';
+
+  @override
+  String get logProgress => 'Registrér fremskridt';
+
+  @override
+  String get value => 'Værdi';
+
+  @override
+  String get enterValue => 'Indtast en værdi';
+
+  @override
+  String get noteOptional => 'Note (valgfri)';
+
+  @override
+  String get indicators => 'Indikatorer';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Trin $number';
+  }
+
+  @override
+  String get currentLabel => 'Nuværende:';
+
+  @override
+  String get history => 'Historik';
+
+  @override
+  String get noEntriesYet => 'Ingen registreringer endnu';
+
+  @override
+  String get currentValue => 'Nuværende værdi';
+
+  @override
+  String afterStep(Object name) {
+    return 'Efter: $name';
+  }
+
+  @override
+  String get completed => 'Fuldført';
+
+  @override
+  String get currentStep => 'Nuværende trin';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Ellers forsinker det \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'Indikatorens deadline må ikke ligge efter målets';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Tilføj mindst én indikator for at gemme målet';
+
+  @override
+  String get duplicateIndicatorNames => 'Nogle indikatorer har samme navn';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Udfyld navn, enhed og mål, før du genererer.';
+
+  @override
+  String get goalMustBeNumber => 'Målet skal være et gyldigt tal.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Erstat indikatorer?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'De nuværende indikatorer erstattes med dem, AI\'en foreslår.';
+
+  @override
+  String get replace => 'Erstat';
+
+  @override
+  String get theGoal => 'Målet';
+
+  @override
+  String get objectiveNameHint => 'Få en sixpack, 50.000 €, En partner…';
+
+  @override
+  String get objectiveDescriptionHint => 'Hvad ændrer dette mål i dit liv?';
+
+  @override
+  String get unit => 'Enhed';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Mål';
+
+  @override
+  String get mustBeAboveZero => 'Skal være større end 0';
+
+  @override
+  String get deadline => 'Deadline';
+
+  @override
+  String get initialValue => 'Startværdi';
+
+  @override
+  String get initialValueHint => 'Valgfrit — registrér udgangspunktet nu.';
+
+  @override
+  String get ai => 'AI';
+
+  @override
+  String get indicatorsHint =>
+      'Handlinger, der gør det uundgåeligt at nå dit mål.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Ingen indikatorer — planen ved ikke, hvad den skal planlægge.';
+
+  @override
+  String get stepByStepHint =>
+      'Én efter én, i denne rækkefølge: den næste starter, når den forrige slutter.';
+
+  @override
+  String get saveChanges => 'Gem ændringer';
+
+  @override
+  String get createGoal => 'Opret mål';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Indikator $number';
+  }
+
+  @override
+  String get moveStepUp => 'Flyt trin op';
+
+  @override
+  String get moveStepDown => 'Flyt trin ned';
+
+  @override
+  String get deleteIndicator => 'Slet indikator';
+
+  @override
+  String get indicatorNameHint => '10.000 skakopgaver';
+
+  @override
+  String get actionDescription => 'Beskrivelse af handlingen';
+
+  @override
+  String get actionDescriptionHint => 'Løs taktikopgaver på Lichess';
+
+  @override
+  String get indicatorUnitHint => 'opgaver, bøger…';
+
+  @override
+  String get total => 'I alt';
+
+  @override
+  String get invalid => 'Ugyldig';
+
+  @override
+  String get current => 'Nuværende';
+
+  @override
+  String get minutesPerUnit => 'Minutter pr. enhed';
+
+  @override
+  String get minutesPerUnitHint => 'f.eks. 3 min pr. opgave';
+
+  @override
+  String get indicatorDeadline => 'Indikatorens deadline';
+
+  @override
+  String get oncePerDay => 'Én gang om dagen';
+
+  @override
+  String get oncePerDayHint =>
+      'Højst én gentagelse om dagen, til daglige vaner som at drikke 2 l vand';
+
+  @override
+  String get onboardingSkip => 'Spring over';
+
+  @override
+  String get onboardingNext => 'Næste';
+
+  @override
+  String get onboardingWelcomeTitle => 'Velkommen til Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Vis introduktionen';
+
+  @override
+  String get accountTitle => 'Konto';
+
+  @override
+  String get accountSignedOut =>
+      'Valgfrit. Nødvendigt for Premium, så det virker på alle dine enheder.';
+
+  @override
+  String get accountSignIn => 'Log ind';
+
+  @override
+  String get accountSignOut => 'Log ud';
+
+  @override
+  String get accountDelete => 'Slet konto';
+
+  @override
+  String get accountDeleteConfirm =>
+      'Slet din konto? Et løbende Premium-abonnement bliver opsagt, og din konto bliver fjernet fra serveren. Dine planer bliver på denne enhed.';
+
+  @override
+  String get accountDeleted => 'Kontoen er slettet.';
+
+  @override
+  String get accountDeleteError => 'Kontoen kunne ikke slettes. Prøv igen.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Logget ind som $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Skriv din e-mail, så sender vi dig en 6-cifret kode. Ingen adgangskode.';
+
+  @override
+  String get signInEmail => 'E-mail';
+
+  @override
+  String get signInSendCode => 'Send kode';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Vi har sendt en 6-cifret kode til $email. Skriv den nedenfor.';
+  }
+
+  @override
+  String get signInCode => '6-cifret kode';
+
+  @override
+  String get signInResend => 'Send en ny kode';
+
+  @override
+  String get signInChangeEmail => 'Brug en anden e-mail';
+
+  @override
+  String get signInErrorEmail => 'Skriv en gyldig e-mail.';
+
+  @override
+  String get signInErrorCode => 'Koden er forkert eller udløbet.';
+
+  @override
+  String get signInErrorTooSoon => 'Vent et minut, før du beder om en ny kode.';
+
+  @override
+  String get signInErrorTooMany =>
+      'For mange forsøg. Bed om en ny kode senere.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Login er ikke tilgængeligt lige nu. Prøv igen senere.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Kunne ikke nå serveren. Tjek din forbindelse.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Log ind for at bruge Premium: det følger din konto på alle dine enheder.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Sådan bruger du den, i 3 hurtige trin: skriv dine mål, sæt din faste uge ind og tilføj årets begivenheder. Så planlægger appen hver dag for dig.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Skriv dine mål';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'Under “$tab” skriver du, hvad du vil opnå og hvornår, for eksempel “læs 12 bøger inden december”. Appen beregner, hvor meget du skal gøre hver dag.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Sæt din faste uge ind';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'Under “$tab” sætter du din faste uge ind: arbejde, undervisning, træning, familie … Hver dagsplan respekterer de tider.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Tilføj årets begivenheder';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'Under “$tab” tilføjer du fødselsdage, eksamener eller fornyelser. Appen gør dig klar før og minder dig om, hvad der kommer bagefter.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Din plan, hver dag';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'Under “$tab” får du dagens plan: tryk på “$button”, sæt flueben ved hver blok og tilpas den, når planerne ændrer sig.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Påmindelser';
+
+  @override
+  String get howtoNotifText =>
+      'Tillad notifikationer, så siger appen til, når det er tid til hver ting i din plan.';
+
+  @override
+  String get howtoNotifAllow => 'Tillad notifikationer';
+
+  @override
+  String get howtoNotifAllowed => 'Notifikationer tilladt.';
+
+  @override
+  String get howtoNotifLater =>
+      'Du kan slå påmindelser til senere under Indstillinger.';
+
+  @override
+  String get howtoAccountTitle => 'Din konto (valgfrit)';
+
+  @override
+  String get howtoAccountText =>
+      'Du kan bruge appen uden konto. Til Premium (AI-planer og rigtige begivenheder til dine mål) opretter du en gratis konto med Google eller din e-mail.';
+
+  @override
+  String get howtoStartSetup => 'Start opsætningen';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Trin $n af $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Skriv dine mål her';
+
+  @override
+  String get guideObjectivesText =>
+      'Tryk på + øverst, og skriv, hvad du vil opnå og hvornår.';
+
+  @override
+  String get guideWeekTitle => 'Sæt din faste uge ind her';
+
+  @override
+  String get guideWeekText =>
+      'Tryk på + øverst, og tilføj din normale uge: arbejde, undervisning, træning …';
+
+  @override
+  String get guideEventsTitle => 'Tilføj årets begivenheder her';
+
+  @override
+  String get guideEventsText =>
+      'Tryk på + øverst, og tilføj fødselsdage, eksamener eller fornyelser.';
+
+  @override
+  String get guideTodayTitle => 'Alt er klar!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Dette er “$tab”: tryk på “$button” for at få dagens plan. Du får en påmindelse, når hver ting begynder.';
+  }
+
+  @override
+  String get guideWaiting => 'Tilføj mindst én for at fortsætte.';
+
+  @override
+  String get guideSkipStep => 'Spring over';
+
+  @override
+  String get guideDone => 'Færdig';
+
+  @override
+  String get guideExit => 'Luk guiden';
+
+  @override
+  String get settingsNotifications => 'Påmindelser';
+
+  @override
+  String get settingsNotificationsHint =>
+      'En notifikation, når hver blok i din plan begynder.';
+
+  @override
+  String get signInTitle => 'Log ind eller opret konto';
+
+  @override
+  String get signInAccountIntro =>
+      'At oprette en konto og logge ind er samme trin: første gang oprettes din konto. Dine planer bliver på denne telefon.';
+
+  @override
+  String get signInWithGoogle => 'Fortsæt med Google';
+
+  @override
+  String get signInOr => 'eller';
+
+  @override
+  String get signInWithEmail => 'Fortsæt med e-mail';
+
+  @override
+  String get notifChannelName => 'Planpåmindelser';
+
+  @override
+  String get notifChannelDescription =>
+      'En notifikation, når hver blok i din dagsplan begynder.';
+
+  @override
+  String get notifDefaultTitle => 'Tid til din næste blok';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Nu: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Fremskridt og dato';
+
+  @override
+  String get planLoadError => 'Kunne ikke indlæse planen. Prøv igen.';
+
+  @override
+  String get pickDay => 'Vælg en dag';
+
+  @override
+  String get blockStateSaveError =>
+      'Kunne ikke gemme blokkens status. Prøv igen.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Kunne ikke gemme indikatorens fremskridt. Prøv igen.';
+
+  @override
+  String get dataLoadError => 'Kunne ikke indlæse data. Prøv igen.';
+
+  @override
+  String get generatePlanToday => 'Generér dagens plan';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Generér plan for $date';
+  }
+
+  @override
+  String get activationLevel => 'Aktiveringsniveau';
+
+  @override
+  String get noWeekTemplate => 'Ingen ugeskabelon';
+
+  @override
+  String get restrictionsToday => 'Dagens begrænsninger (valgfrit)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Begrænsninger for $date (valgfrit)';
+  }
+
+  @override
+  String get restrictionsHint =>
+      'F.eks.: Ingen møder før kl. 10… (læses af AI\'en)';
+
+  @override
+  String get generatePlan => 'Generér plan';
+
+  @override
+  String get startOverTitle => 'Start forfra?';
+
+  @override
+  String get startOverBody => 'Den nuværende plan bliver erstattet.';
+
+  @override
+  String get previousDay => 'Forrige dag';
+
+  @override
+  String get nextDay => 'Næste dag';
+
+  @override
+  String get noPlanToday => 'Ingen plan for i dag';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Ingen plan for $date';
+  }
+
+  @override
+  String get noPlanHint => 'Generér en personlig plan\nfor at starte din dag.';
+
+  @override
+  String get generating => 'Genererer…';
+
+  @override
+  String get generateMyPlanToday => 'Generér min plan for i dag';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Generér min plan for $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return '$time tilbage';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done af $total blokke',
+      one: '$done af $total blok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Passer ikke i dag';
+
+  @override
+  String get addError => 'Kunne ikke tilføje. Prøv igen.';
+
+  @override
+  String get onlyTodayBlocks => 'Du kan kun afkrydse dagens blokke.';
+
+  @override
+  String get howThisScheduleWasMade => 'Sådan blev dette skema lavet';
+
+  @override
+  String get adjusting => 'Justerer…';
+
+  @override
+  String get adjustPlan => 'Justér plan';
+
+  @override
+  String get adjustHint =>
+      'F.eks.: Flyt træningen til eftermiddagen, tilføj en lur…';
+
+  @override
+  String get applyAdjustment => 'Anvend justering';
+
+  @override
+  String get startOver => 'Start forfra';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'En blok overlappede den faste aftale (\"$description\", $time) og blev fjernet.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'En fast aftale (\"$description\", $time) blev flyttet, forkortet eller fjernet af AI\'en; den blev gendannet automatisk.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Dit skema er fuldt i dag: find tid til \"$name\" ($minutes min).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count blokke, der ikke var dine indikatorer, blev fjernet.',
+      one: '$count blok, der ikke var en af dine indikatorer, blev fjernet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'Der er ingen API-nøgle angivet for $provider. Tilføj den under Indstillinger for at generere planer med AI.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'AI\'en returnerede et svar i et uventet format. Prøv igen.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'AI-tjenesten returnerede en fejl (kode $code). Prøv igen om et par minutter.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'AI\'en returnerede et svar, der ikke kunne forstås. Prøv igen.';
+
+  @override
+  String get errorAiTimeout => 'AI-anmodningen tog for lang tid. Prøv igen.';
+
+  @override
+  String get errorAiConnection =>
+      'Kunne ikke oprette forbindelse til AI-tjenesten. Tjek din internetforbindelse og prøv igen.';
+
+  @override
+  String get errorUnexpected => 'Der opstod en uventet fejl. Prøv igen.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Aktiveringsniveauet er hævet til \"$level\" på grund af en kommende begivenhed.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'Indikatorerne kræver $needed min i dag, men der er kun $available min til rådighed; $missing min mangler.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Kontekstskift: $count (maks. $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Aktiv tid ($active min) under minimum ($min min).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Aktiv tid ($active min) over maksimum ($max min).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Skema lavet i appen, uden AI: først dine faste aftaler og begivenheder; derefter hvert mål i én samlet blok, det mest bagud først';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', tankearbejde i din energitop ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' og træning i dit energidyk ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Skriv mit skema';
+
+  @override
+  String get templateAiTitle => 'Beskriv dit faste skema';
+
+  @override
+  String get templateAiHint =>
+      'F.eks.: Arbejde 8:00–17:00 mandag til fredag, fitness tirsdag og torsdag 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Opret blokke';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Blokke tilføjet: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Ikke tilføjet, fordi de overlapper: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'Intet skema fundet. Prøv med dage og tidspunkter.';
+
+  @override
+  String get templateAiOrImage =>
+      'Eller tilføj et foto eller skærmbillede af dit skema.';
+
+  @override
+  String get templateAiGallery => 'Galleri';
+
+  @override
+  String get templateAiCamera => 'Kamera';
+
+  @override
+  String get templateAiImageAdded => 'Billede tilføjet';
+
+  @override
+  String get templateAiImageRemove => 'Fjern billede';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Du skal have Premium for at bruge denne funktion. Premium finder rigtige begivenheder nær dig, der passer til dine mål.';
+
+  @override
+  String get eventsSearchSeePremium => 'Se Premium';
+}

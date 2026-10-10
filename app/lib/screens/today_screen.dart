@@ -1,0 +1,1503 @@
+import 'dart:async';
+import 'package:ai_calendar/db/repository.dart';
+import 'package:ai_calendar/services/calendar_engine/ai_context_builder.dart';
+import 'package:ai_calendar/services/calendar_engine/time_utils.dart';
+import 'package:ai_calendar/services/calendar_engine/objective_difficulty.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
+import '../db/daos/annual_event_dao.dart';
+import '../db/daos/day_plan_dao.dart';
+import '../db/daos/objective_dao.dart';
+import '../db/daos/user_config_dao.dart';
+import '../db/daos/week_template_dao.dart';
+import '../l10n/l10n.dart';
+import '../models/models.dart';
+
+import '../services/ai_service.dart';
+import '../utils/number_input.dart';
+import '../widgets/activation_chips.dart';
+import '../widgets/plan_breakdown_card.dart';
+import '../widgets/timeline_block.dart';
+import 'upcoming_months_screen.dart';
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// TODAY SCREEN
+// ═══════════════════════════════════════════════════════════════════════════════
+
+class TodayScreen extends StatefulWidget {
+  final DayPlanDao? dayPlanDao;
+  final UserConfigDao? userConfigDao;
+  final WeekTemplateDao? weekTemplateDao;
+  final AnnualEventDao? annualEventDao;
+  final ObjectiveDao? objectiveDao;
+  final AiService? aiService;
+
+  const TodayScreen({
+    super.key,
+    this.dayPlanDao,
+    this.userConfigDao,
+    this.weekTemplateDao,
+    this.annualEventDao,
+    this.objectiveDao,
+    this.aiService,
+  });
+  @override
+  State<TodayScreen> createState() => _TodayScreenState();
+}
+
+class _TodayScreenState extends State<TodayScreen> {
+  // ── State ──────────────────────────────────────────────────────────────────
+  DayPlan? _plan;
+  bool _loading = true;
+  bool _generating = false;
+  // True only while _adjust() runs, so the FAB can tell "Ajustando…" apart
+  // from a regenerate's "Generando…" (both set _generating).
+  bool _adjusting = false;
+  bool _reasoningExpanded = false;
+  bool _warningsDismissed = false;
+  WeekTemplate? _activeTemplate;
+  String? _originalPrompt;
+  Set<int> _doneBlocks = {}; // indices of completed blocks
+
+  // ── DAOs & services ────────────────────────────────────────────────────────
+  late final DayPlanDao _dayPlanDao;
+  late final UserConfigDao _userConfigDao;
+  late final WeekTemplateDao _weekTemplateDao;
+  late final AnnualEventDao _annualEventDao;
+  late final ObjectiveDao _objectiveDao;
+  late final AiService _aiService;
+
+  // ── Controllers ────────────────────────────────────────────────────────────
+  final _promptCtrl = TextEditingController();
+  final _adjustCtrl = TextEditingController();
+
+  // ── Clock ticker ───────────────────────────────────────────────────────────
+  late Timer _clockTimer;
+  DateTime _now = DateTime.now();
+
+  // The day being viewed/planned (date only). Starts at today; the AppBar's
+  // arrows and date picker move it to a future day.
+  DateTime _selectedDate = DateUtils.dateOnly(DateTime.now());
+
+  bool get _isViewingToday => DateUtils.isSameDay(_selectedDate, _now);
+
+  // Null for today, else the viewed day ("October 5") -- for the generate
+  // copy, which has a "today" and an "other day" wording.
+  String? get _otherDay => _isViewingToday
+      ? null
+      : DateFormat.MMMMd(context.dateLocale).format(_selectedDate);
+
+  // ── Scroll ─────────────────────────────────────────────────────────────────
+  final _scrollCtrl = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _dayPlanDao = widget.dayPlanDao ?? Repository.instance.dayPlan;
+    _userConfigDao = widget.userConfigDao ?? Repository.instance.userConfig;
+    _weekTemplateDao =
+        widget.weekTemplateDao ?? Repository.instance.weekTemplate;
+    _annualEventDao = widget.annualEventDao ?? Repository.instance.annualEvent;
+    _objectiveDao = widget.objectiveDao ?? Repository.instance.objective;
+    _aiService = widget.aiService ?? AiService();
+    _load();
+    // Tick every 30 seconds to keep "now" metric and date fresh.
+    _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (mounted) setState(() => _now = DateTime.now());
+    });
+  }
+
+  @override
+  void dispose() {
+    _clockTimer.cancel();
+    _promptCtrl.dispose();
+    _adjustCtrl.dispose();
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  // ── Data loading ───────────────────────────────────────────────────────────
+
+  Future<void> _load() async {
+    final date = _selectedDate;
+    try {
+      final plan = await _dayPlanDao.getPlanForDate(_selectedDate);
+      // A newer date change started its own load; drop this stale result.
+      if (!DateUtils.isSameDay(date, _selectedDate)) return;
+      if (mounted) {
+        setState(() {
+          _plan = plan;
+          _loading = false;
+          _doneBlocks = _doneIndicesOf(plan);
+        });
+      }
+    } catch (e) {
+      debugPrint('TodayScreen._load failed: $e');
+      if (!DateUtils.isSameDay(date, _selectedDate)) return;
+      if (mounted) {
+        setState(() => _loading = false);
+        _showError(context.l10n.planLoadError);
+      }
+    }
+  }
+
+  /// Switches the viewed day (never before today) and reloads its plan.
+  void _selectDate(DateTime date) {
+    final today = DateUtils.dateOnly(_now);
+    var day = DateUtils.dateOnly(date);
+    if (day.isBefore(today)) day = today;
+    if (DateUtils.isSameDay(day, _selectedDate)) return;
+    setState(() {
+      _selectedDate = day;
+      _plan = null;
+      _loading = true;
+      _doneBlocks = {};
+      _warningsDismissed = false;
+      _reasoningExpanded = false;
+    });
+    _load();
+  }
+
+  Future<void> _pickDate() async {
+    final today = DateUtils.dateOnly(_now);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate.isBefore(today) ? today : _selectedDate,
+      firstDate: today,
+      lastDate: DateTime(today.year + 2, today.month, today.day),
+      helpText: context.l10n.pickDay,
+    );
+    if (picked != null && mounted) _selectDate(picked);
+  }
+
+  /// Opens "Próximos meses"; a tapped day comes back as the viewed day.
+  Future<void> _openUpcomingMonths() async {
+    final picked = await Navigator.push<DateTime>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => UpcomingMonthsScreen(
+          today: _now,
+          selectedDate: _selectedDate,
+          dayPlanDao: _dayPlanDao,
+          annualEventDao: _annualEventDao,
+          objectiveDao: _objectiveDao,
+        ),
+      ),
+    );
+    if (picked != null && mounted) _selectDate(picked);
+  }
+
+  /// FIX (cycle #25): "done" tracking used to be pure ephemeral UI state,
+  /// always reset to `{}` here regardless of what was persisted -- see
+  /// lib/db/README.md's note on DayBlock.isDone. Seeds `_doneBlocks` (a set
+  /// of indices into `plan.blocks`, matching how the timeline renders them)
+  /// from each loaded block's own persisted `isDone`.
+  static Set<int> _doneIndicesOf(DayPlan? plan) {
+    if (plan == null) return {};
+    return {
+      for (final entry in plan.blocks.asMap().entries)
+        if (entry.value.isDone) entry.key,
+    };
+  }
+
+  /// Persists a done-toggle through to the DB. Fire-and-forget from the
+  /// caller: the local `_doneBlocks` state (already updated via setState by
+  /// the time this runs) is not reverted on failure -- matches this
+  /// screen's other DB-catch-block behavior of showing a fixed Spanish
+  /// error message rather than blocking/reverting the UI (see
+  /// lib/screens/README.md). A block with no `id` yet (a just-generated/
+  /// -adjusted plan that hasn't been reloaded via getPlanForDate) has
+  /// nothing to persist to.
+  Future<void> _persistBlockDone(int? blockId, bool done) async {
+    if (blockId == null) return;
+    try {
+      await _dayPlanDao.setBlockDone(blockId, done);
+    } catch (e) {
+      debugPrint('TodayScreen._persistBlockDone failed: $e');
+      if (mounted) {
+        _showError(context.l10n.blockStateSaveError);
+      }
+    }
+  }
+
+  /// Marking an indicator block (un)done adds (removes) its reps to that
+  /// indicator's progress, so tomorrow's reps per day account for today's
+  /// work. Same fire-and-forget error handling as [_persistBlockDone].
+  Future<void> _persistIndicatorProgress(DayBlock block, bool done) async {
+    final metricId = block.metricId;
+    final reps = block.reps;
+    if (metricId == null || reps == null) return;
+    // Only today's work counts; a future plan's blocks can't be done yet.
+    if (!DateUtils.isSameDay(_plan?.targetDate ?? _selectedDate, _now)) {
+      return;
+    }
+    try {
+      await _objectiveDao.addIndicatorProgress(metricId, done ? reps : -reps);
+    } catch (e) {
+      debugPrint('TodayScreen._persistIndicatorProgress failed: $e');
+      if (mounted) {
+        _showError(context.l10n.indicatorProgressSaveError);
+      }
+    }
+  }
+
+  /// The current plan's done blocks, when it is today's plan -- their reps
+  /// are already in the indicators' progress (see AiContextBuilder).
+  List<DayBlock> _doneBlocksToday() {
+    final plan = _plan;
+    if (plan == null ||
+        !_isViewingToday ||
+        !DateUtils.isSameDay(plan.targetDate, _now)) {
+      return const [];
+    }
+    return [
+      for (final i in _doneBlocks)
+        if (i < plan.blocks.length) plan.blocks[i],
+    ];
+  }
+
+  // ── Generate ───────────────────────────────────────────────────────────────
+
+  Future<void> _showGenerateSheet() async {
+    final UserConfig cfg;
+    final List<WeekTemplate> templates;
+    try {
+      cfg = await _userConfigDao.getConfig();
+      templates = await _weekTemplateDao.getTemplates();
+    } catch (e) {
+      debugPrint('TodayScreen._showGenerateSheet failed: $e');
+      if (mounted) _showError(context.l10n.dataLoadError);
+      return;
+    }
+    if (!mounted) return;
+    final l = context.l10n;
+    final usableMin = TimeUtils.usableMinutes(cfg);
+    ActivationLevel selected = ActivationLevel.normal;
+    final dow = _selectedDate.weekday - 1;
+    WeekTemplate? template = ObjectiveDifficulty.templateForDay(templates, dow);
+    final otherDay = _otherDay;
+
+    // Cycle #43: "Semana tipo" and "Restricciones de hoy" sit behind a
+    // one-way "Más opciones" button. If a restriction is still pending (e.g.
+    // after a failed attempt), start expanded so it is never sent unseen.
+    var showMore = _promptCtrl.text.trim().isNotEmpty;
+
+    if (!mounted) return;
+    await showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: const Color(0xFF13131A),
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        builder: (ctx) => StatefulBuilder(
+              builder: (ctx, setSheet) => Padding(
+                padding: EdgeInsets.fromLTRB(
+                    20, 16, 20, MediaQuery.of(ctx).viewInsets.bottom + 36),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 36,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF2E2E40),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      Row(children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF7C6AF7).withAlpha(30),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(Icons.auto_awesome,
+                              color: Color(0xFF7C6AF7), size: 18),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                              otherDay == null
+                                  ? l.generatePlanToday
+                                  : l.generatePlanForDate(otherDay),
+                              style: const TextStyle(
+                                  fontSize: 17, fontWeight: FontWeight.w700)),
+                        ),
+                      ]),
+                      const SizedBox(height: 24),
+                      _sheetLabel(l.activationLevel),
+                      const SizedBox(height: 8),
+                      ActivationChips(
+                        selected: selected,
+                        onChanged: (level) => setSheet(() => selected = level),
+                        usableMinutes: usableMin,
+                      ),
+                      if (!showMore) ...[
+                        const SizedBox(height: 8),
+                        TextButton(
+                          onPressed: () => setSheet(() => showMore = true),
+                          child: Text(l.moreOptions),
+                        ),
+                      ],
+                      if (showMore && templates.isNotEmpty) ...[
+                        const SizedBox(height: 20),
+                        _sheetLabel(l.templatesTitle),
+                        const SizedBox(height: 8),
+                        DropdownButtonFormField<WeekTemplate?>(
+                          value: template,
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: const Color(0xFF1E1E2A),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 12),
+                          ),
+                          items: [
+                            DropdownMenuItem(
+                                value: null, child: Text(l.noWeekTemplate)),
+                            ...templates.map((t) => DropdownMenuItem(
+                                value: t, child: Text(t.name))),
+                          ],
+                          onChanged: (t) => setSheet(() => template = t),
+                        ),
+                      ],
+                      if (showMore) ...[
+                        const SizedBox(height: 20),
+                        _sheetLabel(otherDay == null
+                            ? l.restrictionsToday
+                            : l.restrictionsForDate(otherDay)),
+                        const SizedBox(height: 8),
+                        TextField(
+                          controller: _promptCtrl,
+                          maxLines: 2,
+                          style: const TextStyle(fontSize: 14),
+                          decoration: InputDecoration(
+                            // Writing here hands the plan to the AI.
+                            hintText: l.restrictionsHint,
+                            hintStyle:
+                                const TextStyle(color: Color(0xFF4A4A60)),
+                            filled: true,
+                            fillColor: const Color(0xFF1E1E2A),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                            contentPadding: const EdgeInsets.all(14),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFF7C6AF7),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14)),
+                          ),
+                          onPressed: () {
+                            Navigator.pop(ctx);
+                            _generate(selected, template);
+                          },
+                          child: Text('✨ ${l.generatePlan}',
+                              style: const TextStyle(fontSize: 15)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ));
+  }
+
+  Future<void> _generate(ActivationLevel level, WeekTemplate? template) async {
+    // FIX (cycle #35): defense-in-depth re-entrancy guard -- see the matching
+    // one on _adjust() below, which is the one actually reachable through a
+    // gap in the UI's own disabling (the FAB and the empty-state "Generar mi
+    // plan de hoy" button that call these two methods are already disabled
+    // while `_generating`, so this one mostly guards against a future caller
+    // that forgets to).
+    if (_generating) return;
+    // The day being planned, fixed now in case the user changes day meanwhile.
+    final date = _selectedDate;
+    setState(() {
+      _generating = true;
+      _warningsDismissed = false;
+    });
+    // The AI writes its reasoning and descriptions in the app's language.
+    final locale = Localizations.localeOf(context);
+    final l = context.l10n;
+    try {
+      final cfg = await _userConfigDao.getConfig();
+      final events = await _annualEventDao.getEvents();
+      // Reps over 2 hours become more, shorter reps before planning.
+      await _objectiveDao.splitLongReps();
+      final objectives = await _objectiveDao.getObjectives();
+      final recentPlans = await _dayPlanDao.getRecentPlans(limit: 7);
+      final savedPrompt = _promptCtrl.text.trim();
+
+      final ctx = AiContextBuilder.buildContext(
+        date: date,
+        activation: level,
+        cfg: cfg,
+        events: events,
+        objectives: objectives,
+        template: template,
+        userPrompt: savedPrompt,
+        recentPlans: recentPlans,
+        doneBlocks: _doneBlocksToday(),
+        locale: locale,
+      );
+
+      // The app builds the plan itself (no AI, no API key needed). Only
+      // free-text instructions need the AI to read them.
+      var plan = savedPrompt.isEmpty
+          ? AiService.buildLocalPlan(ctx: ctx, cfg: cfg)
+          : await _aiService.generatePlan(ctx: ctx, cfg: cfg);
+      // AiService keeps today's done blocks in the new plan, marked done.
+      // savePlan() stores every block as not done, so persist that again.
+      final stillDone = _doneIndicesOf(plan);
+      plan = await _dayPlanDao.savePlan(plan);
+      for (final i in stillDone) {
+        final id = plan.blocks[i].id;
+        if (id != null) await _dayPlanDao.setBlockDone(id, true);
+      }
+
+      if (mounted && !DateUtils.isSameDay(date, _selectedDate)) {
+        // Saved for its day; the screen now shows another one.
+        setState(() => _generating = false);
+        _promptCtrl.clear();
+      } else if (mounted) {
+        setState(() {
+          _plan = plan;
+          _activeTemplate = template;
+          _originalPrompt = savedPrompt;
+          _generating = false;
+          _doneBlocks = stillDone;
+          _reasoningExpanded = false;
+        });
+        _promptCtrl.clear();
+        _scrollToNow();
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _generating = false);
+        _showError(AiService.describeError(e, l));
+      }
+    }
+  }
+
+  // ── Adjust ─────────────────────────────────────────────────────────────────
+
+  Future<void> _adjust() async {
+    // FIX (cycle #35): the FAB's "Ajustar plan" affordance is disabled
+    // via `onPressed: _generating ? null : ...`, but TimelineBlock's
+    // long-press quick-adjust menu ("Mover a más tarde" / "Saltar este
+    // bloque", wired through onQuickAdjust in _buildTimeline below) calls
+    // this method directly with no such gate -- long-pressing a different
+    // block while a request was already in flight fired a second, overlapping
+    // adjustPlan call whose response could silently clobber the first one's.
+    if (_generating || _plan == null || _adjustCtrl.text.trim().isEmpty) {
+      return;
+    }
+    setState(() {
+      _generating = true;
+      _adjusting = true;
+    });
+    // The AI writes its reasoning and descriptions in the app's language.
+    final locale = Localizations.localeOf(context);
+    final l = context.l10n;
+    try {
+      final cfg = await _userConfigDao.getConfig();
+      final events = await _annualEventDao.getEvents();
+      // Reps over 2 hours become more, shorter reps before planning.
+      await _objectiveDao.splitLongReps();
+      final objectives = await _objectiveDao.getObjectives();
+      final recentPlans = await _dayPlanDao.getRecentPlans(limit: 7);
+
+      final ctx = AiContextBuilder.buildContext(
+        date: _plan!.targetDate,
+        activation: _plan!.activationLevel,
+        cfg: cfg,
+        events: events,
+        objectives: objectives,
+        template: _activeTemplate,
+        userPrompt: _originalPrompt,
+        recentPlans: recentPlans,
+        doneBlocks: _doneBlocksToday(),
+        locale: locale,
+      );
+
+      var plan = await _aiService.adjustPlan(
+        plan: _plan!,
+        userRequest: _adjustCtrl.text.trim(),
+        ctx: ctx,
+        cfg: cfg,
+      );
+
+      // FIX (cycle #25): _adjust() is meant to be a minor in-place tweak,
+      // not a fresh plan -- unlike _generate()'s full regeneration, it must
+      // not silently wipe every "done" checkmark just because one unrelated
+      // block changed. Carry a done block's status onto whichever returned
+      // block exactly matches it (start/end/action/description), the same
+      // exact-match technique AiService._restoreFixedBlocks already uses
+      // for fixed commitments. Computed against `plan.blocks` (pre-save) --
+      // savePlan preserves block order, so the indices still line up with
+      // the post-save plan below.
+      final previouslyDone = <DayBlock>[
+        for (final i in _doneBlocks)
+          if (i < _plan!.blocks.length) _plan!.blocks[i],
+      ];
+      bool matchesADoneBlock(DayBlock b) => previouslyDone.any((p) =>
+          p.start == b.start &&
+          p.end == b.end &&
+          p.action == b.action &&
+          p.description == b.description);
+      final carryOverIndices = <int>{
+        for (final entry in plan.blocks.asMap().entries)
+          if (matchesADoneBlock(entry.value)) entry.key,
+      };
+
+      plan = await _dayPlanDao.savePlan(plan);
+
+      // savePlan() always (re)inserts blocks as not done (see
+      // lib/db/README.md), so the carry-over above must be persisted
+      // explicitly, now that real ids exist.
+      for (final i in carryOverIndices) {
+        final id = plan.blocks[i].id;
+        if (id != null) await _dayPlanDao.setBlockDone(id, true);
+      }
+
+      if (mounted) {
+        setState(() {
+          _plan = plan;
+          _generating = false;
+          _adjusting = false;
+          _doneBlocks = carryOverIndices;
+        });
+        _adjustCtrl.clear();
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _generating = false;
+          _adjusting = false;
+        });
+        _showError(AiService.describeError(e, l));
+      }
+    }
+  }
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  void _showError(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(msg),
+      backgroundColor: const Color(0xFFE53E3E),
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    ));
+  }
+
+  void _showInfo(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(msg),
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    ));
+  }
+
+  Future<void> _confirmStartOver() async {
+    final l = context.l10n;
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF1A1A26),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Text(l.startOverTitle),
+        content: Text(l.startOverBody,
+            style: const TextStyle(color: Color(0xFF9090A8))),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF7C6AF7)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.confirm),
+          ),
+        ],
+      ),
+    );
+    if (confirm == true) _showGenerateSheet();
+  }
+
+  void _scrollToNow() {
+    // A future day has no "now" to scroll to; stay at the top.
+    if (!_isViewingToday) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollCtrl.hasClients) {
+        _scrollCtrl.animateTo(
+          _nowScrollOffset(),
+          duration: const Duration(milliseconds: 600),
+          curve: Curves.easeOutCubic,
+        );
+      }
+    });
+  }
+
+  double _nowScrollOffset() {
+    if (_plan == null || _plan!.blocks.isEmpty) return 0;
+    final first = _plan!.blocks.first;
+    final firstMin = first.start.hour * 60 + first.start.minute;
+    final nowMin = _now.hour * 60 + _now.minute;
+    // Scroll to the start of the block in progress rather than to the "now"
+    // line itself -- landing on the now line left the top of the current
+    // block (and its title) scrolled out of view.
+    var targetMin = nowMin;
+    for (final b in _plan!.blocks) {
+      final start = b.start.hour * 60 + b.start.minute;
+      final end = b.end.hour * 60 + b.end.minute;
+      if (start <= nowMin && nowMin < end) {
+        targetMin = start;
+        break;
+      }
+    }
+    final layout = _timelineLayout;
+    if (layout == null) return 0;
+    // The timeline is the first thing in the list.
+    return layout.y(targetMin.clamp(firstMin, 24 * 60));
+  }
+
+  Widget _sheetLabel(String text) => Text(text,
+      style: const TextStyle(fontSize: 12, color: Color(0xFF6060A0)));
+
+  // ── Progress summary ───────────────────────────────────────────────────────
+
+  (int done, int total, int remainingMin) _progressSummary() {
+    if (_plan == null) return (0, 0, 0);
+    final blocks = _plan!.blocks.where((b) => !b.isFree).toList();
+    final total = blocks.length;
+    final done = _doneBlocks.length;
+    // On a future day nothing has passed yet, so every block remains.
+    final nowMin = _isViewingToday ? _now.hour * 60 + _now.minute : 0;
+    final remaining = blocks
+        .where((b) => !_doneBlocks.contains(_plan!.blocks.indexOf(b)))
+        .where((b) => b.end.hour * 60 + b.end.minute > nowMin)
+        .fold(0, (sum, b) => sum + b.durationMinutes);
+    return (done, total, remaining);
+  }
+
+  // ── Build ──────────────────────────────────────────────────────────────────
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF0E0E16),
+      appBar: _buildAppBar(),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _plan == null
+              ? _buildEmptyState()
+              : _buildPlanView(),
+      floatingActionButton: _plan != null ? _buildFAB() : null,
+    );
+  }
+
+  AppBar _buildAppBar() {
+    final l = context.l10n;
+    final dateLocale = context.dateLocale;
+    return AppBar(
+      backgroundColor: const Color(0xFF0E0E16),
+      elevation: 0,
+      // Tapping the date opens the day picker (today onwards).
+      title: InkWell(
+        onTap: _pickDate,
+        borderRadius: BorderRadius.circular(8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              DateFormat.EEEE(dateLocale).format(_selectedDate),
+              style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5),
+            ),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Text(
+                DateFormat.yMMMMd(dateLocale).format(_selectedDate),
+                style: const TextStyle(fontSize: 12, color: Color(0xFF6060A0)),
+              ),
+              const SizedBox(width: 4),
+              const Icon(Icons.calendar_today,
+                  size: 12, color: Color(0xFF6060A0)),
+            ]),
+          ],
+        ),
+      ),
+      // Cycle #43: no app-bar generate button and a display-only badge. The
+      // empty-state button is the one way to generate a first plan, and
+      // FAB -> "Empezar de cero" (which confirms) the one way to replace it.
+      actions: [
+        if (_plan != null) _buildActivationBadge(),
+        if (!_isViewingToday)
+          TextButton(
+            onPressed: () => _selectDate(_now),
+            child: Text(l.navToday),
+          ),
+        if (!_isViewingToday)
+          IconButton(
+            tooltip: l.previousDay,
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.chevron_left),
+            onPressed: () => _selectDate(DateTime(_selectedDate.year,
+                _selectedDate.month, _selectedDate.day - 1)),
+          ),
+        IconButton(
+          tooltip: l.nextDay,
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.chevron_right),
+          onPressed: () => _selectDate(DateTime(
+              _selectedDate.year, _selectedDate.month, _selectedDate.day + 1)),
+        ),
+        IconButton(
+          tooltip: l.upcomingTitle,
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.calendar_month),
+          onPressed: _openUpcomingMonths,
+        ),
+        const SizedBox(width: 4),
+      ],
+    );
+  }
+
+  Widget _buildActivationBadge() {
+    final level = _plan!.activationLevel;
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: const Color(0xFF7C6AF7).withAlpha(25),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+              color: const Color(0xFF7C6AF7).withAlpha(60), width: 1),
+        ),
+        child: Text(level.localized(context.l10n),
+            style: const TextStyle(
+                fontSize: 11,
+                color: Color(0xFFA78BFA),
+                fontWeight: FontWeight.w600)),
+      ),
+    );
+  }
+
+  // ── Empty state ────────────────────────────────────────────────────────────
+
+  Widget _buildEmptyState() {
+    final l = context.l10n;
+    final otherDay = _otherDay;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                color: const Color(0xFF7C6AF7).withAlpha(20),
+                shape: BoxShape.circle,
+              ),
+              child: const Center(
+                child: Text('📅', style: TextStyle(fontSize: 36)),
+              ),
+            ),
+            const SizedBox(height: 20),
+            if (_isViewingToday)
+              Text(
+                DateFormat('HH:mm').format(_now),
+                style: const TextStyle(
+                  fontSize: 48,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF2E2E50),
+                  letterSpacing: -2,
+                ),
+              ),
+            const SizedBox(height: 8),
+            Text(otherDay == null ? l.noPlanToday : l.noPlanForDate(otherDay),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF9090A8))),
+            const SizedBox(height: 8),
+            Text(l.noPlanHint,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 14, color: Color(0xFF5A5A72))),
+            const SizedBox(height: 32),
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF7C6AF7),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)),
+                ),
+                onPressed: _generating ? null : _showGenerateSheet,
+                icon: _generating
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                            strokeWidth: 2, color: Colors.white))
+                    : const Icon(Icons.auto_awesome),
+                label: Text(
+                    _generating
+                        ? l.generating
+                        : otherDay == null
+                            ? l.generateMyPlanToday
+                            : l.generateMyPlanForDate(otherDay),
+                    style: const TextStyle(fontSize: 15)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ── Plan view ──────────────────────────────────────────────────────────────
+
+  Widget _buildPlanView() {
+    return Column(
+      children: [
+        _buildProgressHeader(),
+        // The schedule first; notes and explanations below it.
+        Expanded(
+          child: ListView(
+            controller: _scrollCtrl,
+            padding: const EdgeInsets.only(bottom: 120),
+            children: [
+              _buildTimeline(),
+              if (_plan!.breakdown?.unplaced.isNotEmpty ?? false)
+                _buildUnplacedCard(),
+              if (_plan!.warnings.isNotEmpty && !_warningsDismissed)
+                _buildWarningsBanner(),
+              if (_plan!.breakdown != null)
+                PlanBreakdownCard(
+                  breakdown: _plan!.breakdown!,
+                  initiallyExpanded: false,
+                ),
+              _buildReasoningCard(),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ── Progress header ────────────────────────────────────────────────────────
+
+  Widget _buildProgressHeader() {
+    final l = context.l10n;
+    final (done, total, remainingMin) = _progressSummary();
+    final pct = total == 0 ? 0.0 : done / total;
+    final remainingHours = remainingMin ~/ 60;
+    final remainingMins = remainingMin % 60;
+    final remainingStr = l.timeRemaining(remainingHours > 0
+        ? '${remainingHours}h ${remainingMins}min'
+        : '${remainingMins}min');
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+      decoration: const BoxDecoration(
+        color: Color(0xFF0E0E16),
+        border: Border(bottom: BorderSide(color: Color(0xFF1E1E2A), width: 1)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Cycle #57: singular for a one-block plan ("1 de 1 bloque").
+              Text(l.blocksDone(total, done),
+                  style:
+                      const TextStyle(fontSize: 12, color: Color(0xFF6060A0))),
+              Text(remainingStr,
+                  style:
+                      const TextStyle(fontSize: 12, color: Color(0xFF6060A0))),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: pct,
+              minHeight: 4,
+              backgroundColor: const Color(0xFF1E1E2A),
+              valueColor: const AlwaysStoppedAnimation(Color(0xFF7C6AF7)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Reps with no time today ───────────────────────────────────────────────
+
+  bool _addingUnplaced = false;
+
+  /// "No caben hoy": one row per indicator whose reps didn't fit, each with
+  /// an "Añadir" button that puts them at the end of the schedule anyway.
+  Widget _buildUnplacedCard() {
+    final l = context.l10n;
+    final unplaced = _plan!.breakdown!.unplaced;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 6),
+      decoration: BoxDecoration(
+        color: const Color(0xFF13131E),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFF1E1E2E)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.doesNotFitToday,
+              style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white)),
+          const SizedBox(height: 4),
+          for (final u in unplaced)
+            Row(children: [
+              Expanded(
+                child: Text('${u.name} · ${formatDecimal(u.reps)}',
+                    style: const TextStyle(
+                        fontSize: 13, color: Color(0xFF9090C0))),
+              ),
+              TextButton(
+                onPressed: _addingUnplaced ? null : () => _addUnplaced(u),
+                child: Text(l.add),
+              ),
+            ]),
+        ],
+      ),
+    );
+  }
+
+  /// Puts [u]'s reps in one block right after the last block of the plan,
+  /// ignoring the usable hours and every other limit, and saves the plan.
+  Future<void> _addUnplaced(UnplacedReps u) async {
+    final plan = _plan;
+    if (plan == null || _addingUnplaced) return;
+    setState(() => _addingUnplaced = true);
+    try {
+      final blocks = [...plan.blocks];
+      int minutesOf(TimeOfDay t) => t.hour * 60 + t.minute;
+      final start = blocks.isEmpty
+          ? minutesOf(TimeOfDay.fromDateTime(_now))
+          : blocks.map((b) => minutesOf(b.end)).reduce((a, b) => a > b ? a : b);
+      // TimeOfDay has no 24:00: a block can end at 23:59 at the latest.
+      final end = (start + u.minutes).clamp(0, 24 * 60 - 1);
+      TimeOfDay at(int m) => TimeOfDay(hour: m ~/ 60, minute: m % 60);
+      final whole = u.reps == u.reps.roundToDouble();
+      blocks.add(DayBlock(
+        start: at(start.clamp(0, 24 * 60 - 1)),
+        end: at(end),
+        action: u.action,
+        description: whole
+            ? '${formatDecimal(u.reps)} × ${u.label}'
+            : '${u.label} · ${formatDecimal(u.reps)}',
+        priority: 1,
+        origin: 'indicator',
+        metricId: u.metricId,
+        reps: u.reps,
+      ));
+      final stillDone = {..._doneBlocks};
+      var saved = await _dayPlanDao.savePlan(DayPlan(
+        id: plan.id,
+        targetDate: plan.targetDate,
+        activationLevel: plan.activationLevel,
+        contextSwitches: plan.contextSwitches,
+        aiReasoning: plan.aiReasoning,
+        warnings: plan.warnings,
+        blocks: blocks,
+        breakdown: plan.breakdown!.withUnplaced([
+          for (final x in plan.breakdown!.unplaced)
+            if (x.metricId != u.metricId) x,
+        ]),
+      ));
+      // savePlan() stores every block as not done: persist the ticks again.
+      for (final i in stillDone) {
+        final id = i < saved.blocks.length ? saved.blocks[i].id : null;
+        if (id != null) await _dayPlanDao.setBlockDone(id, true);
+      }
+      if (mounted) {
+        setState(() {
+          _plan = saved;
+          _doneBlocks = stillDone;
+        });
+      }
+    } catch (e) {
+      debugPrint('TodayScreen._addUnplaced failed: $e');
+      if (mounted) _showError(context.l10n.addError);
+    } finally {
+      if (mounted) setState(() => _addingUnplaced = false);
+    }
+  }
+
+  // ── Warnings banner ────────────────────────────────────────────────────────
+
+  Widget _buildWarningsBanner() {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE53E3E).withAlpha(15),
+        borderRadius: BorderRadius.circular(12),
+        border:
+            Border.all(color: const Color(0xFFE53E3E).withAlpha(60), width: 1),
+      ),
+      child: Column(
+        children: [
+          ..._plan!.warnings.map((w) => Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                child: Row(children: [
+                  const Icon(Icons.warning_amber_rounded,
+                      size: 16, color: Color(0xFFFC8181)),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(w,
+                        style: const TextStyle(
+                            fontSize: 12, color: Color(0xFFFC8181))),
+                  ),
+                ]),
+              )),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => setState(() => _warningsDismissed = true),
+              child: Text(context.l10n.discard,
+                  style:
+                      const TextStyle(fontSize: 11, color: Color(0xFFFC8181))),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Timeline ───────────────────────────────────────────────────────────────
+
+  static const double _kAxisWidth = 52.0;
+
+  // Last layout _buildTimeline computed, reused by _nowScrollOffset (which
+  // runs post-frame, after the timeline has been laid out).
+  _TimelineLayout? _timelineLayout;
+
+  Widget _buildTimeline() {
+    if (_plan == null || _plan!.blocks.isEmpty) return const SizedBox();
+    final blocks = _plan!.blocks;
+    final firstMin = blocks.first.start.hour * 60 + blocks.first.start.minute;
+    final lastMin = blocks.last.end.hour * 60 + blocks.last.end.minute;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(0, 16, 16, 0),
+      child: LayoutBuilder(builder: (context, constraints) {
+        // Each tile is as tall as its duration, or taller when its full
+        // title needs more room -- see TimelineBlock.heightFor.
+        final tileWidth = constraints.maxWidth - _kAxisWidth;
+        final layout = _TimelineLayout(blocks, [
+          for (final b in blocks)
+            TimelineBlock.heightFor(
+              context,
+              b,
+              width: tileWidth,
+              durationHeight: _minutesBetween(b.start, b.end) *
+                  _TimelineLayout.minuteHeight,
+            ),
+        ]);
+        _timelineLayout = layout;
+        final totalHeight = layout.totalHeight;
+
+        final nowMin = _now.hour * 60 + _now.minute;
+        final nowOffset = layout.y(nowMin).clamp(0.0, totalHeight);
+        final showNow =
+            _isViewingToday && nowMin >= firstMin && nowMin <= lastMin;
+
+        return SizedBox(
+          height: totalHeight + 40,
+          child: Stack(
+            // The first hour label sits 8px above its grid line (top - 8 in
+            // _buildHourGrid), so when the plan starts on the hour it lands
+            // at a negative offset; the default hardEdge clip used to cut it
+            // off. The 16px top padding above leaves room for it.
+            clipBehavior: Clip.none,
+            children: [
+              // ── Hour labels + grid lines ────────────────────────────
+              ..._buildHourGrid(firstMin, lastMin, layout),
+
+              // ── Block tiles ─────────────────────────────────────────
+              ...blocks.asMap().entries.map((entry) {
+                final idx = entry.key;
+                final block = entry.value;
+                final height = layout.heights[idx];
+
+                return Positioned(
+                  left: _kAxisWidth,
+                  top: layout.tops[idx],
+                  right: 0,
+                  height: height,
+                  child: TimelineBlock(
+                    block: block,
+                    isDone: _doneBlocks.contains(idx),
+                    height: height,
+                    onToggleDone: () {
+                      if (!_isViewingToday) {
+                        _showInfo(context.l10n.onlyTodayBlocks);
+                        return;
+                      }
+                      final newDone = !_doneBlocks.contains(idx);
+                      setState(() {
+                        if (newDone) {
+                          _doneBlocks.add(idx);
+                          HapticFeedback.lightImpact();
+                        } else {
+                          _doneBlocks.remove(idx);
+                        }
+                      });
+                      _persistBlockDone(block.id, newDone);
+                      _persistIndicatorProgress(block, newDone);
+                    },
+                    onQuickAdjust: (request) {
+                      _adjustCtrl.text = request;
+                      _adjust();
+                    },
+                  ),
+                );
+              }),
+
+              // ── Now metric ───────────────────────────────────────
+              if (showNow)
+                Positioned(
+                  top: nowOffset - 1,
+                  left: _kAxisWidth - 6,
+                  right: 0,
+                  child: const NowIndicator(),
+                ),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  static int _minutesBetween(TimeOfDay start, TimeOfDay end) =>
+      (end.hour * 60 + end.minute) - (start.hour * 60 + start.minute);
+
+  List<Widget> _buildHourGrid(
+      int firstMin, int lastMin, _TimelineLayout layout) {
+    final widgets = <Widget>[];
+    final startHour = (firstMin / 60).ceil();
+    final endHour = (lastMin / 60).floor();
+
+    for (var h = startHour; h <= endHour; h++) {
+      final top = layout.y(h * 60);
+      widgets.add(Positioned(
+        top: top - 8,
+        left: 0,
+        width: _kAxisWidth,
+        child: Text(
+          '${h.toString().padLeft(2, '0')}:00',
+          style: const TextStyle(
+              fontSize: 10,
+              color: Color(0xFF3A3A55),
+              fontWeight: FontWeight.w500),
+          textAlign: TextAlign.right,
+        ),
+      ));
+      widgets.add(Positioned(
+        top: top,
+        left: _kAxisWidth,
+        right: 0,
+        child: Container(
+          height: 1,
+          color: const Color(0xFF1A1A26),
+        ),
+      ));
+    }
+    return widgets;
+  }
+
+  // ── AI Reasoning card ──────────────────────────────────────────────────────
+
+  Widget _buildReasoningCard() {
+    if (_plan == null || _plan!.aiReasoning.isEmpty) return const SizedBox();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF13131E),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: const Color(0xFF1E1E2E), width: 1),
+        ),
+        child: Column(
+          children: [
+            InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () =>
+                  setState(() => _reasoningExpanded = !_reasoningExpanded),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                child: Row(children: [
+                  const Text('💬', style: TextStyle(fontSize: 14)),
+                  const SizedBox(width: 8),
+                  Text(context.l10n.howThisScheduleWasMade,
+                      style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF6060A0))),
+                  const Spacer(),
+                  Icon(
+                    _reasoningExpanded ? Icons.expand_less : Icons.expand_more,
+                    size: 18,
+                    color: const Color(0xFF4A4A60),
+                  ),
+                ]),
+              ),
+            ),
+            if (_reasoningExpanded)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                child: Text(
+                  _plan!.aiReasoning,
+                  style: const TextStyle(
+                      fontSize: 13, color: Color(0xFF7070A0), height: 1.6),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ── FAB (adjust) ───────────────────────────────────────────────────────────
+
+  Widget _buildFAB() {
+    return FloatingActionButton.extended(
+      backgroundColor: const Color(0xFF7C6AF7),
+      onPressed: _generating ? null : _showAdjustSheet,
+      icon: _generating
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(
+                  strokeWidth: 2, color: Colors.white))
+          : const Icon(Icons.tune_rounded),
+      label: Text(_generating
+          ? (_adjusting ? context.l10n.adjusting : context.l10n.generating)
+          : context.l10n.adjustPlan),
+    );
+  }
+
+  Future<void> _showAdjustSheet() async {
+    final l = context.l10n;
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF13131A),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(
+            20, 16, 20, MediaQuery.of(ctx).viewInsets.bottom + 36),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF2E2E40),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Row(children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF60A5FA).withAlpha(30),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.tune_rounded,
+                    color: Color(0xFF60A5FA), size: 18),
+              ),
+              const SizedBox(width: 12),
+              Text(l.adjustPlan,
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.w700)),
+            ]),
+            const SizedBox(height: 20),
+            TextField(
+              controller: _adjustCtrl,
+              maxLines: 3,
+              autofocus: true,
+              style: const TextStyle(fontSize: 14),
+              decoration: InputDecoration(
+                hintText: l.adjustHint,
+                hintStyle: const TextStyle(color: Color(0xFF4A4A60)),
+                filled: true,
+                fillColor: const Color(0xFF1E1E2A),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+                contentPadding: const EdgeInsets.all(14),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Row(children: [
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(color: Color(0xFF2E2E40)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  onPressed: () => Navigator.pop(ctx),
+                  child: Text(l.cancel),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 2,
+                // FIX (cycle #39): disabled while the request is blank or
+                // whitespace-only -- it used to close the sheet and let
+                // _adjust() silently return on its own trim() guard. Only
+                // the button listens, so the TextField keeps its focus.
+                child: ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: _adjustCtrl,
+                  builder: (_, value, __) => FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF60A5FA),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                    ),
+                    onPressed: value.text.trim().isEmpty
+                        ? null
+                        : () {
+                            Navigator.pop(ctx);
+                            _adjust();
+                          },
+                    child: Text(l.applyAdjustment,
+                        style: const TextStyle(fontSize: 15)),
+                  ),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: TextButton.icon(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  _confirmStartOver();
+                },
+                icon: const Icon(Icons.refresh,
+                    size: 16, color: Color(0xFF4A4A60)),
+                label: Text(l.startOver,
+                    style: const TextStyle(color: Color(0xFF4A4A60))),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// TIMELINE LAYOUT
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/// Where each block of the Today timeline goes, and where any minute of the
+/// day falls on it.
+///
+/// Blocks are stacked top to bottom with the heights TodayScreen measured for
+/// them (their duration at [minuteHeight] px per minute, or more when their
+/// full title needs it); gaps between blocks keep the plain per-minute scale.
+/// Blocks, hour lines, the now line and the auto-scroll all go through this,
+/// so they stay aligned when a block grows past its duration.
+class _TimelineLayout {
+  static const double minuteHeight = 1.4;
+
+  final List<double> tops = [];
+  final List<double> heights;
+  // (minute, y) points, non-decreasing in both; y() interpolates between
+  // them.
+  final List<(int, double)> _anchors = [];
+  late final double totalHeight;
+
+  _TimelineLayout(List<DayBlock> blocks, this.heights) {
+    final firstMin = blocks.first.start.hour * 60 + blocks.first.start.minute;
+    var minute = firstMin;
+    var y = 0.0;
+    for (var i = 0; i < blocks.length; i++) {
+      final b = blocks[i];
+      final start = b.start.hour * 60 + b.start.minute;
+      final end = b.end.hour * 60 + b.end.minute;
+      // Out-of-order/overlapping blocks just stack after the previous one.
+      if (start > minute) {
+        y += (start - minute) * minuteHeight;
+        minute = start;
+      }
+      _anchors.add((minute, y));
+      tops.add(y);
+      y += heights[i];
+      if (end > minute) minute = end;
+      _anchors.add((minute, y));
+    }
+    totalHeight = y;
+  }
+
+  double y(int minute) {
+    final first = _anchors.first;
+    if (minute <= first.$1) return (minute - first.$1) * minuteHeight;
+    for (var i = 0; i + 1 < _anchors.length; i++) {
+      final (m0, y0) = _anchors[i];
+      final (m1, y1) = _anchors[i + 1];
+      if (minute <= m1) {
+        if (m1 == m0) return y0;
+        // Spread proportionally, so a now line inside a grown block still
+        // lands the right fraction of the way through it.
+        return y0 + (y1 - y0) * (minute - m0) / (m1 - m0);
+      }
+    }
+    final (mLast, yLast) = _anchors.last;
+    return yLast + (minute - mLast) * minuteHeight;
+  }
+}

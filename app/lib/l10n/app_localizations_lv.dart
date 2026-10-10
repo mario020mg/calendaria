@@ -1,0 +1,1642 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Latvian (`lv`).
+class AppLocalizationsLv extends AppLocalizations {
+  AppLocalizationsLv([String locale = 'lv']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Kaut kas nogāja greizi. Mēģini vēlreiz.';
+
+  @override
+  String get activationRecovery => 'Atjaunošanās diena';
+
+  @override
+  String get activationSoft => 'Mierīgs temps';
+
+  @override
+  String get activationNormal => 'Parasta diena';
+
+  @override
+  String get activationIntense => 'Intensīva diena';
+
+  @override
+  String get activationSprint => 'Sprinta režīms';
+
+  @override
+  String get actionWork => 'Darbs';
+
+  @override
+  String get actionMeeting => 'Sanāksme';
+
+  @override
+  String get actionExercise => 'Sports';
+
+  @override
+  String get actionMeal => 'Maltīte';
+
+  @override
+  String get actionLearning => 'Mācības';
+
+  @override
+  String get actionAdmin => 'Administratīvi darbi';
+
+  @override
+  String get actionCreative => 'Radoši darbi';
+
+  @override
+  String get actionRest => 'Atpūta';
+
+  @override
+  String get actionFree => 'Brīvs';
+
+  @override
+  String get actionCommute => 'Ceļš';
+
+  @override
+  String get actionPersonal => 'Personīgi';
+
+  @override
+  String get slotMorning => 'Visu rītu';
+
+  @override
+  String get slotAfternoon => 'Visu pēcpusdienu';
+
+  @override
+  String get slotEvening => 'Visu vakaru';
+
+  @override
+  String get slotAllDay => 'Visu dienu';
+
+  @override
+  String get navToday => 'Šodien';
+
+  @override
+  String get navObjectives => 'Mērķi';
+
+  @override
+  String get navEvents => 'Notikumi';
+
+  @override
+  String get navWeek => 'Nedēļa';
+
+  @override
+  String get navSettings => 'Iestatījumi';
+
+  @override
+  String get discardChangesTitle => 'Atmest izmaiņas?';
+
+  @override
+  String get discardChangesBody => 'Nesaglabātās izmaiņas tiks zaudētas.';
+
+  @override
+  String get cancel => 'Atcelt';
+
+  @override
+  String get discard => 'Atmest';
+
+  @override
+  String get difficultyEasy => 'Viegli';
+
+  @override
+  String get difficultyModerate => 'Vidēji';
+
+  @override
+  String get difficultyHard => 'Grūti';
+
+  @override
+  String get difficultyVeryHard => 'Ļoti grūti';
+
+  @override
+  String get difficultyUnreachable => 'Nesasniedzami';
+
+  @override
+  String get difficultyTitle => 'Grūtība';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rādītājiem ir beidzies termiņš, un tie nav pabeigti.',
+      one: '$count rādītājam ir beidzies termiņš, un tas nav pabeigts.',
+      zero: '$count rādītājiem ir beidzies termiņš, un tie nav pabeigti.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'Līdz $date tev vairs nav brīvā laika.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Līdz $date tev vajag $pct% no brīvā laika: tas neietilpst.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Līdz $date tu izmantosi $pct% no brīvā laika.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notikumi pirms termiņiem',
+      one: '$count notikums pirms termiņiem',
+      zero: 'Pirms termiņiem nav notikumu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notikumi pirms termiņiem ($time rezervēts)',
+      one: '$count notikums pirms termiņiem ($time rezervēts)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Tev vajag $time dienā';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Pēc pastāvīgā grafika tev ir $time brīva laika dienā';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/dienā';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/dienā²';
+  }
+
+  @override
+  String get ofGoal => 'no mērķa';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dienas',
+      one: '$count diena',
+      zero: '$count dienu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Progresa ātrums: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Progresa paātrinājums: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Vajadzīgs:';
+
+  @override
+  String get onTrack => 'Pēc plāna';
+
+  @override
+  String get behind => 'Atpaliek';
+
+  @override
+  String get breakdownTitle => 'Šodienas plāns';
+
+  @override
+  String breakdownShort(Object time) {
+    return 'Trūkst $time · vispirms steidzamākais';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Tev vajag $needed no $free brīvā laika';
+  }
+
+  @override
+  String get breakdownStepTime => 'Pieejamais laiks';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: maks. $time aktīvi';
+  }
+
+  @override
+  String get breakdownStepReps => 'Šodienas atkārtojumi';
+
+  @override
+  String get breakdownNothingDue => 'Šodien nekā';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps (atlicis $remaining, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Vajadzīgais laiks';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Kopā: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Notikumi';
+
+  @override
+  String get breakdownNoEvents => 'Šodien nav';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time rezervēts';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: bez ilguma, laiku atrodi tu';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sagatavo: $name (pēc $count dienām)',
+      one: 'Sagatavo: $name (pēc $count dienas)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Gaidošās darbības: $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Pastāvīgais grafiks';
+
+  @override
+  String get breakdownNoFixed => 'Nav pastāvīgā grafika';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'termiņš bija $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'termiņš šodien';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'līdz $date, $count dienas',
+      one: 'līdz $date, $count diena',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Brīvs rādītājiem';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time notikumi';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time pastāvīgie';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'Nepietiek laika: trūkst $time, steidzamākais iet pirmais';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Viss ietilpst, paliek $time';
+  }
+
+  @override
+  String get blockMarkDone => 'Atzīmēt kā izdarītu';
+
+  @override
+  String get blockMoveLater => 'Pārcelt uz vēlāku';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Pārcel \"$label\" uz vēlāku';
+  }
+
+  @override
+  String get blockSkip => 'Izlaist šo bloku';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Noņem bloku \"$label\" un aizpildi tukšumu';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Neizdevās ielādēt nedēļas veidnes. Mēģini vēlreiz.';
+
+  @override
+  String get templatesTitle => 'Nedēļas veidne';
+
+  @override
+  String get templatesSubtitle => 'Tava atsauces nedēļa';
+
+  @override
+  String get templatesNew => 'Jauna nedēļas veidne';
+
+  @override
+  String get templatesEmpty => 'Nav nedēļas veidņu.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Atzīmē savas pastāvīgās saistības; dienas plāns tās nekad nepārklās.';
+
+  @override
+  String get objectivesLoadError => 'Neizdevās ielādēt mērķus. Mēģini vēlreiz.';
+
+  @override
+  String get objectivesCreateWithAi => 'Izveidot ar MI';
+
+  @override
+  String get objectivesNew => 'Jauns mērķis';
+
+  @override
+  String get objectivesEmpty => 'Vēl nav mērķu.';
+
+  @override
+  String get objectivesEmptyHint => 'Izvirzi izmērāmu mērķi ar termiņu.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Uzrakstīt vairākus ar MI';
+
+  @override
+  String get planMonthly => 'Mēneša';
+
+  @override
+  String get planMonthlyPrice => '4,99 € / mēnesī';
+
+  @override
+  String get planMonthlyDetail => 'Atcel jebkurā laikā.';
+
+  @override
+  String get planYearly => 'Gada';
+
+  @override
+  String get planYearlyPrice => '39,99 € / gadā';
+
+  @override
+  String get planYearlyDetail => 'Sanāk 3,33 € mēnesī.';
+
+  @override
+  String get planYearlyBadge => 'Ietaupi 33%';
+
+  @override
+  String get planLifetime => 'Mūža';
+
+  @override
+  String get planLifetimePrice => '99,99 € vienreiz';
+
+  @override
+  String get planLifetimeDetail => 'Viens maksājums, bez atjaunošanas.';
+
+  @override
+  String get premiumBenefit1 => 'Neierobežoti dienas plāni ar MI';
+
+  @override
+  String get premiumBenefit2 => 'Ieteikumi, kad mērķis atpaliek';
+
+  @override
+  String get premiumBenefit3 => 'Neierobežoti mērķi un ikgadējie notikumi';
+
+  @override
+  String get premiumActivated => 'Premium aktivizēts! Paldies.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Maksājums vēl nav atrasts. Ja tikko samaksāji, pagaidi dažas sekundes.';
+
+  @override
+  String get premiumCheckFailed =>
+      'Neizdevās pārbaudīt abonementu. Pārbaudi savienojumu.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Pabeidz maksājumu pārlūkā un atgriezies lietotnē, lai to aktivizētu.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Neizdevās atvērt pārlūku. Maksājuma saite nokopēta starpliktuvē.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Neizdevās pabeigt maksājumu. Mēģini vēlreiz.';
+
+  @override
+  String get premiumActive => 'Premium aktīvs';
+
+  @override
+  String get premiumThanks => 'Paldies, ka atbalsti Calendaria Duastella.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Plāns $plan. Paldies, ka atbalsti Calendaria Duastella.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline => 'Pārvērt savus mērķus ikdienas atkārtojumos.';
+
+  @override
+  String get processing => 'Apstrādā…';
+
+  @override
+  String get continueLabel => 'Turpināt';
+
+  @override
+  String get checking => 'Pārbauda…';
+
+  @override
+  String get premiumAlreadyPaid => 'Jau samaksāju: pārbaudīt abonementu';
+
+  @override
+  String get aiModelEmpty => 'Modelis nedrīkst būt tukšs.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Iestatījumi saglabāti. Lai izmantotu MI, vēl vajag API atslēgu.';
+
+  @override
+  String get settingsSaved => 'Iestatījumi saglabāti';
+
+  @override
+  String get saveError => 'Neizdevās saglabāt. Mēģini vēlreiz.';
+
+  @override
+  String get settingsLoadError => 'Neizdevās ielādēt iestatījumus.';
+
+  @override
+  String get retry => 'Mēģināt vēlreiz';
+
+  @override
+  String get aiProviderTitle => 'MI nodrošinātājs';
+
+  @override
+  String get saving => 'Saglabā…';
+
+  @override
+  String get save => 'Saglabāt';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return '$provider API atslēga';
+  }
+
+  @override
+  String get aiModelLabel => 'Modelis';
+
+  @override
+  String get settingsWindowError => 'Dienas beigām jābūt pēc tās sākuma.';
+
+  @override
+  String get settingsUsableHours => 'Izmantojamās stundas';
+
+  @override
+  String get settingsDayStart => 'Dienas sākums';
+
+  @override
+  String get settingsDayEnd => 'Dienas beigas';
+
+  @override
+  String get settingsDefaultActivation => 'Noklusējuma aktivācija';
+
+  @override
+  String get settingsAdvanced => 'Papildu iespējas';
+
+  @override
+  String get settingsContextSwitches => 'Konteksta maiņas';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Maks. dienā: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Pārejas rezerve: $minutes min';
+  }
+
+  @override
+  String get settingsEnergy => 'Enerģija';
+
+  @override
+  String get settingsPeakStart => 'Maksimuma sākums';
+
+  @override
+  String get settingsPeakEnd => 'Maksimuma beigas';
+
+  @override
+  String get settingsValleyStart => 'Krituma sākums';
+
+  @override
+  String get settingsValleyEnd => 'Krituma beigas';
+
+  @override
+  String get active => 'Aktīvs';
+
+  @override
+  String get templateWhatTitle => 'Ko tu darīsi?';
+
+  @override
+  String get templateWhatHint => 'piem. Mācīties eksāmenam';
+
+  @override
+  String get next => 'Tālāk';
+
+  @override
+  String get category => 'Kategorija';
+
+  @override
+  String get back => 'Atpakaļ';
+
+  @override
+  String get templateWhenTitle => 'Cikos?';
+
+  @override
+  String get start => 'Sākums';
+
+  @override
+  String get end => 'Beigas';
+
+  @override
+  String get endAfterStart => 'Beigu laikam jābūt pēc sākuma';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Pārklājas ar esošu bloku: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Atkārtot:';
+
+  @override
+  String get confirm => 'Apstiprināt';
+
+  @override
+  String get templateNameRequired => 'Nedēļas veidnes nosaukums ir obligāts.';
+
+  @override
+  String get templateDeleteTitle => 'Dzēst nedēļu?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return '\"$name\" un visi tās bloki tiks neatgriezeniski dzēsti.';
+  }
+
+  @override
+  String get delete => 'Dzēst';
+
+  @override
+  String get templateDeleteError =>
+      'Neizdevās dzēst nedēļas veidni. Mēģini vēlreiz.';
+
+  @override
+  String get templateNameHint => 'Nedēļas veidnes nosaukums…';
+
+  @override
+  String get templateDeleteTooltip => 'Dzēst nedēļas veidni';
+
+  @override
+  String get templateNoBlocks => 'Šajā dienā nav bloku';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Pieskaries \"Jauns bloks\", lai pievienotu pastāvīgās saistības.';
+
+  @override
+  String get templateDeleteBlock => 'Dzēst bloku';
+
+  @override
+  String get templateNewBlock => 'Jauns bloks';
+
+  @override
+  String get eventsLoadError => 'Neizdevās ielādēt notikumus. Mēģini vēlreiz.';
+
+  @override
+  String get eventsSubtitle => 'Gada svarīgie datumi';
+
+  @override
+  String get eventsNew => 'Jauns notikums';
+
+  @override
+  String get eventsEmpty => 'Nav ikgadēju notikumu';
+
+  @override
+  String get eventsEmptyHint =>
+      'Pievieno dzimšanas dienas, jubilejas\nun citus atkārtotus datumus.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sagatavošanās dienas',
+      one: '$count sagatavošanās diena',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count darbības',
+      one: '$count darbība',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Jauna turpmākā darbība';
+
+  @override
+  String get description => 'Apraksts';
+
+  @override
+  String get eventPostActionHint => 'piem. Nosūtīt pateicības kartīti';
+
+  @override
+  String get eventDeadlineHours => 'Termiņš (stundas)';
+
+  @override
+  String get enterNumberAboveZero => 'Ievadi skaitli, kas lielāks par 0';
+
+  @override
+  String get eventActionType => 'Darbības veids';
+
+  @override
+  String get add => 'Pievienot';
+
+  @override
+  String get eventDelete => 'Dzēst notikumu';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return 'Dzēst \"$name\"? To nevar atsaukt.';
+  }
+
+  @override
+  String get remove => 'Dzēst';
+
+  @override
+  String get deleteError => 'Neizdevās dzēst. Mēģini vēlreiz.';
+
+  @override
+  String get eventEdit => 'Rediģēt notikumu';
+
+  @override
+  String get name => 'Nosaukums';
+
+  @override
+  String get eventNameHint => 'piem. Gada sapulce';
+
+  @override
+  String get requiredField => 'Obligāts';
+
+  @override
+  String get eventDate => 'Datums';
+
+  @override
+  String get eventAnnual => 'Katru gadu';
+
+  @override
+  String get eventOneOff => 'Tikai vienreiz';
+
+  @override
+  String get eventsSearchNow => 'Meklēt pasākumus tagad';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Atrastie ieteiktie pasākumi: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Vispirms pievienojiet mērķi, lai meklētu saistītus pasākumus.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Esat sasniedzis pasākumu meklēšanas limitu. Mēģiniet vēlāk.';
+
+  @override
+  String get settingsEventLocation => 'Pasākumu atrašanās vieta';
+
+  @override
+  String get settingsCity => 'Pilsēta';
+
+  @override
+  String get settingsCityHint => 'piem., Rīga';
+
+  @override
+  String get settingsOnlineOnly => 'Tikai tiešsaistes pasākumi';
+
+  @override
+  String get eventsSearchError =>
+      'Neizdevās meklēt pasākumus. Mēģiniet vēlreiz.';
+
+  @override
+  String get eventsSuggested => 'Ieteiktie';
+
+  @override
+  String get eventsSuggestedAdd => 'Pievienot';
+
+  @override
+  String get eventsSuggestedAdded => 'Pasākums pievienots jūsu pasākumiem';
+
+  @override
+  String get eventsSuggestedAddError => 'Neizdevās pievienot pasākumu.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Atvērt saiti';
+
+  @override
+  String get eventsSuggestedOpenError => 'Neizdevās atvērt saiti.';
+
+  @override
+  String get eventSlot => 'Dienas daļa';
+
+  @override
+  String get eventSlotHelper => 'Bloķē šo dienas daļu plānā.';
+
+  @override
+  String get eventNoSlot => 'Bez dienas daļas';
+
+  @override
+  String get duration => 'Ilgums';
+
+  @override
+  String get eventDurationHelper =>
+      'Šis laiks tiek rezervēts dienas plānā. Bez ilguma: laiku atrodi tu.';
+
+  @override
+  String get noDuration => 'Bez ilguma';
+
+  @override
+  String get eventPrepDaysLabel => 'Sagatavošanās dienas';
+
+  @override
+  String get enterNumberAtLeastZero => 'Ievadi skaitli ≥ 0';
+
+  @override
+  String get moreOptions => 'Vairāk iespēju';
+
+  @override
+  String get eventMinActivation => 'Minimālais aktivācijas līmenis';
+
+  @override
+  String get eventNoMinimum => 'Bez minimuma';
+
+  @override
+  String get notes => 'Piezīmes';
+
+  @override
+  String get eventPostActions => 'Turpmākās darbības';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours h pēc';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Dzēst turpmāko darbību';
+
+  @override
+  String get eventAddPostAction => 'Pievienot turpmāko darbību';
+
+  @override
+  String get upcomingLoadError =>
+      'Neizdevās ielādēt nākamos mēnešus. Mēģini vēlreiz.';
+
+  @override
+  String get upcomingTitle => 'Nākamie mēneši';
+
+  @override
+  String get upcomingLegendEvent => 'Notikums';
+
+  @override
+  String get upcomingLegendPlan => 'Saglabāts plāns';
+
+  @override
+  String get upcomingLegendFinish => 'Rādītājs pabeigts';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Atkārtojumus pabeidz $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Šomēnes nav notikumu';
+
+  @override
+  String get builderNoneFound =>
+      'Tekstā neatradu mērķus. Pastāsti mazliet vairāk par katru.';
+
+  @override
+  String get builderIntro =>
+      'Uzraksti savus mērķus, kā tie nāk prātā: pa vienam rindā vai visus kopā. MI izveido katru ar tā rādītājiem.';
+
+  @override
+  String get builderHint =>
+      'Notievēt par 5 kg līdz vasarai\nIzlasīt 12 grāmatas šogad\nIemācīties peldēt kraulu';
+
+  @override
+  String get builderCreating => 'Veido…';
+
+  @override
+  String get builderCreate => 'Izveidot mērķus';
+
+  @override
+  String get builderReviewIntro =>
+      'Noņem tos, kurus nevēlies. Katru vēlāk vari rediģēt.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Izveidot $count mērķus',
+      one: 'Izveidot $count mērķi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Rakstīt no jauna';
+
+  @override
+  String get builderRemove => 'Noņemt mērķi';
+
+  @override
+  String untilDate(Object date) {
+    return 'līdz $date';
+  }
+
+  @override
+  String get stepByStep => 'Soli pa solim';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Termiņš beidzies — \"$name\": vēl trūkst $amount.';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return '\"$name\": tev vajag $amount/dienā, lai paspētu laikā.';
+  }
+
+  @override
+  String get reloadError => 'Neizdevās pārlādēt. Mēģini vēlreiz.';
+
+  @override
+  String get valueLogged => 'Vērtība reģistrēta';
+
+  @override
+  String get invalidNumber => 'Nederīgs skaitlis';
+
+  @override
+  String get indicatorUpdated => 'Rādītājs atjaunināts';
+
+  @override
+  String get objectiveDelete => 'Dzēst mērķi';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return 'Dzēst \"$name\", tā rādītājus un visu vēsturi?';
+  }
+
+  @override
+  String get objectiveEdit => 'Rediģēt mērķi';
+
+  @override
+  String get logProgress => 'Reģistrēt progresu';
+
+  @override
+  String get value => 'Vērtība';
+
+  @override
+  String get enterValue => 'Ievadi vērtību';
+
+  @override
+  String get noteOptional => 'Piezīme (pēc izvēles)';
+
+  @override
+  String get indicators => 'Rādītāji';
+
+  @override
+  String stepNumber(Object number) {
+    return '$number. solis';
+  }
+
+  @override
+  String get currentLabel => 'Pašlaik:';
+
+  @override
+  String get history => 'Vēsture';
+
+  @override
+  String get noEntriesYet => 'Vēl nav ierakstu';
+
+  @override
+  String get currentValue => 'Pašreizējā vērtība';
+
+  @override
+  String afterStep(Object name) {
+    return 'Pēc: $name';
+  }
+
+  @override
+  String get completed => 'Pabeigts';
+
+  @override
+  String get currentStep => 'Pašreizējais solis';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Citādi aizkavējas \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'Rādītāja termiņš nevar būt vēlāks par mērķa termiņu';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Lai saglabātu mērķi, pievieno vismaz vienu rādītāju';
+
+  @override
+  String get duplicateIndicatorNames =>
+      'Dažiem rādītājiem ir vienāds nosaukums';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Pirms ģenerēšanas aizpildi nosaukumu, vienību un mērķa vērtību.';
+
+  @override
+  String get goalMustBeNumber => 'Mērķa vērtībai jābūt derīgam skaitlim.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Aizstāt rādītājus?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'Pašreizējie rādītāji tiks aizstāti ar MI ieteiktajiem.';
+
+  @override
+  String get replace => 'Aizstāt';
+
+  @override
+  String get theGoal => 'Mērķis';
+
+  @override
+  String get objectiveNameHint => 'Vēdera muskuļi, 50 000 €, Partneris…';
+
+  @override
+  String get objectiveDescriptionHint => 'Ko šis mērķis maina tavā dzīvē?';
+
+  @override
+  String get unit => 'Vienība';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Mērķa vērtība';
+
+  @override
+  String get mustBeAboveZero => 'Jābūt lielākam par 0';
+
+  @override
+  String get deadline => 'Termiņš';
+
+  @override
+  String get initialValue => 'Sākuma vērtība';
+
+  @override
+  String get initialValueHint => 'Pēc izvēles — reģistrē sākumpunktu tagad.';
+
+  @override
+  String get ai => 'MI';
+
+  @override
+  String get indicatorsHint =>
+      'Darbības, kas padara mērķa sasniegšanu neizbēgamu.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Nav rādītāju — plāns nezinās, ko ieplānot.';
+
+  @override
+  String get stepByStepHint =>
+      'Viens pēc otra šādā secībā: nākamais sākas, kad iepriekšējais beidzas.';
+
+  @override
+  String get saveChanges => 'Saglabāt izmaiņas';
+
+  @override
+  String get createGoal => 'Izveidot mērķi';
+
+  @override
+  String indicatorNumber(Object number) {
+    return '$number. rādītājs';
+  }
+
+  @override
+  String get moveStepUp => 'Pārvietot soli augšup';
+
+  @override
+  String get moveStepDown => 'Pārvietot soli lejup';
+
+  @override
+  String get deleteIndicator => 'Dzēst rādītāju';
+
+  @override
+  String get indicatorNameHint => '10 000 šaha uzdevumu';
+
+  @override
+  String get actionDescription => 'Darbības apraksts';
+
+  @override
+  String get actionDescriptionHint => 'Risināt taktikas uzdevumus Lichess';
+
+  @override
+  String get indicatorUnitHint => 'uzdevumi, grāmatas…';
+
+  @override
+  String get total => 'Kopā';
+
+  @override
+  String get invalid => 'Nederīgs';
+
+  @override
+  String get current => 'Pašlaik';
+
+  @override
+  String get minutesPerUnit => 'Minūtes uz vienību';
+
+  @override
+  String get minutesPerUnitHint => 'piem. 3 min uz uzdevumu';
+
+  @override
+  String get indicatorDeadline => 'Rādītāja termiņš';
+
+  @override
+  String get oncePerDay => 'Reizi dienā';
+
+  @override
+  String get oncePerDayHint =>
+      'Ne vairāk kā viens atkārtojums dienā, ikdienas paradumiem, piemēram, izdzert 2 l ūdens';
+
+  @override
+  String get onboardingSkip => 'Izlaist';
+
+  @override
+  String get onboardingNext => 'Tālāk';
+
+  @override
+  String get onboardingWelcomeTitle => 'Laipni lūdzam Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Rādīt ievadu';
+
+  @override
+  String get accountTitle => 'Konts';
+
+  @override
+  String get accountSignedOut =>
+      'Nav obligāts. Vajadzīgs Premium, lai tas darbotos visās tavās ierīcēs.';
+
+  @override
+  String get accountSignIn => 'Pieteikties';
+
+  @override
+  String get accountSignOut => 'Izrakstīties';
+
+  @override
+  String get accountDelete => 'Dzēst kontu';
+
+  @override
+  String get accountDeleteConfirm =>
+      'Dzēst kontu? Aktīvs Premium abonements tiks atcelts, un konts tiks izdzēsts no servera. Tavi plāni paliks šajā ierīcē.';
+
+  @override
+  String get accountDeleted => 'Konts izdzēsts.';
+
+  @override
+  String get accountDeleteError => 'Neizdevās izdzēst kontu. Mēģini vēlreiz.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Pieteicies kā $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Ievadi savu e-pastu, un mēs nosūtīsim 6 ciparu kodu. Parole nav vajadzīga.';
+
+  @override
+  String get signInEmail => 'E-pasts';
+
+  @override
+  String get signInSendCode => 'Sūtīt kodu';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Mēs nosūtījām 6 ciparu kodu uz $email. Ievadi to zemāk.';
+  }
+
+  @override
+  String get signInCode => '6 ciparu kods';
+
+  @override
+  String get signInResend => 'Sūtīt jaunu kodu';
+
+  @override
+  String get signInChangeEmail => 'Izmantot citu e-pastu';
+
+  @override
+  String get signInErrorEmail => 'Ievadi derīgu e-pastu.';
+
+  @override
+  String get signInErrorCode => 'Kods ir nepareizs vai beidzies.';
+
+  @override
+  String get signInErrorTooSoon => 'Pagaidi minūti, pirms prasi citu kodu.';
+
+  @override
+  String get signInErrorTooMany =>
+      'Pārāk daudz mēģinājumu. Pieprasi jaunu kodu vēlāk.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Pieteikšanās pašlaik nav pieejama. Mēģini vēlāk.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Neizdevās sazināties ar serveri. Pārbaudi savienojumu.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Piesakies, lai izmantotu Premium: tas paliek tavā kontā, visās tavās ierīcēs.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Lūk, kā to lietot, 3 ātros soļos: uzraksti savus mērķus, ievadi savu fiksēto nedēļu un pievieno gada notikumus. Pēc tam lietotne plāno katru tavu dienu.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Uzraksti savus mērķus';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'Sadaļā “$tab” tu uzraksti, ko vēlies sasniegt un līdz kuram laikam, piemēram, “izlasīt 12 grāmatas līdz decembrim”. Lietotne aprēķina, cik daudz darīt katru dienu.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Ievadi savu fiksēto nedēļu';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'Sadaļā “$tab” tu ievadi savu fiksēto nedēļu: darbs, nodarbības, sporta zāle, ģimene… Katrs dienas plāns ievēro šos laikus.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Pievieno gada notikumus';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'Sadaļā “$tab” tu pievieno dzimšanas dienas, eksāmenus vai atjaunošanas. Lietotne tevi sagatavo iepriekš un atgādina, kas sekos pēc tam.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Tavs plāns katru dienu';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'Sadaļā “$tab” tu saņem dienas plānu: pieskaries “$button”, atzīmē katru paveikto bloku un pielāgo plānu, kad kaut kas mainās.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Atgādinājumi';
+
+  @override
+  String get howtoNotifText =>
+      'Atļauj paziņojumus, un lietotne pateiks, kad pienācis laiks katrai lietai tavā plānā.';
+
+  @override
+  String get howtoNotifAllow => 'Atļaut paziņojumus';
+
+  @override
+  String get howtoNotifAllowed => 'Paziņojumi atļauti.';
+
+  @override
+  String get howtoNotifLater =>
+      'Atgādinājumus vari ieslēgt vēlāk iestatījumos.';
+
+  @override
+  String get howtoAccountTitle => 'Tavs konts (nav obligāts)';
+
+  @override
+  String get howtoAccountText =>
+      'Lietotni vari lietot bez konta. Lai izmantotu Premium (MI plāni un īsti pasākumi taviem mērķiem), izveido bezmaksas kontu ar Google vai savu e-pastu.';
+
+  @override
+  String get howtoStartSetup => 'Sākt iestatīšanu';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Solis $n no $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Uzraksti šeit savus mērķus';
+
+  @override
+  String get guideObjectivesText =>
+      'Pieskaries + augšā un uzraksti, ko vēlies sasniegt un līdz kuram laikam.';
+
+  @override
+  String get guideWeekTitle => 'Ievadi šeit savu fiksēto nedēļu';
+
+  @override
+  String get guideWeekText =>
+      'Pieskaries + augšā un pievieno savu ierasto nedēļu: darbs, nodarbības, sporta zāle…';
+
+  @override
+  String get guideEventsTitle => 'Pievieno šeit gada notikumus';
+
+  @override
+  String get guideEventsText =>
+      'Pieskaries + augšā un pievieno dzimšanas dienas, eksāmenus vai atjaunošanas.';
+
+  @override
+  String get guideTodayTitle => 'Viss gatavs!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Šī ir sadaļa “$tab”: pieskaries “$button”, lai saņemtu šodienas plānu. Tu saņemsi atgādinājumu, kad kaut kas sāksies.';
+  }
+
+  @override
+  String get guideWaiting => 'Pievieno vismaz vienu, lai turpinātu.';
+
+  @override
+  String get guideSkipStep => 'Izlaist';
+
+  @override
+  String get guideDone => 'Gatavs';
+
+  @override
+  String get guideExit => 'Aizvērt ceļvedi';
+
+  @override
+  String get settingsNotifications => 'Atgādinājumi';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Paziņojums, kad sākas katrs tava plāna bloks.';
+
+  @override
+  String get signInTitle => 'Pieteikties vai izveidot kontu';
+
+  @override
+  String get signInAccountIntro =>
+      'Konta izveide un pieteikšanās ir viens un tas pats solis: pirmajā reizē tiek izveidots tavs konts. Tavi plāni paliek šajā tālrunī.';
+
+  @override
+  String get signInWithGoogle => 'Turpināt ar Google';
+
+  @override
+  String get signInOr => 'vai';
+
+  @override
+  String get signInWithEmail => 'Turpināt ar e-pastu';
+
+  @override
+  String get notifChannelName => 'Plāna atgādinājumi';
+
+  @override
+  String get notifChannelDescription =>
+      'Paziņojums, kad sākas katrs tava dienas plāna bloks.';
+
+  @override
+  String get notifDefaultTitle => 'Laiks nākamajam blokam';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Tagad: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Progress un datums';
+
+  @override
+  String get planLoadError => 'Neizdevās ielādēt plānu. Mēģini vēlreiz.';
+
+  @override
+  String get pickDay => 'Izvēlies dienu';
+
+  @override
+  String get blockStateSaveError =>
+      'Neizdevās saglabāt bloka stāvokli. Mēģini vēlreiz.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Neizdevās saglabāt rādītāja progresu. Mēģini vēlreiz.';
+
+  @override
+  String get dataLoadError => 'Neizdevās ielādēt datus. Mēģini vēlreiz.';
+
+  @override
+  String get generatePlanToday => 'Ģenerēt šodienas plānu';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Ģenerēt plānu: $date';
+  }
+
+  @override
+  String get activationLevel => 'Aktivācijas līmenis';
+
+  @override
+  String get noWeekTemplate => 'Bez nedēļas veidnes';
+
+  @override
+  String get restrictionsToday => 'Šodienas ierobežojumi (pēc izvēles)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Ierobežojumi: $date (pēc izvēles)';
+  }
+
+  @override
+  String get restrictionsHint => 'Piem.: Nekādu sanāksmju pirms 10… (lasa MI)';
+
+  @override
+  String get generatePlan => 'Ģenerēt plānu';
+
+  @override
+  String get startOverTitle => 'Sākt no jauna?';
+
+  @override
+  String get startOverBody => 'Pašreizējais plāns tiks aizstāts.';
+
+  @override
+  String get previousDay => 'Iepriekšējā diena';
+
+  @override
+  String get nextDay => 'Nākamā diena';
+
+  @override
+  String get noPlanToday => 'Šodienai nav plāna';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Nav plāna: $date';
+  }
+
+  @override
+  String get noPlanHint => 'Ģenerē personalizētu plānu,\nlai sāktu savu dienu.';
+
+  @override
+  String get generating => 'Ģenerē…';
+
+  @override
+  String get generateMyPlanToday => 'Ģenerēt manu šodienas plānu';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Ģenerēt manu plānu: $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return 'Atlicis $time';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done no $total blokiem',
+      one: '$done no $total bloka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Šodien neietilpst';
+
+  @override
+  String get addError => 'Neizdevās pievienot. Mēģini vēlreiz.';
+
+  @override
+  String get onlyTodayBlocks => 'Atzīmēt vari tikai šodienas blokus.';
+
+  @override
+  String get howThisScheduleWasMade => 'Kā tika sastādīts šis grafiks';
+
+  @override
+  String get adjusting => 'Pielāgo…';
+
+  @override
+  String get adjustPlan => 'Pielāgot plānu';
+
+  @override
+  String get adjustHint =>
+      'Piem.: Pārcel sportu uz pēcpusdienu, pievieno snaudu…';
+
+  @override
+  String get applyAdjustment => 'Lietot pielāgojumu';
+
+  @override
+  String get startOver => 'Sākt no jauna';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Bloks pārklājās ar pastāvīgajām saistībām (\"$description\", $time) un tika noņemts.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'MI pārcēla, saīsināja vai noņēma pastāvīgas saistības (\"$description\", $time); tās tika automātiski atjaunotas.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Tavs grafiks šodien ir pilns: atrodi laiku \"$name\" ($minutes min).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Noņemti $count bloki, kas nebija tavi rādītāji.',
+      one: 'Noņemts $count bloks, kas nebija tavs rādītājs.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return '$provider nav iestatīta API atslēga. Pievieno to Iestatījumos, lai ģenerētu plānus ar MI.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'MI atgrieza atbildi negaidītā formātā. Mēģini vēlreiz.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'MI pakalpojums atgrieza kļūdu (kods $code). Mēģini vēlreiz pēc dažām minūtēm.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'MI atgrieza atbildi, ko nevarēja saprast. Mēģini vēlreiz.';
+
+  @override
+  String get errorAiTimeout =>
+      'MI pieprasījums ilga pārāk ilgi. Mēģini vēlreiz.';
+
+  @override
+  String get errorAiConnection =>
+      'Neizdevās savienoties ar MI pakalpojumu. Pārbaudi interneta savienojumu un mēģini vēlreiz.';
+
+  @override
+  String get errorUnexpected => 'Radās neparedzēta kļūda. Mēģini vēlreiz.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Aktivācijas līmenis paaugstināts līdz \"$level\" gaidāmā notikuma dēļ.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'Rādītājiem šodien vajag $needed min, bet pieejamas tikai $available min; trūkst $missing min.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Konteksta maiņas: $count (maks. $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Aktīvais laiks ($active min) zem minimuma ($min min).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Aktīvais laiks ($active min) virs maksimuma ($max min).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Grafiks sastādīts lietotnē bez MI: vispirms pastāvīgās saistības un notikumi; pēc tam katrs mērķis vienā nepārtrauktā blokā, visvairāk atpalikušais pirmais';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', garīgais darbs enerģijas maksimumā ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' un sports enerģijas kritumā ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Uzrakstīt manu grafiku';
+
+  @override
+  String get templateAiTitle => 'Apraksti savu pastāvīgo grafiku';
+
+  @override
+  String get templateAiHint =>
+      'Piem.: Darbs 8:00–17:00 no pirmdienas līdz piektdienai, sporta zāle otrdienā un ceturtdienā 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Izveidot blokus';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Pievienoti bloki: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Nav pievienoti pārklāšanās dēļ: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'Grafiks netika atrasts. Mēģini ar dienām un laikiem.';
+
+  @override
+  String get templateAiOrImage =>
+      'Vai pievieno sava grafika fotoattēlu vai ekrānuzņēmumu.';
+
+  @override
+  String get templateAiGallery => 'Galerija';
+
+  @override
+  String get templateAiCamera => 'Kamera';
+
+  @override
+  String get templateAiImageAdded => 'Attēls pievienots';
+
+  @override
+  String get templateAiImageRemove => 'Noņemt attēlu';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Lai izmantotu šo funkciju, nepieciešams Premium. Premium atrod īstus pasākumus tavā tuvumā, kas saistīti ar taviem mērķiem.';
+
+  @override
+  String get eventsSearchSeePremium => 'Skatīt Premium';
+}

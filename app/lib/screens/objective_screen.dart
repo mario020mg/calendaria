@@ -1,0 +1,221 @@
+import 'package:flutter/material.dart';
+import '../db/daos/annual_event_dao.dart';
+import '../db/daos/objective_dao.dart';
+import '../db/daos/user_config_dao.dart';
+import '../db/daos/week_template_dao.dart';
+import '../db/repository.dart';
+import '../l10n/l10n.dart';
+import '../models/models.dart';
+import '../services/ai_service.dart';
+import '../services/calendar_engine/objective_difficulty.dart';
+import '../widgets/difficulty_card.dart';
+import '../widgets/objective_card.dart';
+import 'objective_builder_screen.dart';
+import 'objective_detail_screen.dart';
+import 'objective_form_screen.dart';
+
+class ObjectivesScreen extends StatefulWidget {
+  final AiService aiService;
+  final ObjectiveDao? objectiveDao;
+  final UserConfigDao? userConfigDao;
+  final WeekTemplateDao? weekTemplateDao;
+  final AnnualEventDao? annualEventDao;
+
+  /// Fires when the list should be re-read -- HomeScreen notifies it each
+  /// time the Objetivos tab is opened, since the tab stays alive in an
+  /// IndexedStack while blocks ticked on Hoy change the progress.
+  final Listenable? refresh;
+
+  const ObjectivesScreen({
+    super.key,
+    required this.aiService,
+    this.objectiveDao,
+    this.userConfigDao,
+    this.weekTemplateDao,
+    this.annualEventDao,
+    this.refresh,
+  });
+
+  @override
+  State<ObjectivesScreen> createState() => _ObjectivesScreenState();
+}
+
+class _ObjectivesScreenState extends State<ObjectivesScreen> {
+  List<Objective> _objectives = [];
+  DifficultyReport? _difficulty;
+  late final ObjectiveDao _dao;
+  late final UserConfigDao _userConfigDao;
+  late final WeekTemplateDao _weekTemplateDao;
+  late final AnnualEventDao _annualEventDao;
+
+  @override
+  void initState() {
+    super.initState();
+    _dao = widget.objectiveDao ?? Repository.instance.objective;
+    _userConfigDao = widget.userConfigDao ?? Repository.instance.userConfig;
+    _weekTemplateDao =
+        widget.weekTemplateDao ?? Repository.instance.weekTemplate;
+    _annualEventDao = widget.annualEventDao ?? Repository.instance.annualEvent;
+    widget.refresh?.addListener(_load);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    widget.refresh?.removeListener(_load);
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    try {
+      // A rep over 2 hours saved before that limit existed becomes more,
+      // shorter reps first (see ObjectiveDao.splitLongReps).
+      await _dao.splitLongReps();
+      final m = await _dao.getObjectives();
+      if (mounted) setState(() => _objectives = m);
+    } catch (e) {
+      debugPrint('ObjectivesScreen._load failed: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.objectivesLoadError)),
+        );
+      }
+      return;
+    }
+    await _loadDifficulty();
+  }
+
+  /// The difficulty card is extra information: if its data fails to load,
+  /// the list still shows, just without the card.
+  Future<void> _loadDifficulty() async {
+    try {
+      final report = ObjectiveDifficulty.assess(
+        objectives: _objectives,
+        cfg: await _userConfigDao.getConfig(),
+        templates: await _weekTemplateDao.getTemplates(),
+        events: await _annualEventDao.getEvents(),
+        today: DateTime.now(),
+      );
+      if (mounted) setState(() => _difficulty = report);
+    } catch (e) {
+      debugPrint('ObjectivesScreen._loadDifficulty failed: $e');
+    }
+  }
+
+  Future<void> _openCreate() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ObjectiveFormScreen(
+          aiService: widget.aiService,
+          objectiveDao: _dao,
+        ),
+      ),
+    );
+    _load();
+  }
+
+  Future<void> _openBuilder() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ObjectiveBuilderScreen(
+          aiService: widget.aiService,
+          objectiveDao: _dao,
+          userConfigDao: _userConfigDao,
+        ),
+      ),
+    );
+    _load();
+  }
+
+  // Cycle #46 (objective 5): no long-press "Editar/Eliminar" sheet here any
+  // more. Editing and deleting live only in the detail screen's AppBar, and
+  // the tap handler below reloads the list when that screen closes.
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        centerTitle: true,
+        title: Text(l.navObjectives,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.auto_awesome),
+            tooltip: l.objectivesCreateWithAi,
+            onPressed: _openBuilder,
+          ),
+          IconButton(
+            icon: const Icon(Icons.add),
+            tooltip: l.objectivesNew,
+            onPressed: _openCreate,
+          ),
+        ],
+      ),
+      // Cycle #52 (objective 5): the empty state says what to do and has a
+      // create button, like the events screen's.
+      body: _objectives.isEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('📈', style: TextStyle(fontSize: 48)),
+                    const SizedBox(height: 12),
+                    Text(l.objectivesEmpty,
+                        style: const TextStyle(color: Color(0xFF9090A8))),
+                    const SizedBox(height: 8),
+                    Text(l.objectivesEmptyHint,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            fontSize: 13, color: Color(0xFF5A5A72))),
+                    const SizedBox(height: 24),
+                    FilledButton.icon(
+                      onPressed: _openCreate,
+                      icon: const Icon(Icons.flag_outlined),
+                      label: Text(l.objectivesNew),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton.icon(
+                      onPressed: _openBuilder,
+                      icon: const Icon(Icons.auto_awesome),
+                      label: Text(l.objectivesWriteSeveralWithAi),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: _objectives.length + (_difficulty == null ? 0 : 1),
+              itemBuilder: (_, index) {
+                final difficulty = _difficulty;
+                if (difficulty != null && index == 0) {
+                  return DifficultyCard(report: difficulty);
+                }
+                final i = difficulty == null ? index : index - 1;
+                return GestureDetector(
+                  onTap: () async {
+                    await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ObjectiveDetailScreen(
+                          objective: _objectives[i],
+                          objectiveDao: _dao,
+                          aiService: widget.aiService,
+                        ),
+                      ),
+                    );
+                    _load();
+                  },
+                  child: ObjectiveCard(objective: _objectives[i]),
+                );
+              },
+            ),
+    );
+  }
+}

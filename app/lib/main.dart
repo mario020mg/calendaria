@@ -1,0 +1,140 @@
+import 'package:ai_calendar/theme/app_theme.dart';
+import 'package:flutter/material.dart';
+import 'l10n/l10n.dart';
+import 'db/repository.dart';
+import 'screens/home_screen.dart';
+import 'services/plan_notifications.dart';
+import 'screens/onboarding_screen.dart';
+import 'services/auth_service.dart';
+import 'services/billing_service.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+void main() async {
+  installGlobalErrorHandling();
+  await initializeDateFormatting();
+  runApp(const AiCalendarApp());
+  _syncPremium();
+  _initNotifications();
+}
+
+/// Sets up plan reminders and (re)schedules today's, e.g. after the app was
+/// updated or its reminders were cleared.
+Future<void> _initNotifications() async {
+  await PlanNotifications.instance.init();
+  try {
+    final plan =
+        await Repository.instance.dayPlan.getPlanForDate(DateTime.now());
+    if (plan != null) await PlanNotifications.instance.schedulePlan(plan);
+  } catch (e) {
+    debugPrint('Reminder scheduling at start failed: $e');
+  }
+}
+
+/// Loads the saved session and the cached premium flag, then re-checks the
+/// flag with the server in the background (offline is fine: the cached
+/// value stays).
+Future<void> _syncPremium() async {
+  try {
+    await AuthService.instance.load();
+    await BillingService.instance.load();
+    await BillingService.instance.refreshStatus();
+  } catch (e) {
+    debugPrint('Premium status sync failed: $e');
+  }
+}
+
+/// Installs a process-wide crash boundary so a genuinely unexpected,
+/// synchronous exception thrown while building a widget renders a friendly
+/// fallback in the user's language instead of Flutter's default (raw, English) error
+/// screen, and so framework-reported errors are logged instead of silently
+/// only dumped to console. Every per-screen catch block (see
+/// lib/screens/README.md) only guards async DB/AI calls -- this is the one
+/// remaining path for a bug to reach the user directly, unhandled.
+///
+/// Safe to call more than once (e.g. a test re-installing it, or a future
+/// hot-restart path) -- each call simply reassigns both handlers to fresh
+/// closures rather than reading/wrapping whatever was previously installed.
+void installGlobalErrorHandling() {
+  FlutterError.onError = (FlutterErrorDetails details) {
+    debugPrint('FlutterError.onError: ${details.exceptionAsString()}');
+  };
+
+  ErrorWidget.builder = (FlutterErrorDetails details) {
+    debugPrint('ErrorWidget.builder: ${details.exceptionAsString()}');
+    return const _ErrorFallback();
+  };
+}
+
+class _ErrorFallback extends StatelessWidget {
+  const _ErrorFallback();
+
+  @override
+  Widget build(BuildContext context) {
+    // May be built above the app's Localizations: fall back to the device
+    // language then.
+    final l = Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+        deviceL10n();
+    return ColoredBox(
+      color: AppColors.bg,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            l.errorFallback,
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.ltr,
+            style: const TextStyle(color: AppColors.onBg, fontSize: 15),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AiCalendarApp extends StatelessWidget {
+  const AiCalendarApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      onGenerateTitle: (context) => context.l10n.appTitle,
+      debugShowCheckedModeBanner: false,
+      theme: aiCalendarTheme(),
+      // The device language picks the app language (English if the app
+      // doesn't have it).
+      localizationsDelegates: kLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: (locales, _) => resolveAppLocale(locales),
+      home: const _StartGate(),
+    );
+  }
+}
+
+/// Shows the introduction on first launch, then [HomeScreen].
+class _StartGate extends StatefulWidget {
+  const _StartGate();
+  @override
+  State<_StartGate> createState() => _StartGateState();
+}
+
+class _StartGateState extends State<_StartGate> {
+  bool? _introDone;
+
+  @override
+  void initState() {
+    super.initState();
+    OnboardingScreen.isDone().then((done) {
+      if (mounted) setState(() => _introDone = done);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (_introDone) {
+      null => const Scaffold(body: SizedBox.shrink()),
+      false => OnboardingScreen(
+          onDone: () => setState(() => _introDone = true)),
+      true => const HomeScreen(),
+    };
+  }
+}

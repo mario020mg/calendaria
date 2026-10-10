@@ -1,0 +1,41 @@
+import '../../models/models.dart';
+import '../app_database.dart';
+
+class UserConfigDao {
+  UserConfigDao(this._appDb);
+  final AppDatabase _appDb;
+
+  // FIX (cycle #35): the check-then-insert below used to run as two separate,
+  // un-transactioned statements against `d` -- `HomeScreen`'s `IndexedStack`
+  // keeps every top-level tab alive, so e.g. TodayScreen and SettingsScreen
+  // both call getConfig() around the same time on a fresh install with an
+  // empty `user_config` table. Two concurrent calls could each see zero rows
+  // and each insert, leaving two rows with no UNIQUE constraint to stop it --
+  // saveConfig/getConfig then silently diverge on which row is authoritative.
+  // Wrapping the whole check-then-insert in `db.transaction` (sqflite queues
+  // transactions on the same connection, so a second call's query always
+  // observes the first call's insert) makes it atomic, the same fix shape
+  // already applied to every other parent/child DAO write in cycles #19/#22.
+  Future<UserConfig> getConfig() async {
+    final d = await _appDb.db;
+    return d.transaction((txn) async {
+      final rows = await txn.query('user_config', limit: 1);
+      if (rows.isEmpty) {
+        const cfg = UserConfig();
+        final id = await txn.insert('user_config', cfg.toMap());
+        return cfg.copyWith(id: id);
+      }
+      return UserConfig.fromMap(rows.first);
+    });
+  }
+
+  Future<void> saveConfig(UserConfig cfg) async {
+    final d = await _appDb.db;
+    if (cfg.id == null) {
+      await d.insert('user_config', cfg.toMap());
+    } else {
+      await d.update('user_config', cfg.toMap(),
+          where: 'id = ?', whereArgs: [cfg.id]);
+    }
+  }
+}

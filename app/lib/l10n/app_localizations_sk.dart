@@ -1,0 +1,1656 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Slovak (`sk`).
+class AppLocalizationsSk extends AppLocalizations {
+  AppLocalizationsSk([String locale = 'sk']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Niečo sa pokazilo. Skús to znova.';
+
+  @override
+  String get activationRecovery => 'Deň regenerácie';
+
+  @override
+  String get activationSoft => 'Pokojné tempo';
+
+  @override
+  String get activationNormal => 'Bežný deň';
+
+  @override
+  String get activationIntense => 'Intenzívny deň';
+
+  @override
+  String get activationSprint => 'Režim šprintu';
+
+  @override
+  String get actionWork => 'Práca';
+
+  @override
+  String get actionMeeting => 'Stretnutie';
+
+  @override
+  String get actionExercise => 'Cvičenie';
+
+  @override
+  String get actionMeal => 'Jedlo';
+
+  @override
+  String get actionLearning => 'Učenie';
+
+  @override
+  String get actionAdmin => 'Administratíva';
+
+  @override
+  String get actionCreative => 'Kreatívne';
+
+  @override
+  String get actionRest => 'Oddych';
+
+  @override
+  String get actionFree => 'Voľno';
+
+  @override
+  String get actionCommute => 'Dochádzanie';
+
+  @override
+  String get actionPersonal => 'Osobné';
+
+  @override
+  String get slotMorning => 'Celé dopoludnie';
+
+  @override
+  String get slotAfternoon => 'Celé popoludnie';
+
+  @override
+  String get slotEvening => 'Celý večer';
+
+  @override
+  String get slotAllDay => 'Celý deň';
+
+  @override
+  String get navToday => 'Dnes';
+
+  @override
+  String get navObjectives => 'Ciele';
+
+  @override
+  String get navEvents => 'Udalosti';
+
+  @override
+  String get navWeek => 'Týždeň';
+
+  @override
+  String get navSettings => 'Nastavenia';
+
+  @override
+  String get discardChangesTitle => 'Zahodiť zmeny?';
+
+  @override
+  String get discardChangesBody => 'Neuložené zmeny sa stratia.';
+
+  @override
+  String get cancel => 'Zrušiť';
+
+  @override
+  String get discard => 'Zahodiť';
+
+  @override
+  String get difficultyEasy => 'Ľahké';
+
+  @override
+  String get difficultyModerate => 'Stredné';
+
+  @override
+  String get difficultyHard => 'Ťažké';
+
+  @override
+  String get difficultyVeryHard => 'Veľmi ťažké';
+
+  @override
+  String get difficultyUnreachable => 'Nedosiahnuteľné';
+
+  @override
+  String get difficultyTitle => 'Náročnosť';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ukazovateľov prekročilo termín nedokončených.',
+      few: '$count ukazovatele prekročili termín nedokončené.',
+      one: '$count ukazovateľ prekročil termín nedokončený.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'Pred $date už nemáš žiadny voľný čas.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Do $date potrebuješ $pct % svojho voľného času: nezmestí sa to.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Do $date využiješ $pct % svojho voľného času.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count udalostí pred termínmi',
+      few: '$count udalosti pred termínmi',
+      one: '$count udalosť pred termínmi',
+      zero: 'Pred termínmi nie sú žiadne udalosti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count udalostí pred termínmi ($time rezervované)',
+      few: '$count udalosti pred termínmi ($time rezervované)',
+      one: '$count udalosť pred termínmi ($time rezervované)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Potrebuješ $time denne';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Po pevnom rozvrhu máš denne $time voľna';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/deň';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/deň²';
+  }
+
+  @override
+  String get ofGoal => 'z cieľa';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dní',
+      few: '$count dni',
+      one: '$count deň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Rýchlosť pokroku: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Zrýchlenie pokroku: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Potrebné:';
+
+  @override
+  String get onTrack => 'Podľa plánu';
+
+  @override
+  String get behind => 'Pozadu';
+
+  @override
+  String get breakdownTitle => 'Dnešný plán';
+
+  @override
+  String breakdownShort(Object time) {
+    return 'Chýba $time · najnaliehavejšie prvé';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Potrebuješ $needed z $free voľna';
+  }
+
+  @override
+  String get breakdownStepTime => 'Dostupný čas';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: max. $time aktívne';
+  }
+
+  @override
+  String get breakdownStepReps => 'Dnešné opakovania';
+
+  @override
+  String get breakdownNothingDue => 'Na dnes nič';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps (zostáva $remaining, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Potrebný čas';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Spolu: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Udalosti';
+
+  @override
+  String get breakdownNoEvents => 'Dnes žiadne';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time rezervované';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: bez dĺžky, čas si nájdeš sám';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Priprav $name (o $count dní)',
+      few: 'Priprav $name (o $count dni)',
+      one: 'Priprav $name (o $count deň)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Čakajúce kroky: $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Pevný rozvrh';
+
+  @override
+  String get breakdownNoFixed => 'Bez pevného rozvrhu';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'termín bol $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'termín dnes';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'do $date, $count dní',
+      few: 'do $date, $count dni',
+      one: 'do $date, $count deň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Voľno pre ukazovatele';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time udalosti';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time pevné';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'Nedostatok času: chýba $time, najnaliehavejšie ide prvé';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Všetko sa zmestí, zostáva $time';
+  }
+
+  @override
+  String get blockMarkDone => 'Označiť ako hotové';
+
+  @override
+  String get blockMoveLater => 'Presunúť na neskôr';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Presuň \"$label\" na neskôr';
+  }
+
+  @override
+  String get blockSkip => 'Preskočiť tento blok';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Odstráň blok \"$label\" a vyplň medzeru';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Šablóny týždňa sa nepodarilo načítať. Skús to znova.';
+
+  @override
+  String get templatesTitle => 'Šablóna týždňa';
+
+  @override
+  String get templatesSubtitle => 'Tvoj referenčný týždeň';
+
+  @override
+  String get templatesNew => 'Nová šablóna týždňa';
+
+  @override
+  String get templatesEmpty => 'Žiadne šablóny týždňa.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Označ svoje pevné záväzky; denný plán sa s nimi nikdy neprekryje.';
+
+  @override
+  String get objectivesLoadError =>
+      'Ciele sa nepodarilo načítať. Skús to znova.';
+
+  @override
+  String get objectivesCreateWithAi => 'Vytvoriť s AI';
+
+  @override
+  String get objectivesNew => 'Nový cieľ';
+
+  @override
+  String get objectivesEmpty => 'Zatiaľ žiadne ciele.';
+
+  @override
+  String get objectivesEmptyHint => 'Stanov si merateľný cieľ s termínom.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Napísať niekoľko s AI';
+
+  @override
+  String get planMonthly => 'Mesačný';
+
+  @override
+  String get planMonthlyPrice => '4,99 € / mesiac';
+
+  @override
+  String get planMonthlyDetail => 'Zrušíš kedykoľvek.';
+
+  @override
+  String get planYearly => 'Ročný';
+
+  @override
+  String get planYearlyPrice => '39,99 € / rok';
+
+  @override
+  String get planYearlyDetail => 'Vychádza na 3,33 € mesačne.';
+
+  @override
+  String get planYearlyBadge => 'Ušetri 33 %';
+
+  @override
+  String get planLifetime => 'Doživotný';
+
+  @override
+  String get planLifetimePrice => '99,99 € jednorazovo';
+
+  @override
+  String get planLifetimeDetail => 'Jedna platba, žiadne obnovovanie.';
+
+  @override
+  String get premiumBenefit1 => 'Neobmedzené denné plány s AI';
+
+  @override
+  String get premiumBenefit2 => 'Návrhy, keď cieľ zaostáva';
+
+  @override
+  String get premiumBenefit3 => 'Neobmedzené ciele a výročné udalosti';
+
+  @override
+  String get premiumActivated => 'Premium aktivované! Ďakujeme.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Platba sa zatiaľ nenašla. Ak si práve zaplatil, počkaj pár sekúnd.';
+
+  @override
+  String get premiumCheckFailed =>
+      'Predplatné sa nepodarilo overiť. Skontroluj pripojenie.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Dokonči platbu v prehliadači a vráť sa do aplikácie, aby si ju aktivoval.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Prehliadač sa nepodarilo otvoriť. Odkaz na platbu bol skopírovaný do schránky.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Platbu sa nepodarilo dokončiť. Skús to znova.';
+
+  @override
+  String get premiumActive => 'Premium aktívne';
+
+  @override
+  String get premiumThanks => 'Ďakujeme, že podporuješ Calendaria Duastella.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Plán $plan. Ďakujeme, že podporuješ Calendaria Duastella.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline => 'Premeň svoje ciele na denné opakovania.';
+
+  @override
+  String get processing => 'Spracúvam…';
+
+  @override
+  String get continueLabel => 'Pokračovať';
+
+  @override
+  String get checking => 'Overujem…';
+
+  @override
+  String get premiumAlreadyPaid => 'Už som zaplatil: overiť predplatné';
+
+  @override
+  String get aiModelEmpty => 'Model nemôže byť prázdny.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Nastavenia uložené. Na používanie AI je ešte potrebný kľúč API.';
+
+  @override
+  String get settingsSaved => 'Nastavenia uložené';
+
+  @override
+  String get saveError => 'Uloženie zlyhalo. Skús to znova.';
+
+  @override
+  String get settingsLoadError => 'Nastavenia sa nepodarilo načítať.';
+
+  @override
+  String get retry => 'Skúsiť znova';
+
+  @override
+  String get aiProviderTitle => 'Poskytovateľ AI';
+
+  @override
+  String get saving => 'Ukladám…';
+
+  @override
+  String get save => 'Uložiť';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return 'Kľúč API pre $provider';
+  }
+
+  @override
+  String get aiModelLabel => 'Model';
+
+  @override
+  String get settingsWindowError => 'Koniec dňa musí byť po jeho začiatku.';
+
+  @override
+  String get settingsUsableHours => 'Využiteľné hodiny';
+
+  @override
+  String get settingsDayStart => 'Začiatok dňa';
+
+  @override
+  String get settingsDayEnd => 'Koniec dňa';
+
+  @override
+  String get settingsDefaultActivation => 'Predvolená aktivácia';
+
+  @override
+  String get settingsAdvanced => 'Rozšírené možnosti';
+
+  @override
+  String get settingsContextSwitches => 'Prepínanie kontextu';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Max. denne: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Rezerva na prechod: $minutes min';
+  }
+
+  @override
+  String get settingsEnergy => 'Energia';
+
+  @override
+  String get settingsPeakStart => 'Začiatok vrcholu';
+
+  @override
+  String get settingsPeakEnd => 'Koniec vrcholu';
+
+  @override
+  String get settingsValleyStart => 'Začiatok útlmu';
+
+  @override
+  String get settingsValleyEnd => 'Koniec útlmu';
+
+  @override
+  String get active => 'Aktívne';
+
+  @override
+  String get templateWhatTitle => 'Čo budeš robiť?';
+
+  @override
+  String get templateWhatHint => 'napr. Učenie na skúšku';
+
+  @override
+  String get next => 'Ďalej';
+
+  @override
+  String get category => 'Kategória';
+
+  @override
+  String get back => 'Späť';
+
+  @override
+  String get templateWhenTitle => 'O koľkej?';
+
+  @override
+  String get start => 'Začiatok';
+
+  @override
+  String get end => 'Koniec';
+
+  @override
+  String get endAfterStart => 'Čas konca musí byť po začiatku';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Prekrýva existujúci blok: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Opakovať v:';
+
+  @override
+  String get confirm => 'Potvrdiť';
+
+  @override
+  String get templateNameRequired => 'Názov šablóny týždňa je povinný.';
+
+  @override
+  String get templateDeleteTitle => 'Odstrániť týždeň?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return '\"$name\" a všetky jeho bloky budú natrvalo odstránené.';
+  }
+
+  @override
+  String get delete => 'Odstrániť';
+
+  @override
+  String get templateDeleteError =>
+      'Šablónu týždňa sa nepodarilo odstrániť. Skús to znova.';
+
+  @override
+  String get templateNameHint => 'Názov šablóny týždňa…';
+
+  @override
+  String get templateDeleteTooltip => 'Odstrániť šablónu týždňa';
+
+  @override
+  String get templateNoBlocks => 'V tento deň žiadne bloky';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Ťukni na \"Nový blok\" a pridaj svoje pevné záväzky.';
+
+  @override
+  String get templateDeleteBlock => 'Odstrániť blok';
+
+  @override
+  String get templateNewBlock => 'Nový blok';
+
+  @override
+  String get eventsLoadError =>
+      'Udalosti sa nepodarilo načítať. Skús to znova.';
+
+  @override
+  String get eventsSubtitle => 'Dôležité dátumy roka';
+
+  @override
+  String get eventsNew => 'Nová udalosť';
+
+  @override
+  String get eventsEmpty => 'Žiadne výročné udalosti';
+
+  @override
+  String get eventsEmptyHint =>
+      'Pridaj narodeniny, výročia\na ďalšie opakujúce sa dátumy.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dní prípravy',
+      few: '$count dni prípravy',
+      one: '$count deň prípravy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count krokov',
+      few: '$count kroky',
+      one: '$count krok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Nový následný krok';
+
+  @override
+  String get description => 'Popis';
+
+  @override
+  String get eventPostActionHint => 'napr. Poslať poďakovanie';
+
+  @override
+  String get eventDeadlineHours => 'Termín (hodiny)';
+
+  @override
+  String get enterNumberAboveZero => 'Zadaj číslo väčšie ako 0';
+
+  @override
+  String get eventActionType => 'Typ kroku';
+
+  @override
+  String get add => 'Pridať';
+
+  @override
+  String get eventDelete => 'Odstrániť udalosť';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return 'Odstrániť \"$name\"? Túto akciu nemožno vrátiť.';
+  }
+
+  @override
+  String get remove => 'Odstrániť';
+
+  @override
+  String get deleteError => 'Odstránenie zlyhalo. Skús to znova.';
+
+  @override
+  String get eventEdit => 'Upraviť udalosť';
+
+  @override
+  String get name => 'Názov';
+
+  @override
+  String get eventNameHint => 'napr. Výročná schôdza';
+
+  @override
+  String get requiredField => 'Povinné';
+
+  @override
+  String get eventDate => 'Dátum';
+
+  @override
+  String get eventAnnual => 'Každý rok';
+
+  @override
+  String get eventOneOff => 'Iba raz';
+
+  @override
+  String get eventsSearchNow => 'Hľadať podujatia teraz';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Nájdené navrhované podujatia: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Najprv pridajte cieľ, aby ste mohli hľadať súvisiace podujatia.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Dosiahli ste limit vyhľadávania podujatí. Skúste to neskôr.';
+
+  @override
+  String get settingsEventLocation => 'Miesto pre podujatia';
+
+  @override
+  String get settingsCity => 'Mesto';
+
+  @override
+  String get settingsCityHint => 'napr. Bratislava';
+
+  @override
+  String get settingsOnlineOnly => 'Iba online podujatia';
+
+  @override
+  String get eventsSearchError =>
+      'Podujatia sa nepodarilo vyhľadať. Skúste to znova.';
+
+  @override
+  String get eventsSuggested => 'Navrhované';
+
+  @override
+  String get eventsSuggestedAdd => 'Pridať';
+
+  @override
+  String get eventsSuggestedAdded =>
+      'Podujatie bolo pridané medzi vaše podujatia';
+
+  @override
+  String get eventsSuggestedAddError => 'Podujatie sa nepodarilo pridať.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Otvoriť odkaz';
+
+  @override
+  String get eventsSuggestedOpenError => 'Odkaz sa nepodarilo otvoriť.';
+
+  @override
+  String get eventSlot => 'Časť dňa';
+
+  @override
+  String get eventSlotHelper => 'Blokuje túto časť dňa v pláne.';
+
+  @override
+  String get eventNoSlot => 'Bez časti dňa';
+
+  @override
+  String get duration => 'Dĺžka';
+
+  @override
+  String get eventDurationHelper =>
+      'Tento čas sa rezervuje v pláne dňa. Bez dĺžky: čas si nájdeš sám.';
+
+  @override
+  String get noDuration => 'Bez dĺžky';
+
+  @override
+  String get eventPrepDaysLabel => 'Dni prípravy';
+
+  @override
+  String get enterNumberAtLeastZero => 'Zadaj číslo ≥ 0';
+
+  @override
+  String get moreOptions => 'Ďalšie možnosti';
+
+  @override
+  String get eventMinActivation => 'Minimálna úroveň aktivácie';
+
+  @override
+  String get eventNoMinimum => 'Bez minima';
+
+  @override
+  String get notes => 'Poznámky';
+
+  @override
+  String get eventPostActions => 'Následné kroky';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours h potom';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Odstrániť následný krok';
+
+  @override
+  String get eventAddPostAction => 'Pridať následný krok';
+
+  @override
+  String get upcomingLoadError =>
+      'Nadchádzajúce mesiace sa nepodarilo načítať. Skús to znova.';
+
+  @override
+  String get upcomingTitle => 'Nadchádzajúce mesiace';
+
+  @override
+  String get upcomingLegendEvent => 'Udalosť';
+
+  @override
+  String get upcomingLegendPlan => 'Uložený plán';
+
+  @override
+  String get upcomingLegendFinish => 'Ukazovateľ dokončený';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Dokončí opakovania $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Tento mesiac žiadne udalosti';
+
+  @override
+  String get builderNoneFound =>
+      'V texte som nenašiel žiadne ciele. Skús o každom napísať trochu viac.';
+
+  @override
+  String get builderIntro =>
+      'Napíš svoje ciele, ako ťa napadnú: jeden na riadok alebo všetky spolu. AI vytvorí každý aj s jeho ukazovateľmi.';
+
+  @override
+  String get builderHint =>
+      'Schudnúť 5 kg do leta\nPrečítať tento rok 12 kníh\nNaučiť sa plávať kraul';
+
+  @override
+  String get builderCreating => 'Vytváram…';
+
+  @override
+  String get builderCreate => 'Vytvoriť ciele';
+
+  @override
+  String get builderReviewIntro =>
+      'Odstráň tie, ktoré nechceš. Každý môžeš neskôr upraviť.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vytvoriť $count cieľov',
+      few: 'Vytvoriť $count ciele',
+      one: 'Vytvoriť $count cieľ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Napísať znova';
+
+  @override
+  String get builderRemove => 'Odstrániť cieľ';
+
+  @override
+  String untilDate(Object date) {
+    return 'do $date';
+  }
+
+  @override
+  String get stepByStep => 'Krok za krokom';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Termín uplynul — pri \"$name\" ti ešte chýba $amount.';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return 'Pri \"$name\" potrebuješ $amount/deň, aby si to stihol včas.';
+  }
+
+  @override
+  String get reloadError => 'Nepodarilo sa znova načítať. Skús to znova.';
+
+  @override
+  String get valueLogged => 'Hodnota zaznamenaná';
+
+  @override
+  String get invalidNumber => 'Neplatné číslo';
+
+  @override
+  String get indicatorUpdated => 'Ukazovateľ aktualizovaný';
+
+  @override
+  String get objectiveDelete => 'Odstrániť cieľ';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return 'Odstrániť \"$name\", jeho ukazovatele a celú históriu?';
+  }
+
+  @override
+  String get objectiveEdit => 'Upraviť cieľ';
+
+  @override
+  String get logProgress => 'Zaznamenať pokrok';
+
+  @override
+  String get value => 'Hodnota';
+
+  @override
+  String get enterValue => 'Zadaj hodnotu';
+
+  @override
+  String get noteOptional => 'Poznámka (voliteľné)';
+
+  @override
+  String get indicators => 'Ukazovatele';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Krok $number';
+  }
+
+  @override
+  String get currentLabel => 'Aktuálne:';
+
+  @override
+  String get history => 'História';
+
+  @override
+  String get noEntriesYet => 'Zatiaľ žiadne záznamy';
+
+  @override
+  String get currentValue => 'Aktuálna hodnota';
+
+  @override
+  String afterStep(Object name) {
+    return 'Po: $name';
+  }
+
+  @override
+  String get completed => 'Dokončené';
+
+  @override
+  String get currentStep => 'Aktuálny krok';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Inak sa oneskorí \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'Termín ukazovateľa nemôže byť po termíne cieľa';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Na uloženie cieľa pridaj aspoň jeden ukazovateľ';
+
+  @override
+  String get duplicateIndicatorNames =>
+      'Niektoré ukazovatele majú rovnaký názov';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Pred generovaním vyplň názov, jednotku a cieľovú hodnotu.';
+
+  @override
+  String get goalMustBeNumber => 'Cieľová hodnota musí byť platné číslo.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Nahradiť ukazovatele?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'Súčasné ukazovatele sa nahradia tými, ktoré navrhne AI.';
+
+  @override
+  String get replace => 'Nahradiť';
+
+  @override
+  String get theGoal => 'Cieľ';
+
+  @override
+  String get objectiveNameHint => 'Mať brušáky, 50 tis. €, Partnera…';
+
+  @override
+  String get objectiveDescriptionHint => 'Čo tento cieľ zmení v tvojom živote?';
+
+  @override
+  String get unit => 'Jednotka';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Cieľová hodnota';
+
+  @override
+  String get mustBeAboveZero => 'Musí byť väčšie ako 0';
+
+  @override
+  String get deadline => 'Termín';
+
+  @override
+  String get initialValue => 'Počiatočná hodnota';
+
+  @override
+  String get initialValueHint =>
+      'Voliteľné — zaznamenaj východiskový bod hneď.';
+
+  @override
+  String get ai => 'AI';
+
+  @override
+  String get indicatorsHint =>
+      'Činnosti, vďaka ktorým bude dosiahnutie cieľa nevyhnutné.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Žiadne ukazovatele — plán nebude vedieť, čo naplánovať.';
+
+  @override
+  String get stepByStepHint =>
+      'Jeden po druhom, v tomto poradí: ďalší začne, keď predchádzajúci skončí.';
+
+  @override
+  String get saveChanges => 'Uložiť zmeny';
+
+  @override
+  String get createGoal => 'Vytvoriť cieľ';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Ukazovateľ $number';
+  }
+
+  @override
+  String get moveStepUp => 'Posunúť krok nahor';
+
+  @override
+  String get moveStepDown => 'Posunúť krok nadol';
+
+  @override
+  String get deleteIndicator => 'Odstrániť ukazovateľ';
+
+  @override
+  String get indicatorNameHint => '10 000 šachových úloh';
+
+  @override
+  String get actionDescription => 'Popis činnosti';
+
+  @override
+  String get actionDescriptionHint => 'Riešiť taktické úlohy na Lichess';
+
+  @override
+  String get indicatorUnitHint => 'úlohy, knihy…';
+
+  @override
+  String get total => 'Spolu';
+
+  @override
+  String get invalid => 'Neplatné';
+
+  @override
+  String get current => 'Aktuálne';
+
+  @override
+  String get minutesPerUnit => 'Minúty na jednotku';
+
+  @override
+  String get minutesPerUnitHint => 'napr. 3 min na úlohu';
+
+  @override
+  String get indicatorDeadline => 'Termín ukazovateľa';
+
+  @override
+  String get oncePerDay => 'Raz denne';
+
+  @override
+  String get oncePerDayHint =>
+      'Najviac jedno opakovanie denne, pre denné návyky ako vypiť 2 l vody';
+
+  @override
+  String get onboardingSkip => 'Preskočiť';
+
+  @override
+  String get onboardingNext => 'Ďalej';
+
+  @override
+  String get onboardingWelcomeTitle => 'Vitaj v Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Zobraziť úvod';
+
+  @override
+  String get accountTitle => 'Účet';
+
+  @override
+  String get accountSignedOut =>
+      'Voliteľné. Potrebné pre Premium, aby fungovalo na všetkých tvojich zariadeniach.';
+
+  @override
+  String get accountSignIn => 'Prihlásiť sa';
+
+  @override
+  String get accountSignOut => 'Odhlásiť sa';
+
+  @override
+  String get accountDelete => 'Odstrániť účet';
+
+  @override
+  String get accountDeleteConfirm =>
+      'Odstrániť účet? Aktívne predplatné Premium sa zruší a účet sa vymaže zo servera. Tvoje plány zostanú v tomto zariadení.';
+
+  @override
+  String get accountDeleted => 'Účet odstránený.';
+
+  @override
+  String get accountDeleteError =>
+      'Účet sa nepodarilo odstrániť. Skús to znova.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Prihlásený ako $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Zadaj svoj e-mail a pošleme ti šesťmiestny kód. Heslo netreba.';
+
+  @override
+  String get signInEmail => 'E-mail';
+
+  @override
+  String get signInSendCode => 'Poslať kód';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Poslali sme šesťmiestny kód na $email. Zadaj ho nižšie.';
+  }
+
+  @override
+  String get signInCode => 'Šesťmiestny kód';
+
+  @override
+  String get signInResend => 'Poslať nový kód';
+
+  @override
+  String get signInChangeEmail => 'Použiť iný e-mail';
+
+  @override
+  String get signInErrorEmail => 'Zadaj platný e-mail.';
+
+  @override
+  String get signInErrorCode => 'Kód je nesprávny alebo vypršal.';
+
+  @override
+  String get signInErrorTooSoon => 'Počkaj minútu, kým požiadaš o ďalší kód.';
+
+  @override
+  String get signInErrorTooMany =>
+      'Príliš veľa pokusov. Požiadaj o nový kód neskôr.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Prihlásenie teraz nie je dostupné. Skús to neskôr.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Server nie je dostupný. Skontroluj pripojenie.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Prihlás sa, aby si mohol používať Premium: zostane pri tvojom účte, na všetkých tvojich zariadeniach.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Takto sa používa, v 3 rýchlych krokoch: napíš svoje ciele, zadaj svoj pevný týždeň a pridaj udalosti roka. Potom ti aplikácia naplánuje každý deň.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Napíš svoje ciele';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'V sekcii „$tab“ napíšeš, čo chceš dosiahnuť a do kedy, napríklad „prečítať 12 kníh do decembra“. Aplikácia vypočíta, koľko robiť každý deň.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Zadaj svoj pevný týždeň';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'V sekcii „$tab“ zadáš svoj pevný týždeň: prácu, vyučovanie, posilňovňu, rodinu… Každý denný plán tieto časy dodrží.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Pridaj udalosti roka';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'V sekcii „$tab“ pridáš narodeniny, skúšky alebo predĺženia. Aplikácia ťa pripraví vopred a pripomenie, čo príde potom.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Tvoj plán na každý deň';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'V sekcii „$tab“ máš plán dňa: ťukni na „$button“, odškrtávaj hotové bloky a uprav ho, keď sa plány zmenia.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Pripomienky';
+
+  @override
+  String get howtoNotifText =>
+      'Povoľ upozornenia a aplikácia ti povie, kedy je čas na každú vec z tvojho plánu.';
+
+  @override
+  String get howtoNotifAllow => 'Povoliť upozornenia';
+
+  @override
+  String get howtoNotifAllowed => 'Upozornenia povolené.';
+
+  @override
+  String get howtoNotifLater =>
+      'Pripomienky môžeš zapnúť neskôr v Nastaveniach.';
+
+  @override
+  String get howtoAccountTitle => 'Tvoj účet (voliteľné)';
+
+  @override
+  String get howtoAccountText =>
+      'Aplikáciu môžeš používať bez účtu. Pre Premium (plány s AI a skutočné podujatia pre tvoje ciele) si vytvor bezplatný účet cez Google alebo e-mail.';
+
+  @override
+  String get howtoStartSetup => 'Začať nastavenie';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Krok $n z $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Sem napíš svoje ciele';
+
+  @override
+  String get guideObjectivesText =>
+      'Ťukni hore na + a napíš, čo chceš dosiahnuť a do kedy.';
+
+  @override
+  String get guideWeekTitle => 'Sem zadaj svoj pevný týždeň';
+
+  @override
+  String get guideWeekText =>
+      'Ťukni hore na + a pridaj svoj bežný týždeň: prácu, vyučovanie, posilňovňu…';
+
+  @override
+  String get guideEventsTitle => 'Sem pridaj udalosti roka';
+
+  @override
+  String get guideEventsText =>
+      'Ťukni hore na + a pridaj narodeniny, skúšky alebo predĺženia.';
+
+  @override
+  String get guideTodayTitle => 'Všetko pripravené!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Toto je „$tab“: ťukni na „$button“ a dostaneš dnešný plán. Pripomenieme ti, keď niečo začína.';
+  }
+
+  @override
+  String get guideWaiting => 'Na pokračovanie pridaj aspoň jednu položku.';
+
+  @override
+  String get guideSkipStep => 'Preskočiť';
+
+  @override
+  String get guideDone => 'Hotovo';
+
+  @override
+  String get guideExit => 'Zavrieť sprievodcu';
+
+  @override
+  String get settingsNotifications => 'Pripomienky';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Upozornenie, keď začína každý blok tvojho plánu.';
+
+  @override
+  String get signInTitle => 'Prihlásiť sa alebo vytvoriť účet';
+
+  @override
+  String get signInAccountIntro =>
+      'Vytvorenie účtu a prihlásenie je ten istý krok: prvýkrát sa tvoj účet vytvorí. Tvoje plány zostanú v tomto telefóne.';
+
+  @override
+  String get signInWithGoogle => 'Pokračovať cez Google';
+
+  @override
+  String get signInOr => 'alebo';
+
+  @override
+  String get signInWithEmail => 'Pokračovať e-mailom';
+
+  @override
+  String get notifChannelName => 'Pripomienky plánu';
+
+  @override
+  String get notifChannelDescription =>
+      'Upozornenie, keď začína každý blok tvojho denného plánu.';
+
+  @override
+  String get notifDefaultTitle => 'Čas na ďalší blok';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Teraz: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Pokrok a dátum';
+
+  @override
+  String get planLoadError => 'Plán sa nepodarilo načítať. Skús to znova.';
+
+  @override
+  String get pickDay => 'Vyber deň';
+
+  @override
+  String get blockStateSaveError =>
+      'Stav bloku sa nepodarilo uložiť. Skús to znova.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Pokrok ukazovateľa sa nepodarilo uložiť. Skús to znova.';
+
+  @override
+  String get dataLoadError => 'Údaje sa nepodarilo načítať. Skús to znova.';
+
+  @override
+  String get generatePlanToday => 'Vygenerovať dnešný plán';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Vygenerovať plán na $date';
+  }
+
+  @override
+  String get activationLevel => 'Úroveň aktivácie';
+
+  @override
+  String get noWeekTemplate => 'Bez šablóny týždňa';
+
+  @override
+  String get restrictionsToday => 'Dnešné obmedzenia (voliteľné)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Obmedzenia na $date (voliteľné)';
+  }
+
+  @override
+  String get restrictionsHint => 'Napr.: Žiadne stretnutia pred 10… (číta AI)';
+
+  @override
+  String get generatePlan => 'Vygenerovať plán';
+
+  @override
+  String get startOverTitle => 'Začať odznova?';
+
+  @override
+  String get startOverBody => 'Súčasný plán bude nahradený.';
+
+  @override
+  String get previousDay => 'Predchádzajúci deň';
+
+  @override
+  String get nextDay => 'Ďalší deň';
+
+  @override
+  String get noPlanToday => 'Na dnes žiadny plán';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Žiadny plán na $date';
+  }
+
+  @override
+  String get noPlanHint => 'Vygeneruj si osobný plán\na začni svoj deň.';
+
+  @override
+  String get generating => 'Generujem…';
+
+  @override
+  String get generateMyPlanToday => 'Vygenerovať môj plán na dnes';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Vygenerovať môj plán na $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return 'Zostáva $time';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done z $total blokov',
+      one: '$done z $total bloku',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Dnes sa nezmestí';
+
+  @override
+  String get addError => 'Pridanie zlyhalo. Skús to znova.';
+
+  @override
+  String get onlyTodayBlocks => 'Odškrtávať môžeš len dnešné bloky.';
+
+  @override
+  String get howThisScheduleWasMade => 'Ako tento rozvrh vznikol';
+
+  @override
+  String get adjusting => 'Upravujem…';
+
+  @override
+  String get adjustPlan => 'Upraviť plán';
+
+  @override
+  String get adjustHint =>
+      'Napr.: Presuň cvičenie na popoludnie, pridaj šlofík…';
+
+  @override
+  String get applyAdjustment => 'Použiť úpravu';
+
+  @override
+  String get startOver => 'Začať odznova';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Blok prekrýval pevný záväzok (\"$description\", $time) a bol odstránený.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'AI presunula, skrátila alebo odstránila pevný záväzok (\"$description\", $time); bol automaticky obnovený.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Tvoj rozvrh je dnes plný: nájdi čas na \"$name\" ($minutes min).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Bolo odstránených $count blokov, ktoré neboli tvojimi ukazovateľmi.',
+      few: 'Boli odstránené $count bloky, ktoré neboli tvojimi ukazovateľmi.',
+      one: 'Bol odstránený $count blok, ktorý nebol tvojím ukazovateľom.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'Pre $provider nie je nastavený kľúč API. Pridaj ho v Nastaveniach, aby si mohol generovať plány s AI.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'AI vrátila odpoveď v neočakávanom formáte. Skús to znova.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'Služba AI vrátila chybu (kód $code). Skús to znova o pár minút.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'AI vrátila odpoveď, ktorej nebolo možné porozumieť. Skús to znova.';
+
+  @override
+  String get errorAiTimeout =>
+      'Požiadavka na AI trvala príliš dlho. Skús to znova.';
+
+  @override
+  String get errorAiConnection =>
+      'Nepodarilo sa pripojiť k službe AI. Skontroluj pripojenie na internet a skús to znova.';
+
+  @override
+  String get errorUnexpected => 'Vyskytla sa neočakávaná chyba. Skús to znova.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Úroveň aktivácie zvýšená na \"$level\" pre blížiacu sa udalosť.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'Ukazovatele dnes potrebujú $needed min, ale k dispozícii je len $available min; chýba $missing min.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Prepínanie kontextu: $count (max. $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Aktívny čas ($active min) pod minimom ($min min).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Aktívny čas ($active min) nad maximom ($max min).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Rozvrh zostavený v aplikácii, bez AI: najprv pevné záväzky a udalosti; potom každý cieľ v jednom súvislom bloku, najviac zaostávajúci prvý';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', duševná práca vo vrchole energie ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' a cvičenie v útlme energie ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Napísať môj rozvrh';
+
+  @override
+  String get templateAiTitle => 'Opíš svoj pevný rozvrh';
+
+  @override
+  String get templateAiHint =>
+      'Napr.: Práca 8:00–17:00 od pondelka do piatku, posilňovňa utorok a štvrtok 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Vytvoriť bloky';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Pridané bloky: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Nepridané pre prekrývanie: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'Nenašiel sa žiadny rozvrh. Skús to s dňami a časmi.';
+
+  @override
+  String get templateAiOrImage =>
+      'Alebo pridaj fotku či snímku obrazovky svojho rozvrhu.';
+
+  @override
+  String get templateAiGallery => 'Galéria';
+
+  @override
+  String get templateAiCamera => 'Fotoaparát';
+
+  @override
+  String get templateAiImageAdded => 'Obrázok pridaný';
+
+  @override
+  String get templateAiImageRemove => 'Odstrániť obrázok';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Na použitie tejto funkcie potrebuješ Premium. Premium nájde skutočné podujatia v tvojom okolí súvisiace s tvojimi cieľmi.';
+
+  @override
+  String get eventsSearchSeePremium => 'Zobraziť Premium';
+}

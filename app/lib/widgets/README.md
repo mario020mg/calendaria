@@ -1,0 +1,46 @@
+# lib/widgets/
+
+Small, reusable presentational widgets shared across `lib/screens/`. None
+of these read from `Repository` or `AiService` directly — they take data
+via constructor parameters.
+
+- `objective_card.dart` — `ObjectiveCard` (the objective-list-item
+  summary shown in `objective_screen.dart`, with progress and metric
+  badges), plus supporting `RequiredPerDayList`, `_StatusChip`, and
+  `_IndicatorBadge`. `_daysLeft` now diffs `DateUtils.dateOnly` of both the
+  objective's `deadline` and `DateTime.now()` (cycle #32 fix) instead of
+  raw `deadline.difference(DateTime.now()).inDays` — the same bug class as
+  `lib/services/calendar_engine/objective_pacing.dart`'s `requiredDailyPace`
+  fix (see that file's README): a real deadline is always midnight, so the
+  old raw diff undercounted the displayed "días" figure by a full day for
+  virtually any non-midnight "now". This getter already used
+  `DateUtils.dateOnly` for the unrelated `_motion`/history-collapsing
+  calculation above it — just not here.
+  Comma decimals (cycle #45): `RequiredPerDayList` formats each per-day
+  figure with `../utils/number_input.dart`'s `formatDecimal` ("• 3,3
+  pages/día", "• 2 pages/día"). The speed/acceleration labels go through
+  `_motionText`, which keeps the old precision (2 decimals below 0.1, 1
+  below 10, else none) and only swaps `.` for `,`. `formatDecimal` would
+  round 0.05 up to "0,1".
+- `block_tile.dart` — `BlockTile`, a single schedule-block row (used to
+  render `DayBlock`/`TemplateBlock` entries in lists).
+- `activation_chips.dart` — `ActivationChips`, the `ActivationLevel`
+  picker/display chip row.
+- `timeline_block.dart` — `TimelineBlock` (a single block row in
+  `today_screen.dart`'s scrollable day timeline: compact-vs-full layout,
+  done-toggle, and a long-press menu to mark done / nudge the AI to move or
+  skip the block) and `NowIndicator` (the red "current time" marker on that
+  timeline). Extracted from `today_screen.dart`'s private
+  `_TimelineBlock`/`_NowIndicator` classes in cycle #12 once `TodayScreen`
+  needed to shrink before it could take the DAO-injection pattern the other
+  top-level screens already have — see `lib/screens/README.md`.
+  `_showBlockMenu`'s "Mover a más tarde"/"Saltar este bloque" quick-adjust
+  request strings now share the same `label` (`description.isNotEmpty ?
+  description : action.label`) the menu's own heading `Text` already used
+  (cycle #35 fix), instead of building the request straight from the raw
+  `block.description` — a free/gap block with no description (fully
+  reachable through this menu, since only "Marcar como hecho" is excluded
+  for free blocks) used to send a malformed `Mueve "" a más tarde`-style
+  request to the AI. See `lib/screens/README.md`'s matching note on
+  `today_screen.dart._adjust()`'s new re-entrancy guard, found during the
+  same review pass.

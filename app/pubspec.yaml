@@ -1,0 +1,43 @@
+name: ai_calendar
+description: AI-powered daily planner
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # DB local
+  sqflite: ^2.3.2
+  path: ^1.9.0
+
+  # HTTP para IA
+  http: ^1.2.1
+
+  # Almacenamiento simple para API key
+  shared_preferences: ^2.2.2
+
+  # Utilidades
+  intl: ^0.20.2
+  uuid: ^4.3.3
+  image_picker: ^1.2.1
+  google_sign_in: ^7.2.0
+  flutter_local_notifications: ^20.1.0
+  timezone: ^0.10.1
+  flutter_timezone: ^5.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  sqflite_common_ffi: ^2.3.0
+
+flutter:
+  uses-material-design: true
+  # App texts in the 24 EU languages: lib/l10n/*.arb -> AppLocalizations.
+  generate: true

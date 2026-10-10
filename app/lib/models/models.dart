@@ -1,0 +1,1110 @@
+// ignore_for_file: non_constant_identifier_names
+// `ObjectiveEntry.ObjectiveId`/`Metric.ObjectiveId` deliberately mirror the
+// `Objective_id` SQL column name (see this file's own top-of-README note in
+// lib/models/README.md on field names occasionally mirroring column casing)
+// rather than being renamed to idiomatic Dart casing -- suppressed here
+// (cycle #38) instead of silently tolerating the 6 resulting
+// `non_constant_identifier_names` analyzer infos forever, which could mask a
+// genuinely new, unrelated miscased identifier added to this file later.
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+
+// ── Enums ──────────────────────────────────────────────────────────────────
+
+enum ActivationLevel {
+  recovery(0.05, 0.20, 'Día de recuperación'),
+  soft(0.29, 0.34, 'Ritmo suave'),
+  normal(0.47, 0.55, 'Día normal'),
+  intense(0.70, 0.75, 'Día intenso'),
+  sprint(0.9, 1, 'Modo sprint');
+
+  final double min;
+  final double max;
+  final String label;
+
+  const ActivationLevel(this.min, this.max, this.label);
+}
+
+enum ActionType {
+  work('Trabajo', '💼', Color(0xFF7C6AF7)),
+  meeting('Reunión', '🤝', Color(0xFF60A5FA)),
+  exercise('Ejercicio', '🏃', Color(0xFF34D399)),
+  meal('Comida', '🍽️', Color(0xFFFBBF24)),
+  learning('Aprendizaje', '📚', Color(0xFFA78BFA)),
+  admin('Admin', '📋', Color(0xFF94A3B8)),
+  creative('Creativo', '🎨', Color(0xFFF472B6)),
+  rest('Descanso', '😌', Color(0xFF64748B)),
+  free('Libre', '☁️', Color(0xFF374151)),
+  commute('Trayecto', '🚇', Color(0xFFFB923C)),
+  personal('Personal', '🧍', Color(0xFFE879F9));
+
+  final String label;
+  final String icon;
+  final Color color;
+
+  const ActionType(this.label, this.icon, this.color);
+
+  static ActionType fromString(String s) => ActionType.values
+      .firstWhere((e) => e.name == s, orElse: () => ActionType.work);
+}
+
+enum AIProvider {
+  anthropic,
+  openai,
+}
+
+// Cycle #54: the one place the per-provider default model ids live. Update
+// these (not literals elsewhere) when a provider retires a model.
+const kDefaultAnthropicModel = 'claude-sonnet-5';
+const kDefaultOpenAiModel = 'gpt-4o';
+
+/// The model id to use for [provider] when the user hasn't picked one.
+String defaultModelFor(AIProvider provider) => switch (provider) {
+      AIProvider.anthropic => kDefaultAnthropicModel,
+      AIProvider.openai => kDefaultOpenAiModel,
+    };
+
+// ── UserConfig ─────────────────────────────────────────────────────────────
+
+class UserConfig {
+  final int? id;
+  final TimeOfDay usableStart;
+  final TimeOfDay usableEnd;
+  final int maxContextSwitches;
+  final ActivationLevel defaultActivation;
+  final int transitionBufferMinutes;
+  final TimeOfDay energyPeakStart;
+  final TimeOfDay energyPeakEnd;
+  final TimeOfDay energyValleyStart;
+  final TimeOfDay energyValleyEnd;
+  final AIProvider aiProvider;
+  final String aiModel;
+
+  const UserConfig({
+    this.id,
+    this.usableStart = const TimeOfDay(hour: 7, minute: 0),
+    this.usableEnd = const TimeOfDay(hour: 23, minute: 0),
+    this.maxContextSwitches = 8,
+    this.defaultActivation = ActivationLevel.normal,
+    this.transitionBufferMinutes = 10,
+    this.energyPeakStart = const TimeOfDay(hour: 9, minute: 0),
+    this.energyPeakEnd = const TimeOfDay(hour: 12, minute: 0),
+    this.energyValleyStart = const TimeOfDay(hour: 15, minute: 0),
+    this.energyValleyEnd = const TimeOfDay(hour: 16, minute: 30),
+    this.aiProvider = AIProvider.anthropic,
+    // FIX (cycle #37): 'claude-opus-4-5' is a retired model id -- every
+    // fresh install started from this default, before the user ever visits
+    // AiSettingsScreen, so AnthropicProvider.complete sent it as the `model`
+    // field on every request and got a non-200 error back, with
+    // AiService.describeError showing a generic "(código 4xx)" message that
+    // gave no hint the real cause was a stale default rather than user
+    // error. See ai_settings_screen.dart's matching _onProviderChanged fix.
+    // Cycle #54: must stay equal to defaultModelFor(aiProvider's default).
+    this.aiModel = kDefaultAnthropicModel,
+  });
+
+  UserConfig copyWith({
+    int? id,
+    TimeOfDay? usableStart,
+    TimeOfDay? usableEnd,
+    int? maxContextSwitches,
+    ActivationLevel? defaultActivation,
+    int? transitionBufferMinutes,
+    TimeOfDay? energyPeakStart,
+    TimeOfDay? energyPeakEnd,
+    TimeOfDay? energyValleyStart,
+    TimeOfDay? energyValleyEnd,
+    AIProvider? aiProvider,
+    String? aiModel,
+  }) {
+    return UserConfig(
+      id: id ?? this.id,
+      usableStart: usableStart ?? this.usableStart,
+      usableEnd: usableEnd ?? this.usableEnd,
+      maxContextSwitches: maxContextSwitches ?? this.maxContextSwitches,
+      defaultActivation: defaultActivation ?? this.defaultActivation,
+      transitionBufferMinutes:
+          transitionBufferMinutes ?? this.transitionBufferMinutes,
+      energyPeakStart: energyPeakStart ?? this.energyPeakStart,
+      energyPeakEnd: energyPeakEnd ?? this.energyPeakEnd,
+      energyValleyStart: energyValleyStart ?? this.energyValleyStart,
+      energyValleyEnd: energyValleyEnd ?? this.energyValleyEnd,
+      aiProvider: aiProvider ?? this.aiProvider,
+      aiModel: aiModel ?? this.aiModel,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'usable_start': _timeToStr(usableStart),
+        'usable_end': _timeToStr(usableEnd),
+        'max_context_switches': maxContextSwitches,
+        'default_activation': defaultActivation.name,
+        'transition_buffer_minutes': transitionBufferMinutes,
+        'energy_peak_start': _timeToStr(energyPeakStart),
+        'energy_peak_end': _timeToStr(energyPeakEnd),
+        'energy_valley_start': _timeToStr(energyValleyStart),
+        'energy_valley_end': _timeToStr(energyValleyEnd),
+        'ai_provider': aiProvider.name,
+        'ai_model': aiModel,
+      };
+
+  factory UserConfig.fromMap(Map<String, dynamic> m) {
+    return UserConfig(
+      id: m['id'],
+      usableStart: _strToTime(m['usable_start']),
+      usableEnd: _strToTime(m['usable_end']),
+      maxContextSwitches: m['max_context_switches'],
+      defaultActivation: ActivationLevel.values.byName(m['default_activation']),
+      transitionBufferMinutes: m['transition_buffer_minutes'],
+      energyPeakStart: _strToTime(m['energy_peak_start']),
+      energyPeakEnd: _strToTime(m['energy_peak_end']),
+      energyValleyStart: _strToTime(m['energy_valley_start']),
+      energyValleyEnd: _strToTime(m['energy_valley_end']),
+      aiProvider: AIProvider.values.byName(m['ai_provider']),
+      aiModel: m['ai_model'],
+    );
+  }
+}
+
+// ── TemplateBlock ──────────────────────────────────────────────────────────
+
+class TemplateBlock {
+  final int? id;
+  final int templateId;
+  final int dayOfWeek;
+  final TimeOfDay start;
+  final TimeOfDay end;
+  final ActionType action;
+  final String description;
+  final int priority;
+  final bool isFree;
+
+  const TemplateBlock({
+    this.id,
+    required this.templateId,
+    required this.dayOfWeek,
+    required this.start,
+    required this.end,
+    required this.action,
+    this.description = '',
+    this.priority = 2,
+    this.isFree = false,
+  });
+
+  int get durationMinutes => _timeDiff(start, end);
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'template_id': templateId,
+        'day_of_week': dayOfWeek,
+        'start': _timeToStr(start),
+        'end': _timeToStr(end),
+        'action': action.name,
+        'description': description,
+        'priority': priority,
+        'is_free': isFree ? 1 : 0,
+      };
+
+  factory TemplateBlock.fromMap(Map<String, dynamic> m) {
+    return TemplateBlock(
+      id: m['id'],
+      templateId: m['template_id'],
+      dayOfWeek: m['day_of_week'],
+      start: _strToTime(m['start']),
+      end: _strToTime(m['end']),
+      action: ActionType.fromString(m['action']),
+      description: m['description'] ?? '',
+      priority: m['priority'],
+      isFree: m['is_free'] == 1,
+    );
+  }
+}
+
+// ── WeekTemplate ───────────────────────────────────────────────────────────
+
+class WeekTemplate {
+  final int? id;
+  final String name;
+  final List<TemplateBlock> blocks;
+
+  const WeekTemplate({
+    this.id,
+    required this.name,
+    this.blocks = const [],
+  });
+
+  List<TemplateBlock> blocksForDay(int dow) => blocks
+      .where((b) => b.dayOfWeek == dow)
+      .toList()
+    ..sort((a, b) => _timeDiff(const TimeOfDay(hour: 0, minute: 0), a.start)
+        .compareTo(_timeDiff(const TimeOfDay(hour: 0, minute: 0), b.start)));
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'name': name,
+      };
+
+  factory WeekTemplate.fromMap(Map<String, dynamic> m) {
+    return WeekTemplate(id: m['id'], name: m['name']);
+  }
+}
+
+// ── ObjectiveEntry ────────────────────────────────────────────────────────────
+
+class ObjectiveEntry {
+  final int? id;
+  final int ObjectiveId;
+  final DateTime date;
+  final double value;
+  final String note;
+
+  const ObjectiveEntry({
+    this.id,
+    required this.ObjectiveId,
+    required this.date,
+    required this.value,
+    this.note = '',
+  });
+
+  ObjectiveEntry copyWith({
+    int? id,
+    int? ObjectiveId,
+    DateTime? date,
+    double? value,
+    String? note,
+  }) {
+    return ObjectiveEntry(
+      id: id ?? this.id,
+      ObjectiveId: ObjectiveId ?? this.ObjectiveId,
+      date: date ?? this.date,
+      value: value ?? this.value,
+      note: note ?? this.note,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'Objective_id': ObjectiveId,
+        'date': date.toIso8601String().substring(0, 10),
+        'value': value,
+        'note': note,
+      };
+
+  factory ObjectiveEntry.fromMap(Map<String, dynamic> m) {
+    return ObjectiveEntry(
+      id: m['id'],
+      ObjectiveId: m['Objective_id'],
+      date: DateTime.parse(m['date']),
+      value: (m['value'] as num).toDouble(), // 🛠️ Corrección num a double
+      note: m['note'] ?? '',
+    );
+  }
+}
+
+// ── Indicator ──────────────────────────────────────────────────────────────
+
+class Metric {
+  final int? id;
+  final int ObjectiveId;
+  final String name;
+  final String unit;
+  final String actionDescription;
+  final double target;
+  final double current;
+  final DateTime startDate;
+  final DateTime deadline;
+  final double timePerAction;
+
+  /// Most reps one day may hold, or null for no limit. 1 = "once a day"
+  /// (e.g. drink 2 l of water): the plan never repeats it the same day.
+  final double? maxRepsPerDay;
+
+  const Metric({
+    this.id,
+    required this.ObjectiveId,
+    required this.name,
+    required this.unit,
+    required this.actionDescription,
+    required this.target,
+    this.current = 0,
+    required this.startDate,
+    required this.deadline,
+    required this.timePerAction,
+    this.maxRepsPerDay,
+  });
+
+  String get engineId => id?.toString() ?? name;
+  bool get isDone => current >= target;
+  double get progressPct => target <= 0 ? 0 : (current / target).clamp(0, 1);
+  double get remaining => (target - current).clamp(0, double.infinity);
+
+  Metric copyWith({
+    int? id,
+    int? ObjectiveId,
+    String? name,
+    String? unit,
+    String?
+        actionDescription, // 🛠️ Corrección tipo ActionType? cambiado a String?
+    double? target,
+    double? current,
+    DateTime? startDate,
+    DateTime? deadline,
+    double? timePerAction,
+    double? maxRepsPerDay,
+    bool clearMaxRepsPerDay = false,
+  }) {
+    return Metric(
+      id: id ?? this.id,
+      ObjectiveId: ObjectiveId ?? this.ObjectiveId,
+      name: name ?? this.name,
+      unit: unit ?? this.unit,
+      actionDescription: actionDescription ?? this.actionDescription,
+      target: target ?? this.target,
+      current: current ?? this.current,
+      startDate: startDate ?? this.startDate,
+      deadline: deadline ?? this.deadline,
+      timePerAction: timePerAction ?? this.timePerAction,
+      maxRepsPerDay: clearMaxRepsPerDay
+          ? null
+          : (maxRepsPerDay ?? this.maxRepsPerDay),
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'Objective_id': ObjectiveId,
+        'name': name,
+        'unit': unit,
+        'action_description': actionDescription,
+        'target': target,
+        'current': current,
+        'start_date': startDate.toIso8601String().substring(0, 10),
+        'deadline': deadline.toIso8601String().substring(0, 10),
+        'timePerAction': timePerAction,
+        'max_reps_per_day': maxRepsPerDay,
+      };
+
+  factory Metric.fromMap(Map<String, dynamic> m) {
+    return Metric(
+      id: m['id'],
+      ObjectiveId: m['Objective_id'],
+      name: m['name'],
+      unit: m['unit'],
+      actionDescription: m['action_description'],
+      target: (m['target'] as num).toDouble(),
+      current: (m['current'] as num).toDouble(),
+      startDate: DateTime.parse(m['start_date']),
+      deadline: DateTime.parse(m['deadline']),
+      timePerAction: (m['timePerAction'] as num).toDouble(),
+      maxRepsPerDay: (m['max_reps_per_day'] as num?)?.toDouble(),
+    );
+  }
+}
+
+// ── Objective ─────────────────────────────────────────────────────────────────
+
+class Objective {
+  final int? id;
+  final String name;
+  final String description;
+  final String unit;
+  final double goal;
+  final DateTime deadline;
+  final List<ObjectiveEntry> history;
+  final List<Metric> metrics;
+
+  /// Step by step: [metrics] are done one after another, in list order.
+  /// Only the current step (the first not done yet) is scheduled; the next
+  /// one starts as soon as it's done.
+  final bool sequential;
+
+  const Objective({
+    this.id,
+    required this.name,
+    this.description = '',
+    required this.unit,
+    required this.goal,
+    required this.deadline,
+    this.history = const [],
+    this.metrics = const [],
+    this.sequential = false,
+  });
+
+  /// The step being worked on now, for a [sequential] objective: the first
+  /// metric not done yet. Null when every step is done or the objective
+  /// isn't step by step.
+  Metric? get currentStep {
+    if (!sequential) return null;
+    for (final m in metrics) {
+      if (!m.isDone) return m;
+    }
+    return null;
+  }
+
+  /// The metrics that may be worked on today: all of them, or only the
+  /// current step of a [sequential] objective.
+  List<Metric> get metricsToWorkOn {
+    if (!sequential) return metrics;
+    final step = currentStep;
+    return step == null ? const [] : [step];
+  }
+
+  /// Whether [m] is a later step that can't start yet.
+  bool isLocked(Metric m) =>
+      sequential && !m.isDone && !identical(m, currentStep);
+
+  /// The step right after [m], if any.
+  Metric? nextStepAfter(Metric m) {
+    if (!sequential) return null;
+    final i = metrics.indexOf(m);
+    return i >= 0 && i + 1 < metrics.length ? metrics[i + 1] : null;
+  }
+
+  /// When [m]'s pace starts counting: its own start date or, for a later
+  /// step, the day the step before it was due, whichever is later.
+  DateTime paceStartOf(Metric m) {
+    final i = sequential ? metrics.indexOf(m) : -1;
+    if (i <= 0) return m.startDate;
+    final previousDue = metrics[i - 1].deadline;
+    return previousDue.isAfter(m.startDate) ? previousDue : m.startDate;
+  }
+
+  double? get currentValue => history.isEmpty ? null : history.last.value;
+  double get progressPct => currentValue == null || goal <= 0
+      ? 0
+      : (currentValue! / goal).clamp(0, 1);
+
+  Objective copyWith({
+    int? id,
+    String? name,
+    String? description,
+    String? unit,
+    double? goal,
+    DateTime? deadline,
+    List<ObjectiveEntry>? history,
+    List<Metric>? metrics,
+    bool? sequential,
+  }) {
+    return Objective(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      unit: unit ?? this.unit,
+      goal: goal ?? this.goal,
+      deadline: deadline ?? this.deadline,
+      history: history ?? this.history,
+      metrics: metrics ?? this.metrics,
+      sequential: sequential ?? this.sequential,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'name': name,
+        'description': description,
+        'unit': unit,
+        'goal': goal,
+        'deadline': deadline
+            .toIso8601String()
+            .substring(0, 10), // 🛠️ Formato consistente YYYY-MM-DD
+        'sequential': sequential ? 1 : 0,
+      };
+
+  factory Objective.fromMap(Map<String, dynamic> m) {
+    return Objective(
+      id: m['id'],
+      name: m['name'],
+      description: m['description'] ?? '',
+      unit: m['unit'],
+      goal: (m['goal'] as num).toDouble(),
+      deadline: DateTime.parse(m['deadline'] ?? ''),
+      history: const [],
+      metrics: const [],
+      sequential: m['sequential'] == 1,
+    );
+  }
+}
+
+// ── DayBlock ───────────────────────────────────────────────────────────────
+
+class DayBlock {
+  final int? id;
+  final int? planId;
+  final TimeOfDay start;
+  final TimeOfDay end;
+  final ActionType action;
+  final String description;
+  final int priority;
+  final String origin;
+  final bool isFree;
+  final bool isDone;
+
+  /// The indicator (Metric.id) this block works on, and how many of its
+  /// reps it covers -- both null for any non-indicator block. Marking the
+  /// block done adds [reps] to that metric's progress.
+  final int? metricId;
+  final double? reps;
+
+  const DayBlock({
+    this.id,
+    this.planId,
+    required this.start,
+    required this.end,
+    required this.action,
+    this.description = '',
+    this.priority = 2,
+    this.origin = 'ai',
+    this.isFree = false,
+    this.isDone = false,
+    this.metricId,
+    this.reps,
+  });
+
+  int get durationMinutes => _timeDiff(start, end);
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        if (planId != null) 'plan_id': planId,
+        'start': _timeToStr(start),
+        'end': _timeToStr(end),
+        'action': action.name,
+        'description': description,
+        'priority': priority,
+        'origin': origin,
+        'is_free': isFree ? 1 : 0,
+        'is_done': isDone ? 1 : 0,
+        if (metricId != null) 'metric_id': metricId,
+        if (reps != null) 'reps': reps,
+      };
+
+  factory DayBlock.fromMap(Map<String, dynamic> m) {
+    return DayBlock(
+      id: m['id'],
+      planId: m['plan_id'],
+      start: _strToTime(m['start']),
+      end: _strToTime(m['end']),
+      action: ActionType.fromString(m['action']),
+      description: m['description'] ?? '',
+      priority: m['priority'],
+      origin: m['origin'] ?? 'ai',
+      isFree: m['is_free'] == 1,
+      isDone: m['is_done'] == 1,
+      metricId: m['metric_id'] as int?,
+      reps: (m['reps'] as num?)?.toDouble(),
+    );
+  }
+}
+
+// ── DayPlan ────────────────────────────────────────────────────────────────
+
+class DayPlan {
+  final int? id;
+  final DateTime targetDate;
+  final ActivationLevel activationLevel;
+  final int contextSwitches;
+  final String aiReasoning;
+  final List<String> warnings;
+  final List<DayBlock> blocks;
+
+  /// The step-by-step budget the plan was built from. Null for plans saved
+  /// before it existed.
+  final PlanBreakdown? breakdown;
+
+  const DayPlan({
+    this.id,
+    required this.targetDate,
+    required this.activationLevel,
+    this.contextSwitches = 0,
+    this.aiReasoning = '',
+    this.warnings = const [],
+    this.blocks = const [],
+    this.breakdown,
+  });
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'target_date': targetDate.toIso8601String().substring(0, 10),
+        'activation_level': activationLevel.name,
+        'context_switches': contextSwitches,
+        'ai_reasoning': aiReasoning,
+        'warnings': warnings.join('||'),
+        'breakdown': breakdown == null ? null : jsonEncode(breakdown!.toJson()),
+      };
+
+  factory DayPlan.fromMap(Map<String, dynamic> m) {
+    return DayPlan(
+      id: m['id'],
+      targetDate: DateTime.parse(m['target_date']),
+      activationLevel: ActivationLevel.values.byName(m['activation_level']),
+      contextSwitches: m['context_switches'],
+      aiReasoning: m['ai_reasoning'] ?? '',
+      warnings: (m['warnings'] as String?)
+              ?.split('||')
+              .where((s) => s.isNotEmpty)
+              .toList() ??
+          [],
+      blocks: const [], // 🛠️ Añadido por seguridad de inicialización
+      breakdown: PlanBreakdown.tryDecode(m['breakdown'] as String?),
+    );
+  }
+}
+
+// ── UnplacedReps ───────────────────────────────────────────────────────────
+
+/// One indicator's reps that didn't fit in the day's plan.
+class UnplacedReps {
+  final int metricId;
+  final String name;
+
+  /// Block title: the indicator's action description, or its name.
+  final String label;
+  final double reps;
+  final double minutesPerRep;
+  final ActionType action;
+
+  const UnplacedReps({
+    required this.metricId,
+    required this.name,
+    required this.label,
+    required this.reps,
+    required this.minutesPerRep,
+    this.action = ActionType.work,
+  });
+
+  int get minutes => (reps * minutesPerRep - 1e-9).ceil();
+
+  Map<String, dynamic> toJson() => {
+        'metric_id': metricId,
+        'name': name,
+        'label': label,
+        'reps': reps,
+        'minutes_per_rep': minutesPerRep,
+        'action': action.name,
+      };
+
+  factory UnplacedReps.fromJson(Map<String, dynamic> m) => UnplacedReps(
+        metricId: (m['metric_id'] as num).toInt(),
+        name: m['name'] as String? ?? '',
+        label: m['label'] as String? ?? '',
+        reps: (m['reps'] as num?)?.toDouble() ?? 0,
+        minutesPerRep: (m['minutes_per_rep'] as num?)?.toDouble() ?? 30,
+        action: ActionType.fromString(m['action'] as String? ?? 'work'),
+      );
+}
+
+// ── PlanBreakdown ──────────────────────────────────────────────────────────
+
+/// How a day plan's time was worked out, in the order every plan follows:
+///   1. how much time the day has,
+///   2. the reps each indicator needs today to reach its target by its
+///      deadline,
+///   3. how long those reps take,
+///   4. today's events (only those with a duration reserve time),
+///   5. the fixed schedule to work around,
+///   → what is left for the indicators, and by how much the plan overflows
+///     when that isn't enough.
+class PlanBreakdown {
+  // 1. Time available
+  final String usableStart;
+  final String usableEnd;
+  final int usableMinutes;
+  final String activationLabel;
+  final int maxActiveMinutes;
+
+  // 2–3. Indicator reps due today and the time they take
+  final List<BreakdownIndicator> indicators;
+
+  // 4. Events
+  final List<BreakdownEvent> events;
+
+  // 5. Fixed schedule
+  final List<BreakdownFixedBlock> fixedBlocks;
+
+  /// Reps due today that the plan had no time for ("No caben hoy"); the
+  /// user can still add each one at the end of the day.
+  final List<UnplacedReps> unplaced;
+
+  const PlanBreakdown({
+    required this.usableStart,
+    required this.usableEnd,
+    required this.usableMinutes,
+    required this.activationLabel,
+    required this.maxActiveMinutes,
+    this.indicators = const [],
+    this.events = const [],
+    this.fixedBlocks = const [],
+    this.unplaced = const [],
+  });
+
+  PlanBreakdown withUnplaced(List<UnplacedReps> unplaced) => PlanBreakdown(
+        usableStart: usableStart,
+        usableEnd: usableEnd,
+        usableMinutes: usableMinutes,
+        activationLabel: activationLabel,
+        maxActiveMinutes: maxActiveMinutes,
+        indicators: indicators,
+        events: events,
+        fixedBlocks: fixedBlocks,
+        unplaced: unplaced,
+      );
+
+  int get neededMinutes => indicators.fold(0, (s, i) => s + i.minutes);
+  int get eventMinutes =>
+      events.fold(0, (s, e) => s + (e.durationMinutes ?? 0));
+  int get fixedMinutes => fixedBlocks.fold(0, (s, b) => s + b.minutes);
+
+  /// Minutes left for indicators once events and the fixed schedule are
+  /// taken out of the day's active time.
+  int get freeMinutes {
+    final free = maxActiveMinutes - eventMinutes - fixedMinutes;
+    return free < 0 ? 0 : free;
+  }
+
+  /// How far the indicators go past [freeMinutes]; 0 when they fit.
+  int get overflowMinutes {
+    final over = neededMinutes - freeMinutes;
+    return over < 0 ? 0 : over;
+  }
+
+  Map<String, dynamic> toJson() => {
+        'usable_start': usableStart,
+        'usable_end': usableEnd,
+        'usable_minutes': usableMinutes,
+        'activation_label': activationLabel,
+        'max_active_minutes': maxActiveMinutes,
+        'indicators': [for (final i in indicators) i.toJson()],
+        'events': [for (final e in events) e.toJson()],
+        'fixed_blocks': [for (final b in fixedBlocks) b.toJson()],
+        'unplaced': [for (final u in unplaced) u.toJson()],
+        'needed_minutes': neededMinutes,
+        'event_minutes': eventMinutes,
+        'fixed_minutes': fixedMinutes,
+        'free_minutes': freeMinutes,
+        'overflow_minutes': overflowMinutes,
+      };
+
+  factory PlanBreakdown.fromJson(Map<String, dynamic> m) => PlanBreakdown(
+        usableStart: m['usable_start'] as String? ?? '',
+        usableEnd: m['usable_end'] as String? ?? '',
+        usableMinutes: (m['usable_minutes'] as num?)?.toInt() ?? 0,
+        activationLabel: m['activation_label'] as String? ?? '',
+        maxActiveMinutes: (m['max_active_minutes'] as num?)?.toInt() ?? 0,
+        indicators: [
+          for (final i in (m['indicators'] as List? ?? const []))
+            BreakdownIndicator.fromJson((i as Map).cast<String, dynamic>()),
+        ],
+        events: [
+          for (final e in (m['events'] as List? ?? const []))
+            BreakdownEvent.fromJson((e as Map).cast<String, dynamic>()),
+        ],
+        fixedBlocks: [
+          for (final b in (m['fixed_blocks'] as List? ?? const []))
+            BreakdownFixedBlock.fromJson((b as Map).cast<String, dynamic>()),
+        ],
+        unplaced: [
+          for (final u in (m['unplaced'] as List? ?? const []))
+            UnplacedReps.fromJson((u as Map).cast<String, dynamic>()),
+        ],
+      );
+
+  /// Decodes a stored `day_plans.breakdown` value; null when missing or
+  /// unreadable, so a bad row never breaks loading the plan itself.
+  static PlanBreakdown? tryDecode(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      return PlanBreakdown.fromJson(
+          (jsonDecode(raw) as Map).cast<String, dynamic>());
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+class BreakdownIndicator {
+  final String name;
+  final String unit;
+  final double repsToday;
+  final double remaining;
+  final DateTime deadline;
+  final int daysLeft;
+  final int minutes;
+
+  const BreakdownIndicator({
+    required this.name,
+    required this.unit,
+    required this.repsToday,
+    required this.remaining,
+    required this.deadline,
+    required this.daysLeft,
+    required this.minutes,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'unit': unit,
+        'reps_today': repsToday,
+        'remaining': remaining,
+        'deadline': deadline.toIso8601String().substring(0, 10),
+        'days_left': daysLeft,
+        'minutes': minutes,
+      };
+
+  factory BreakdownIndicator.fromJson(Map<String, dynamic> m) =>
+      BreakdownIndicator(
+        name: m['name'] as String? ?? '',
+        unit: m['unit'] as String? ?? '',
+        repsToday: (m['reps_today'] as num?)?.toDouble() ?? 0,
+        remaining: (m['remaining'] as num?)?.toDouble() ?? 0,
+        deadline:
+            DateTime.tryParse(m['deadline'] as String? ?? '') ?? DateTime(0),
+        daysLeft: (m['days_left'] as num?)?.toInt() ?? 0,
+        minutes: (m['minutes'] as num?)?.toInt() ?? 0,
+      );
+}
+
+enum BreakdownEventKind { today, prep, postAction }
+
+class BreakdownEvent {
+  final String name;
+  final BreakdownEventKind kind;
+
+  /// Time reserved for it; null = the user finds the time on their own.
+  /// Only [BreakdownEventKind.today] events can have one.
+  final int? durationMinutes;
+
+  /// Days until the event, for [BreakdownEventKind.prep].
+  final int? daysUntil;
+
+  const BreakdownEvent({
+    required this.name,
+    required this.kind,
+    this.durationMinutes,
+    this.daysUntil,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'kind': kind.name,
+        if (durationMinutes != null) 'duration_minutes': durationMinutes,
+        if (daysUntil != null) 'days_until': daysUntil,
+      };
+
+  factory BreakdownEvent.fromJson(Map<String, dynamic> m) => BreakdownEvent(
+        name: m['name'] as String? ?? '',
+        kind: BreakdownEventKind.values.asNameMap()[m['kind']] ??
+            BreakdownEventKind.today,
+        durationMinutes: (m['duration_minutes'] as num?)?.toInt(),
+        daysUntil: (m['days_until'] as num?)?.toInt(),
+      );
+}
+
+class BreakdownFixedBlock {
+  final String start;
+  final String end;
+  final String description;
+  final int minutes;
+
+  const BreakdownFixedBlock({
+    required this.start,
+    required this.end,
+    required this.description,
+    required this.minutes,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'start': start,
+        'end': end,
+        'description': description,
+        'minutes': minutes,
+      };
+
+  factory BreakdownFixedBlock.fromJson(Map<String, dynamic> m) =>
+      BreakdownFixedBlock(
+        start: m['start'] as String? ?? '',
+        end: m['end'] as String? ?? '',
+        description: m['description'] as String? ?? '',
+        minutes: (m['minutes'] as num?)?.toInt() ?? 0,
+      );
+}
+
+// ── PostEventAction ────────────────────────────────────────────────────────
+
+class PostEventAction {
+  final int? id;
+  final int eventId;
+  final String description;
+  final double deadlineHours;
+  final ActionType actionType;
+
+  const PostEventAction({
+    this.id,
+    required this.eventId,
+    required this.description,
+    this.deadlineHours = 24,
+    this.actionType = ActionType.admin,
+  });
+
+  PostEventAction copyWith({
+    int? id, // 🛠️ Faltaba poder copiar el ID original
+    int? eventId,
+    String? description,
+    double? deadlineHours,
+    ActionType? actionType,
+  }) {
+    return PostEventAction(
+      id: id ?? this.id,
+      eventId: eventId ?? this.eventId,
+      description: description ?? this.description,
+      deadlineHours: deadlineHours ?? this.deadlineHours,
+      actionType: actionType ?? this.actionType,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'event_id': eventId,
+        'description': description,
+        'deadline_hours': deadlineHours,
+        'action_type': actionType.name,
+      };
+
+  factory PostEventAction.fromMap(Map<String, dynamic> m) {
+    return PostEventAction(
+      id: m['id'],
+      eventId: m['event_id'],
+      description: m['description'],
+      deadlineHours: (m['deadline_hours'] as num)
+          .toDouble(), // 🛠️ Corrección num a double
+      actionType: ActionType.fromString(m['action_type']),
+    );
+  }
+}
+
+// ── AnnualEvent ────────────────────────────────────────────────────────────
+
+/// A whole part of the day an event takes up. Null on [AnnualEvent.slot]
+/// means the event has no slot ([AnnualEvent.durationMinutes] applies).
+enum EventSlot {
+  morning('Toda la mañana'),
+  afternoon('Toda la tarde'),
+  evening('Toda la noche'),
+  allDay('Todo el día');
+
+  final String label;
+  const EventSlot(this.label);
+}
+
+class AnnualEvent {
+  final int? id;
+  final String name;
+  final int month;
+  final int day;
+  final int prepDays;
+  final String notes;
+  final ActivationLevel? minActivation;
+
+  /// How long the event itself takes on its day, in minutes. Null means the
+  /// user finds the time on their own: the plan reserves nothing for it.
+  final int? durationMinutes;
+
+  /// The whole part of the day the event takes, or null if it has none.
+  final EventSlot? slot;
+
+  /// The year of a one-off event (e.g. a tournament on 2026-11-15), which
+  /// happens only on that exact date. Null means the event repeats every
+  /// year on [month]/[day].
+  final int? year;
+  final List<PostEventAction> postActions;
+
+  const AnnualEvent({
+    this.id,
+    required this.name,
+    required this.month,
+    required this.day,
+    this.prepDays = 0,
+    this.notes = '',
+    this.minActivation,
+    this.durationMinutes,
+    this.slot,
+    this.year,
+    this.postActions = const [],
+  });
+
+  bool get isOneOff => year != null;
+
+  // FIX (cycle #19): DateTime(year, 2, 29) silently overflows to March 1 in
+  // a non-leap year instead of throwing, which used to make a Feb-29
+  // event's "today" trigger never fire at all 3 years out of 4 (there's no
+  // real Feb 29 to match against) while AnnualEventScheduler's prep-window/
+  // post-action math computed against that phantom March-1 date instead.
+  // Clamping to Feb 28 keeps the event firing reliably every year.
+  //
+  // A one-off event always resolves to its own date, whatever [year] is
+  // asked for: callers that look at this year, next year or last year all
+  // get the one real date, so it never shows up in any other year.
+  DateTime dateForYear(int year) {
+    if (this.year != null) return DateTime(this.year!, month, day);
+    if (month == 2 && day == 29 && !_isLeapYear(year)) {
+      return DateTime(year, 2, 28);
+    }
+    return DateTime(year, month, day);
+  }
+
+  Map<String, dynamic> toMap() => {
+        if (id != null) 'id': id,
+        'name': name,
+        'month': month,
+        'day': day,
+        'prep_days': prepDays,
+        'notes': notes,
+        'min_activation': minActivation?.name,
+        'duration_minutes': durationMinutes,
+        'slot': slot?.name,
+        'year': year,
+      };
+
+  factory AnnualEvent.fromMap(Map<String, dynamic> m) {
+    return AnnualEvent(
+      id: m['id'],
+      name: m['name'],
+      month: m['month'],
+      day: m['day'],
+      prepDays: m['prep_days'],
+      notes: m['notes'] ?? '',
+      minActivation: m['min_activation'] != null
+          ? ActivationLevel.values.byName(m['min_activation'])
+          : null,
+      durationMinutes: m['duration_minutes'] as int?,
+      slot: m['slot'] != null ? EventSlot.values.byName(m['slot']) : null,
+      year: m['year'] as int?,
+      postActions: const [], // 🛠️ Añadido para mantener consistencia con listas vacías en factory
+    );
+  }
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+
+String _timeToStr(TimeOfDay t) =>
+    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+TimeOfDay _strToTime(String s) {
+  final parts = s.split(':');
+  return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
+}
+
+/// FIX (cycle #20): used to be a bare `(b - a)` minute difference, which
+/// goes negative whenever `b` (the block's end) is earlier than `a` (its
+/// start) -- e.g. an AI-hallucinated block spanning midnight like
+/// 23:00-01:00. That negative value leaked into TimelineBlock's "Xmin"
+/// display, AiService._validatePlan's active-minutes bound check, and
+/// PlanSummary's per-action minute totals. Wrap around midnight instead so
+/// an overnight block reports its true (positive) duration.
+int _timeDiff(TimeOfDay a, TimeOfDay b) {
+  final diff = (b.hour * 60 + b.minute) - (a.hour * 60 + a.minute);
+  return diff < 0 ? diff + 1440 : diff;
+}
+
+bool _isLeapYear(int year) =>
+    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;

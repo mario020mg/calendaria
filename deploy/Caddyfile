@@ -1,0 +1,29 @@
+# HTTPS is automatic: Caddy gets and renews the certificates as soon as the
+# domain's DNS points at this server.
+
+www.duastella.com {
+	redir https://duastella.com{uri} permanent
+}
+
+duastella.com {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	# Images change rarely: browsers keep them a day. Styles, scripts and
+	# translations change with each update, so browsers re-check them every
+	# time (a cheap 304 when unchanged) and never show an old text. The `>`
+	# replaces the header the server already set.
+	@images path /img/* /favicon.ico
+	header @images >Cache-Control "public, max-age=86400"
+	@code path /css/* /js/* /i18n/*
+	header @code >Cache-Control "no-cache"
+
+	reverse_proxy app:3000
+}

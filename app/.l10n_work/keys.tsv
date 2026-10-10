@@ -1,0 +1,327 @@
+appTitle	AI Calendar	AI Calendar
+errorFallback	Something went wrong. Please try again.	Algo salió mal. Inténtalo de nuevo.
+activationRecovery	Recovery day	Día de recuperación
+activationSoft	Easy pace	Ritmo suave
+activationNormal	Normal day	Día normal
+activationIntense	Intense day	Día intenso
+activationSprint	Sprint mode	Modo sprint
+actionWork	Work	Trabajo
+actionMeeting	Meeting	Reunión
+actionExercise	Exercise	Ejercicio
+actionMeal	Meal	Comida
+actionLearning	Learning	Aprendizaje
+actionAdmin	Admin	Admin
+actionCreative	Creative	Creativo
+actionRest	Rest	Descanso
+actionFree	Free	Libre
+actionCommute	Commute	Trayecto
+actionPersonal	Personal	Personal
+slotMorning	All morning	Toda la mañana
+slotAfternoon	All afternoon	Toda la tarde
+slotEvening	All evening	Toda la noche
+slotAllDay	All day	Todo el día
+navToday	Today	Hoy
+navObjectives	Goals	Objetivos
+navEvents	Events	Eventos
+navWeek	Week	Semana
+navSettings	Settings	Ajustes
+discardChangesTitle	Discard changes?	¿Descartar cambios?
+discardChangesBody	Unsaved changes will be lost.	Los cambios sin guardar se perderán.
+cancel	Cancel	Cancelar
+discard	Discard	Descartar
+difficultyEasy	Easy	Fácil
+difficultyModerate	Moderate	Moderada
+difficultyHard	Hard	Difícil
+difficultyVeryHard	Very hard	Muy difícil
+difficultyUnreachable	Out of reach	Inalcanzable
+difficultyTitle	Difficulty	Dificultad
+difficultyOverdue	{count, plural, =1{One indicator has passed its deadline unfinished.} other{{count} indicators have passed their deadline unfinished.}}	{count, plural, =1{Un indicador ya pasó su fecha límite sin terminar.} other{{count} indicadores ya pasaron su fecha límite sin terminar.}}
+difficultyNoFreeTime	You have no free time left before {date}.	No te queda tiempo libre antes del {date}.
+difficultyOverLoad	Until {date} you need {pct}% of your free time: it doesn't fit.	Hasta el {date} necesitas el {pct}% de tu tiempo libre: no cabe.
+difficultyLoad	Until {date} you'll use {pct}% of your free time.	Hasta el {date} usarás el {pct}% de tu tiempo libre.
+difficultyEvents	{count, plural, =0{No events before your deadlines} =1{1 event before your deadlines} other{{count} events before your deadlines}}	{count, plural, =0{Sin eventos antes de tus fechas límite} =1{1 evento antes de tus fechas límite} other{{count} eventos antes de tus fechas límite}}
+difficultyEventsReserved	{count, plural, =1{1 event before your deadlines ({time} reserved)} other{{count} events before your deadlines ({time} reserved)}}	{count, plural, =1{1 evento antes de tus fechas límite ({time} reservadas)} other{{count} eventos antes de tus fechas límite ({time} reservadas)}}
+difficultyNeededPerDay	You need {time} a day	Necesitas {time} al día
+difficultyFreePerDay	You have {time} free a day after your fixed schedule	Te quedan {time} libres al día tras tu horario fijo
+perDay	{amount}/day	{amount}/día
+perDaySquared	{amount}/day²	{amount}/día²
+ofGoal	of goal	del objetivo
+daysCount	{count, plural, =1{1 day} other{{count} days}}	{count, plural, =1{1 día} other{{count} días}}
+progressSpeed	Progress speed: {value}	Velocidad de progreso: {value}
+progressAcceleration	Progress acceleration: {value}	Aceleración de progreso: {value}
+requiredLabel	Required:	Necesario:
+onTrack	On track	En ritmo
+behind	Behind	Retrasado
+breakdownTitle	Today's plan	Plan de hoy
+breakdownShort	{time} short · most urgent first	Faltan {time} · va lo más urgente
+breakdownNeeded	You need {needed} of {free} free	Necesitas {needed} de {free} libres
+breakdownStepTime	Time available	Tiempo disponible
+breakdownMaxActive	{level}: max. {time} active	{level}: máx. {time} activas
+breakdownStepReps	Today's reps	Repeticiones de hoy
+breakdownNothingDue	Nothing due today	Nada pendiente hoy
+breakdownRepsLine	{name}: {reps} ({remaining} left, {deadline})	{name}: {reps} (faltan {remaining}, {deadline})
+breakdownStepNeeded	Time needed	Tiempo necesario
+breakdownTotal	Total: {time}	Total: {time}
+breakdownStepEvents	Events	Eventos
+breakdownNoEvents	None today	Ninguno hoy
+breakdownEventReserved	{name}: {time} reserved	{name}: {time} reservados
+breakdownEventNoDuration	{name}: no duration, you find the time	{name}: sin duración, tú encuentras el hueco
+breakdownEventPrep	{count, plural, =1{Prepare {name} (in 1 day)} other{Prepare {name} (in {count} days)}}	{count, plural, =1{Preparar {name} (en 1 día)} other{Preparar {name} (en {count} días)}}
+breakdownEventPostActions	Pending actions for {name}	Acciones pendientes de {name}
+breakdownStepFixed	Fixed schedule	Horario fijo
+breakdownNoFixed	No fixed schedule	Sin horario fijo
+breakdownDeadlinePassed	was due {date}	venció el {date}
+breakdownDeadlineToday	due today	vence hoy
+breakdownDeadlineUntil	{count, plural, =1{until {date}, 1 day} other{until {date}, {count} days}}	{count, plural, =1{hasta el {date}, 1 día} other{hasta el {date}, {count} días}}
+breakdownFreeForIndicators	Free for indicators	Libre para indicadores
+breakdownMinusEvents	{time} events	{time} eventos
+breakdownMinusFixed	{time} fixed	{time} fijo
+breakdownNotEnough	Not enough time: {time} short, most urgent goes first	No hay tiempo suficiente: faltan {time}, va primero lo más urgente
+breakdownAllFits	Everything fits, {time} to spare	Todo cabe, sobran {time}
+blockMarkDone	Mark as done	Marcar como hecho
+blockMoveLater	Move later	Mover a más tarde
+blockMoveLaterRequest	Move "{label}" later	Mueve "{label}" a más tarde
+blockSkip	Skip this block	Saltar este bloque
+blockSkipRequest	Remove the block "{label}" and fill the gap	Elimina el bloque "{label}" y rellena el hueco
+templatesLoadError	Couldn't load week templates. Please try again.	Error al cargar semanas tipo. Inténtalo de nuevo.
+templatesTitle	Week template	Semana tipo
+templatesSubtitle	Your reference week	Tu semana de referencia
+templatesNew	New week template	Nueva semana tipo
+templatesEmpty	No week templates.	Sin semanas tipo.
+templatesEmptyHint	Mark your fixed commitments; the daily plan will never overlap them.	Marca tus compromisos fijos; el plan diario nunca los pisará.
+objectivesLoadError	Couldn't load goals. Please try again.	Error al cargar objetivos. Inténtalo de nuevo.
+objectivesCreateWithAi	Create with AI	Crear con IA
+objectivesNew	New goal	Nuevo objetivo
+objectivesEmpty	No goals yet.	Sin objetivos aún.
+objectivesEmptyHint	Set a measurable goal with a deadline.	Define una meta medible con fecha límite.
+objectivesWriteSeveralWithAi	Write several with AI	Escribir varios con IA
+planMonthly	Monthly	Mensual
+planMonthlyPrice	€4.99 / month	4,99 € / mes
+planMonthlyDetail	Cancel anytime.	Cancela cuando quieras.
+planYearly	Yearly	Anual
+planYearlyPrice	€39.99 / year	39,99 € / año
+planYearlyDetail	Works out to €3.33 a month.	Equivale a 3,33 € al mes.
+planYearlyBadge	Save 33%	Ahorra 33 %
+planLifetime	Lifetime	De por vida
+planLifetimePrice	€99.99 once	99,99 € una vez
+planLifetimeDetail	One payment, no renewals.	Un solo pago, sin renovaciones.
+premiumBenefit1	Unlimited AI daily plans	Planes diarios con IA sin límite
+premiumBenefit2	Suggestions when a goal falls behind	Sugerencias cuando un objetivo se retrasa
+premiumBenefit3	Unlimited goals and annual events	Objetivos y eventos anuales ilimitados
+premiumActivated	Premium activated! Thank you.	¡Premium activado! Gracias.
+premiumNoPaymentYet	No payment found yet. If you just paid, wait a few seconds.	Aún no consta ningún pago. Si acabas de pagar, espera unos segundos.
+premiumCheckFailed	Couldn't check the subscription. Check your connection.	No se pudo comprobar la suscripción. Revisa tu conexión.
+premiumCompleteInBrowser	Complete the payment in the browser and come back to the app to activate it.	Completa el pago en el navegador y vuelve a la app para activarlo.
+premiumLinkCopied	Couldn't open the browser. Payment link copied to the clipboard.	No se pudo abrir el navegador. Enlace de pago copiado al portapapeles.
+premiumPaymentFailed	Couldn't complete the payment. Please try again.	No se pudo completar el pago. Inténtalo de nuevo.
+premiumActive	Premium active	Premium activo
+premiumThanks	Thank you for supporting Calendaria.	Gracias por apoyar Calendaria.
+premiumThanksPlan	{plan} plan. Thank you for supporting Calendaria.	Plan {plan}. Gracias por apoyar Calendaria.
+premiumTitle	Calendaria Premium	Calendaria Premium
+premiumHeadline	Turn your goals into daily reps.	Convierte tus objetivos en repeticiones diarias.
+processing	Processing…	Procesando…
+continueLabel	Continue	Continuar
+checking	Checking…	Comprobando…
+premiumAlreadyPaid	I've already paid: check subscription	Ya he pagado: comprobar suscripción
+aiModelEmpty	The model can't be empty.	El modelo no puede estar vacío.
+aiSavedMissingKey	Settings saved. An API key is still needed to use AI.	Configuración guardada. Falta la clave de API para usar la IA.
+settingsSaved	Settings saved	Configuración guardada
+saveError	Couldn't save. Please try again.	Error al guardar. Inténtalo de nuevo.
+settingsLoadError	Couldn't load the settings.	Error al cargar la configuración.
+retry	Retry	Reintentar
+aiProviderTitle	AI provider	Proveedor de IA
+saving	Saving…	Guardando…
+save	Save	Guardar
+aiApiKeyLabel	{provider} API key	API Key de {provider}
+aiModelLabel	Model	Modelo
+settingsWindowError	The end of the day must be after its start.	La hora de fin del día debe ser posterior a la de inicio.
+settingsUsableHours	Usable hours	Horas usables
+settingsDayStart	Start of day	Inicio del día
+settingsDayEnd	End of day	Fin del día
+settingsDefaultActivation	Default activation	Activación por defecto
+settingsAdvanced	Advanced options	Opciones avanzadas
+settingsContextSwitches	Context switches	Cambios de registro
+settingsMaxPerDay	Max per day: {count}	Máximo por día: {count}
+settingsTransitionBuffer	Transition buffer: {minutes} min	Buffer de transición: {minutes} min
+settingsEnergy	Energy	Energía
+settingsPeakStart	Peak start	Pico inicio
+settingsPeakEnd	Peak end	Pico fin
+settingsValleyStart	Low start	Valle inicio
+settingsValleyEnd	Low end	Valle fin
+active	Active	Activo
+templateWhatTitle	What are you going to do?	¿Qué vas a hacer?
+templateWhatHint	e.g. Study for the exam	p. ej. Estudiar para el examen
+next	Next	Siguiente
+category	Category	Categoría
+back	Back	Atrás
+templateWhenTitle	At what time?	¿A qué hora?
+start	Start	Inicio
+end	End	Fin
+endAfterStart	The end time must be after the start	La hora de fin debe ser posterior al inicio
+templateOverlaps	Overlaps an existing block: {days}	Se solapa con un bloque existente: {days}
+templateRepeatOn	Repeat on:	Repetir en:
+confirm	Confirm	Confirmar
+templateNameRequired	The week template name is required.	El nombre de la semana tipo es obligatorio.
+templateDeleteTitle	Delete week?	¿Borrar semana?
+templateDeleteBody	"{name}" and all its blocks will be deleted forever.	Se eliminará "{name}" y todos sus bloques para siempre.
+delete	Delete	Borrar
+templateDeleteError	Couldn't delete the week template. Please try again.	Error al eliminar semana tipo. Inténtalo de nuevo.
+templateNameHint	Week template name…	Nombre de la semana tipo…
+templateDeleteTooltip	Delete week template	Eliminar semana tipo
+templateNoBlocks	No blocks this day	Sin bloques este día
+templateNoBlocksHint	Tap "New block" to add your fixed commitments.	Pulsa "Nuevo bloque" para añadir tus compromisos fijos.
+templateDeleteBlock	Delete block	Eliminar bloque
+templateNewBlock	New block	Nuevo bloque
+eventsLoadError	Couldn't load events. Please try again.	Error al cargar eventos. Inténtalo de nuevo.
+eventsSubtitle	Important dates of the year	Fechas importantes del año
+eventsNew	New event	Nuevo evento
+eventsEmpty	No annual events	Sin eventos anuales
+eventsEmptyHint	Add birthdays, anniversaries\nand other recurring dates.	Añade cumpleaños, aniversarios\ny otras fechas recurrentes.
+eventsPrepDays	{count, plural, =1{1 day of preparation} other{{count} days of preparation}}	{count, plural, =1{1 día de preparación} other{{count} días de preparación}}
+eventsActionsCount	{count, plural, =1{1 action} other{{count} actions}}	{count, plural, =1{1 acción} other{{count} acciones}}
+eventNewPostAction	New follow-up action	Nueva acción posterior
+description	Description	Descripción
+eventPostActionHint	e.g. Send a thank-you note	p. ej. Enviar agradecimiento
+eventDeadlineHours	Deadline (hours)	Plazo (horas)
+enterNumberAboveZero	Enter a number greater than 0	Introduce un número mayor que 0
+eventActionType	Action type	Tipo de acción
+add	Add	Añadir
+eventDelete	Delete event	Eliminar evento
+deleteConfirmBody	Delete "{name}"? This can't be undone.	¿Eliminar "{name}"? Esta acción no se puede deshacer.
+remove	Delete	Eliminar
+deleteError	Couldn't delete. Please try again.	Error al eliminar. Inténtalo de nuevo.
+eventEdit	Edit event	Editar evento
+name	Name	Nombre
+eventNameHint	e.g. Annual meeting	p. ej. Reunión anual
+requiredField	Required	Obligatorio
+eventDate	Date	Fecha
+eventSlot	Part of the day	Franja del día
+eventSlotHelper	Blocks that part of the day in the plan.	Bloquea esa parte del día en el plan.
+eventNoSlot	No part of the day	Sin franja
+duration	Duration	Duración
+eventDurationHelper	That time is reserved in the day's plan. No duration: you find the time.	Se reserva ese tiempo en el plan del día. Sin duración: tú encuentras el hueco.
+noDuration	No duration	Sin duración
+eventPrepDaysLabel	Preparation days	Días de preparación
+enterNumberAtLeastZero	Enter a number ≥ 0	Introduce un número ≥ 0
+moreOptions	More options	Más opciones
+eventMinActivation	Minimum activation level	Nivel mínimo de activación
+eventNoMinimum	No minimum	Sin mínimo
+notes	Notes	Notas
+eventPostActions	Follow-up actions	Acciones posteriores
+eventHoursAfter	{hours}h after	{hours}h después
+eventDeletePostAction	Delete follow-up action	Eliminar acción posterior
+eventAddPostAction	Add follow-up action	Añadir acción posterior
+upcomingLoadError	Couldn't load the coming months. Please try again.	Error al cargar los próximos meses. Inténtalo de nuevo.
+upcomingTitle	Coming months	Próximos meses
+upcomingLegendEvent	Event	Evento
+upcomingLegendPlan	Saved plan	Plan guardado
+upcomingLegendFinish	Indicator completed	Indicador completado
+upcomingFinishesOn	Completes its reps on {date}	Completa sus repeticiones el {date}
+upcomingNoEvents	No events this month	Sin eventos este mes
+builderNoneFound	I didn't find any goals in the text. Try saying a bit more about each one.	No encontré objetivos en el texto. Prueba a contar un poco más de cada uno.
+builderIntro	Write your goals however they come: one per line or all together. The AI creates each one with its indicators.	Escribe tus objetivos como te salgan: uno por línea o todos juntos. La IA crea cada uno con sus indicadores.
+builderHint	Lose 5 kg before summer\nRead 12 books this year\nLearn to swim front crawl	Perder 5 kg antes del verano\nLeer 12 libros este año\nAprender a nadar crol
+builderCreating	Creating…	Creando…
+builderCreate	Create goals	Crear objetivos
+builderReviewIntro	Remove the ones you don't want. You can edit each one later.	Quita los que no quieras. Podrás editar cada uno después.
+builderCreateCount	{count, plural, =1{Create 1 goal} other{Create {count} goals}}	{count, plural, =1{Crear 1 objetivo} other{Crear {count} objetivos}}
+builderRewrite	Write again	Volver a escribir
+builderRemove	Remove goal	Quitar objetivo
+untilDate	until {date}	hasta {date}
+stepByStep	Step by step	Por pasos
+pacingOverdue	Deadline passed — you still need {amount} of "{name}".	Plazo vencido — te faltan {amount} de "{name}".
+pacingNeeded	You need {amount}/day on "{name}" to make it in time.	Necesitas {amount}/día en "{name}" para llegar a tiempo.
+reloadError	Couldn't reload. Please try again.	Error al recargar. Inténtalo de nuevo.
+valueLogged	Value logged	Valor registrado
+invalidNumber	Invalid number	Número inválido
+indicatorUpdated	Indicator updated	Indicador actualizado
+objectiveDelete	Delete goal	Eliminar objetivo
+objectiveDeleteBody	Delete "{name}", its indicators and all its history?	¿Eliminar "{name}", sus indicadores y todo su historial?
+objectiveEdit	Edit goal	Editar objetivo
+logProgress	Log progress	Registrar progreso
+value	Value	Valor
+enterValue	Enter a value	Introduce un valor
+noteOptional	Note (optional)	Nota (opcional)
+indicators	Indicators	Indicadores
+stepNumber	Step {number}	Paso {number}
+currentLabel	Current:	Actual:
+history	History	Historial
+noEntriesYet	No entries yet	Sin registros aún
+currentValue	Current value	Valor actual
+afterStep	After: {name}	Después de: {name}
+completed	Completed	Completado
+currentStep	Current step	Paso actual
+otherwiseDelays	Otherwise it delays "{name}".	Si no, retrasa "{name}".
+metricDeadlineAfterObjective	The indicator's deadline can't be after the goal's	La fecha límite del indicador no puede ser posterior a la del objetivo
+addAtLeastOneIndicator	Add at least one indicator to save the goal	Añade al menos un indicador para poder guardar el objetivo
+duplicateIndicatorNames	Some indicators have the same name	Hay indicadores con el mismo nombre
+fillBeforeGenerating	Fill in name, unit and goal before generating.	Rellena nombre, unidad y objetivo antes de generar.
+goalMustBeNumber	The goal must be a valid number.	El objetivo debe ser un número válido.
+replaceIndicatorsTitle	Replace indicators?	¿Reemplazar indicadores?
+replaceIndicatorsBody	This will replace the current indicators with the ones the AI suggests.	Esto reemplazará los indicadores actuales con los que sugiera la IA.
+replace	Replace	Reemplazar
+theGoal	The goal	El objetivo
+objectiveNameHint	Get abs, €50k, A partner…	Tener abs, €50k, Pareja…
+objectiveDescriptionHint	What does this goal change in your life?	¿Qué cambia en tu vida este objetivo?
+unit	Unit	Unidad
+unitHint	€, kg, /10…	€, kg, /10…
+goalLabel	Goal	Objetivo
+mustBeAboveZero	Must be greater than 0	Debe ser mayor que 0
+deadline	Deadline	Fecha límite
+initialValue	Initial value	Valor inicial
+initialValueHint	Optional — log the starting point now.	Opcional — registra el punto de partida ahora.
+ai	AI	IA
+indicatorsHint	Actions that make reaching your goal inevitable.	Acciones que hacen inevitable que tu objetivo se cumpla.
+noIndicatorsWarning	No indicators — the plan won't know what to schedule.	Sin indicadores — el plan no sabrá qué programar.
+stepByStepHint	One after another, in this order: the next starts when the previous one ends.	Uno tras otro, en este orden: el siguiente empieza al terminar el anterior.
+saveChanges	Save changes	Guardar cambios
+createGoal	Create goal	Crear objetivo
+indicatorNumber	Indicator {number}	Indicador {number}
+moveStepUp	Move step up	Subir paso
+moveStepDown	Move step down	Bajar paso
+deleteIndicator	Delete indicator	Eliminar indicador
+indicatorNameHint	10,000 chess puzzles	10.000 problemas de ajedrez
+actionDescription	Action description	Descripción de la acción
+actionDescriptionHint	Solve tactics puzzles on Lichess	Resolver problemas de táctica en Lichess
+indicatorUnitHint	puzzles, books…	problemas, libros…
+total	Total	Total
+invalid	Invalid	Inválido
+current	Current	Actual
+minutesPerUnit	Minutes per unit	Minutos por unidad
+minutesPerUnitHint	e.g. 3 min per puzzle	p. ej. 3 min por problema
+indicatorDeadline	Indicator deadline	Fecha límite del indicador
+progressAndDate	Progress and date	Progreso y fecha
+planLoadError	Couldn't load the plan. Please try again.	Error al cargar el plan. Inténtalo de nuevo.
+pickDay	Pick a day	Elegir día
+blockStateSaveError	Couldn't save the block's state. Please try again.	Error al guardar el estado del bloque. Inténtalo de nuevo.
+indicatorProgressSaveError	Couldn't save the indicator's progress. Please try again.	Error al guardar el progreso del indicador. Inténtalo de nuevo.
+dataLoadError	Couldn't load data. Please try again.	Error al cargar datos. Inténtalo de nuevo.
+generatePlanToday	Generate today's plan	Generar plan de hoy
+generatePlanForDate	Generate plan for {date}	Generar plan del {date}
+activationLevel	Activation level	Nivel de activación
+noWeekTemplate	No week template	Sin semana tipo
+restrictionsToday	Today's restrictions (optional)	Restricciones de hoy (opcional)
+restrictionsForDate	Restrictions for {date} (optional)	Restricciones del {date} (opcional)
+restrictionsHint	E.g.: No meetings before 10… (read by the AI)	Ej: Sin reuniones antes de las 10… (lo lee la IA)
+generatePlan	Generate plan	Generar plan
+startOverTitle	Start over?	¿Empezar de cero?
+startOverBody	The current plan will be replaced.	Se reemplazará el plan actual.
+previousDay	Previous day	Día anterior
+nextDay	Next day	Día siguiente
+noPlanToday	No plan for today	Sin plan para hoy
+noPlanForDate	No plan for {date}	Sin plan del {date}
+noPlanHint	Generate a personalised plan\nto start your day.	Genera un plan personalizado\npara empezar el día.
+generating	Generating…	Generando…
+generateMyPlanToday	Generate my plan for today	Generar mi plan de hoy
+generateMyPlanForDate	Generate my plan for {date}	Generar mi plan del {date}
+timeRemaining	{time} left	{time} restantes
+blocksDone	{total, plural, =1{{done} of 1 block} other{{done} of {total} blocks}}	{total, plural, =1{{done} de 1 bloque} other{{done} de {total} bloques}}
+doesNotFitToday	Doesn't fit today	No caben hoy
+addError	Couldn't add. Please try again.	Error al añadir. Inténtalo de nuevo.
+onlyTodayBlocks	You can only tick off today's blocks.	Solo puedes marcar bloques de hoy.
+howThisScheduleWasMade	How this schedule was made	Cómo se hizo este horario
+adjusting	Adjusting…	Ajustando…
+adjustPlan	Adjust plan	Ajustar plan
+adjustHint	E.g.: Move exercise to the afternoon, add a nap…	Ej: Mueve el ejercicio a la tarde, añade una siesta…
+applyAdjustment	Apply adjustment	Aplicar ajuste
+startOver	Start over	Empezar de cero

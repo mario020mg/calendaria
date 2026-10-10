@@ -1,0 +1,1643 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Estonian (`et`).
+class AppLocalizationsEt extends AppLocalizations {
+  AppLocalizationsEt([String locale = 'et']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Midagi läks valesti. Proovi uuesti.';
+
+  @override
+  String get activationRecovery => 'Taastumispäev';
+
+  @override
+  String get activationSoft => 'Rahulik tempo';
+
+  @override
+  String get activationNormal => 'Tavaline päev';
+
+  @override
+  String get activationIntense => 'Intensiivne päev';
+
+  @override
+  String get activationSprint => 'Spurdirežiim';
+
+  @override
+  String get actionWork => 'Töö';
+
+  @override
+  String get actionMeeting => 'Koosolek';
+
+  @override
+  String get actionExercise => 'Treening';
+
+  @override
+  String get actionMeal => 'Söögikord';
+
+  @override
+  String get actionLearning => 'Õppimine';
+
+  @override
+  String get actionAdmin => 'Haldus';
+
+  @override
+  String get actionCreative => 'Loominguline';
+
+  @override
+  String get actionRest => 'Puhkus';
+
+  @override
+  String get actionFree => 'Vaba';
+
+  @override
+  String get actionCommute => 'Sõit';
+
+  @override
+  String get actionPersonal => 'Isiklik';
+
+  @override
+  String get slotMorning => 'Terve hommikupoolik';
+
+  @override
+  String get slotAfternoon => 'Terve pärastlõuna';
+
+  @override
+  String get slotEvening => 'Terve õhtu';
+
+  @override
+  String get slotAllDay => 'Terve päev';
+
+  @override
+  String get navToday => 'Täna';
+
+  @override
+  String get navObjectives => 'Eesmärgid';
+
+  @override
+  String get navEvents => 'Sündmused';
+
+  @override
+  String get navWeek => 'Nädal';
+
+  @override
+  String get navSettings => 'Seaded';
+
+  @override
+  String get discardChangesTitle => 'Kas loobuda muudatustest?';
+
+  @override
+  String get discardChangesBody => 'Salvestamata muudatused lähevad kaotsi.';
+
+  @override
+  String get cancel => 'Tühista';
+
+  @override
+  String get discard => 'Loobu';
+
+  @override
+  String get difficultyEasy => 'Lihtne';
+
+  @override
+  String get difficultyModerate => 'Mõõdukas';
+
+  @override
+  String get difficultyHard => 'Raske';
+
+  @override
+  String get difficultyVeryHard => 'Väga raske';
+
+  @override
+  String get difficultyUnreachable => 'Kättesaamatu';
+
+  @override
+  String get difficultyTitle => 'Raskusaste';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count näitaja tähtaeg on möödas ja need on lõpetamata.',
+      one: '$count näitaja tähtaeg on möödas ja see on lõpetamata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'Sul pole enne $date vaba aega jäänud.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Kuni $date vajad $pct% oma vabast ajast: see ei mahu.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Kuni $date kasutad $pct% oma vabast ajast.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sündmust enne tähtaegu',
+      one: '$count sündmus enne tähtaegu',
+      zero: 'Enne tähtaegu sündmusi pole',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sündmust enne tähtaegu ($time reserveeritud)',
+      one: '$count sündmus enne tähtaegu ($time reserveeritud)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Vajad $time päevas';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Sul on pärast püsigraafikut $time päevas vaba';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/päev';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/päev²';
+  }
+
+  @override
+  String get ofGoal => 'eesmärgist';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count päeva',
+      one: '$count päev',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Edenemise kiirus: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Edenemise kiirendus: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Vajalik:';
+
+  @override
+  String get onTrack => 'Graafikus';
+
+  @override
+  String get behind => 'Maas';
+
+  @override
+  String get breakdownTitle => 'Tänane plaan';
+
+  @override
+  String breakdownShort(Object time) {
+    return '$time puudu · kiireim enne';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Vajad $needed vabast ajast $free';
+  }
+
+  @override
+  String get breakdownStepTime => 'Saadaolev aeg';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: max $time aktiivset';
+  }
+
+  @override
+  String get breakdownStepReps => 'Tänased kordused';
+
+  @override
+  String get breakdownNothingDue => 'Täna pole midagi teha';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps ($remaining jäänud, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Vajalik aeg';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Kokku: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Sündmused';
+
+  @override
+  String get breakdownNoEvents => 'Täna pole';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time reserveeritud';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: kestuseta, sina leiad aja';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Valmista ette: $name ($count päeva pärast)',
+      one: 'Valmista ette: $name ($count päeva pärast)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Ootel toimingud: $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Püsigraafik';
+
+  @override
+  String get breakdownNoFixed => 'Püsigraafikut pole';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'tähtaeg oli $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'tähtaeg täna';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'kuni $date, $count päeva',
+      one: 'kuni $date, $count päev',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Vaba näitajate jaoks';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time sündmused';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time püsiv';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'Aega pole piisavalt: $time puudu, kiireim läheb enne';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Kõik mahub, $time üle';
+  }
+
+  @override
+  String get blockMarkDone => 'Märgi tehtuks';
+
+  @override
+  String get blockMoveLater => 'Lükka hilisemaks';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Lükka \"$label\" hilisemaks';
+  }
+
+  @override
+  String get blockSkip => 'Jäta see plokk vahele';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Eemalda plokk \"$label\" ja täida tühimik';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Nädalamallide laadimine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get templatesTitle => 'Nädalamall';
+
+  @override
+  String get templatesSubtitle => 'Sinu võrdlusnädal';
+
+  @override
+  String get templatesNew => 'Uus nädalamall';
+
+  @override
+  String get templatesEmpty => 'Nädalamalle pole.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Märgi oma püsikohustused; päevaplaan ei kattu nendega kunagi.';
+
+  @override
+  String get objectivesLoadError =>
+      'Eesmärkide laadimine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get objectivesCreateWithAi => 'Loo tehisintellektiga';
+
+  @override
+  String get objectivesNew => 'Uus eesmärk';
+
+  @override
+  String get objectivesEmpty => 'Eesmärke veel pole.';
+
+  @override
+  String get objectivesEmptyHint => 'Sea mõõdetav eesmärk koos tähtajaga.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Kirjuta mitu tehisintellektiga';
+
+  @override
+  String get planMonthly => 'Igakuine';
+
+  @override
+  String get planMonthlyPrice => '4,99 € / kuu';
+
+  @override
+  String get planMonthlyDetail => 'Tühista igal ajal.';
+
+  @override
+  String get planYearly => 'Iga-aastane';
+
+  @override
+  String get planYearlyPrice => '39,99 € / aasta';
+
+  @override
+  String get planYearlyDetail => 'Teeb 3,33 € kuus.';
+
+  @override
+  String get planYearlyBadge => 'Säästa 33%';
+
+  @override
+  String get planLifetime => 'Eluaegne';
+
+  @override
+  String get planLifetimePrice => '99,99 € ühekordselt';
+
+  @override
+  String get planLifetimeDetail => 'Üks makse, ilma uuendusteta.';
+
+  @override
+  String get premiumBenefit1 => 'Piiramatult tehisintellekti päevaplaane';
+
+  @override
+  String get premiumBenefit2 => 'Soovitused, kui eesmärk jääb maha';
+
+  @override
+  String get premiumBenefit3 =>
+      'Piiramatult eesmärke ja iga-aastaseid sündmusi';
+
+  @override
+  String get premiumActivated => 'Premium aktiveeritud! Aitäh.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Makset veel ei leitud. Kui just maksid, oota mõni sekund.';
+
+  @override
+  String get premiumCheckFailed =>
+      'Tellimuse kontrollimine ebaõnnestus. Kontrolli ühendust.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Lõpeta makse brauseris ja tule aktiveerimiseks rakendusse tagasi.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Brauserit ei õnnestunud avada. Maksulink kopeeriti lõikelauale.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Makset ei õnnestunud lõpule viia. Proovi uuesti.';
+
+  @override
+  String get premiumActive => 'Premium aktiivne';
+
+  @override
+  String get premiumThanks => 'Aitäh, et toetad Calendaria Duastellat.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Pakett $plan. Aitäh, et toetad Calendaria Duastellat.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline => 'Muuda oma eesmärgid igapäevasteks kordusteks.';
+
+  @override
+  String get processing => 'Töötlemine…';
+
+  @override
+  String get continueLabel => 'Jätka';
+
+  @override
+  String get checking => 'Kontrollimine…';
+
+  @override
+  String get premiumAlreadyPaid => 'Olen juba maksnud: kontrolli tellimust';
+
+  @override
+  String get aiModelEmpty => 'Mudel ei tohi olla tühi.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Seaded salvestati. Tehisintellekti kasutamiseks on veel vaja API-võtit.';
+
+  @override
+  String get settingsSaved => 'Seaded salvestati';
+
+  @override
+  String get saveError => 'Salvestamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get settingsLoadError => 'Seadete laadimine ebaõnnestus.';
+
+  @override
+  String get retry => 'Proovi uuesti';
+
+  @override
+  String get aiProviderTitle => 'Tehisintellekti pakkuja';
+
+  @override
+  String get saving => 'Salvestamine…';
+
+  @override
+  String get save => 'Salvesta';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return '$provider API-võti';
+  }
+
+  @override
+  String get aiModelLabel => 'Mudel';
+
+  @override
+  String get settingsWindowError =>
+      'Päeva lõpp peab olema pärast selle algust.';
+
+  @override
+  String get settingsUsableHours => 'Kasutatavad tunnid';
+
+  @override
+  String get settingsDayStart => 'Päeva algus';
+
+  @override
+  String get settingsDayEnd => 'Päeva lõpp';
+
+  @override
+  String get settingsDefaultActivation => 'Vaikimisi aktiveeritus';
+
+  @override
+  String get settingsAdvanced => 'Täpsemad valikud';
+
+  @override
+  String get settingsContextSwitches => 'Kontekstivahetused';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Max päevas: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Ülemineku puhver: $minutes min';
+  }
+
+  @override
+  String get settingsEnergy => 'Energia';
+
+  @override
+  String get settingsPeakStart => 'Tipu algus';
+
+  @override
+  String get settingsPeakEnd => 'Tipu lõpp';
+
+  @override
+  String get settingsValleyStart => 'Madalseisu algus';
+
+  @override
+  String get settingsValleyEnd => 'Madalseisu lõpp';
+
+  @override
+  String get active => 'Aktiivne';
+
+  @override
+  String get templateWhatTitle => 'Mida sa teed?';
+
+  @override
+  String get templateWhatHint => 'nt Eksamiks õppimine';
+
+  @override
+  String get next => 'Edasi';
+
+  @override
+  String get category => 'Kategooria';
+
+  @override
+  String get back => 'Tagasi';
+
+  @override
+  String get templateWhenTitle => 'Mis kell?';
+
+  @override
+  String get start => 'Algus';
+
+  @override
+  String get end => 'Lõpp';
+
+  @override
+  String get endAfterStart => 'Lõpuaeg peab olema pärast algust';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Kattub olemasoleva plokiga: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Korda:';
+
+  @override
+  String get confirm => 'Kinnita';
+
+  @override
+  String get templateNameRequired => 'Nädalamalli nimi on kohustuslik.';
+
+  @override
+  String get templateDeleteTitle => 'Kas kustutada nädal?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return '\"$name\" ja kõik selle plokid kustutatakse jäädavalt.';
+  }
+
+  @override
+  String get delete => 'Kustuta';
+
+  @override
+  String get templateDeleteError =>
+      'Nädalamalli kustutamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get templateNameHint => 'Nädalamalli nimi…';
+
+  @override
+  String get templateDeleteTooltip => 'Kustuta nädalamall';
+
+  @override
+  String get templateNoBlocks => 'Sel päeval plokke pole';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Puuduta \"Uus plokk\", et lisada oma püsikohustused.';
+
+  @override
+  String get templateDeleteBlock => 'Kustuta plokk';
+
+  @override
+  String get templateNewBlock => 'Uus plokk';
+
+  @override
+  String get eventsLoadError =>
+      'Sündmuste laadimine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get eventsSubtitle => 'Aasta olulised kuupäevad';
+
+  @override
+  String get eventsNew => 'Uus sündmus';
+
+  @override
+  String get eventsEmpty => 'Iga-aastaseid sündmusi pole';
+
+  @override
+  String get eventsEmptyHint =>
+      'Lisa sünnipäevad, aastapäevad\nja muud korduvad kuupäevad.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count päeva ettevalmistust',
+      one: '$count päev ettevalmistust',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count toimingut',
+      one: '$count toiming',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Uus järeltoiming';
+
+  @override
+  String get description => 'Kirjeldus';
+
+  @override
+  String get eventPostActionHint => 'nt Saada tänukaart';
+
+  @override
+  String get eventDeadlineHours => 'Tähtaeg (tundi)';
+
+  @override
+  String get enterNumberAboveZero => 'Sisesta arv, mis on suurem kui 0';
+
+  @override
+  String get eventActionType => 'Toimingu tüüp';
+
+  @override
+  String get add => 'Lisa';
+
+  @override
+  String get eventDelete => 'Kustuta sündmus';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return 'Kas kustutada \"$name\"? Seda ei saa tagasi võtta.';
+  }
+
+  @override
+  String get remove => 'Kustuta';
+
+  @override
+  String get deleteError => 'Kustutamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get eventEdit => 'Muuda sündmust';
+
+  @override
+  String get name => 'Nimi';
+
+  @override
+  String get eventNameHint => 'nt Aastakoosolek';
+
+  @override
+  String get requiredField => 'Kohustuslik';
+
+  @override
+  String get eventDate => 'Kuupäev';
+
+  @override
+  String get eventAnnual => 'Igal aastal';
+
+  @override
+  String get eventOneOff => 'Ainult üks kord';
+
+  @override
+  String get eventsSearchNow => 'Otsi sündmusi kohe';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Leitud soovitatud sündmused: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Lisa kõigepealt eesmärk, et otsida sellega seotud sündmusi.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Oled jõudnud sündmuste otsingute piirini. Proovi hiljem uuesti.';
+
+  @override
+  String get settingsEventLocation => 'Ürituste asukoht';
+
+  @override
+  String get settingsCity => 'Linn';
+
+  @override
+  String get settingsCityHint => 'nt Tallinn';
+
+  @override
+  String get settingsOnlineOnly => 'Ainult veebiüritused';
+
+  @override
+  String get eventsSearchError =>
+      'Sündmusi ei õnnestunud otsida. Proovi uuesti.';
+
+  @override
+  String get eventsSuggested => 'Soovitatud';
+
+  @override
+  String get eventsSuggestedAdd => 'Lisa';
+
+  @override
+  String get eventsSuggestedAdded => 'Sündmus lisati sinu sündmuste hulka';
+
+  @override
+  String get eventsSuggestedAddError => 'Sündmust ei õnnestunud lisada.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Ava link';
+
+  @override
+  String get eventsSuggestedOpenError => 'Linki ei õnnestunud avada.';
+
+  @override
+  String get eventSlot => 'Päeva osa';
+
+  @override
+  String get eventSlotHelper => 'Blokeerib plaanis selle päeva osa.';
+
+  @override
+  String get eventNoSlot => 'Päeva osa puudub';
+
+  @override
+  String get duration => 'Kestus';
+
+  @override
+  String get eventDurationHelper =>
+      'See aeg reserveeritakse päevaplaanis. Kestuseta: sina leiad aja.';
+
+  @override
+  String get noDuration => 'Kestuseta';
+
+  @override
+  String get eventPrepDaysLabel => 'Ettevalmistuspäevad';
+
+  @override
+  String get enterNumberAtLeastZero => 'Sisesta arv ≥ 0';
+
+  @override
+  String get moreOptions => 'Rohkem valikuid';
+
+  @override
+  String get eventMinActivation => 'Minimaalne aktiveerituse tase';
+
+  @override
+  String get eventNoMinimum => 'Miinimumita';
+
+  @override
+  String get notes => 'Märkmed';
+
+  @override
+  String get eventPostActions => 'Järeltoimingud';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours h pärast';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Kustuta järeltoiming';
+
+  @override
+  String get eventAddPostAction => 'Lisa järeltoiming';
+
+  @override
+  String get upcomingLoadError =>
+      'Tulevaste kuude laadimine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get upcomingTitle => 'Tulevased kuud';
+
+  @override
+  String get upcomingLegendEvent => 'Sündmus';
+
+  @override
+  String get upcomingLegendPlan => 'Salvestatud plaan';
+
+  @override
+  String get upcomingLegendFinish => 'Näitaja lõpetatud';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Kordused valmivad: $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Sel kuul sündmusi pole';
+
+  @override
+  String get builderNoneFound =>
+      'Ma ei leidnud tekstist eesmärke. Kirjelda igaüht veidi täpsemalt.';
+
+  @override
+  String get builderIntro =>
+      'Kirjuta oma eesmärgid nii, nagu need pähe tulevad: üks rea kohta või kõik koos. Tehisintellekt loob igaühe koos näitajatega.';
+
+  @override
+  String get builderHint =>
+      'Kaotada enne suve 5 kg\nLugeda sel aastal 12 raamatut\nÕppida krooli ujuma';
+
+  @override
+  String get builderCreating => 'Loomine…';
+
+  @override
+  String get builderCreate => 'Loo eesmärgid';
+
+  @override
+  String get builderReviewIntro =>
+      'Eemalda need, mida sa ei soovi. Igaüht saad hiljem muuta.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Loo $count eesmärki',
+      one: 'Loo $count eesmärk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Kirjuta uuesti';
+
+  @override
+  String get builderRemove => 'Eemalda eesmärk';
+
+  @override
+  String untilDate(Object date) {
+    return 'kuni $date';
+  }
+
+  @override
+  String get stepByStep => 'Samm-sammult';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Tähtaeg möödas — \"$name\": vaja on veel $amount.';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return '\"$name\": õigeks ajaks valmimiseks vajad $amount/päev.';
+  }
+
+  @override
+  String get reloadError => 'Uuesti laadimine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get valueLogged => 'Väärtus salvestatud';
+
+  @override
+  String get invalidNumber => 'Vigane arv';
+
+  @override
+  String get indicatorUpdated => 'Näitaja uuendatud';
+
+  @override
+  String get objectiveDelete => 'Kustuta eesmärk';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return 'Kas kustutada \"$name\", selle näitajad ja kogu ajalugu?';
+  }
+
+  @override
+  String get objectiveEdit => 'Muuda eesmärki';
+
+  @override
+  String get logProgress => 'Salvesta edenemine';
+
+  @override
+  String get value => 'Väärtus';
+
+  @override
+  String get enterValue => 'Sisesta väärtus';
+
+  @override
+  String get noteOptional => 'Märkus (valikuline)';
+
+  @override
+  String get indicators => 'Näitajad';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Samm $number';
+  }
+
+  @override
+  String get currentLabel => 'Praegu:';
+
+  @override
+  String get history => 'Ajalugu';
+
+  @override
+  String get noEntriesYet => 'Kirjeid veel pole';
+
+  @override
+  String get currentValue => 'Praegune väärtus';
+
+  @override
+  String afterStep(Object name) {
+    return 'Pärast: $name';
+  }
+
+  @override
+  String get completed => 'Lõpetatud';
+
+  @override
+  String get currentStep => 'Praegune samm';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Muidu lükkub edasi \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'Näitaja tähtaeg ei tohi olla hilisem kui eesmärgi oma';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Eesmärgi salvestamiseks lisa vähemalt üks näitaja';
+
+  @override
+  String get duplicateIndicatorNames => 'Mõnel näitajal on sama nimi';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Enne loomist täida nimi, ühik ja sihtväärtus.';
+
+  @override
+  String get goalMustBeNumber => 'Sihtväärtus peab olema kehtiv arv.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Kas asendada näitajad?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'Praegused näitajad asendatakse tehisintellekti soovitatutega.';
+
+  @override
+  String get replace => 'Asenda';
+
+  @override
+  String get theGoal => 'Eesmärk';
+
+  @override
+  String get objectiveNameHint => 'Kõhulihased, 50 000 €, Elukaaslane…';
+
+  @override
+  String get objectiveDescriptionHint => 'Mida see eesmärk sinu elus muudab?';
+
+  @override
+  String get unit => 'Ühik';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Sihtväärtus';
+
+  @override
+  String get mustBeAboveZero => 'Peab olema suurem kui 0';
+
+  @override
+  String get deadline => 'Tähtaeg';
+
+  @override
+  String get initialValue => 'Algväärtus';
+
+  @override
+  String get initialValueHint => 'Valikuline — salvesta lähtepunkt kohe.';
+
+  @override
+  String get ai => 'TI';
+
+  @override
+  String get indicatorsHint =>
+      'Tegevused, mis muudavad eesmärgi saavutamise vältimatuks.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Näitajaid pole — plaan ei tea, mida ajastada.';
+
+  @override
+  String get stepByStepHint =>
+      'Üksteise järel selles järjekorras: järgmine algab, kui eelmine lõpeb.';
+
+  @override
+  String get saveChanges => 'Salvesta muudatused';
+
+  @override
+  String get createGoal => 'Loo eesmärk';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Näitaja $number';
+  }
+
+  @override
+  String get moveStepUp => 'Liiguta samm üles';
+
+  @override
+  String get moveStepDown => 'Liiguta samm alla';
+
+  @override
+  String get deleteIndicator => 'Kustuta näitaja';
+
+  @override
+  String get indicatorNameHint => '10 000 maleülesannet';
+
+  @override
+  String get actionDescription => 'Tegevuse kirjeldus';
+
+  @override
+  String get actionDescriptionHint => 'Lahenda Lichessis taktikaülesandeid';
+
+  @override
+  String get indicatorUnitHint => 'ülesanded, raamatud…';
+
+  @override
+  String get total => 'Kokku';
+
+  @override
+  String get invalid => 'Vigane';
+
+  @override
+  String get current => 'Praegune';
+
+  @override
+  String get minutesPerUnit => 'Minutit ühiku kohta';
+
+  @override
+  String get minutesPerUnitHint => 'nt 3 min ülesande kohta';
+
+  @override
+  String get indicatorDeadline => 'Näitaja tähtaeg';
+
+  @override
+  String get oncePerDay => 'Kord päevas';
+
+  @override
+  String get oncePerDayHint =>
+      'Kõige rohkem üks kordus päevas, igapäevaste harjumuste jaoks nagu 2 l vee joomine';
+
+  @override
+  String get onboardingSkip => 'Jäta vahele';
+
+  @override
+  String get onboardingNext => 'Edasi';
+
+  @override
+  String get onboardingWelcomeTitle => 'Tere tulemast Calendaria Duastellasse';
+
+  @override
+  String get settingsShowIntro => 'Näita tutvustust';
+
+  @override
+  String get accountTitle => 'Konto';
+
+  @override
+  String get accountSignedOut =>
+      'Vabatahtlik. Vajalik Premiumi jaoks, et see töötaks kõigis sinu seadmetes.';
+
+  @override
+  String get accountSignIn => 'Logi sisse';
+
+  @override
+  String get accountSignOut => 'Logi välja';
+
+  @override
+  String get accountDelete => 'Kustuta konto';
+
+  @override
+  String get accountDeleteConfirm =>
+      'Kas kustutada konto? Kehtiv Premiumi tellimus tühistatakse ja konto eemaldatakse serverist. Sinu plaanid jäävad sellesse seadmesse.';
+
+  @override
+  String get accountDeleted => 'Konto kustutatud.';
+
+  @override
+  String get accountDeleteError =>
+      'Kontot ei õnnestunud kustutada. Proovi uuesti.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Sisse logitud: $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Sisesta oma e-post ja saadame sulle 6-kohalise koodi. Parooli pole vaja.';
+
+  @override
+  String get signInEmail => 'E-post';
+
+  @override
+  String get signInSendCode => 'Saada kood';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Saatsime 6-kohalise koodi aadressile $email. Sisesta see allpool.';
+  }
+
+  @override
+  String get signInCode => '6-kohaline kood';
+
+  @override
+  String get signInResend => 'Saada uus kood';
+
+  @override
+  String get signInChangeEmail => 'Kasuta teist e-posti';
+
+  @override
+  String get signInErrorEmail => 'Sisesta kehtiv e-post.';
+
+  @override
+  String get signInErrorCode => 'Kood on vale või aegunud.';
+
+  @override
+  String get signInErrorTooSoon => 'Oota minut, enne kui uut koodi küsid.';
+
+  @override
+  String get signInErrorTooMany => 'Liiga palju katseid. Küsi hiljem uus kood.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Sisselogimine pole praegu saadaval. Proovi hiljem uuesti.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Serveriga ei saanud ühendust. Kontrolli ühendust.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Logi sisse, et Premiumit kasutada: see jääb sinu kontole, kõigis sinu seadmetes.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Nii seda kasutatakse, kolme kiire sammuga: kirjuta oma eesmärgid, lisa oma kindel nädal ja aasta sündmused. Siis planeerib rakendus iga päeva sinu eest.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Kirjuta oma eesmärgid';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'Jaotises „$tab“ kirjutad, mida tahad saavutada ja mis ajaks, näiteks „loe detsembriks 12 raamatut“. Rakendus arvutab, kui palju igal päeval teha.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Lisa oma kindel nädal';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'Jaotises „$tab“ lisad oma kindla nädala: töö, tunnid, jõusaal, pere… Iga päevaplaan arvestab nende aegadega.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Lisa aasta sündmused';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'Jaotises „$tab“ lisad sünnipäevad, eksamid või uuendused. Rakendus valmistab sind ette ja tuletab meelde, mis tuleb pärast.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Sinu plaan iga päev';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'Jaotises „$tab“ saad päeva plaani: puuduta „$button“, märgi iga plokk tehtuks ja muuda plaani, kui asjad muutuvad.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Meeldetuletused';
+
+  @override
+  String get howtoNotifText =>
+      'Luba teavitused ja rakendus annab teada, millal on aeg iga asja jaoks sinu plaanis.';
+
+  @override
+  String get howtoNotifAllow => 'Luba teavitused';
+
+  @override
+  String get howtoNotifAllowed => 'Teavitused lubatud.';
+
+  @override
+  String get howtoNotifLater =>
+      'Meeldetuletused saad hiljem sisse lülitada seadetes.';
+
+  @override
+  String get howtoAccountTitle => 'Sinu konto (vabatahtlik)';
+
+  @override
+  String get howtoAccountText =>
+      'Rakendust saad kasutada ka ilma kontota. Premiumi jaoks (tehisintellekti plaanid ja päris sündmused sinu eesmärkideks) loo tasuta konto Google’i või oma e-postiga.';
+
+  @override
+  String get howtoStartSetup => 'Alusta seadistamist';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Samm $n/$total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Kirjuta siia oma eesmärgid';
+
+  @override
+  String get guideObjectivesText =>
+      'Puuduta üleval + ja kirjuta, mida tahad saavutada ja mis ajaks.';
+
+  @override
+  String get guideWeekTitle => 'Lisa siia oma kindel nädal';
+
+  @override
+  String get guideWeekText =>
+      'Puuduta üleval + ja lisa oma tavaline nädal: töö, tunnid, jõusaal…';
+
+  @override
+  String get guideEventsTitle => 'Lisa siia aasta sündmused';
+
+  @override
+  String get guideEventsText =>
+      'Puuduta üleval + ja lisa sünnipäevad, eksamid või uuendused.';
+
+  @override
+  String get guideTodayTitle => 'Kõik valmis!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'See on „$tab“: puuduta „$button“, et saada tänane plaan. Saad meeldetuletuse, kui mõni asi algab.';
+  }
+
+  @override
+  String get guideWaiting => 'Lisa jätkamiseks vähemalt üks.';
+
+  @override
+  String get guideSkipStep => 'Jäta vahele';
+
+  @override
+  String get guideDone => 'Valmis';
+
+  @override
+  String get guideExit => 'Sulge juhend';
+
+  @override
+  String get settingsNotifications => 'Meeldetuletused';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Teavitus, kui sinu plaani mõni plokk algab.';
+
+  @override
+  String get signInTitle => 'Logi sisse või loo konto';
+
+  @override
+  String get signInAccountIntro =>
+      'Konto loomine ja sisselogimine on sama samm: esimesel korral luuakse sinu konto. Sinu plaanid jäävad sellesse telefoni.';
+
+  @override
+  String get signInWithGoogle => 'Jätka Google’iga';
+
+  @override
+  String get signInOr => 'või';
+
+  @override
+  String get signInWithEmail => 'Jätka e-postiga';
+
+  @override
+  String get notifChannelName => 'Plaani meeldetuletused';
+
+  @override
+  String get notifChannelDescription =>
+      'Teavitus, kui sinu päevaplaani mõni plokk algab.';
+
+  @override
+  String get notifDefaultTitle => 'Järgmise ploki aeg';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Nüüd: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Edenemine ja kuupäev';
+
+  @override
+  String get planLoadError => 'Plaani laadimine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get pickDay => 'Vali päev';
+
+  @override
+  String get blockStateSaveError =>
+      'Ploki oleku salvestamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Näitaja edenemise salvestamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get dataLoadError => 'Andmete laadimine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get generatePlanToday => 'Loo tänane plaan';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Loo plaan: $date';
+  }
+
+  @override
+  String get activationLevel => 'Aktiveerituse tase';
+
+  @override
+  String get noWeekTemplate => 'Nädalamallita';
+
+  @override
+  String get restrictionsToday => 'Tänased piirangud (valikuline)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Piirangud: $date (valikuline)';
+  }
+
+  @override
+  String get restrictionsHint =>
+      'Nt: Enne kella 10 koosolekuid pole… (TI loeb seda)';
+
+  @override
+  String get generatePlan => 'Loo plaan';
+
+  @override
+  String get startOverTitle => 'Kas alustada otsast?';
+
+  @override
+  String get startOverBody => 'Praegune plaan asendatakse.';
+
+  @override
+  String get previousDay => 'Eelmine päev';
+
+  @override
+  String get nextDay => 'Järgmine päev';
+
+  @override
+  String get noPlanToday => 'Tänaseks plaani pole';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Plaani pole: $date';
+  }
+
+  @override
+  String get noPlanHint => 'Loo isikupärastatud plaan,\net oma päeva alustada.';
+
+  @override
+  String get generating => 'Loomine…';
+
+  @override
+  String get generateMyPlanToday => 'Loo minu tänane plaan';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Loo minu plaan: $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return '$time jäänud';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done/$total plokki',
+      one: '$done/$total plokk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Täna ei mahu';
+
+  @override
+  String get addError => 'Lisamine ebaõnnestus. Proovi uuesti.';
+
+  @override
+  String get onlyTodayBlocks => 'Saad märkida ainult tänaseid plokke.';
+
+  @override
+  String get howThisScheduleWasMade => 'Kuidas see ajakava koostati';
+
+  @override
+  String get adjusting => 'Kohandamine…';
+
+  @override
+  String get adjustPlan => 'Kohanda plaani';
+
+  @override
+  String get adjustHint => 'Nt: Vii treening pärastlõunasse, lisa uinak…';
+
+  @override
+  String get applyAdjustment => 'Rakenda kohandus';
+
+  @override
+  String get startOver => 'Alusta otsast';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Plokk kattus püsikohustusega (\"$description\", $time) ja eemaldati.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'Tehisintellekt liigutas, lühendas või eemaldas püsikohustuse (\"$description\", $time); see taastati automaatselt.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Sinu ajakava on täna täis: leia aeg tegevusele \"$name\" ($minutes min).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eemaldati $count plokki, mis polnud sinu näitajad.',
+      one: 'Eemaldati $count plokk, mis polnud sinu näitaja.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'Pakkujale $provider pole API-võtit määratud. Lisa see seadetes, et TI-ga plaane luua.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'Tehisintellekt andis ootamatus vormingus vastuse. Proovi uuesti.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'TI-teenus tagastas vea (kood $code). Proovi mõne minuti pärast uuesti.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'Tehisintellekt andis vastuse, millest ei saanud aru. Proovi uuesti.';
+
+  @override
+  String get errorAiTimeout =>
+      'TI-päring võttis liiga kaua aega. Proovi uuesti.';
+
+  @override
+  String get errorAiConnection =>
+      'TI-teenusega ei õnnestunud ühendust luua. Kontrolli internetiühendust ja proovi uuesti.';
+
+  @override
+  String get errorUnexpected => 'Tekkis ootamatu viga. Proovi uuesti.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Aktiveerituse tase tõsteti tasemele \"$level\" eelseisva sündmuse tõttu.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'Näitajad vajavad täna $needed min, kuid saadaval on ainult $available min; $missing min puudu.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Kontekstivahetused: $count (max $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Aktiivne aeg ($active min) alla miinimumi ($min min).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Aktiivne aeg ($active min) üle maksimumi ($max min).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Ajakava koostati rakenduses ilma TI-ta: esmalt püsikohustused ja sündmused; seejärel iga eesmärk ühe katkematu plokina, enim maha jäänud esimesena';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', vaimne töö energiatipus ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' ja treening energia madalseisus ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Kirjuta minu ajakava';
+
+  @override
+  String get templateAiTitle => 'Kirjelda oma püsivat ajakava';
+
+  @override
+  String get templateAiHint =>
+      'Nt: Töö 8:00–17:00 esmaspäevast reedeni, jõusaal teisipäeval ja neljapäeval 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Loo plokid';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Lisatud plokke: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Kattumise tõttu lisamata: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'Ajakava ei leitud. Proovi päevade ja kellaaegadega.';
+
+  @override
+  String get templateAiOrImage =>
+      'Või lisa foto või ekraanipilt oma ajakavast.';
+
+  @override
+  String get templateAiGallery => 'Galerii';
+
+  @override
+  String get templateAiCamera => 'Kaamera';
+
+  @override
+  String get templateAiImageAdded => 'Pilt lisatud';
+
+  @override
+  String get templateAiImageRemove => 'Eemalda pilt';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Selle funktsiooni kasutamiseks on vaja Premiumit. Premium leiab sinu lähedalt päris üritusi, mis on seotud sinu eesmärkidega.';
+
+  @override
+  String get eventsSearchSeePremium => 'Vaata Premiumit';
+}

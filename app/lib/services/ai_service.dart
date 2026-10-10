@@ -1,0 +1,1945 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../l10n/l10n.dart';
+import '../models/models.dart';
+import '../utils/ai_language.dart';
+import '../utils/rep_split.dart';
+import '../utils/step_deadlines.dart';
+import './calendar_engine/calendar_engine.dart';
+
+// ── Exceptions ─────────────────────────────────────────────────────────────────
+
+class MissingApiKeyException implements Exception {
+  final AIProvider provider;
+  const MissingApiKeyException(this.provider);
+
+  @override
+  String toString() =>
+      'No API key configured for ${provider.name}. Go to Settings and add your key.';
+}
+
+class AiApiException implements Exception {
+  final AIProvider provider;
+  final int statusCode;
+  final String body;
+  const AiApiException(this.provider, this.statusCode, this.body);
+
+  @override
+  String toString() => '${provider.name} API error $statusCode: $body';
+}
+
+class AiParseException implements Exception {
+  final String message;
+  final String raw;
+  const AiParseException(this.message, this.raw);
+
+  @override
+  String toString() => 'Failed to parse AI response: $message\nRaw: $raw';
+}
+
+// ── Abstract provider interface ────────────────────────────────────────────────
+
+/// An image sent to the AI alongside the prompt (e.g. a photo of a
+/// timetable): its bytes and MIME type (`image/jpeg`, `image/png`, ...).
+class AiImage {
+  final List<int> bytes;
+  final String mediaType;
+  const AiImage(this.bytes, this.mediaType);
+
+  String get base64Data => base64Encode(bytes);
+}
+
+abstract interface class AiProvider {
+  Future<String> complete({
+    required String systemPrompt,
+    required String userPrompt,
+    required String model,
+    required String apiKey,
+    int maxTokens,
+    List<AiImage> images,
+  });
+}
+
+// ── Concrete provider implementations ─────────────────────────────────────────
+
+final class AnthropicProvider implements AiProvider {
+  static const _endpoint = 'https://api.anthropic.com/v1/messages';
+  static const _apiVersion = '2023-06-01';
+
+  final http.Client _client;
+  const AnthropicProvider(this._client);
+
+  @override
+  Future<String> complete({
+    required String systemPrompt,
+    required String userPrompt,
+    required String model,
+    required String apiKey,
+    int maxTokens = 2048,
+    List<AiImage> images = const [],
+  }) async {
+    final response = await _client.post(
+      Uri.parse(_endpoint),
+      headers: {
+        HttpHeaders.contentTypeHeader: 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': _apiVersion,
+      },
+      body: jsonEncode({
+        'model': model,
+        'max_tokens': maxTokens,
+        'system': systemPrompt,
+        'messages': [
+          {
+            'role': 'user',
+            // Plain text, or the images followed by the text.
+            'content': images.isEmpty
+                ? userPrompt
+                : [
+                    for (final i in images)
+                      {
+                        'type': 'image',
+                        'source': {
+                          'type': 'base64',
+                          'media_type': i.mediaType,
+                          'data': i.base64Data,
+                        },
+                      },
+                    {'type': 'text', 'text': userPrompt},
+                  ],
+          },
+        ],
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      throw AiApiException(
+          AIProvider.anthropic, response.statusCode, response.body);
+    }
+
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final content = decoded['content'];
+    if (content is! List || content.isEmpty) {
+      throw const AiApiException(AIProvider.anthropic, 0,
+          'Malformed response: empty or missing "content" array');
+    }
+    final first = content.first;
+    final text = first is Map ? first['text'] : null;
+    if (text is! String) {
+      throw const AiApiException(AIProvider.anthropic, 0,
+          'Malformed response: content block missing a "text" field');
+    }
+    return text;
+  }
+}
+
+final class OpenAIProvider implements AiProvider {
+  static const _endpoint = 'https://api.openai.com/v1/chat/completions';
+
+  final http.Client _client;
+  const OpenAIProvider(this._client);
+
+  @override
+  Future<String> complete({
+    required String systemPrompt,
+    required String userPrompt,
+    required String model,
+    required String apiKey,
+    int maxTokens = 2048,
+    List<AiImage> images = const [],
+  }) async {
+    final response = await _client.post(
+      Uri.parse(_endpoint),
+      headers: {
+        HttpHeaders.contentTypeHeader: 'application/json',
+        HttpHeaders.authorizationHeader: 'Bearer $apiKey',
+      },
+      body: jsonEncode({
+        'model': model,
+        'max_tokens': maxTokens,
+        'messages': [
+          {'role': 'system', 'content': systemPrompt},
+          {
+            'role': 'user',
+            // Plain text, or the text followed by the images.
+            'content': images.isEmpty
+                ? userPrompt
+                : [
+                    {'type': 'text', 'text': userPrompt},
+                    for (final i in images)
+                      {
+                        'type': 'image_url',
+                        'image_url': {
+                          'url': 'data:${i.mediaType};base64,${i.base64Data}',
+                        },
+                      },
+                  ],
+          },
+        ],
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      throw AiApiException(
+          AIProvider.openai, response.statusCode, response.body);
+    }
+
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final choices = decoded['choices'];
+    if (choices is! List || choices.isEmpty) {
+      throw const AiApiException(AIProvider.openai, 0,
+          'Malformed response: empty or missing "choices" array');
+    }
+    final first = choices.first;
+    final message = first is Map ? first['message'] : null;
+    final content = message is Map ? message['content'] : null;
+    if (content is! String) {
+      throw const AiApiException(AIProvider.openai, 0,
+          'Malformed response: missing "message.content" field');
+    }
+    return content;
+  }
+}
+
+// ── Key store ──────────────────────────────────────────────────────────────────
+
+abstract interface class ApiKeyStore {
+  Future<void> save(AIProvider provider, String key);
+  Future<String?> load(AIProvider provider);
+  Future<void> delete(AIProvider provider);
+}
+
+final class SharedPrefsKeyStore implements ApiKeyStore {
+  static String _prefKey(AIProvider p) => '${p.name}_api_key';
+
+  @override
+  Future<void> save(AIProvider provider, String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_prefKey(provider), key);
+  }
+
+  @override
+  Future<String?> load(AIProvider provider) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_prefKey(provider));
+  }
+
+  @override
+  Future<void> delete(AIProvider provider) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_prefKey(provider));
+  }
+}
+
+// ── Retry policy ───────────────────────────────────────────────────────────────
+
+Future<T> withRetry<T>(
+  Future<T> Function() fn, {
+  int maxAttempts = 3,
+  Duration initialDelay = const Duration(seconds: 1),
+}) async {
+  var delay = initialDelay;
+  for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } on AiApiException catch (e) {
+      final retryable = e.statusCode == 429 || e.statusCode >= 500;
+      if (!retryable || attempt == maxAttempts) rethrow;
+      await Future<void>.delayed(delay);
+      delay *= 2;
+    } on SocketException {
+      if (attempt == maxAttempts) rethrow;
+      await Future<void>.delayed(delay);
+      delay *= 2;
+    } on TimeoutException {
+      // _callAi(...).timeout(...) throws a bare TimeoutException from
+      // inside `fn`; without this clause it fell through both catches
+      // above and aborted after a single attempt, unlike 429/5xx errors.
+      if (attempt == maxAttempts) rethrow;
+      await Future<void>.delayed(delay);
+      delay *= 2;
+    }
+  }
+  throw StateError('Retry loop exited unexpectedly');
+}
+
+// ── Main service ───────────────────────────────────────────────────────────────
+
+class AiService {
+  // ── System prompt ──────────────────────────────────────────────────────────
+  static const _systemPrompt = '''
+Generate a valid JSON day plan.
+
+Always build the day in this order. daily_process already has the numbers
+for steps 1–5; follow them, don't recompute them.
+
+1. TIME AVAILABLE: usable_start–usable_end, at most target_active_max active
+   minutes at today's activation level.
+2. REPS DUE TODAY: indicator_sessions lists, per indicator, the reps_today
+   needed to reach its target by its deadline. This is the ONLY work to
+   schedule besides steps 4–5. Do NOT invent tasks. Each session has:
+   indicator_id, action_description, reps_today, minutes_per_rep,
+   minutes_today, urgency (the same numbers appear per metric under
+   objectives as allocated_reps_today / allocated_minutes_today).
+3. TIME THEY TAKE: minutes_today per session (reps × minutes_per_rep).
+4. EVENTS: a today_events entry with a slot (morning, afternoon, evening or
+   allDay) takes that whole part of the day: one block from exactly
+   slot_start to slot_end ("kind": "event"), and nothing else is scheduled
+   in that time. A today_events entry with duration_minutes gets one block
+   of exactly that length ("kind": "event"). An event with neither gets no
+   block — the user finds the time for it. prep_events and
+   post_action_events are context only.
+5. FIXED SCHEDULE: template_blocks — never move, shrink or remove them;
+   work around them.
+6. SCHEDULE: place every indicator session in the time left.
+   - user_prompt restrictions override everything above.
+   - Schedule exactly reps_today reps and minutes_today minutes for every
+     session. Every block must lie inside usable_start–usable_end; never
+     schedule anything outside it. If not everything fits, leave out the
+     least urgent reps instead.
+   - Only whole reps: a session may be split into several blocks, each
+     covering a whole number of reps and lasting reps × minutes_per_rep
+     minutes. No block may last more than 300 minutes (5 hours); leave at
+     least 15 minutes between two blocks of the same indicator. The only exception is a session whose reps_today ends in a
+     fraction: that fraction goes in its last block.
+   - Every indicator block must set "kind": "indicator", its "indicator_id"
+     and its "reps".
+   - Higher urgency = earlier in the day. Cognitively demanding indicators
+     (learning, work, creative) go in energy_peak; lighter ones (admin,
+     personal) in energy_valley.
+   - Choose the block action (from the allowed action list) that best fits
+     the action_description.
+   - Keep similar work together: all mental blocks (learning, work,
+     creative, admin) back to back, all physical ones (exercise) back to
+     back. Never alternate them (no chess between two workouts). All
+     blocks of one indicator go together before the next indicator starts
+     (chess, then German — never chess, German, chess).
+   - Between long indicator sessions you may add short rest blocks (at most
+     15 min, "kind": "rest").
+   - Respect transition_buffer between blocks.
+   - Leave any other time empty; do not add free, creative or filler blocks.
+   - done_blocks were already completed today: keep them exactly as they are.
+   - When is_today is true, nothing new may start before current_time.
+   - Blocks never overlap each other.
+
+LANGUAGE: context.language names the user's app language. Write "reasoning",
+every "description" and any other text for the user in that language; keep
+JSON keys and the kind/action values in English.
+
+Return ONLY valid JSON — no markdown, no explanation outside the JSON:
+{
+  "blocks": [
+    {
+      "start": "HH:MM",
+      "end": "HH:MM",
+      "kind": "indicator|rest|fixed|event",
+      "indicator_id": "only for kind indicator",
+      "reps": 3,
+      "action": "work|meeting|exercise|meal|learning|admin|creative|rest|free|commute|personal",
+      "description": "...",
+      "priority": 1,
+      "is_free": false
+    }
+  ],
+  "reasoning": "Brief explanation of scheduling decisions"
+}
+''';
+
+  final ApiKeyStore _keyStore;
+  final Map<AIProvider, AiProvider> _providers;
+  final int _maxTokens;
+  final Duration _timeout;
+
+  AiService({
+    ApiKeyStore? keyStore,
+    http.Client? httpClient,
+    int maxTokens = 2048,
+    Duration timeout = const Duration(seconds: 60),
+  })  : _keyStore = keyStore ?? SharedPrefsKeyStore(),
+        _maxTokens = maxTokens,
+        _timeout = timeout,
+        _providers = _buildProviders(httpClient ?? http.Client());
+
+  static Map<AIProvider, AiProvider> _buildProviders(http.Client client) => {
+        AIProvider.anthropic: AnthropicProvider(client),
+        AIProvider.openai: OpenAIProvider(client),
+      };
+
+  // ── Key management ─────────────────────────────────────────────────────────
+
+  Future<void> saveApiKey(AIProvider provider, String key) =>
+      _keyStore.save(provider, key);
+
+  Future<String?> getApiKey(AIProvider provider) => _keyStore.load(provider);
+
+  // ── Public plan API ────────────────────────────────────────────────────────
+
+  /// Builds the day's plan in the app, with no AI call (no API key, no
+  /// network, instant). The same rules every AI plan is held to do all the
+  /// work (see [_enforceIndicatorSessions]): fixed blocks and done blocks
+  /// stay, today's events get their slot or time, then each indicator's reps
+  /// go in one run, most behind first, mental work in the energy peak and
+  /// exercise in the energy valley, inside the usable hours.
+  static DayPlan buildLocalPlan({
+    required Map<String, dynamic> ctx,
+    required UserConfig cfg,
+  }) {
+    // The fixed commitments as they are: nothing to restore or warn about.
+    final fixed = [
+      for (final b in (ctx['template_blocks'] as List? ?? const []).cast<Map>())
+        {...b, 'kind': 'fixed', 'is_free': false},
+    ];
+    final peak = ctx['energy_peak'] as Map?;
+    final valley = ctx['energy_valley'] as Map?;
+    final l = _textsFor(ctx);
+    final reasoning = '${l.localPlanReasoning}'
+        '${peak == null ? '' : l.localPlanPeak('${peak['start']}–${peak['end']}')}'
+        '${valley == null ? '' : l.localPlanValley('${valley['start']}–${valley['end']}')}.';
+    return _parseResponse(
+        jsonEncode({'blocks': fixed, 'reasoning': reasoning}), ctx, cfg);
+  }
+
+  Future<DayPlan> generatePlan({
+    required Map<String, dynamic> ctx,
+    required UserConfig cfg,
+  }) async {
+    final prompt = _buildGeneratePrompt(ctx);
+    final raw = await _callWithRetry(cfg, prompt);
+    return _parseResponse(raw, ctx, cfg);
+  }
+
+  Future<DayPlan> adjustPlan({
+    required DayPlan plan,
+    required String userRequest,
+    required Map<String, dynamic> ctx,
+    required UserConfig cfg,
+  }) async {
+    final prompt = _buildAdjustPrompt(plan, userRequest, ctx);
+    final raw = await _callWithRetry(cfg, prompt);
+    return _parseResponse(raw, ctx, cfg);
+  }
+
+  // ── Indicator generation ───────────────────────────────────────────────────
+
+  static const _metricSystemPrompt = '''
+You are a life-coach assistant. Given a life goal, suggest 2–5 concrete, 
+actionable metrics that make achieving that goal inevitable if completed.
+
+Each metric must be:
+- Specific and measurable (a number you can count)
+- Directly causally linked to the goal
+- Completable by the goal deadline
+
+If the metrics can only be done in order (each one needs the previous one
+finished first, e.g. learn to float → kick → swim laps), set "sequential" to
+true and list them in that order. Otherwise set it to false.
+
+Return ONLY valid JSON, no markdown:
+{
+  "sequential": false,
+  "metrics": [
+    {
+      "name": "Short name for the metric",
+      "unit": "problems|books|sessions|hours|km…",
+      "target": 10000,
+      "action_type": "work|exercise|learning|creative|personal|admin",
+      "action_description": "What exactly the person does in a session",
+      "minutes_per_unit": 3,
+      "once_per_day": false
+    }
+  ]
+}
+
+action_type must be one of: work, meeting, exercise, meal, learning, admin, creative, rest, free, commute, personal.
+minutes_per_unit is how many minutes of focused work yield one unit of progress.
+once_per_day: true when doing it more than once on the same day makes no
+sense (a daily habit such as "drink 2 l of water", "take the vitamins",
+"sleep 8 hours"); its target is then the number of days.
+Keep targets realistic for the deadline given.
+Write name, unit and action_description in the language the user prompt's
+LANGUAGE line names; keep JSON keys and action_type values in English.
+''';
+
+  /// Returns raw metric maps with keys:
+  /// name, unit, target, action_type, action_description, minutes_per_unit.
+  /// `action_type` is not saved (Metric has no such field); callers ignore it.
+  /// Every map also carries `sequential`: true when the AI says the metrics
+  /// must be done in the returned order (a step-by-step objective, see
+  /// Objective.sequential). The form screen converts these into
+  /// _IndicatorDraft objects.
+  // ── Fixed schedule from text ───────────────────────────────────────────────
+
+  static const _templateSystemPrompt = '''
+You turn a person's description of their fixed weekly schedule into blocks.
+The description may be text, an image (a photo or screenshot of a timetable,
+a work rota, a class schedule...), or both. Only include what they wrote or
+what the image shows; never invent commitments.
+
+Days are numbers: 0 = Monday, 1 = Tuesday, 2 = Wednesday, 3 = Thursday,
+4 = Friday, 5 = Saturday, 6 = Sunday ("Monday to Friday" = [0,1,2,3,4],
+"weekends" = [5,6], "every day" = [0..6]).
+Times are 24-hour "HH:MM" ("8 am" = "08:00", "5 pm" or "17 pm" = "17:00").
+A block may not cross midnight: split "22:00 to 02:00" into "22:00"–"23:59"
+on that day and "00:00"–"02:00" on the next day.
+
+Return ONLY valid JSON, no markdown:
+{
+  "blocks": [
+    {
+      "days": [0, 1, 2, 3, 4],
+      "start": "08:00",
+      "end": "17:00",
+      "action": "work",
+      "description": "Short name, e.g. Work"
+    }
+  ]
+}
+
+action must be one of: work, meeting, exercise, meal, learning, admin,
+creative, rest, free, commute, personal.
+''';
+
+  /// Turns a free-text description of a fixed weekly schedule ("trabajo de
+  /// 8 a 17 de lunes a viernes") into template blocks, one per day (with
+  /// `templateId` 0 until saved). Entries with a bad day, an unreadable time
+  /// or an end not after the start are skipped; the result may be empty.
+  Future<List<TemplateBlock>> generateTemplateBlocks({
+    required String text,
+    required UserConfig cfg,
+    // The app's active locale; descriptions come back in its language.
+    Locale? locale,
+    // A photo or screenshot of the schedule, read together with [text].
+    AiImage? image,
+  }) async {
+    final described = text.trim().isEmpty
+        ? 'My fixed schedule is in the image.'
+        : 'My fixed schedule${image == null ? '' : ' (see also the image)'}:\n'
+            '${text.trim()}';
+    final prompt = '$described\n\n${aiLanguageInstruction(aiLanguage(locale))}';
+    final raw = await _callWithRetry(cfg, prompt,
+        systemPrompt: _templateSystemPrompt,
+        images: [if (image != null) image]);
+    final Map<String, dynamic> data;
+    try {
+      data = jsonDecode(_stripMarkdownFences(raw)) as Map<String, dynamic>;
+    } catch (e) {
+      throw AiParseException('Invalid JSON in schedule response', raw);
+    }
+    if (data['blocks'] is! List) {
+      throw AiParseException('"blocks" missing or not a list', raw);
+    }
+
+    final result = <TemplateBlock>[];
+    for (final b in data['blocks'] as List) {
+      if (b is! Map) continue;
+      final start = _tryMinutes(b['start']);
+      final end = _tryMinutes(b['end']);
+      if (start == null || end == null || end <= start) continue;
+      final days = {
+        for (final d in (b['days'] is List ? b['days'] as List : const []))
+          if (d is num && d >= 0 && d <= 6) d.toInt(),
+      }.toList()
+        ..sort();
+      for (final day in days) {
+        result.add(TemplateBlock(
+          templateId: 0,
+          dayOfWeek: day,
+          start: _fromMinutes(start),
+          end: _fromMinutes(end),
+          action: ActionType.fromString(b['action']?.toString() ?? 'work'),
+          description: b['description']?.toString().trim() ?? '',
+          priority: 3, // fixed commitments are always high priority
+        ));
+      }
+    }
+    return result;
+  }
+
+  Future<List<Map<String, dynamic>>> generateIndicators({
+    required String objectiveName,
+    required String objectiveDescription,
+    required String objectiveUnit,
+    required double objectiveGoal,
+    required DateTime objectiveDeadline,
+    required UserConfig cfg,
+    // The app's active locale; the metrics come back in its language.
+    Locale? locale,
+  }) async {
+    final daysUntil = objectiveDeadline.difference(DateTime.now()).inDays;
+    final prompt = '''
+Goal: $objectiveName
+Description: ${objectiveDescription.isEmpty ? 'None provided' : objectiveDescription}
+Target: $objectiveGoal $objectiveUnit
+Deadline: ${objectiveDeadline.toIso8601String().substring(0, 10)} ($daysUntil days from now)
+
+Suggest metrics that make this goal inevitable.
+
+${aiLanguageInstruction(aiLanguage(locale))}
+''';
+
+    final raw =
+        await _callWithRetry(cfg, prompt, systemPrompt: _metricSystemPrompt);
+    final clean = _stripMarkdownFences(raw);
+    final Map<String, dynamic> data;
+    try {
+      data = jsonDecode(clean) as Map<String, dynamic>;
+    } catch (e) {
+      throw AiParseException('Invalid JSON in metric response', raw);
+    }
+    if (data['metrics'] is! List) {
+      throw AiParseException('"metrics" missing or not a list', raw);
+    }
+    final sequential = data['sequential'] == true;
+    return (data['metrics'] as List)
+        .asMap()
+        .entries
+        .map((e) {
+          final m = _parseMetric(e.value, index: e.key, raw: raw);
+          return _splitLongRepMap(m
+            ..['sequential'] = sequential
+            ..['max_reps_per_day'] = m['once_per_day'] == true ? 1.0 : null);
+        })
+        .toList();
+  }
+
+  /// A suggested metric whose rep is over 2 hours, split into more, shorter
+  /// reps with the same total work -- see `splitLongRep`.
+  static Map<String, dynamic> _splitLongRepMap(Map<String, dynamic> m) {
+    final minutes = (m['minutes_per_unit'] as num?)?.toDouble();
+    if (minutes == null || !isRepTooLong(minutes)) return m;
+    final parts = repSplitParts(minutes);
+    final target = (m['target'] as num?)?.toDouble();
+    final maxPerDay = (m['max_reps_per_day'] as num?)?.toDouble();
+    return m
+      ..['minutes_per_unit'] = minutes / parts
+      ..['target'] = target == null ? null : target * parts
+      ..['max_reps_per_day'] = maxPerDay == null ? null : maxPerDay * parts
+      ..['unit'] = '1/$parts ${m['unit'] ?? ''}'.trim();
+  }
+
+  /// FIX (cycle #19): this used to be a bare `Map<String, dynamic>.from(e as
+  /// Map)` with no try/catch, so a metrics entry that isn't a Map at all (or
+  /// has a quoted-string `target`/`minutes_per_unit`, a common LLM quirk
+  /// despite the schema asking for numbers) threw a raw, uncaught `TypeError`
+  /// straight out of `generateIndicators` -- which then propagated to
+  /// `objective_form_screen.dart`'s draft-mapping and fell through
+  /// `describeError`'s generic English fallback instead of the clean,
+  /// localized message every other malformed-AI-response path already gets.
+  /// Mirrors `_parseBlock`'s per-item try/catch above.
+  static Map<String, dynamic> _parseMetric(
+    dynamic m, {
+    required int index,
+    required String raw,
+  }) {
+    try {
+      final map = Map<String, dynamic>.from(m as Map);
+      if (map['target'] != null && map['target'] is! num) {
+        throw const FormatException('"target" must be a number');
+      }
+      if (map['minutes_per_unit'] != null && map['minutes_per_unit'] is! num) {
+        throw const FormatException('"minutes_per_unit" must be a number');
+      }
+      return map;
+    } catch (e) {
+      throw AiParseException('Metric $index is malformed: $e', raw);
+    }
+  }
+
+  // ── Objective builder ──────────────────────────────────────────────────────
+
+  static const _objectivesSystemPrompt = '''
+You are a life-coach assistant. The user writes, in their own words, one or
+more goals they want to reach. Turn EACH goal they wrote into a measurable
+objective. Never invent goals they didn't write, and never merge two
+different goals into one.
+
+For each objective:
+- name: short, in the user's language.
+- unit and goal: what is measured and the number to reach (e.g. "kg", 10).
+- deadline: "YYYY-MM-DD". Use the user's date if they gave one; otherwise
+  pick a realistic one after today.
+- 2–5 metrics: concrete, countable actions that make the goal inevitable,
+  each completable by the deadline, with realistic targets.
+- sequential: true only if the metrics can only be done in order (each needs
+  the previous one finished first); then list them in that order.
+
+Return ONLY valid JSON, no markdown:
+{
+  "objectives": [
+    {
+      "name": "...",
+      "description": "Why it matters, one sentence",
+      "unit": "kg",
+      "goal": 10,
+      "deadline": "YYYY-MM-DD",
+      "sequential": false,
+      "metrics": [
+        {
+          "name": "Short name for the metric",
+          "unit": "sessions|pages|km…",
+          "target": 60,
+          "action_description": "What exactly the person does in a session",
+          "minutes_per_unit": 45,
+          "once_per_day": false
+        }
+      ]
+    }
+  ]
+}
+
+minutes_per_unit is how many minutes of focused work yield one unit of
+progress.
+once_per_day: true when doing the metric more than once on the same day makes
+no sense (a daily habit such as "drink 2 l of water", "take the vitamins",
+"sleep 8 hours"); its target is then the number of days.
+Write every text (name, description, unit, metric names and
+action_description) in the language the user prompt's LANGUAGE line names;
+keep JSON keys in English.
+''';
+
+  /// Turns free text with one or more goals into ready-to-save objectives,
+  /// each with its metrics (`ObjectiveId` 0 until saved). A deadline that's
+  /// missing, unreadable or not after today becomes 90 days from now; a
+  /// step-by-step objective's metrics get their deadlines split by
+  /// `splitStepDeadlines`. Metrics without a name or a positive target are
+  /// dropped, and so is an objective left with none.
+  Future<List<Objective>> generateObjectives({
+    required String text,
+    required UserConfig cfg,
+    DateTime? now,
+    // The app's active locale; the objectives come back in its language.
+    Locale? locale,
+  }) async {
+    final today = now ?? DateTime.now();
+    final prompt = 'Today is ${today.toIso8601String().substring(0, 10)}.\n\n'
+        'My goals:\n$text\n\n'
+        '${aiLanguageInstruction(aiLanguage(locale))}';
+    final raw = await _callWithRetry(cfg, prompt,
+        systemPrompt: _objectivesSystemPrompt, maxTokens: 4096);
+
+    final Map<String, dynamic> data;
+    try {
+      data = jsonDecode(_stripMarkdownFences(raw)) as Map<String, dynamic>;
+    } catch (e) {
+      throw AiParseException('Invalid JSON in objectives response', raw);
+    }
+    if (data['objectives'] is! List) {
+      throw AiParseException('"objectives" missing or not a list', raw);
+    }
+
+    final day = DateTime(today.year, today.month, today.day);
+    final result = <Objective>[];
+    for (final (i, o) in (data['objectives'] as List).indexed) {
+      if (o is! Map || (o['name']?.toString().trim() ?? '').isEmpty) {
+        throw AiParseException('Objective $i is malformed', raw);
+      }
+      var deadline = DateTime.tryParse(o['deadline']?.toString() ?? '');
+      deadline = deadline == null
+          ? null
+          : DateTime(deadline.year, deadline.month, deadline.day);
+      if (deadline == null || !deadline.isAfter(day)) {
+        deadline = DateTime(day.year, day.month, day.day + 90);
+      }
+
+      final rawMetrics = o['metrics'] is List ? o['metrics'] as List : const [];
+      final metrics = <Metric>[];
+      for (final (j, m) in rawMetrics.indexed) {
+        final map = _parseMetric(m, index: j, raw: raw);
+        final name = map['name']?.toString().trim() ?? '';
+        final target = (map['target'] as num?)?.toDouble() ?? 0;
+        if (name.isEmpty || target <= 0) continue;
+        final minutes = (map['minutes_per_unit'] as num?)?.toDouble() ?? 30;
+        // A rep over 2 hours becomes more, shorter reps.
+        metrics.add(splitLongRep(Metric(
+          ObjectiveId: 0,
+          name: name,
+          unit: map['unit']?.toString() ?? '',
+          actionDescription: map['action_description']?.toString() ?? '',
+          target: target,
+          startDate: today,
+          deadline: deadline,
+          timePerAction: minutes > 0 ? minutes : 30,
+          maxRepsPerDay: map['once_per_day'] == true ? 1 : null,
+        )));
+      }
+      if (metrics.isEmpty) continue;
+
+      final sequential = o['sequential'] == true && metrics.length > 1;
+      final stepped = sequential
+          ? () {
+              final deadlines = splitStepDeadlines(today, deadline!, [
+                for (final m in metrics) m.target * m.timePerAction,
+              ]);
+              return [
+                for (var k = 0; k < metrics.length; k++)
+                  metrics[k].copyWith(deadline: deadlines[k]),
+              ];
+            }()
+          : metrics;
+
+      final goal = (o['goal'] as num?)?.toDouble();
+      result.add(Objective(
+        name: o['name'].toString().trim(),
+        description: o['description']?.toString().trim() ?? '',
+        unit: o['unit']?.toString().trim() ?? '',
+        goal: goal != null && goal > 0 ? goal : 1,
+        deadline: deadline,
+        sequential: sequential,
+        metrics: stepped,
+      ));
+    }
+    return result;
+  }
+
+  // ── Prompt builders ────────────────────────────────────────────────────────
+
+  static String _buildGeneratePrompt(Map<String, dynamic> ctx) {
+    final userNote = (ctx['user_prompt'] as String? ?? '').trim();
+    final restriction =
+        userNote.isNotEmpty ? '\nUSER RESTRICTIONS: $userNote\n' : '';
+    return 'Generate a day plan for ${ctx['weekday']} ${ctx['target_date']}.'
+        '$restriction\n${_languageLine(ctx)}\nCONTEXT:\n${jsonEncode(ctx)}';
+  }
+
+  /// The LANGUAGE instruction for a plan prompt, from the context's
+  /// `language` (see `AiContextBuilder.buildContext`); English if missing.
+  static String _languageLine(Map<String, dynamic> ctx) {
+    final lang = ctx['language'];
+    return aiLanguageInstruction(lang is Map && lang['name'] is String
+        ? {'code': '${lang['code']}', 'name': lang['name'] as String}
+        : aiLanguage(null));
+  }
+
+  static String _buildAdjustPrompt(
+    DayPlan plan,
+    String userRequest,
+    Map<String, dynamic> ctx,
+  ) {
+    final currentTime = ctx['current_time'] as String? ?? '';
+    final isToday = ctx['is_today'] as bool? ?? false;
+
+    // The same fields the AI is asked to return, so it can hand each block
+    // back as what it is instead of guessing its kind and indicator again.
+    final indicatorIds = <int, String>{
+      for (final s in (ctx['indicator_sessions'] as List? ?? const []))
+        if ((s as Map)['metric_id'] is int)
+          s['metric_id'] as int: s['indicator_id'].toString(),
+    };
+    final existingBlocks = plan.blocks.map((b) => {
+          'start': _formatTime(b.start),
+          'end': _formatTime(b.end),
+          'kind': b.origin,
+          if (b.metricId != null && indicatorIds.containsKey(b.metricId))
+            'indicator_id': indicatorIds[b.metricId],
+          if (b.reps != null) 'reps': b.reps,
+          'action': b.action.name,
+          'description': b.description,
+          'priority': b.priority,
+          'is_free': b.isFree,
+          if (b.isDone) 'is_done': true,
+        });
+
+    final replanNote = isToday && currentTime.isNotEmpty
+        ? '\nIMPORTANT: Current time is $currentTime. Blocks with '
+            '"is_done": true are already done — keep them unchanged. Nothing '
+            'new may start before $currentTime; any other block that starts '
+            'before it must move to $currentTime or later.\n'
+        : '';
+
+    return 'USER REQUEST: $userRequest'
+        '$replanNote'
+        '\nCURRENT PLAN:\n${jsonEncode(existingBlocks.toList())}'
+        '\nCONTEXT:\n${jsonEncode(ctx)}'
+        '\nApply the change respecting all rules. Return the COMPLETE updated plan.'
+        '\n${_languageLine(ctx)}';
+  }
+
+  // ── AI dispatch with retry + timeout ──────────────────────────────────────
+
+  Future<String> _callWithRetry(UserConfig cfg, String prompt,
+      {String? systemPrompt, int? maxTokens, List<AiImage> images = const []}) {
+    return withRetry(
+      () => _callAi(cfg, prompt,
+              systemPrompt: systemPrompt, maxTokens: maxTokens, images: images)
+          .timeout(
+        _timeout,
+        onTimeout: () => throw TimeoutException(
+          'AI request timed out after ${_timeout.inSeconds}s',
+        ),
+      ),
+    );
+  }
+
+  Future<String> _callAi(UserConfig cfg, String prompt,
+      {String? systemPrompt,
+      int? maxTokens,
+      List<AiImage> images = const []}) async {
+    final key = await _keyStore.load(cfg.aiProvider);
+    if (key == null || key.isEmpty) {
+      throw MissingApiKeyException(cfg.aiProvider);
+    }
+
+    final provider = _providers[cfg.aiProvider];
+    if (provider == null) {
+      throw UnsupportedError('No provider registered for ${cfg.aiProvider}');
+    }
+
+    return provider.complete(
+      systemPrompt: systemPrompt ?? _systemPrompt,
+      userPrompt: prompt,
+      model: cfg.aiModel,
+      apiKey: key,
+      maxTokens: maxTokens ?? _maxTokens,
+      images: images,
+    );
+  }
+
+  // ── Response parser ────────────────────────────────────────────────────────
+
+  static DayPlan _parseResponse(
+    String raw,
+    Map<String, dynamic> ctx,
+    UserConfig cfg,
+  ) {
+    final clean = _stripMarkdownFences(raw);
+    final Map<String, dynamic> data;
+    try {
+      data = jsonDecode(clean) as Map<String, dynamic>;
+    } catch (e) {
+      throw AiParseException('Invalid JSON', raw);
+    }
+
+    if (data['blocks'] is! List) {
+      throw AiParseException('"blocks" missing or not a list', raw);
+    }
+
+    final level = ActivationLevel.values.byName(
+      ctx['activation_level'] as String? ?? ActivationLevel.normal.name,
+    );
+    final date = DateTime.parse(ctx['target_date'] as String);
+
+    final metricIds = <String, int>{
+      for (final s in (ctx['indicator_sessions'] as List? ?? const []))
+        if ((s as Map)['metric_id'] is int)
+          s['indicator_id'].toString(): s['metric_id'] as int,
+    };
+    final rawBlocks = (data['blocks'] as List)
+        .asMap()
+        .entries
+        .map((e) =>
+            _parseBlock(e.value, index: e.key, raw: raw, metricIds: metricIds))
+        .toList()
+      ..sort(_compareByStart);
+
+    final (restored, fixedBlockWarnings) = _restoreFixedBlocks(rawBlocks, ctx);
+    final (blocks, sessionWarnings, unplaced) =
+        _enforceIndicatorSessions(restored, ctx);
+
+    final warnings = _validatePlan(blocks, ctx, cfg)
+      ..addAll(fixedBlockWarnings)
+      ..addAll(sessionWarnings);
+
+    final breakdown = ctx['daily_process'] is Map
+        ? PlanBreakdown.fromJson(
+                (ctx['daily_process'] as Map).cast<String, dynamic>())
+            .withUnplaced(unplaced)
+        : null;
+    // Without a breakdown to hold them, what didn't fit is a short note.
+    if (breakdown == null) {
+      final l = _textsFor(ctx);
+      for (final u in unplaced) {
+        warnings
+            .add('📅 ${l.doesNotFitToday}: ${u.name} (${_fmtReps(u.reps)})');
+      }
+    }
+
+    return DayPlan(
+      targetDate: date,
+      activationLevel: level,
+      blocks: blocks,
+      contextSwitches: ScheduleAnalysis.countSwitches(blocks),
+      aiReasoning: data['reasoning'] as String? ?? '',
+      warnings: warnings,
+      breakdown: breakdown,
+    );
+  }
+
+  /// FIX (cycle #30): `b` used to be typed `Map<String, dynamic>`, which
+  /// forced every call site to do `e.value as Map<String, dynamic>` in the
+  /// argument expression -- outside this method's own try/catch below. A
+  /// `blocks` entry that isn't a Map at all (a bare string, a number,
+  /// `null` -- a plausible LLM slip) therefore threw a raw, uncaught
+  /// `TypeError` straight out of `_parseResponse`, which then fell through
+  /// `AiService.describeError`'s generic English fallback instead of the
+  /// "no se pudo interpretar" message every other malformed-AI-response path
+  /// already gets. `b` now takes `dynamic` and the Map cast happens inside
+  /// the try block, the same shape `_parseMetric` above already used (whose
+  /// own doc comment claimed parity with this method, which wasn't actually
+  /// true until now).
+  static DayBlock _parseBlock(
+    dynamic b, {
+    required int index,
+    required String raw,
+    Map<String, int> metricIds = const {},
+  }) {
+    try {
+      final map = b as Map<String, dynamic>;
+      final indicatorId = map['indicator_id']?.toString();
+      return DayBlock(
+        start: _parseTime(map['start'] as String),
+        end: _parseTime(map['end'] as String),
+        action: ActionType.fromString(map['action'] as String? ?? 'free'),
+        description: map['description'] as String? ?? '',
+        priority: (map['priority'] as num?)?.toInt() ?? 2,
+        // The plan prompt asks for "kind"; "origin" is the older field.
+        origin: map['kind'] as String? ?? map['origin'] as String? ?? 'ai',
+        isFree: map['is_free'] as bool? ?? false,
+        metricId: indicatorId == null ? null : metricIds[indicatorId],
+        reps: (map['reps'] as num?)?.toDouble(),
+      );
+    } catch (e) {
+      throw AiParseException('Block $index is malformed: $e', raw);
+    }
+  }
+
+  /// Decodes the structured `{code, params}` warnings `AiContextBuilder`
+  /// emits (see `PlanWarning.toJson()`) into human-readable strings.
+  ///
+  /// `ctx['warnings']` is a `List<Map<String, dynamic>>`, not a
+  /// `List<String>` — a plain `List<String>.from(...)` cast on it throws a
+  /// `TypeError` as soon as the list is non-empty (e.g. an annual event
+  /// forces a higher activation level, or metrics exceed available time).
+  static List<String> _decodeContextWarnings(List? raw, AppLocalizations l) {
+    if (raw == null) return [];
+    return raw.map((w) {
+      final map = w as Map<String, dynamic>;
+      final code = map['code'] as String? ?? '';
+      final params =
+          (map['params'] as Map?)?.cast<String, dynamic>() ?? const {};
+      return _formatPlanWarning(code, params, l);
+    }).toList();
+  }
+
+  /// The texts for the plan's language: the `language` the context carries
+  /// (see `AiContextBuilder`), English when it has none.
+  static AppLocalizations _textsFor(Map<String, dynamic> ctx) {
+    final language = ctx['language'];
+    final code = language is Map ? language['code'] : null;
+    return l10nFor(code is String ? Locale(code) : null);
+  }
+
+  /// Translates an error caught around an `AiService` call into a clear
+  /// message, in [l]'s language (the device's when omitted), safe to show
+  /// directly in the UI.
+  ///
+  /// The exceptions below (see the top of this file) all have English
+  /// `toString()`s (e.g. "No API key configured for anthropic. Go to
+  /// Settings and add your key."), and `AiApiException`/`AiParseException`
+  /// additionally embed a raw HTTP body / raw AI response that shouldn't be
+  /// shown to the end user. Screens that catch these (currently
+  /// `today_screen.dart` and `objective_form_screen.dart`) must call this
+  /// instead of `e.toString()` so the rest of the (all-Spanish) UI doesn't
+  /// leak English or raw response text into a `SnackBar`.
+  static String describeError(Object error, [AppLocalizations? l]) {
+    final texts = l ?? deviceL10n();
+    if (error is MissingApiKeyException) {
+      return texts.errorMissingApiKey(error.provider.name);
+    }
+    if (error is AiApiException) {
+      // FIX (cycle #31): AnthropicProvider.complete/OpenAIProvider.complete
+      // throw AiApiException with a synthetic statusCode of 0 for a
+      // malformed-but-200-OK response shape (empty content/choices array, or
+      // a block missing "text"/"message.content") -- see the "AI response
+      // shape hardening (cycle #8)" tests in ai_service_test.dart. There's no
+      // real HTTP status behind that 0, so the generic branch below used to
+      // render it as "...(código 0). Inténtalo de nuevo en unos minutos.",
+      // showing a status code that never came from any real response and
+      // implying a transient server issue worth waiting out, when the actual
+      // problem is that the AI's response didn't have the expected shape at
+      // all. This must be classified distinctly, before the generic branch.
+      if (error.statusCode == 0) {
+        return texts.errorAiUnexpectedFormat;
+      }
+      return texts.errorAiService(error.statusCode);
+    }
+    if (error is AiParseException) {
+      return texts.errorAiUnreadable;
+    }
+    if (error is TimeoutException) {
+      return texts.errorAiTimeout;
+    }
+    if (error is SocketException) {
+      return texts.errorAiConnection;
+    }
+    debugPrint('AiService.describeError: unrecognized error: $error');
+    return texts.errorUnexpected;
+  }
+
+  static String _formatPlanWarning(
+      String code, Map<String, dynamic> params, AppLocalizations l) {
+    switch (code) {
+      case 'activation_raised_by_event':
+        final level = params['level']?.toString() ?? '';
+        return '⚠️ ${l.warnActivationRaised(localizedActivation(l, level))}';
+      case 'metrics_exceed_available_time':
+        final needed = params['recommended_minutes'] as num? ?? 0;
+        final available = params['available_minutes'] as num? ?? 0;
+        return '⚠️ ${l.warnMetricsExceedTime(needed, available, needed - available)}';
+      default:
+        return '⚠️ $code';
+    }
+  }
+
+  static List<String> _validatePlan(
+    List<DayBlock> blocks,
+    Map<String, dynamic> ctx,
+    UserConfig cfg,
+  ) {
+    // An indicator-driven plan is exactly as long as the reps need.
+    final indicatorDriven = ctx['indicator_sessions'] is List;
+    // Its "not enough time" forecast isn't shown: whether reps really
+    // didn't fit is listed from the finished plan instead ("No caben hoy",
+    // see _enforceIndicatorSessions and PlanBreakdown.unplaced).
+    final contextWarnings = [
+      for (final w in (ctx['warnings'] as List? ?? const []))
+        if (!(indicatorDriven &&
+            w is Map &&
+            w['code'] == 'metrics_exceed_available_time'))
+          w,
+    ];
+    final l = _textsFor(ctx);
+    final warnings = _decodeContextWarnings(contextWarnings, l);
+    final switches = ScheduleAnalysis.countSwitches(blocks);
+    final activeMins = blocks
+        .where((b) => !b.isFree)
+        .fold<int>(0, (sum, b) => sum + b.durationMinutes);
+    final minActive = ctx['target_active_min'] as int? ?? 0;
+    final maxActive = ctx['target_active_max'] as int? ?? 1440;
+
+    if (switches > cfg.maxContextSwitches) {
+      warnings
+          .add('⚠️ ${l.warnContextSwitches(switches, cfg.maxContextSwitches)}');
+    }
+    // Being under the activation level's minimum just means the user is on
+    // pace, and over its maximum just means the reps due need it (they never
+    // go outside the usable hours).
+    if (!indicatorDriven && activeMins < minActive) {
+      warnings.add('⚠️ ${l.warnActiveBelowMin(activeMins, minActive)}');
+    }
+    // Running over is expected when the context already warned about it.
+    final overflowWarned = (ctx['warnings'] as List? ?? const [])
+        .any((w) => w is Map && w['code'] == 'metrics_exceed_available_time');
+    if (!indicatorDriven && activeMins > maxActive && !overflowWarned) {
+      warnings.add('⚠️ ${l.warnActiveAboveMax(activeMins, maxActive)}');
+    }
+
+    return warnings;
+  }
+
+  /// Cross-checks every `ctx['template_blocks']` entry (the "Fixed
+  /// recurring commitments. Never remove, shrink, or move them." note
+  /// `AiContextBuilder` sends the AI — see
+  /// `calendar_engine/ai_context_builder.dart`) against [blocks], since that
+  /// note is only a prompt instruction with no guarantee the AI actually
+  /// followed it.
+  ///
+  /// A fixed block is considered preserved only if some block has the exact
+  /// same start, end, and action — i.e. it wasn't removed, shrunk, moved, or
+  /// retyped. `description` is intentionally excluded from the match since
+  /// the AI may legitimately rephrase it.
+  ///
+  /// Cycle #23: a warning alone doesn't satisfy "never remove, shrink, or
+  /// move" — the plan itself still shipped the violation. Any commitment
+  /// that isn't preserved is now repaired here: every block overlapping its
+  /// original `[start, end)` range is discarded (a block that only touches
+  /// the boundary, e.g. one ending exactly at the commitment's start, does
+  /// not overlap and is left alone) and the exact commitment is re-inserted
+  /// with `origin: 'fixed'`. A warning is still appended for each commitment
+  /// that needed repairing, so the user knows the AI attempted a
+  /// non-compliant edit even though the returned plan is now correct.
+  ///
+  /// Cycle #24: the cycle #23 fix had its own loophole -- once a commitment
+  /// was found preserved, the loop moved on without checking whether some
+  /// *other* block still overlapped that same range. A stray block
+  /// double-booked on top of an otherwise-intact commitment still
+  /// undermines it (the slot is no longer exclusively the user's), even
+  /// though the commitment's own start/end/action were never touched. Any
+  /// block overlapping a preserved commitment's range (other than the exact
+  /// match itself) is now dropped too, with its own warning distinct from
+  /// the "movido, acortado o eliminado" one above.
+  static (List<DayBlock>, List<String>) _restoreFixedBlocks(
+    List<DayBlock> blocks,
+    Map<String, dynamic> ctx,
+  ) {
+    final templateBlocks = ctx['template_blocks'] as List?;
+    if (templateBlocks == null || templateBlocks.isEmpty) {
+      return (blocks, const []);
+    }
+
+    var result = List<DayBlock>.from(blocks);
+    final warnings = <String>[];
+    final l = _textsFor(ctx);
+
+    for (final raw in templateBlocks) {
+      final tb = raw as Map<String, dynamic>;
+      final startStr = tb['start'] as String;
+      final endStr = tb['end'] as String;
+      final start = _parseTime(startStr);
+      final end = _parseTime(endStr);
+      final action = ActionType.fromString(tb['action'] as String? ?? 'free');
+      final description = tb['description'] as String? ?? '';
+      final priority = (tb['priority'] as num?)?.toInt() ?? 2;
+
+      final startMin = _minutesOf(start);
+      final endMin = _minutesOf(end);
+      bool isExactMatch(DayBlock b) =>
+          b.start == start && b.end == end && b.action == action;
+      bool overlapsSlot(DayBlock b) =>
+          _minutesOf(b.start) < endMin && _minutesOf(b.end) > startMin;
+
+      final matchIndex = result.indexWhere(isExactMatch);
+      if (matchIndex >= 0) {
+        // The commitment itself survived intact -- but something else may
+        // still be double-booked into its slot. A repeat of the commitment
+        // itself is just dropped.
+        final match = result[matchIndex];
+        result = [
+          for (final b in result)
+            if (identical(b, match) || !isExactMatch(b)) b,
+        ];
+        final hasStrayOverlap =
+            result.any((b) => !identical(b, match) && overlapsSlot(b));
+        if (!hasStrayOverlap) continue;
+
+        result = result
+            .where((b) => identical(b, match) || !overlapsSlot(b))
+            .toList();
+        warnings.add(
+            '⚠️ ${l.warnFixedOverlapRemoved(description, '$startStr–$endStr')}');
+        continue;
+      }
+
+      result = result.where((b) => !overlapsSlot(b)).toList();
+      result.add(DayBlock(
+        start: start,
+        end: end,
+        action: action,
+        description: description,
+        priority: priority,
+        origin: 'fixed',
+        isFree: false,
+      ));
+
+      warnings
+          .add('⚠️ ${l.warnFixedRestored(description, '$startStr–$endStr')}');
+    }
+
+    result.sort(_compareByStart);
+    return (result, warnings);
+  }
+
+  static const _maxRestMinutes = 15;
+
+  /// Longest an indicator block may be. Two blocks of the same indicator
+  /// are kept at least [_minBreakMinutes] apart, so they can't add up to a
+  /// longer one.
+  static const _maxBlockMinutes = 300;
+  static const _minBreakMinutes = 15;
+
+  /// Makes the plan contain exactly `ctx['indicator_sessions']`' reps, since
+  /// the prompt alone can't guarantee the AI got them right. No-op for a
+  /// context without sessions.
+  ///
+  /// Blocks are accepted in the plan's step order, each only if it doesn't
+  /// overlap (or sit within `transition_buffer` of) anything accepted before
+  /// it and, for today, doesn't start before `current_time`:
+  ///  1. fixed template blocks and `ctx['done_blocks']` as they are (a done
+  ///     block the AI left out is put back, marked done);
+  ///  2. one block per `today_events` entry with a `slot`, over exactly its
+  ///     `slot_start`–`slot_end` whatever the AI did with it; then one block
+  ///     per entry with a `duration_minutes`, of exactly that length -- any
+  ///     other event block is dropped, and an event the AI left out (or
+  ///     placed badly) goes in the first free gap;
+  ///  3. indicator blocks, most urgent session first, shortened to the whole
+  ///     reps they can hold and trimmed if the AI scheduled too many;
+  ///  4. the reps still missing, in the free gaps of the usable window (from
+  ///     now on, for today). What the window can't hold is left out, least
+  ///     urgent first, with a warning;
+  ///  5. rests (cut to [_maxRestMinutes]) wherever they still fit.
+  /// Every other block is dropped. Nothing but fixed and done blocks is ever
+  /// kept outside usable_start–usable_end, and every indicator block holds
+  /// whole reps: only a session's very last piece may be a fraction, when
+  /// the session itself ends in one (see ObjectivePacing.repsNeededToday).
+  static (List<DayBlock>, List<String>, List<UnplacedReps>)
+      _enforceIndicatorSessions(
+    List<DayBlock> blocks,
+    Map<String, dynamic> ctx,
+  ) {
+    final rawSessions = ctx['indicator_sessions'];
+    if (rawSessions is! List) return (blocks, const [], const []);
+
+    final sessions = [
+      for (final r in rawSessions.cast<Map>())
+        if (r['metric_id'] is int) _SessionSpec.fromJson(r),
+    ];
+    final sessionById = {for (final s in sessions) s.metricId: s};
+    final texts = _textsFor(ctx);
+
+    List<Map> listOf(Object? l) => (l as List? ?? const []).cast<Map>();
+    String keyOf(DayBlock b) =>
+        '${_formatTime(b.start)}|${_formatTime(b.end)}|${b.action.name}';
+    String keyOfMap(Map m) => '${m['start']}|${m['end']}|${m['action']}';
+    final fixedKeys = {
+      for (final m in listOf(ctx['template_blocks'])) keyOfMap(m),
+    };
+
+    // The time window and, for today, the moment before which nothing new
+    // may start.
+    final buffer = (ctx['transition_buffer'] as num?)?.toInt() ?? 0;
+    final usableStart = _tryMinutes(ctx['usable_start']) ?? 0;
+    var windowStart = usableStart;
+    final windowEnd = _tryMinutes(ctx['usable_end']) ?? 24 * 60;
+    final now =
+        ctx['is_today'] == true ? _tryMinutes(ctx['current_time']) : null;
+    if (now != null && now > windowStart) {
+      windowStart = ((now + 4) ~/ 5) * 5; // next 5-minute mark
+    }
+
+    final kept = <DayBlock>[];
+    bool fits(DayBlock b) {
+      final start = _minutesOf(b.start);
+      final end = _minutesOf(b.end);
+      if (now != null && start < now) return false; // already past
+      if (end <= start) return false;
+      if (start < usableStart || end > windowEnd) return false; // off hours
+      // Same spacing as the gaps the app fills itself (see _gaps), and a
+      // real break between two blocks of the same indicator.
+      return !kept.any((k) {
+        final gap = b.metricId != null && k.metricId == b.metricId
+            ? math.max(buffer, _minBreakMinutes)
+            : buffer;
+        return _minutesOf(k.start) - gap < end &&
+            _minutesOf(k.end) + gap > start;
+      });
+    }
+
+    void keep(DayBlock b) => kept.add(b);
+
+    // The reps a block of [minutes] (at most [_maxBlockMinutes]) holds:
+    // whole reps only, unless it holds everything that's [left] (the
+    // session's last piece, which may be a fraction).
+    double repsFor(double minutes, _SessionSpec s, double left) {
+      final room = math.min(minutes, _maxBlockMinutes) / s.minutesPerRep;
+      return left <= room + 1e-6 ? left : (room + 1e-6).floorToDouble();
+    }
+
+    // 1. Fixed blocks (each once, even if the AI repeated it) and done
+    // blocks.
+    final pending = <DayBlock>[];
+    final fixedSeen = <String>{};
+    for (final b in blocks) {
+      if (fixedKeys.contains(keyOf(b))) {
+        if (fixedSeen.add(keyOf(b))) kept.add(b);
+      } else {
+        pending.add(b);
+      }
+    }
+    for (final d in listOf(ctx['done_blocks'])) {
+      final start = _tryMinutes(d['start']);
+      final end = _tryMinutes(d['end']);
+      if (start == null || end == null) continue;
+      final i = pending.indexWhere((b) => keyOf(b) == keyOfMap(d));
+      final fromAi = i >= 0 ? pending.removeAt(i) : null;
+      kept.add(DayBlock(
+        start: _fromMinutes(start),
+        end: _fromMinutes(end),
+        action: ActionType.fromString(d['action']?.toString() ?? 'free'),
+        description: d['description']?.toString() ?? fromAi?.description ?? '',
+        priority: fromAi?.priority ?? 2,
+        origin: d['origin']?.toString() ?? fromAi?.origin ?? 'ai',
+        isDone: true,
+        metricId: d['metric_id'] as int? ?? fromAi?.metricId,
+        reps: (d['reps'] as num?)?.toDouble() ?? fromAi?.reps,
+      ));
+    }
+
+    // 2. Today's events with a slot or a duration: exactly one block each.
+    final doneEvents = [
+      for (final d in listOf(ctx['done_blocks']))
+        if (d['origin'] == 'event')
+          d['description']?.toString().toLowerCase() ?? '',
+    ];
+    final aiEvents = pending.where((b) => b.origin == 'event').toList();
+    pending.removeWhere((b) => b.origin == 'event');
+    // Every event the AI knows by name, so a block written for one of them
+    // is never taken for another just because it has the right length.
+    final eventNames = [
+      for (final key in ['today_events', 'prep_events', 'post_action_events'])
+        for (final e in listOf(ctx[key]))
+          if ((e['name']?.toString() ?? '').isNotEmpty)
+            e['name'].toString().toLowerCase(),
+    ];
+    // Slot events take their whole part of the day: one block over exactly
+    // slot_start–slot_end, wherever the AI put its own block (or if it left
+    // it out). Placed before anything else is fitted, so nothing new goes
+    // inside that time.
+    for (final e in listOf(ctx['today_events'])) {
+      if (e['slot'] == null) continue;
+      final name = e['name']?.toString() ?? '';
+      final lower = name.toLowerCase();
+      final i = aiEvents.indexWhere((b) =>
+          lower.isNotEmpty && b.description.toLowerCase().contains(lower));
+      final fromAi = i >= 0 ? aiEvents.removeAt(i) : null;
+      final start = _tryMinutes(e['slot_start']);
+      final end = _tryMinutes(e['slot_end']);
+      if (start == null || end == null || end <= start) continue;
+      if (lower.isNotEmpty && doneEvents.any((t) => t.contains(lower))) {
+        continue; // already done today
+      }
+      keep(DayBlock(
+        start: _fromMinutes(start),
+        end: _fromMinutes(end),
+        action: fromAi?.action ?? ActionType.personal,
+        description: fromAi == null || fromAi.description.isEmpty
+            ? name
+            : fromAi.description,
+        priority: 1,
+        origin: 'event',
+      ));
+    }
+
+    final unplacedEvents = <(String, int)>[];
+    for (final e in listOf(ctx['today_events'])) {
+      final duration = (e['duration_minutes'] as num?)?.toInt();
+      if (duration == null || duration <= 0) continue;
+      final name = e['name']?.toString() ?? '';
+      final lower = name.toLowerCase();
+      if (lower.isNotEmpty && doneEvents.any((t) => t.contains(lower))) {
+        continue; // already done today
+      }
+      // The AI's block for it: by name, else by length.
+      var i = aiEvents.indexWhere((b) =>
+          lower.isNotEmpty && b.description.toLowerCase().contains(lower));
+      if (i < 0) {
+        i = aiEvents.indexWhere((b) =>
+            b.durationMinutes == duration &&
+            !eventNames.any((n) => b.description.toLowerCase().contains(n)));
+      }
+      if (i >= 0) {
+        final b = aiEvents.removeAt(i);
+        if (_minutesOf(b.start) + duration <= windowEnd) {
+          final exact = DayBlock(
+            start: b.start,
+            end: _addMinutes(b.start, duration),
+            action: b.action,
+            description: b.description.isEmpty ? name : b.description,
+            priority: b.priority,
+            origin: 'event',
+          );
+          if (fits(exact)) {
+            keep(exact);
+            continue;
+          }
+        }
+      }
+      unplacedEvents.add((name, duration));
+    }
+    // Blocks for events without a duration, or for prep/post-action events.
+    var dropped = aiEvents.length;
+
+    final warnings = <String>[];
+    for (final (name, duration) in unplacedEvents) {
+      int? slot;
+      for (final (gapStart, gapEnd)
+          in _gaps(kept, windowStart, windowEnd, buffer)) {
+        if (gapEnd - gapStart >= duration) {
+          slot = gapStart;
+          break;
+        }
+      }
+      if (slot == null) {
+        warnings.add('📅 ${texts.warnScheduleFull(name, duration)}');
+        continue;
+      }
+      keep(DayBlock(
+        start: _fromMinutes(slot),
+        end: _fromMinutes(slot + duration),
+        action: ActionType.personal,
+        description: name,
+        priority: 1,
+        origin: 'event',
+      ));
+    }
+
+    // 3. The AI's indicator blocks.
+    final perSession = <int, List<DayBlock>>{};
+    final rests = <DayBlock>[];
+    for (final b in pending) {
+      if (b.metricId != null && sessionById.containsKey(b.metricId)) {
+        (perSession[b.metricId!] ??= []).add(b);
+      } else if (b.origin == 'rest' && !b.isFree) {
+        rests.add(b);
+      } else if (!b.isFree) {
+        dropped++;
+      }
+    }
+
+    DayBlock indicatorBlock(
+            DayBlock b, _SessionSpec s, TimeOfDay start, double reps) =>
+        DayBlock(
+          start: start,
+          end: _addMinutes(start, (reps * s.minutesPerRep - 1e-9).ceil()),
+          action: b.action,
+          description: _isWholeReps(reps)
+              ? '${_fmtReps(reps)} × ${s.label}'
+              : '${s.label} · ${_fmtReps(reps)} ${s.unit}',
+          priority: b.priority,
+          origin: 'indicator',
+          metricId: s.metricId,
+          reps: reps,
+        );
+
+    // Fit each AI block, earliest first, to the whole reps it can actually
+    // hold (dropping any the AI scheduled beyond the session), and keep only
+    // those that fit where they are.
+    final missing = <int, double>{};
+    final actionFor = <int, DayBlock>{};
+    for (final s in sessions) {
+      final own = (perSession[s.metricId] ?? const <DayBlock>[]).toList()
+        ..sort(_compareByStart);
+      if (own.isNotEmpty) actionFor[s.metricId] = own.first;
+      var left = s.reps;
+      for (final b in own) {
+        if (left <= 1e-9) break;
+        var reps = repsFor(b.durationMinutes.toDouble(), s, left);
+        final stated = b.reps;
+        if (stated != null && stated > 0 && stated + 1e-9 < reps) {
+          reps = repsFor(stated * s.minutesPerRep, s, left);
+        }
+        if (reps <= 1e-9) continue;
+        final block = indicatorBlock(b, s, b.start, reps);
+        // In the past, off hours or on top of something else: re-placed in
+        // step 4.
+        if (!fits(block)) continue;
+        keep(block);
+        left -= reps;
+      }
+      // Under a minute of work left is rounding, not a missing rep.
+      if (left * s.minutesPerRep >= 1) missing[s.metricId] = left;
+    }
+
+    // 4. Place the missing reps in the free gaps.
+    if (dropped > 0) {
+      warnings.add('⚠️ ${texts.warnDroppedBlocks(dropped)}');
+    }
+    // Places [left] reps of [s] in the free gaps from minute [start] on,
+    // earliest first. Returns the reps that didn't fit and where the last
+    // placed block ends.
+    (double, int) placeReps(
+        _SessionSpec s, double left, DayBlock template, int start) {
+      final brk = math.max(buffer, _minBreakMinutes);
+      var lastEnd = start;
+      for (final (gapStart, gapEnd)
+          in _gaps(kept, math.max(windowStart, start), windowEnd, buffer)) {
+        // Keep a break from this indicator's own blocks around the gap.
+        var from = gapStart;
+        var to = gapEnd;
+        for (final k in kept.where((k) => k.metricId == s.metricId)) {
+          final kStart = _minutesOf(k.start);
+          final kEnd = _minutesOf(k.end);
+          if (kEnd <= from && kEnd + brk > from) from = kEnd + brk;
+          if (kStart >= to && kStart - brk < to) to = kStart - brk;
+        }
+        // A long gap holds several blocks of at most _maxBlockMinutes.
+        while (left > 1e-9 && to > from) {
+          final reps = repsFor((to - from).toDouble(), s, left);
+          if (reps <= 1e-9 || (reps * s.minutesPerRep) < 1) break;
+          final block = indicatorBlock(template, s, _fromMinutes(from), reps);
+          keep(block);
+          left -= reps;
+          lastEnd = _minutesOf(block.end);
+          from = lastEnd + brk;
+        }
+        if (left <= 1e-9) break;
+      }
+      return (left, lastEnd);
+    }
+
+    // Where each kind of work would rather start: mental work in the energy
+    // peak, exercise in the energy valley (see UserConfig).
+    int? startOf(Object? slot) =>
+        slot is Map ? _tryMinutes(slot['start']) : null;
+    final peakStart = startOf(ctx['energy_peak']);
+    final valleyStart = startOf(ctx['energy_valley']);
+
+    // Sessions in urgency order (most behind first), so the most urgent
+    // ones get their preferred hours.
+    for (final s in sessions) {
+      var left = missing[s.metricId] ?? 0;
+      if (left <= 1e-9) continue;
+      final template = actionFor[s.metricId] ??
+          DayBlock(
+              start: const TimeOfDay(hour: 0, minute: 0),
+              end: const TimeOfDay(hour: 0, minute: 0),
+              action: _guessAction(s),
+              priority: 1);
+      final preferred = switch (_kindOf(template.action)) {
+        1 => peakStart,
+        0 => valleyStart,
+        _ => null,
+      };
+      if (preferred != null && preferred > windowStart) {
+        (left, _) = placeReps(s, left, template, preferred);
+      }
+      // Whatever didn't fit there, from the start of the day.
+      if (left > 1e-9) (left, _) = placeReps(s, left, template, windowStart);
+    }
+
+    // Thematic hours: one objective after another (all of chess, then all of
+    // German, then ...), never chess → German → chess -- also when chess has
+    // several indicators, and also when the day is full. Inside an objective
+    // its indicators go one after the other. Objectives keep the order they
+    // first appear in (today's done blocks count, so a half-done subject
+    // continues first), physical ones grouped together and mental ones
+    // together. The work is rebuilt from the first indicator block on;
+    // fixed, done and event blocks stay where they are.
+    final movable = kept
+        .where((b) => b.origin == 'indicator' && !b.isDone)
+        .toList()
+      ..sort(_compareByStart);
+    final doneToday = kept
+        .where((b) => b.origin == 'indicator' && b.isDone)
+        .toList()
+      ..sort(_compareByStart);
+    if (movable.length > 1) {
+      int groupOf(int metricId) =>
+          sessionById[metricId]?.objectiveId ?? -metricId;
+      final kindRank = <int, int>{};
+      final groupSeen = <int, int>{};
+      final firstSeen = <int, int>{};
+      final templateOf = <int, DayBlock>{};
+      for (final (i, b) in [...doneToday, ...movable].indexed) {
+        final id = b.metricId;
+        if (id == null || !sessionById.containsKey(id)) continue;
+        kindRank.putIfAbsent(_kindOf(b.action), () => kindRank.length);
+        groupSeen.putIfAbsent(groupOf(id), () => i);
+        firstSeen.putIfAbsent(id, () => i);
+        templateOf.putIfAbsent(id, () => b);
+      }
+      // A group's kind is the kind of its first block.
+      final groupKind = <int, int>{};
+      for (final id in firstSeen.keys) {
+        groupKind.putIfAbsent(
+            groupOf(id), () => _kindOf(templateOf[id]!.action));
+      }
+      final order = [
+        for (final s in sessions)
+          if (firstSeen.containsKey(s.metricId)) s.metricId,
+      ]..sort((a, b) {
+          final ga = groupOf(a), gb = groupOf(b);
+          final byKind =
+              kindRank[groupKind[ga]]!.compareTo(kindRank[groupKind[gb]]!);
+          if (byKind != 0) return byKind;
+          final byGroup = groupSeen[ga]!.compareTo(groupSeen[gb]!);
+          return byGroup != 0
+              ? byGroup
+              : firstSeen[a]!.compareTo(firstSeen[b]!);
+        });
+
+      kept.removeWhere(movable.contains);
+      var cursor = _minutesOf(movable.first.start);
+      for (final id in order) {
+        final s = sessionById[id]!;
+        // Everything due today, including reps the first pass couldn't fit.
+        // Right after the previous subject, never waiting for its preferred
+        // hour: the energy peak/valley only decided the order and where the
+        // day's work starts, not idle gaps between subjects.
+        final (_, lastEnd) = placeReps(s, s.reps, templateOf[id]!, cursor);
+        cursor = math.max(cursor, lastEnd);
+      }
+    }
+
+    // What really didn't fit (never wedged between other subjects): listed
+    // under "No caben hoy" for the user to add at the end of the day if
+    // they want; otherwise the pacing spreads it over the next days.
+    final unplaced = <UnplacedReps>[];
+    for (final s in sessions) {
+      final placed = kept
+          .where((b) => b.metricId == s.metricId && !b.isDone)
+          .fold(0.0, (sum, b) => sum + (b.reps ?? 0));
+      final left = s.reps - placed;
+      if (left * s.minutesPerRep >= 1) {
+        unplaced.add(UnplacedReps(
+          metricId: s.metricId,
+          name: s.name,
+          label: s.label,
+          reps: left,
+          minutesPerRep: s.minutesPerRep,
+          action: actionFor[s.metricId]?.action ?? _guessAction(s),
+        ));
+      }
+    }
+
+    // 5. Rests, wherever they still fit.
+    for (final b in rests..sort(_compareByStart)) {
+      final rest = b.durationMinutes <= _maxRestMinutes
+          ? b
+          : _withTimes(b, b.start, _addMinutes(b.start, _maxRestMinutes));
+      if (fits(rest)) kept.add(rest);
+    }
+
+    kept.sort(_compareByStart);
+    return (kept, warnings, unplaced);
+  }
+
+  static const _exerciseWords = [
+    'correr',
+    'corre',
+    'carrera',
+    'gimnasio',
+    'gym',
+    'pesas',
+    'entren',
+    'ejercicio',
+    'deporte',
+    'nadar',
+    'nataci',
+    'bici',
+    'ciclismo',
+    'yoga',
+    'fútbol',
+    'futbol',
+    'baloncesto',
+    'tenis',
+    'pádel',
+    'padel',
+    'caminar',
+    'andar',
+    'flexion',
+    'sentadilla',
+    'abdominal',
+    'cardio',
+    'estirami',
+    'run',
+    'swim',
+    'workout',
+    'train',
+    'exercise',
+    'walk',
+    'push-up',
+  ];
+  static const _learningWords = [
+    'leer',
+    'lectura',
+    'libro',
+    'página',
+    'pagina',
+    'capítulo',
+    'capitulo',
+    'estudi',
+    'aprend',
+    'idioma',
+    'alemán',
+    'aleman',
+    'inglés',
+    'ingles',
+    'francés',
+    'frances',
+    'italiano',
+    'chino',
+    'japonés',
+    'japones',
+    'vocabulario',
+    'curso',
+    'clase',
+    'ajedrez',
+    'problema',
+    'ejercicios de',
+    'repasar',
+    'practicar',
+    'read',
+    'study',
+    'learn',
+    'chess',
+    'course',
+  ];
+  static const _creativeWords = [
+    'escribir',
+    'escritura',
+    'dibuj',
+    'pintar',
+    'música',
+    'musica',
+    'guitarra',
+    'piano',
+    'compon',
+    'diseñ',
+    'disen',
+    'video',
+    'vídeo',
+    'foto',
+    'write',
+    'draw',
+    'paint',
+    'music',
+  ];
+
+  /// The block action for an indicator when no AI chose one, guessed from
+  /// its name and action description: exercise, learning, creative, or
+  /// work by default.
+  static ActionType _guessAction(_SessionSpec s) {
+    final text = '${s.name} ${s.label}'.toLowerCase();
+    bool any(List<String> words) => words.any(text.contains);
+    if (any(_exerciseWords)) return ActionType.exercise;
+    if (any(_creativeWords)) return ActionType.creative;
+    if (any(_learningWords)) return ActionType.learning;
+    return ActionType.work;
+  }
+
+  /// Kind of work a block is, for the thematic regrouping at the end of
+  /// [_enforceIndicatorSessions]: physical, mental, or anything else.
+  static int _kindOf(ActionType a) => switch (a) {
+        ActionType.exercise => 0,
+        ActionType.learning ||
+        ActionType.work ||
+        ActionType.creative ||
+        ActionType.admin =>
+          1,
+        _ => 2,
+      };
+
+  /// Free `[start, end)` minute ranges inside the window, keeping [buffer]
+  /// minutes away from every existing block -- including one that ends
+  /// right at (or just before) [windowStart].
+  static List<(int, int)> _gaps(
+      List<DayBlock> blocks, int windowStart, int windowEnd, int buffer) {
+    // Each block, padded by the buffer on both sides.
+    final busy = [
+      for (final b in blocks)
+        (_minutesOf(b.start) - buffer, _minutesOf(b.end) + buffer)
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    final gaps = <(int, int)>[];
+    var cursor = windowStart;
+    for (final (start, end) in busy) {
+      if (start > cursor) {
+        gaps.add((cursor, start < windowEnd ? start : windowEnd));
+      }
+      if (end > cursor) cursor = end;
+    }
+    if (windowEnd > cursor) gaps.add((cursor, windowEnd));
+    return gaps.where((g) => g.$2 > g.$1).toList();
+  }
+
+  static bool _isWholeReps(double v) => (v - v.roundToDouble()).abs() < 1e-9;
+
+  static String _fmtReps(double v) => (v - v.roundToDouble()).abs() < 1e-9
+      ? v.round().toString()
+      : v.toStringAsFixed(v < 1 ? 2 : 1);
+
+  static int? _tryMinutes(Object? hhmm) {
+    if (hhmm is! String) return null;
+    try {
+      return _minutesOf(_parseTime(hhmm));
+    } on FormatException {
+      return null;
+    }
+  }
+
+  static TimeOfDay _fromMinutes(int m) {
+    final clamped = m.clamp(0, 24 * 60 - 1);
+    return TimeOfDay(hour: clamped ~/ 60, minute: clamped % 60);
+  }
+
+  static TimeOfDay _addMinutes(TimeOfDay t, int minutes) =>
+      _fromMinutes(_minutesOf(t) + minutes);
+
+  static DayBlock _withTimes(DayBlock b, TimeOfDay start, TimeOfDay end) =>
+      DayBlock(
+        start: start,
+        end: end,
+        action: b.action,
+        description: b.description,
+        priority: b.priority,
+        origin: b.origin,
+        isFree: b.isFree,
+        metricId: b.metricId,
+        reps: b.reps,
+      );
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  static TimeOfDay _parseTime(String hhmm) {
+    final parts = hhmm.split(':');
+    if (parts.length != 2) throw FormatException('Invalid time: $hhmm');
+    return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
+  }
+
+  static int _minutesOf(TimeOfDay t) => t.hour * 60 + t.minute;
+
+  static String _formatTime(TimeOfDay t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+  /// FIX (cycle #20): this used to run three `multiLine: true` `replaceAll`s
+  /// with `^`/`$` anchors, which strip *any* line in the whole response that
+  /// happens to start/end with a fence marker -- not just the outermost
+  /// wrapping fence. A multi-line JSON body whose `reasoning`/`description`
+  /// field mentions a code fence, or that the AI otherwise formats across
+  /// several physical lines, could have an unrelated line mangled before
+  /// `jsonDecode` ever runs. This strips only a single leading fence marker
+  /// from the true start of the trimmed response, and a single trailing
+  /// fence marker from the true end -- exactly "the whole response is
+  /// wrapped in one code fence," nothing more.
+  static String _stripMarkdownFences(String raw) {
+    var s = raw.trim();
+    if (s.startsWith('```json')) {
+      s = s.substring('```json'.length);
+    } else if (s.startsWith('```')) {
+      s = s.substring('```'.length);
+    }
+    s = s.trimLeft();
+    if (s.endsWith('```')) {
+      s = s.substring(0, s.length - '```'.length);
+    }
+    return s.trim();
+  }
+
+  static int _compareByStart(DayBlock a, DayBlock b) {
+    final am = a.start.hour * 60 + a.start.minute;
+    final bm = b.start.hour * 60 + b.start.minute;
+    return am.compareTo(bm);
+  }
+}
+
+/// One `ctx['indicator_sessions']` entry, as AiService reads it back.
+class _SessionSpec {
+  final int metricId;
+
+  /// The objective it belongs to, when the context says (its indicators
+  /// are scheduled together).
+  final int? objectiveId;
+  final String name;
+
+  /// Block title: the indicator's action description, or its name.
+  final String label;
+  final String unit;
+  final double reps;
+  final double minutesPerRep;
+
+  _SessionSpec.fromJson(Map r)
+      : metricId = r['metric_id'] as int,
+        objectiveId = r['objective_id'] as int?,
+        name = r['name']?.toString() ?? '',
+        label = (r['action_description']?.toString().trim() ?? '').isNotEmpty
+            ? r['action_description'].toString().trim()
+            : r['name']?.toString() ?? '',
+        unit = r['unit']?.toString() ?? '',
+        reps = (r['reps_today'] as num).toDouble(),
+        minutesPerRep = (r['minutes_per_rep'] as num).toDouble();
+}

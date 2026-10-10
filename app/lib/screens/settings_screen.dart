@@ -1,0 +1,545 @@
+import 'package:ai_calendar/db/repository.dart';
+import 'package:ai_calendar/services/calendar_engine/calendar_engine.dart';
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../db/daos/user_config_dao.dart';
+import '../l10n/l10n.dart';
+import '../models/models.dart';
+import '../services/ai_service.dart';
+import '../services/auth_service.dart';
+import '../services/billing_service.dart';
+import '../services/event_suggestion_service.dart';
+import '../services/plan_notifications.dart';
+import '../theme/app_theme.dart';
+import '../utils/unsaved_changes.dart';
+import '../widgets/activation_chips.dart';
+import 'ai_settings_screen.dart';
+import 'onboarding_screen.dart';
+import 'premium_screen.dart';
+import 'sign_in_screen.dart';
+
+/// Returns an error message if [end] is not strictly after [start]
+/// (compared by total minutes), or `null` if the window is valid.
+///
+/// `TimeUtils.usableMinutes` (lib/services/calendar_engine/time_utils.dart)
+/// computes `end - start` in raw minutes -- an overnight-style window (e.g.
+/// start 22:00, end 06:00) or an accidental equal-time save used to
+/// silently produce a negative or zero usable-minutes value with no
+/// feedback, corrupting the AI context, the activation-level minute
+/// bounds, and the generate-plan sheet's displayed hour ranges (cycle #26
+/// fix). Scoped to the usable-day window only -- the energy peak/valley
+/// pairs are purely descriptive strings in the AI context with no
+/// minute-math consumer. The message is in [l]'s language (the device's when
+/// omitted).
+String? validateUsableWindow(TimeOfDay start, TimeOfDay end,
+    [AppLocalizations? l]) {
+  final startMinutes = start.hour * 60 + start.minute;
+  final endMinutes = end.hour * 60 + end.minute;
+  if (endMinutes <= startMinutes) {
+    return (l ?? deviceL10n()).settingsWindowError;
+  }
+  return null;
+}
+
+class SettingsScreen extends StatefulWidget {
+  final UserConfigDao? userConfigDao;
+  final AiService? aiService;
+  final BillingService? billing;
+  final AuthService? auth;
+  const SettingsScreen(
+      {super.key, this.userConfigDao, this.aiService, this.billing, this.auth});
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  UserConfig? _cfg;
+  bool _saving = false;
+  // FIX (cycle #33): `_load()`'s catch block used to only debugPrint + show
+  // a SnackBar, never giving `_cfg` a value -- `build()` special-cased
+  // `_cfg == null` to spin forever, with no way out short of navigating away
+  // and back, unlike every other screen in this app (e.g. ObjectivesScreen/
+  // EventsScreen default their loaded list to `[]` so the screen stays
+  // usable after a failed load). This flag drives an explicit error/retry
+  // state instead.
+  bool _loadError = false;
+  // Cycle #51: "Guardar" is only enabled while `_snapshot()` differs from
+  // this, taken on load and after each successful save.
+  List<Object?> _initialSnapshot = const [];
+  // Where to look for suggested events. Kept in shared_preferences under
+  // EventSuggestionService's keys, which every search request reads.
+  final _cityCtrl = TextEditingController();
+  bool _onlineOnly = false;
+  late final UserConfigDao _dao;
+  late final AiService _aiService;
+  late final BillingService _billing;
+  late final AuthService _auth;
+
+  @override
+  void initState() {
+    super.initState();
+    _dao = widget.userConfigDao ?? Repository.instance.userConfig;
+    _aiService = widget.aiService ?? AiService();
+    _billing = widget.billing ?? BillingService.instance;
+    _auth = widget.auth ?? AuthService.instance;
+    _billing.load();
+    _auth.load();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _cityCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    try {
+      final cfg = await _dao.getConfig();
+      var city = '';
+      var onlineOnly = false;
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        city = prefs.getString(EventSuggestionService.cityKey) ?? '';
+        onlineOnly =
+            prefs.getBool(EventSuggestionService.onlineOnlyKey) ?? false;
+      } catch (e) {
+        debugPrint('SettingsScreen._load event location failed: $e');
+      }
+      if (mounted) {
+        setState(() {
+          _cfg = cfg;
+          _cityCtrl.text = city;
+          _onlineOnly = onlineOnly;
+          _initialSnapshot = _snapshot();
+          _loadError = false;
+        });
+      }
+    } catch (e) {
+      debugPrint('SettingsScreen._load failed: $e');
+      // FIX (cycle #34): this used to also fire a SnackBar with overlapping
+      // wording ("Error al cargar la configuración. Inténtalo de nuevo.")
+      // alongside the persistent error Scaffold `build()` renders below --
+      // the SnackBar's entrance animation settles (letting `pumpAndSettle`
+      // return) before its ~4s auto-dismiss timer fires, so both were
+      // simultaneously on-screen, and `find.textContaining('Error al
+      // cargar la configuración')` matched 2 widgets instead of 1. The
+      // static error screen (which doesn't auto-dismiss and offers a
+      // "Reintentar" action) is strictly better feedback on its own, so the
+      // redundant SnackBar is dropped rather than reworded.
+      if (mounted) {
+        setState(() => _loadError = true);
+      }
+    }
+  }
+
+  Future<void> _save() async {
+    if (_cfg == null) return;
+    final windowError =
+        validateUsableWindow(_cfg!.usableStart, _cfg!.usableEnd, context.l10n);
+    if (windowError != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(windowError)),
+      );
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      await _dao.saveConfig(_cfg!);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+          EventSuggestionService.cityKey, _cityCtrl.text.trim());
+      await prefs.setBool(EventSuggestionService.onlineOnlyKey, _onlineOnly);
+      if (mounted) {
+        setState(() => _initialSnapshot = _snapshot());
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('✅ ${context.l10n.settingsSaved}')),
+        );
+      }
+    } catch (e) {
+      debugPrint('SettingsScreen._save failed: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.saveError)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  /// Every value `_save` writes, flattened for [hasUnsavedChanges].
+  List<Object?> _snapshot() {
+    final c = _cfg;
+    if (c == null) return const [];
+    return [
+      c.usableStart,
+      c.usableEnd,
+      c.defaultActivation,
+      c.maxContextSwitches,
+      c.transitionBufferMinutes,
+      c.energyPeakStart,
+      c.energyPeakEnd,
+      c.energyValleyStart,
+      c.energyValleyEnd,
+      _cityCtrl.text.trim(),
+      _onlineOnly,
+    ];
+  }
+
+  void _openAiSettings() {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) =>
+          AiSettingsScreen(userConfigDao: _dao, aiService: _aiService),
+    ));
+  }
+
+  void _openPremium() {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => PremiumScreen(
+        billing: _billing,
+        auth: _auth,
+        onPurchase: (plan) => _billing.startCheckout(plan.id),
+      ),
+    ));
+  }
+
+  void _openSignIn() {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => SignInScreen(auth: _auth),
+    ));
+  }
+
+  void _openIntro() {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (routeContext) =>
+          OnboardingScreen(onDone: () => Navigator.of(routeContext).pop()),
+    ));
+  }
+
+  Future<void> _signOut() async {
+    await _auth.signOut();
+  }
+
+  Future<void> _deleteAccount() async {
+    final l = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l.accountDelete),
+        content: Text(l.accountDeleteConfirm),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l.cancel)),
+          TextButton(
+              style: TextButton.styleFrom(foregroundColor: AppColors.error),
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(l.accountDelete)),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await _auth.deleteAccount();
+      messenger.showSnackBar(SnackBar(content: Text(l.accountDeleted)));
+    } catch (e) {
+      debugPrint('SettingsScreen._deleteAccount failed: $e');
+      messenger.showSnackBar(SnackBar(content: Text(l.accountDeleteError)));
+    }
+  }
+
+  /// Optional sign-in, needed for Premium.
+  Widget _accountCard() {
+    final l = context.l10n;
+    return Card(
+        child: ValueListenableBuilder<Account?>(
+      valueListenable: _auth.account,
+      builder: (context, account, _) {
+        final title = Text('👤 ${l.accountTitle}',
+            style: const TextStyle(fontWeight: FontWeight.bold));
+        if (account == null) {
+          return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ListTile(title: title, subtitle: Text(l.accountSignedOut)),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: ElevatedButton(
+                      onPressed: _openSignIn, child: Text(l.signInTitle)),
+                ),
+              ]);
+        }
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          ListTile(
+              title: title, subtitle: Text(l.accountSignedInAs(account.email))),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+            child: Wrap(spacing: 8, children: [
+              TextButton(onPressed: _signOut, child: Text(l.accountSignOut)),
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: AppColors.error),
+                onPressed: _deleteAccount,
+                child: Text(l.accountDelete),
+              ),
+            ]),
+          ),
+        ]);
+      },
+    ));
+  }
+
+  Future<void> _pickTime(String field) async {
+    if (_cfg == null) return;
+    final current = switch (field) {
+      'usableStart' => _cfg!.usableStart,
+      'usableEnd' => _cfg!.usableEnd,
+      'peakStart' => _cfg!.energyPeakStart,
+      'peakEnd' => _cfg!.energyPeakEnd,
+      'valleyStart' => _cfg!.energyValleyStart,
+      'valleyEnd' => _cfg!.energyValleyEnd,
+      _ => _cfg!.usableStart,
+    };
+    final picked = await showTimePicker(context: context, initialTime: current);
+    if (picked == null || !mounted) return;
+    setState(() {
+      _cfg = switch (field) {
+        'usableStart' => _cfg!.copyWith(usableStart: picked),
+        'usableEnd' => _cfg!.copyWith(usableEnd: picked),
+        'peakStart' => _cfg!.copyWith(energyPeakStart: picked),
+        'peakEnd' => _cfg!.copyWith(energyPeakEnd: picked),
+        'valleyStart' => _cfg!.copyWith(energyValleyStart: picked),
+        'valleyEnd' => _cfg!.copyWith(energyValleyEnd: picked),
+        _ => _cfg,
+      };
+    });
+  }
+
+  Widget _timeTile(String label, String field, TimeOfDay time) => ListTile(
+        title: Text(label),
+        trailing: Text(
+            '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}',
+            style: const TextStyle(
+                color: Color(0xFFA78BFA), fontWeight: FontWeight.bold)),
+        onTap: () => _pickTime(field),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    if (_cfg == null) {
+      // A Scaffold (cycle #29 fix), not a bare Center, so `_load()`'s
+      // catch block has somewhere to attach its error SnackBar via
+      // ScaffoldMessenger -- without one, a config-load failure left the
+      // user stuck on this spinner forever with no feedback and no way to
+      // retry, since ScaffoldMessenger.showSnackBar asserts a descendant
+      // Scaffold exists.
+      if (_loadError) {
+        // FIX (cycle #33): render an explicit, static retry state instead
+        // of leaving `build()` return the spinner above forever -- besides
+        // being a dead end for the user, an indeterminate
+        // CircularProgressIndicator's animation never lets the widget tree
+        // settle, which is why this used to hang `pumpAndSettle` in tests.
+        return Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l.settingsLoadError),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: _load,
+                  child: Text(l.retry),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: Text(l.navSettings,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        actions: [
+          TextButton(
+            // Cycle #51: disabled (not hidden) until something changed. The
+            // colour lives in the style so the disabled state greys it out.
+            style:
+                TextButton.styleFrom(foregroundColor: const Color(0xFF7C6AF7)),
+            onPressed:
+                _saving || !hasUnsavedChanges(_initialSnapshot, _snapshot())
+                    ? null
+                    : _save,
+            child: Text(_saving ? l.saving : l.save),
+          ),
+        ],
+      ),
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        // Horas usables
+        Card(
+            child: Column(children: [
+          ListTile(
+              title: Text('⏰ ${l.settingsUsableHours}',
+                  style: const TextStyle(fontWeight: FontWeight.bold))),
+          _timeTile(l.settingsDayStart, 'usableStart', _cfg!.usableStart),
+          _timeTile(l.settingsDayEnd, 'usableEnd', _cfg!.usableEnd),
+        ])),
+        const SizedBox(height: 12),
+
+        // Activación por defecto
+        Card(
+            child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('🌅 ${l.settingsDefaultActivation}',
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 12),
+                      ActivationChips(
+                        selected: _cfg!.defaultActivation,
+                        onChanged: (level) => setState(() =>
+                            _cfg = _cfg!.copyWith(defaultActivation: level)),
+                        usableMinutes: TimeUtils.usableMinutes(_cfg!),
+                      ),
+                    ]))),
+        const SizedBox(height: 12),
+
+        // Opciones avanzadas (cycle #40): context-switch/buffer sliders and
+        // energy windows are fine-tuning most users never touch, so they
+        // start collapsed. Their values live in `_cfg`, so collapsing never
+        // loses an edit.
+        Card(
+            child: ExpansionTile(
+          title: Text(l.settingsAdvanced,
+              style: const TextStyle(fontWeight: FontWeight.bold)),
+          childrenPadding: const EdgeInsets.only(bottom: 8),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('🔁 ${l.settingsContextSwitches}',
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 12),
+                      Text(l.settingsMaxPerDay(_cfg!.maxContextSwitches),
+                          style: const TextStyle(color: Color(0xFF9090A8))),
+                      Slider(
+                        value: _cfg!.maxContextSwitches.toDouble(),
+                        min: 2,
+                        max: 20,
+                        divisions: 18,
+                        onChanged: (v) => setState(() => _cfg =
+                            _cfg!.copyWith(maxContextSwitches: v.round())),
+                      ),
+                      Text(
+                          l.settingsTransitionBuffer(
+                              _cfg!.transitionBufferMinutes),
+                          style: const TextStyle(color: Color(0xFF9090A8))),
+                      Slider(
+                        value: _cfg!.transitionBufferMinutes.toDouble(),
+                        min: 0,
+                        max: 30,
+                        divisions: 30,
+                        onChanged: (v) => setState(() => _cfg =
+                            _cfg!.copyWith(transitionBufferMinutes: v.round())),
+                      ),
+                    ])),
+            ListTile(
+                title: Text('⚡ ${l.settingsEnergy}',
+                    style: const TextStyle(fontWeight: FontWeight.bold))),
+            _timeTile(l.settingsPeakStart, 'peakStart', _cfg!.energyPeakStart),
+            _timeTile(l.settingsPeakEnd, 'peakEnd', _cfg!.energyPeakEnd),
+            _timeTile(
+                l.settingsValleyStart, 'valleyStart', _cfg!.energyValleyStart),
+            _timeTile(l.settingsValleyEnd, 'valleyEnd', _cfg!.energyValleyEnd),
+          ],
+        )),
+        const SizedBox(height: 12),
+
+        // Ubicación para eventos: sent with every event-suggestion search.
+        Card(
+            child: Column(children: [
+          ListTile(
+              title: Text('📍 ${l.settingsEventLocation}',
+                  style: const TextStyle(fontWeight: FontWeight.bold))),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: TextField(
+              controller: _cityCtrl,
+              enabled: !_onlineOnly,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(
+                  labelText: l.settingsCity, hintText: l.settingsCityHint),
+              onChanged: (_) => setState(() {}),
+            ),
+          ),
+          SwitchListTile(
+            title: Text(l.settingsOnlineOnly),
+            value: _onlineOnly,
+            onChanged: (v) => setState(() => _onlineOnly = v),
+          ),
+        ])),
+        const SizedBox(height: 12),
+
+        // IA -- provider/API-key/model setup lives on its own screen
+        // (cycle #27 split), reachable from here.
+        Card(
+            child: ListTile(
+          title: Text('🤖 ${l.aiProviderTitle}',
+              style: const TextStyle(fontWeight: FontWeight.bold)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: _openAiSettings,
+        )),
+        const SizedBox(height: 12),
+
+        // Plan reminders: a notification when each block starts.
+        Card(
+            child: ValueListenableBuilder<bool>(
+          valueListenable: PlanNotifications.instance.enabled,
+          builder: (context, on, _) => SwitchListTile(
+            title: Text('🔔 ${l.settingsNotifications}',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text(l.settingsNotificationsHint),
+            value: on,
+            onChanged: (v) => PlanNotifications.instance.setEnabled(v),
+          ),
+        )),
+        const SizedBox(height: 12),
+
+        _accountCard(),
+        const SizedBox(height: 12),
+
+        // Monetization page (cycle #58): its only entry point. The subtitle
+        // follows BillingService's cached premium flag.
+        Card(
+            child: ValueListenableBuilder<bool>(
+          valueListenable: _billing.premium,
+          builder: (context, isPremium, _) => ListTile(
+            title: Text('⭐ ${l.premiumTitle}',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: isPremium ? Text(l.active) : null,
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _openPremium,
+          ),
+        )),
+        const SizedBox(height: 12),
+
+        Card(
+            child: ListTile(
+          title: Text('👋 ${l.settingsShowIntro}',
+              style: const TextStyle(fontWeight: FontWeight.bold)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: _openIntro,
+        )),
+        const SizedBox(height: 32),
+      ]),
+    );
+  }
+}

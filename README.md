@@ -1,16 +1,71 @@
-# calendaria
+# Calendaria Duastella
 
-A new Flutter project.
+Calendaria Duastella is a daily-planning app that mixes rules-based scheduling with an
+LLM to turn your week templates, annual events and long-running objectives
+into a concrete plan for today. This repository holds everything needed to
+ship it: the app, the backend server and the marketing website.
 
-## Getting Started
+## Layout
 
-This project is a starting point for a Flutter application.
+| Folder                     | What it is                                                                 |
+| -------------------------- | -------------------------------------------------------------------------- |
+| [`app/`](app/README.md)         | The Flutter app (Android, iOS, web, desktop), translated into the 24 official EU languages. |
+| [`server/`](server/README.md)   | Node.js + Express backend: serves the website, exposes the `/api`, and sells Premium (Monthly, Yearly, Lifetime) through Stripe. |
+| [`website/`](website/README.md) | Static marketing site (HTML/CSS/JS; `build.js` writes one page per language) with pricing and checkout, translated into the 24 EU languages. |
+| [`deploy/`](deploy/GUIA.md)     | Production on a VPS: Docker image, Caddy (automatic HTTPS for duastella.com), daily database backup, and a step-by-step guide in Spanish. |
 
-A few resources to get you started if this is your first Flutter project:
+How they fit together:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- The **server** serves the **website** at `/` (from `../website` by default,
+  see `WEBSITE_DIR`) and the API under `/api` on the same origin.
+- The website's pricing buttons call `POST /api/checkout` and redirect to
+  Stripe; the Stripe webhook records the subscription on the server.
+- The **app**'s Premium screen starts a checkout for its install ID with
+  `POST /api/checkout`, opens the Stripe page in the browser, and asks the
+  server (`GET /api/subscription/:userId`) whether Premium is active.
+- The plans and prices are defined in `server/src/plans.js` and mirrored in
+  `app/lib/screens/premium_screen.dart` and `website/src/index.html` — keep them in
+  sync.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Running each part
+
+### Server + website
+
+Requires Node.js 18 or newer.
+
+```bash
+cd server
+npm install
+cp .env.example .env   # add Stripe keys to enable checkout
+npm start
+```
+
+Open http://localhost:3000 for the website; the API lives at
+http://localhost:3000/api (e.g. `/api/health`). Without `STRIPE_SECRET_KEY`
+everything runs, but checkout answers `503`. See
+[`server/README.md`](server/README.md) for every setting.
+
+The website has no separate dev server — always open it through the server
+(see [`website/README.md`](website/README.md)).
+
+### App
+
+Requires the Flutter SDK.
+
+```bash
+cd app
+flutter pub get
+flutter run --dart-define=CALENDARIA_SERVER_URL=http://<host>:3000
+```
+
+`CALENDARIA_SERVER_URL` is optional; it defaults to `http://10.0.2.2:3000`,
+the host machine as seen from the Android emulator. AI-generated content needs
+an Anthropic or OpenAI API key, added from the app's settings. See
+[`app/README.md`](app/README.md) for the app's architecture.
+
+## Languages
+
+The app and the website both ship in all 24 official EU languages (bg, cs,
+da, de, el, en, es, et, fi, fr, ga, hr, hu, it, lt, lv, mt, nl, pl, pt, ro,
+sk, sl, sv). The app follows the device language; the website detects the
+browser language and offers a language switcher. Both fall back to English.

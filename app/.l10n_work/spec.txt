@@ -1,0 +1,72 @@
+FILE lib/widgets/objective_card.dart
+<<<<
+import '../models/models.dart';
+====
+import '../l10n/l10n.dart';
+import '../models/models.dart';
+>>>>
+<<<<
+    final daysLeft = _daysLeft;
+
+    final theme
+====
+    final l = context.l10n;
+    final daysLeft = _daysLeft;
+
+    final theme
+>>>>
+<<<<
+      speedLabel = '$sign$formatted ${objective.unit}/día';
+====
+      speedLabel = l.perDay('$sign$formatted ${objective.unit}');
+>>>>
+<<<<
+      accelLabel = '$sign$formatted ${objective.unit}/día²';
+====
+      accelLabel = l.perDaySquared('$sign$formatted ${objective.unit}');
+>>>>
+<<<<
+                    'del objetivo',
+====
+                    l.ofGoal,
+>>>>
+<<<<
+                      '· $daysLeft días',
+====
+                      '· ${l.daysCount(daysLeft)}',
+>>>>
+<<<<
+                          'Velocidad de progreso: $speedLabel',
+====
+                          l.progressSpeed(speedLabel ?? ''),
+>>>>
+<<<<
+                            'Aceleración de progreso: $accelLabel',
+====
+                            l.progressAcceleration(accelLabel),
+>>>>
+<<<<
+    final cs = Theme.of(context).colorScheme;
+
+    if (daysLeft == null
+====
+    final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
+
+    if (daysLeft == null
+>>>>
+<<<<
+        '• ${formatDecimal(perDay)} ${metric.unit}/día',
+====
+        '• ${l.perDay('${formatDecimal(perDay)} ${metric.unit}')}',
+>>>>
+<<<<
+            'Necesario:',
+====
+            l.requiredLabel,
+>>>>
+<<<<
+        onTrack ? 'En ritmo' : 'Retrasado',
+====
+        onTrack ? context.l10n.onTrack : context.l10n.behind,
+>>>>

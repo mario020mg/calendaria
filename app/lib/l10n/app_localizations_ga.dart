@@ -1,0 +1,1659 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Irish (`ga`).
+class AppLocalizationsGa extends AppLocalizations {
+  AppLocalizationsGa([String locale = 'ga']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Tharla earráid. Bain triail eile as.';
+
+  @override
+  String get activationRecovery => 'Lá téarnaimh';
+
+  @override
+  String get activationSoft => 'Luas réidh';
+
+  @override
+  String get activationNormal => 'Gnáthlá';
+
+  @override
+  String get activationIntense => 'Lá dian';
+
+  @override
+  String get activationSprint => 'Mód sprice';
+
+  @override
+  String get actionWork => 'Obair';
+
+  @override
+  String get actionMeeting => 'Cruinniú';
+
+  @override
+  String get actionExercise => 'Aclaíocht';
+
+  @override
+  String get actionMeal => 'Béile';
+
+  @override
+  String get actionLearning => 'Foghlaim';
+
+  @override
+  String get actionAdmin => 'Riarachán';
+
+  @override
+  String get actionCreative => 'Cruthaitheach';
+
+  @override
+  String get actionRest => 'Scíth';
+
+  @override
+  String get actionFree => 'Saor';
+
+  @override
+  String get actionCommute => 'Taisteal';
+
+  @override
+  String get actionPersonal => 'Pearsanta';
+
+  @override
+  String get slotMorning => 'An mhaidin ar fad';
+
+  @override
+  String get slotAfternoon => 'An tráthnóna ar fad';
+
+  @override
+  String get slotEvening => 'An oíche ar fad';
+
+  @override
+  String get slotAllDay => 'An lá ar fad';
+
+  @override
+  String get navToday => 'Inniu';
+
+  @override
+  String get navObjectives => 'Spriocanna';
+
+  @override
+  String get navEvents => 'Imeachtaí';
+
+  @override
+  String get navWeek => 'Seachtain';
+
+  @override
+  String get navSettings => 'Socruithe';
+
+  @override
+  String get discardChangesTitle => 'Athruithe a chaitheamh i dtraipisí?';
+
+  @override
+  String get discardChangesBody => 'Caillfear athruithe nár sábháladh.';
+
+  @override
+  String get cancel => 'Cealaigh';
+
+  @override
+  String get discard => 'Caith uait';
+
+  @override
+  String get difficultyEasy => 'Éasca';
+
+  @override
+  String get difficultyModerate => 'Measartha';
+
+  @override
+  String get difficultyHard => 'Deacair';
+
+  @override
+  String get difficultyVeryHard => 'An-deacair';
+
+  @override
+  String get difficultyUnreachable => 'Dodhéanta';
+
+  @override
+  String get difficultyTitle => 'Deacracht';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tá $count táscaire thar a spriocdháta gan críochnú.',
+      one: 'Tá $count táscaire thar a spriocdháta gan críochnú.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'Níl aon am saor fágtha agat roimh $date.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Go dtí $date teastaíonn $pct% de d\'am saor uait: ní féidir é a chur isteach.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Go dtí $date úsáidfidh tú $pct% de d\'am saor.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count imeacht roimh do spriocdhátaí',
+      one: '$count imeacht roimh do spriocdhátaí',
+      zero: 'Níl aon imeacht roimh do spriocdhátaí',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count imeacht roimh do spriocdhátaí ($time curtha in áirithe)',
+      one: '$count imeacht roimh do spriocdhátaí ($time curtha in áirithe)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Teastaíonn $time sa lá uait';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Tá $time saor agat sa lá tar éis do sceidil sheasta';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/lá';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/lá²';
+  }
+
+  @override
+  String get ofGoal => 'den sprioc';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lá',
+      one: '$count lá',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Luas dul chun cinn: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Luasghéarú dul chun cinn: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Riachtanach:';
+
+  @override
+  String get onTrack => 'Ar an sceideal';
+
+  @override
+  String get behind => 'Taobh thiar';
+
+  @override
+  String get breakdownTitle => 'Plean an lae inniu';
+
+  @override
+  String breakdownShort(Object time) {
+    return '$time in easnamh · an rud is práinní ar dtús';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Teastaíonn $needed uait as $free saor';
+  }
+
+  @override
+  String get breakdownStepTime => 'Am ar fáil';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: $time gníomhach ar a mhéad';
+  }
+
+  @override
+  String get breakdownStepReps => 'Athráite an lae inniu';
+
+  @override
+  String get breakdownNothingDue => 'Faic le déanamh inniu';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps ($remaining fágtha, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Am riachtanach';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Iomlán: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Imeachtaí';
+
+  @override
+  String get breakdownNoEvents => 'Dada inniu';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time curtha in áirithe';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: gan fad, aimseoidh tú féin an t-am';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ullmhaigh $name (i gceann $count lá)',
+      one: 'Ullmhaigh $name (i gceann $count lá)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Gníomhartha ar feitheamh: $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Sceideal seasta';
+
+  @override
+  String get breakdownNoFixed => 'Gan sceideal seasta';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'bhí sé le déanamh faoi $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'le déanamh inniu';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'go dtí $date, $count lá',
+      one: 'go dtí $date, $count lá',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Saor do tháscairí';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time imeachtaí';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time seasta';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'Níl go leor ama: $time in easnamh, an rud is práinní ar dtús';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Oireann gach rud, $time fágtha';
+  }
+
+  @override
+  String get blockMarkDone => 'Marcáil mar déanta';
+
+  @override
+  String get blockMoveLater => 'Bog níos déanaí';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Bog \"$label\" níos déanaí';
+  }
+
+  @override
+  String get blockSkip => 'Scipeáil an bloc seo';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Bain an bloc \"$label\" agus líon an bhearna';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Níorbh fhéidir na teimpléid seachtaine a lódáil. Bain triail eile as.';
+
+  @override
+  String get templatesTitle => 'Teimpléad seachtaine';
+
+  @override
+  String get templatesSubtitle => 'Do sheachtain thagartha';
+
+  @override
+  String get templatesNew => 'Teimpléad seachtaine nua';
+
+  @override
+  String get templatesEmpty => 'Níl aon teimpléad seachtaine ann.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Marcáil do thiomantais sheasta; ní bheidh an plean laethúil riamh ag forluí orthu.';
+
+  @override
+  String get objectivesLoadError =>
+      'Níorbh fhéidir na spriocanna a lódáil. Bain triail eile as.';
+
+  @override
+  String get objectivesCreateWithAi => 'Cruthaigh le IS';
+
+  @override
+  String get objectivesNew => 'Sprioc nua';
+
+  @override
+  String get objectivesEmpty => 'Níl aon spriocanna fós.';
+
+  @override
+  String get objectivesEmptyHint =>
+      'Socraigh sprioc intomhaiste le spriocdháta.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Scríobh roinnt le IS';
+
+  @override
+  String get planMonthly => 'Míosúil';
+
+  @override
+  String get planMonthlyPrice => '€4.99 / mí';
+
+  @override
+  String get planMonthlyDetail => 'Cealaigh am ar bith.';
+
+  @override
+  String get planYearly => 'Bliantúil';
+
+  @override
+  String get planYearlyPrice => '€39.99 / bliain';
+
+  @override
+  String get planYearlyDetail => 'Is ionann é agus €3.33 sa mhí.';
+
+  @override
+  String get planYearlyBadge => 'Sábháil 33%';
+
+  @override
+  String get planLifetime => 'Saolré';
+
+  @override
+  String get planLifetimePrice => '€99.99 uair amháin';
+
+  @override
+  String get planLifetimeDetail => 'Íocaíocht amháin, gan athnuachan.';
+
+  @override
+  String get premiumBenefit1 => 'Pleananna laethúla IS gan teorainn';
+
+  @override
+  String get premiumBenefit2 => 'Moltaí nuair a thiteann sprioc taobh thiar';
+
+  @override
+  String get premiumBenefit3 =>
+      'Spriocanna agus imeachtaí bliantúla gan teorainn';
+
+  @override
+  String get premiumActivated =>
+      'Premium gníomhachtaithe! Go raibh maith agat.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Níor aimsíodh aon íocaíocht fós. Má d\'íoc tú anois díreach, fan cúpla soicind.';
+
+  @override
+  String get premiumCheckFailed =>
+      'Níorbh fhéidir an síntiús a sheiceáil. Seiceáil do nasc.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Críochnaigh an íocaíocht sa bhrabhsálaí agus fill ar an aip chun é a ghníomhachtú.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Níorbh fhéidir an brabhsálaí a oscailt. Cóipeáladh an nasc íocaíochta chuig an ngearrthaisce.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Níorbh fhéidir an íocaíocht a chríochnú. Bain triail eile as.';
+
+  @override
+  String get premiumActive => 'Premium gníomhach';
+
+  @override
+  String get premiumThanks =>
+      'Go raibh maith agat as tacú le Calendaria Duastella.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Plean $plan. Go raibh maith agat as tacú le Calendaria Duastella.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline => 'Déan athráite laethúla de do spriocanna.';
+
+  @override
+  String get processing => 'Á phróiseáil…';
+
+  @override
+  String get continueLabel => 'Lean ar aghaidh';
+
+  @override
+  String get checking => 'Á sheiceáil…';
+
+  @override
+  String get premiumAlreadyPaid => 'D\'íoc mé cheana: seiceáil an síntiús';
+
+  @override
+  String get aiModelEmpty => 'Ní féidir leis an múnla a bheith folamh.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Sábháladh na socruithe. Tá eochair API fós ag teastáil chun IS a úsáid.';
+
+  @override
+  String get settingsSaved => 'Sábháladh na socruithe';
+
+  @override
+  String get saveError => 'Níorbh fhéidir sábháil. Bain triail eile as.';
+
+  @override
+  String get settingsLoadError => 'Níorbh fhéidir na socruithe a lódáil.';
+
+  @override
+  String get retry => 'Bain triail eile as';
+
+  @override
+  String get aiProviderTitle => 'Soláthraí IS';
+
+  @override
+  String get saving => 'Á shábháil…';
+
+  @override
+  String get save => 'Sábháil';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return 'Eochair API $provider';
+  }
+
+  @override
+  String get aiModelLabel => 'Múnla';
+
+  @override
+  String get settingsWindowError =>
+      'Caithfidh deireadh an lae a bheith tar éis a thosaigh.';
+
+  @override
+  String get settingsUsableHours => 'Uaireanta inúsáidte';
+
+  @override
+  String get settingsDayStart => 'Tús an lae';
+
+  @override
+  String get settingsDayEnd => 'Deireadh an lae';
+
+  @override
+  String get settingsDefaultActivation => 'Gníomhachtú réamhshocraithe';
+
+  @override
+  String get settingsAdvanced => 'Ardroghanna';
+
+  @override
+  String get settingsContextSwitches => 'Athruithe comhthéacs';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Uasmhéid sa lá: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Maolán aistrithe: $minutes nóim';
+  }
+
+  @override
+  String get settingsEnergy => 'Fuinneamh';
+
+  @override
+  String get settingsPeakStart => 'Tús na buaice';
+
+  @override
+  String get settingsPeakEnd => 'Deireadh na buaice';
+
+  @override
+  String get settingsValleyStart => 'Tús an ísle';
+
+  @override
+  String get settingsValleyEnd => 'Deireadh an ísle';
+
+  @override
+  String get active => 'Gníomhach';
+
+  @override
+  String get templateWhatTitle => 'Cad a dhéanfaidh tú?';
+
+  @override
+  String get templateWhatHint => 'm.sh. Staidéar don scrúdú';
+
+  @override
+  String get next => 'Ar aghaidh';
+
+  @override
+  String get category => 'Catagóir';
+
+  @override
+  String get back => 'Siar';
+
+  @override
+  String get templateWhenTitle => 'Cén t-am?';
+
+  @override
+  String get start => 'Tús';
+
+  @override
+  String get end => 'Deireadh';
+
+  @override
+  String get endAfterStart =>
+      'Caithfidh an t-am críochnaithe a bheith tar éis an tús';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Forluíonn sé ar bhloc atá ann: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Athdhéan ar:';
+
+  @override
+  String get confirm => 'Deimhnigh';
+
+  @override
+  String get templateNameRequired =>
+      'Tá ainm an teimpléid seachtaine riachtanach.';
+
+  @override
+  String get templateDeleteTitle => 'An tseachtain a scriosadh?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return 'Scriosfar \"$name\" agus a bhloic go buan.';
+  }
+
+  @override
+  String get delete => 'Scrios';
+
+  @override
+  String get templateDeleteError =>
+      'Níorbh fhéidir an teimpléad seachtaine a scriosadh. Bain triail eile as.';
+
+  @override
+  String get templateNameHint => 'Ainm an teimpléid seachtaine…';
+
+  @override
+  String get templateDeleteTooltip => 'Scrios an teimpléad seachtaine';
+
+  @override
+  String get templateNoBlocks => 'Níl aon bhloc an lá seo';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Tapáil \"Bloc nua\" chun do thiomantais sheasta a chur leis.';
+
+  @override
+  String get templateDeleteBlock => 'Scrios an bloc';
+
+  @override
+  String get templateNewBlock => 'Bloc nua';
+
+  @override
+  String get eventsLoadError =>
+      'Níorbh fhéidir na himeachtaí a lódáil. Bain triail eile as.';
+
+  @override
+  String get eventsSubtitle => 'Dátaí tábhachtacha na bliana';
+
+  @override
+  String get eventsNew => 'Imeacht nua';
+
+  @override
+  String get eventsEmpty => 'Níl aon imeachtaí bliantúla';
+
+  @override
+  String get eventsEmptyHint =>
+      'Cuir breithlaethanta, cothrom lae\nagus dátaí athfhillteacha eile leis.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lá ullmhúcháin',
+      one: '$count lá ullmhúcháin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gníomh',
+      one: '$count gníomh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Gníomh leantach nua';
+
+  @override
+  String get description => 'Cur síos';
+
+  @override
+  String get eventPostActionHint => 'm.sh. Seol nóta buíochais';
+
+  @override
+  String get eventDeadlineHours => 'Spriocdháta (uaireanta)';
+
+  @override
+  String get enterNumberAboveZero => 'Cuir isteach uimhir níos mó ná 0';
+
+  @override
+  String get eventActionType => 'Cineál gnímh';
+
+  @override
+  String get add => 'Cuir leis';
+
+  @override
+  String get eventDelete => 'Scrios an t-imeacht';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return '\"$name\" a scriosadh? Ní féidir é seo a chealú.';
+  }
+
+  @override
+  String get remove => 'Scrios';
+
+  @override
+  String get deleteError => 'Níorbh fhéidir scriosadh. Bain triail eile as.';
+
+  @override
+  String get eventEdit => 'Cuir an t-imeacht in eagar';
+
+  @override
+  String get name => 'Ainm';
+
+  @override
+  String get eventNameHint => 'm.sh. Cruinniú bliantúil';
+
+  @override
+  String get requiredField => 'Riachtanach';
+
+  @override
+  String get eventDate => 'Dáta';
+
+  @override
+  String get eventAnnual => 'Gach bliain';
+
+  @override
+  String get eventOneOff => 'Uair amháin';
+
+  @override
+  String get eventsSearchNow => 'Cuardaigh imeachtaí anois';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Imeachtaí molta a aimsíodh: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Cuir cuspóir leis ar dtús chun imeachtaí gaolmhara a chuardach.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Tá teorainn na gcuardach imeachtaí sroichte agat. Bain triail eile as níos déanaí.';
+
+  @override
+  String get settingsEventLocation => 'Suíomh le haghaidh imeachtaí';
+
+  @override
+  String get settingsCity => 'Cathair';
+
+  @override
+  String get settingsCityHint => 'm.sh. Baile Átha Cliath';
+
+  @override
+  String get settingsOnlineOnly => 'Imeachtaí ar líne amháin';
+
+  @override
+  String get eventsSearchError =>
+      'Níorbh fhéidir imeachtaí a chuardach. Bain triail eile as.';
+
+  @override
+  String get eventsSuggested => 'Molta';
+
+  @override
+  String get eventsSuggestedAdd => 'Cuir leis';
+
+  @override
+  String get eventsSuggestedAdded => 'Cuireadh an imeacht le d\'imeachtaí';
+
+  @override
+  String get eventsSuggestedAddError =>
+      'Níorbh fhéidir an imeacht a chur leis.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Oscail an nasc';
+
+  @override
+  String get eventsSuggestedOpenError => 'Níorbh fhéidir an nasc a oscailt.';
+
+  @override
+  String get eventSlot => 'Cuid den lá';
+
+  @override
+  String get eventSlotHelper =>
+      'Cuireann sé bac ar an gcuid sin den lá sa phlean.';
+
+  @override
+  String get eventNoSlot => 'Gan chuid den lá';
+
+  @override
+  String get duration => 'Fad';
+
+  @override
+  String get eventDurationHelper =>
+      'Cuirtear an t-am sin in áirithe i bplean an lae. Gan fad: aimseoidh tú féin an t-am.';
+
+  @override
+  String get noDuration => 'Gan fad';
+
+  @override
+  String get eventPrepDaysLabel => 'Laethanta ullmhúcháin';
+
+  @override
+  String get enterNumberAtLeastZero => 'Cuir isteach uimhir ≥ 0';
+
+  @override
+  String get moreOptions => 'Tuilleadh roghanna';
+
+  @override
+  String get eventMinActivation => 'Leibhéal íosta gníomhachtaithe';
+
+  @override
+  String get eventNoMinimum => 'Gan íosmhéid';
+
+  @override
+  String get notes => 'Nótaí';
+
+  @override
+  String get eventPostActions => 'Gníomhartha leantacha';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours u ina dhiaidh';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Scrios an gníomh leantach';
+
+  @override
+  String get eventAddPostAction => 'Cuir gníomh leantach leis';
+
+  @override
+  String get upcomingLoadError =>
+      'Níorbh fhéidir na míonna atá romhainn a lódáil. Bain triail eile as.';
+
+  @override
+  String get upcomingTitle => 'Na míonna atá romhainn';
+
+  @override
+  String get upcomingLegendEvent => 'Imeacht';
+
+  @override
+  String get upcomingLegendPlan => 'Plean sábháilte';
+
+  @override
+  String get upcomingLegendFinish => 'Táscaire curtha i gcrích';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Críochnaíonn sé a athráite ar $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Níl aon imeachtaí an mhí seo';
+
+  @override
+  String get builderNoneFound =>
+      'Níor aimsigh mé aon spriocanna sa téacs. Inis beagán níos mó faoi gach ceann.';
+
+  @override
+  String get builderIntro =>
+      'Scríobh do spriocanna mar a thagann siad chugat: ceann in aghaidh na líne nó iad go léir le chéile. Cruthaíonn an IS gach ceann lena tháscairí.';
+
+  @override
+  String get builderHint =>
+      '5 kg a chailleadh roimh an samhradh\n12 leabhar a léamh i mbliana\nSnámh tosaigh a fhoghlaim';
+
+  @override
+  String get builderCreating => 'Á chruthú…';
+
+  @override
+  String get builderCreate => 'Cruthaigh spriocanna';
+
+  @override
+  String get builderReviewIntro =>
+      'Bain na cinn nach dteastaíonn uait. Is féidir gach ceann a chur in eagar níos déanaí.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cruthaigh $count sprioc',
+      one: 'Cruthaigh $count sprioc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Scríobh arís';
+
+  @override
+  String get builderRemove => 'Bain an sprioc';
+
+  @override
+  String untilDate(Object date) {
+    return 'go dtí $date';
+  }
+
+  @override
+  String get stepByStep => 'Céim ar chéim';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Spriocdháta caite — tá $amount de \"$name\" fós ag teastáil uait.';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return 'Teastaíonn $amount/lá ar \"$name\" uait le bheith in am.';
+  }
+
+  @override
+  String get reloadError => 'Níorbh fhéidir athlódáil. Bain triail eile as.';
+
+  @override
+  String get valueLogged => 'Luach logáilte';
+
+  @override
+  String get invalidNumber => 'Uimhir neamhbhailí';
+
+  @override
+  String get indicatorUpdated => 'Táscaire nuashonraithe';
+
+  @override
+  String get objectiveDelete => 'Scrios an sprioc';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return '\"$name\", a tháscairí agus a stair ar fad a scriosadh?';
+  }
+
+  @override
+  String get objectiveEdit => 'Cuir an sprioc in eagar';
+
+  @override
+  String get logProgress => 'Logáil dul chun cinn';
+
+  @override
+  String get value => 'Luach';
+
+  @override
+  String get enterValue => 'Cuir isteach luach';
+
+  @override
+  String get noteOptional => 'Nóta (roghnach)';
+
+  @override
+  String get indicators => 'Táscairí';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Céim $number';
+  }
+
+  @override
+  String get currentLabel => 'Faoi láthair:';
+
+  @override
+  String get history => 'Stair';
+
+  @override
+  String get noEntriesYet => 'Níl aon iontráil fós';
+
+  @override
+  String get currentValue => 'Luach reatha';
+
+  @override
+  String afterStep(Object name) {
+    return 'Tar éis: $name';
+  }
+
+  @override
+  String get completed => 'Críochnaithe';
+
+  @override
+  String get currentStep => 'Céim reatha';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Seachas sin cuirfidh sé moill ar \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'Ní féidir spriocdháta an táscaire a bheith tar éis spriocdháta na sprice';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Cuir táscaire amháin ar a laghad leis chun an sprioc a shábháil';
+
+  @override
+  String get duplicateIndicatorNames =>
+      'Tá an t-ainm céanna ar roinnt táscairí';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Líon isteach ainm, aonad agus sprioc sula ngineann tú.';
+
+  @override
+  String get goalMustBeNumber =>
+      'Caithfidh an sprioc a bheith ina huimhir bhailí.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Na táscairí a athsholáthar?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'Cuirfear na táscairí a mholann an IS in ionad na dtáscairí reatha.';
+
+  @override
+  String get replace => 'Athsholáthair';
+
+  @override
+  String get theGoal => 'An sprioc';
+
+  @override
+  String get objectiveNameHint => 'Matáin bhoilg, €50k, Páirtí…';
+
+  @override
+  String get objectiveDescriptionHint =>
+      'Cad a athraíonn an sprioc seo i do shaol?';
+
+  @override
+  String get unit => 'Aonad';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Sprioc';
+
+  @override
+  String get mustBeAboveZero => 'Caithfidh sé a bheith níos mó ná 0';
+
+  @override
+  String get deadline => 'Spriocdháta';
+
+  @override
+  String get initialValue => 'Luach tosaigh';
+
+  @override
+  String get initialValueHint => 'Roghnach — logáil an pointe tosaigh anois.';
+
+  @override
+  String get ai => 'IS';
+
+  @override
+  String get indicatorsHint =>
+      'Gníomhartha a fhágann gur dosheachanta do sprioc a bhaint amach.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Gan táscairí — ní bheidh a fhios ag an bplean cad atá le sceidealú.';
+
+  @override
+  String get stepByStepHint =>
+      'Ceann i ndiaidh a chéile, san ord seo: tosaíonn an chéad cheann eile nuair a chríochnaíonn an ceann roimhe.';
+
+  @override
+  String get saveChanges => 'Sábháil athruithe';
+
+  @override
+  String get createGoal => 'Cruthaigh sprioc';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Táscaire $number';
+  }
+
+  @override
+  String get moveStepUp => 'Bog an chéim suas';
+
+  @override
+  String get moveStepDown => 'Bog an chéim síos';
+
+  @override
+  String get deleteIndicator => 'Scrios an táscaire';
+
+  @override
+  String get indicatorNameHint => '10,000 fadhb fichille';
+
+  @override
+  String get actionDescription => 'Cur síos ar an ngníomh';
+
+  @override
+  String get actionDescriptionHint => 'Réitigh fadhbanna tactaicí ar Lichess';
+
+  @override
+  String get indicatorUnitHint => 'fadhbanna, leabhair…';
+
+  @override
+  String get total => 'Iomlán';
+
+  @override
+  String get invalid => 'Neamhbhailí';
+
+  @override
+  String get current => 'Reatha';
+
+  @override
+  String get minutesPerUnit => 'Nóiméid in aghaidh an aonaid';
+
+  @override
+  String get minutesPerUnitHint => 'm.sh. 3 nóim in aghaidh na faidhbe';
+
+  @override
+  String get indicatorDeadline => 'Spriocdháta an táscaire';
+
+  @override
+  String get oncePerDay => 'Uair sa lá';
+
+  @override
+  String get oncePerDayHint =>
+      'Athrá amháin sa lá ar a mhéad, do nósanna laethúla mar 2 l uisce a ól';
+
+  @override
+  String get onboardingSkip => 'Scipeáil';
+
+  @override
+  String get onboardingNext => 'Ar aghaidh';
+
+  @override
+  String get onboardingWelcomeTitle => 'Fáilte go Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Taispeáin an réamhrá';
+
+  @override
+  String get accountTitle => 'Cuntas';
+
+  @override
+  String get accountSignedOut =>
+      'Roghnach. Riachtanach do Premium, ionas go n-oibreoidh sé ar do ghléasanna go léir.';
+
+  @override
+  String get accountSignIn => 'Sínigh isteach';
+
+  @override
+  String get accountSignOut => 'Sínigh amach';
+
+  @override
+  String get accountDelete => 'Scrios an cuntas';
+
+  @override
+  String get accountDeleteConfirm =>
+      'An bhfuil fonn ort do chuntas a scriosadh? Cuirfear síntiús gníomhach Premium ar ceal agus bainfear do chuntas den fhreastalaí. Fanann do phleananna ar an ngléas seo.';
+
+  @override
+  String get accountDeleted => 'Cuntas scriosta.';
+
+  @override
+  String get accountDeleteError =>
+      'Níorbh fhéidir an cuntas a scriosadh. Bain triail eile as.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Sínithe isteach mar $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Cuir isteach do ríomhphost agus seolfaimid cód 6 dhigit chugat. Níl pasfhocal ag teastáil.';
+
+  @override
+  String get signInEmail => 'Ríomhphost';
+
+  @override
+  String get signInSendCode => 'Seol cód';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Sheolamar cód 6 dhigit chuig $email. Cuir isteach thíos é.';
+  }
+
+  @override
+  String get signInCode => 'Cód 6 dhigit';
+
+  @override
+  String get signInResend => 'Seol cód nua';
+
+  @override
+  String get signInChangeEmail => 'Úsáid ríomhphost eile';
+
+  @override
+  String get signInErrorEmail => 'Cuir isteach ríomhphost bailí.';
+
+  @override
+  String get signInErrorCode => 'Tá an cód mícheart nó imithe in éag.';
+
+  @override
+  String get signInErrorTooSoon => 'Fan nóiméad sula n-iarrann tú cód eile.';
+
+  @override
+  String get signInErrorTooMany =>
+      'An iomarca iarrachtaí. Iarr cód nua ar ball.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Níl síniú isteach ar fáil faoi láthair. Bain triail as níos déanaí.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí. Seiceáil do cheangal.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Sínigh isteach chun Premium a úsáid: fanann sé le do chuntas, ar do ghléasanna go léir.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Seo conas é a úsáid, i 3 chéim thapa: scríobh do spriocanna, cuir isteach do sheachtain sheasta agus cuir imeachtaí na bliana leis. Ansin pleanálann an aip gach lá duit.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Scríobh do spriocanna';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'In “$tab” scríobhann tú cad ba mhaith leat a bhaint amach agus faoi cén uair, mar shampla “12 leabhar a léamh roimh mhí na Nollag”. Oibríonn an aip amach an méid le déanamh gach lá.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Cuir isteach do sheachtain sheasta';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'In “$tab” cuireann tú isteach do sheachtain sheasta: obair, ranganna, giomnáisiam, teaghlach… Cloíonn gach plean laethúil leis na huaireanta sin.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Cuir imeachtaí na bliana leis';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'In “$tab” cuireann tú breithlaethanta, scrúduithe nó athnuachan leis. Ullmhaíonn an aip roimh ré thú agus meabhraíonn sí duit cad a thagann ina dhiaidh.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Do phlean, gach lá';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'In “$tab” faigheann tú plean an lae: tapáil “$button”, marcáil gach bloc críochnaithe agus athraigh é nuair a athraíonn na pleananna.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Meabhrúcháin';
+
+  @override
+  String get howtoNotifText =>
+      'Ceadaigh fógraí agus inseoidh an aip duit cathain atá sé in am do gach rud i do phlean.';
+
+  @override
+  String get howtoNotifAllow => 'Ceadaigh fógraí';
+
+  @override
+  String get howtoNotifAllowed => 'Fógraí ceadaithe.';
+
+  @override
+  String get howtoNotifLater =>
+      'Is féidir leat meabhrúcháin a chasadh air níos déanaí sna Socruithe.';
+
+  @override
+  String get howtoAccountTitle => 'Do chuntas (roghnach)';
+
+  @override
+  String get howtoAccountText =>
+      'Is féidir leat an aip a úsáid gan chuntas. Le haghaidh Premium (pleananna le hintleacht shaorga agus imeachtaí fíora do do spriocanna), cruthaigh cuntas saor in aisce le Google nó le do ríomhphost.';
+
+  @override
+  String get howtoStartSetup => 'Tosaigh an socrú';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Céim $n as $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Scríobh do spriocanna anseo';
+
+  @override
+  String get guideObjectivesText =>
+      'Tapáil + ag an mbarr agus scríobh cad ba mhaith leat a bhaint amach agus faoi cén uair.';
+
+  @override
+  String get guideWeekTitle => 'Cuir isteach do sheachtain sheasta anseo';
+
+  @override
+  String get guideWeekText =>
+      'Tapáil + ag an mbarr agus cuir do ghnáthsheachtain leis: obair, ranganna, giomnáisiam…';
+
+  @override
+  String get guideEventsTitle => 'Cuir imeachtaí na bliana anseo';
+
+  @override
+  String get guideEventsText =>
+      'Tapáil + ag an mbarr agus cuir breithlaethanta, scrúduithe nó athnuachan leis.';
+
+  @override
+  String get guideTodayTitle => 'Gach rud réidh!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Seo “$tab”: tapáil “$button” chun plean an lae inniu a fháil. Gheobhaidh tú meabhrúchán nuair a thosaíonn gach rud.';
+  }
+
+  @override
+  String get guideWaiting =>
+      'Cuir ceann amháin ar a laghad leis chun leanúint ar aghaidh.';
+
+  @override
+  String get guideSkipStep => 'Scipeáil';
+
+  @override
+  String get guideDone => 'Déanta';
+
+  @override
+  String get guideExit => 'Dún an treoir';
+
+  @override
+  String get settingsNotifications => 'Meabhrúcháin';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Fógra nuair a thosaíonn gach bloc de do phlean.';
+
+  @override
+  String get signInTitle => 'Sínigh isteach nó cruthaigh cuntas';
+
+  @override
+  String get signInAccountIntro =>
+      'Is ionann cuntas a chruthú agus síniú isteach: an chéad uair, cruthaítear do chuntas. Fanann do phleananna ar an bhfón seo.';
+
+  @override
+  String get signInWithGoogle => 'Lean ar aghaidh le Google';
+
+  @override
+  String get signInOr => 'nó';
+
+  @override
+  String get signInWithEmail => 'Lean ar aghaidh le ríomhphost';
+
+  @override
+  String get notifChannelName => 'Meabhrúcháin an phlean';
+
+  @override
+  String get notifChannelDescription =>
+      'Fógra nuair a thosaíonn gach bloc de do phlean laethúil.';
+
+  @override
+  String get notifDefaultTitle => 'Am don chéad bhloc eile';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Anois: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Dul chun cinn agus dáta';
+
+  @override
+  String get planLoadError =>
+      'Níorbh fhéidir an plean a lódáil. Bain triail eile as.';
+
+  @override
+  String get pickDay => 'Roghnaigh lá';
+
+  @override
+  String get blockStateSaveError =>
+      'Níorbh fhéidir staid an bhloic a shábháil. Bain triail eile as.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Níorbh fhéidir dul chun cinn an táscaire a shábháil. Bain triail eile as.';
+
+  @override
+  String get dataLoadError =>
+      'Níorbh fhéidir na sonraí a lódáil. Bain triail eile as.';
+
+  @override
+  String get generatePlanToday => 'Gin plean an lae inniu';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Gin plean do $date';
+  }
+
+  @override
+  String get activationLevel => 'Leibhéal gníomhachtaithe';
+
+  @override
+  String get noWeekTemplate => 'Gan teimpléad seachtaine';
+
+  @override
+  String get restrictionsToday => 'Srianta an lae inniu (roghnach)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Srianta do $date (roghnach)';
+  }
+
+  @override
+  String get restrictionsHint =>
+      'M.sh.: Gan cruinnithe roimh 10… (léann an IS é)';
+
+  @override
+  String get generatePlan => 'Gin plean';
+
+  @override
+  String get startOverTitle => 'Tosú as an nua?';
+
+  @override
+  String get startOverBody => 'Cuirfear plean nua in ionad an phlean reatha.';
+
+  @override
+  String get previousDay => 'An lá roimhe';
+
+  @override
+  String get nextDay => 'An lá dár gcionn';
+
+  @override
+  String get noPlanToday => 'Níl aon phlean don lá inniu';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Níl aon phlean do $date';
+  }
+
+  @override
+  String get noPlanHint => 'Gin plean pearsantaithe\nchun do lá a thosú.';
+
+  @override
+  String get generating => 'Á ghiniúint…';
+
+  @override
+  String get generateMyPlanToday => 'Gin mo phlean don lá inniu';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Gin mo phlean do $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return '$time fágtha';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done as $total bloc',
+      one: '$done as $total bloc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Ní oireann sé inniu';
+
+  @override
+  String get addError => 'Níorbh fhéidir é a chur leis. Bain triail eile as.';
+
+  @override
+  String get onlyTodayBlocks => 'Ní féidir ach bloic an lae inniu a thiceáil.';
+
+  @override
+  String get howThisScheduleWasMade => 'Conas a rinneadh an sceideal seo';
+
+  @override
+  String get adjusting => 'Á choigeartú…';
+
+  @override
+  String get adjustPlan => 'Coigeartaigh an plean';
+
+  @override
+  String get adjustHint =>
+      'M.sh.: Bog an aclaíocht go dtí an tráthnóna, cuir néal codlata leis…';
+
+  @override
+  String get applyAdjustment => 'Cuir an coigeartú i bhfeidhm';
+
+  @override
+  String get startOver => 'Tosaigh as an nua';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Bhí bloc ag forluí ar an tiomantas seasta (\"$description\", $time) agus baineadh é.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'Bhog, ghiorraigh nó bhain an IS tiomantas seasta (\"$description\", $time); athchóiríodh é go huathoibríoch.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Tá do sceideal lán inniu: aimsigh am do \"$name\" ($minutes nóim).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Baineadh $count bloc nach raibh ina dtáscairí agat.',
+      one: 'Baineadh $count bloc nach raibh ar cheann de do tháscairí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'Níl aon eochair API socraithe do $provider. Cuir leis í sna Socruithe chun pleananna a ghiniúint le IS.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'Thug an IS freagra i bhformáid nach rabhthas ag súil léi. Bain triail eile as.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'Thug an tseirbhís IS earráid (cód $code). Bain triail eile as i gceann cúpla nóiméad.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'Thug an IS freagra nárbh fhéidir a thuiscint. Bain triail eile as.';
+
+  @override
+  String get errorAiTimeout =>
+      'Thóg an t-iarratas IS rófhada. Bain triail eile as.';
+
+  @override
+  String get errorAiConnection =>
+      'Níorbh fhéidir ceangal leis an tseirbhís IS. Seiceáil do nasc idirlín agus bain triail eile as.';
+
+  @override
+  String get errorUnexpected =>
+      'Tharla earráid gan choinne. Bain triail eile as.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Ardaíodh an leibhéal gníomhachtaithe go \"$level\" mar gheall ar imeacht atá le teacht.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'Teastaíonn $needed nóim ó na táscairí inniu ach níl ach $available nóim ar fáil; $missing nóim in easnamh.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Athruithe comhthéacs: $count (uasmhéid $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Am gníomhach ($active nóim) faoi bhun an íosmhéid ($min nóim).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Am gníomhach ($active nóim) os cionn an uasmhéid ($max nóim).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Sceideal a rinneadh san aip, gan IS: ar dtús do thiomantais sheasta agus imeachtaí; ansin gach sprioc i mbloc leanúnach amháin, an ceann is mó taobh thiar ar dtús';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', obair mheabhrach i mbuaic d\'fhuinnimh ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' agus aclaíocht in ísle d\'fhuinnimh ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Scríobh mo sceideal';
+
+  @override
+  String get templateAiTitle => 'Déan cur síos ar do sceideal seasta';
+
+  @override
+  String get templateAiHint =>
+      'M.sh.: Obair 8:00–17:00 Luan go hAoine, giomnáisiam Dé Máirt agus Déardaoin 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Cruthaigh bloic';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Bloic curtha leis: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Níor cuireadh leis toisc go bhforluíonn siad: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'Níor aimsíodh sceideal. Bain triail as le laethanta agus amanna.';
+
+  @override
+  String get templateAiOrImage =>
+      'Nó cuir grianghraf nó gabháil scáileáin de do sceideal leis.';
+
+  @override
+  String get templateAiGallery => 'Gailearaí';
+
+  @override
+  String get templateAiCamera => 'Ceamara';
+
+  @override
+  String get templateAiImageAdded => 'Íomhá curtha leis';
+
+  @override
+  String get templateAiImageRemove => 'Bain an íomhá';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Teastaíonn Premium uait chun an ghné seo a úsáid. Aimsíonn Premium imeachtaí fíora in aice leat a bhaineann le do spriocanna.';
+
+  @override
+  String get eventsSearchSeePremium => 'Féach ar Premium';
+}

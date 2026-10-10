@@ -1,0 +1,1662 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Romanian Moldavian Moldovan (`ro`).
+class AppLocalizationsRo extends AppLocalizations {
+  AppLocalizationsRo([String locale = 'ro']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Ceva n-a mers bine. Încearcă din nou.';
+
+  @override
+  String get activationRecovery => 'Zi de recuperare';
+
+  @override
+  String get activationSoft => 'Ritm lejer';
+
+  @override
+  String get activationNormal => 'Zi normală';
+
+  @override
+  String get activationIntense => 'Zi intensă';
+
+  @override
+  String get activationSprint => 'Mod sprint';
+
+  @override
+  String get actionWork => 'Muncă';
+
+  @override
+  String get actionMeeting => 'Întâlnire';
+
+  @override
+  String get actionExercise => 'Sport';
+
+  @override
+  String get actionMeal => 'Masă';
+
+  @override
+  String get actionLearning => 'Învățare';
+
+  @override
+  String get actionAdmin => 'Administrativ';
+
+  @override
+  String get actionCreative => 'Creativ';
+
+  @override
+  String get actionRest => 'Odihnă';
+
+  @override
+  String get actionFree => 'Liber';
+
+  @override
+  String get actionCommute => 'Deplasare';
+
+  @override
+  String get actionPersonal => 'Personal';
+
+  @override
+  String get slotMorning => 'Toată dimineața';
+
+  @override
+  String get slotAfternoon => 'Toată după-amiaza';
+
+  @override
+  String get slotEvening => 'Toată seara';
+
+  @override
+  String get slotAllDay => 'Toată ziua';
+
+  @override
+  String get navToday => 'Azi';
+
+  @override
+  String get navObjectives => 'Obiective';
+
+  @override
+  String get navEvents => 'Evenimente';
+
+  @override
+  String get navWeek => 'Săptămână';
+
+  @override
+  String get navSettings => 'Setări';
+
+  @override
+  String get discardChangesTitle => 'Renunți la modificări?';
+
+  @override
+  String get discardChangesBody => 'Modificările nesalvate se vor pierde.';
+
+  @override
+  String get cancel => 'Anulează';
+
+  @override
+  String get discard => 'Renunță';
+
+  @override
+  String get difficultyEasy => 'Ușor';
+
+  @override
+  String get difficultyModerate => 'Moderat';
+
+  @override
+  String get difficultyHard => 'Greu';
+
+  @override
+  String get difficultyVeryHard => 'Foarte greu';
+
+  @override
+  String get difficultyUnreachable => 'Imposibil';
+
+  @override
+  String get difficultyTitle => 'Dificultate';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de indicatori au depășit termenul fără să fie terminați.',
+      few: '$count indicatori au depășit termenul fără să fie terminați.',
+      one: '$count indicator a depășit termenul fără să fie terminat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'Nu mai ai timp liber înainte de $date.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Până la $date ai nevoie de $pct% din timpul liber: nu încape.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Până la $date vei folosi $pct% din timpul liber.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de evenimente înainte de termene',
+      few: '$count evenimente înainte de termene',
+      one: '$count eveniment înainte de termene',
+      zero: 'Niciun eveniment înainte de termene',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de evenimente înainte de termene ($time rezervat)',
+      few: '$count evenimente înainte de termene ($time rezervat)',
+      one: '$count eveniment înainte de termene ($time rezervat)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Ai nevoie de $time pe zi';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Ai $time liber pe zi după programul fix';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/zi';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/zi²';
+  }
+
+  @override
+  String get ofGoal => 'din obiectiv';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de zile',
+      few: '$count zile',
+      one: '$count zi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Viteza progresului: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Accelerarea progresului: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Necesar:';
+
+  @override
+  String get onTrack => 'În grafic';
+
+  @override
+  String get behind => 'În urmă';
+
+  @override
+  String get breakdownTitle => 'Planul de azi';
+
+  @override
+  String breakdownShort(Object time) {
+    return 'Lipsesc $time · întâi cel mai urgent';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Ai nevoie de $needed din $free liber';
+  }
+
+  @override
+  String get breakdownStepTime => 'Timp disponibil';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: max. $time activ';
+  }
+
+  @override
+  String get breakdownStepReps => 'Repetările de azi';
+
+  @override
+  String get breakdownNothingDue => 'Nimic pentru azi';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps (mai rămân $remaining, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Timp necesar';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Total: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Evenimente';
+
+  @override
+  String get breakdownNoEvents => 'Niciunul azi';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time rezervat';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: fără durată, găsești tu timpul';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pregătește $name (peste $count de zile)',
+      few: 'Pregătește $name (peste $count zile)',
+      one: 'Pregătește $name (peste $count zi)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Acțiuni în așteptare pentru $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Program fix';
+
+  @override
+  String get breakdownNoFixed => 'Fără program fix';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'termenul era $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'termen azi';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'până la $date, $count de zile',
+      few: 'până la $date, $count zile',
+      one: 'până la $date, $count zi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Liber pentru indicatori';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time evenimente';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time fix';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'Timp insuficient: lipsesc $time, cel mai urgent merge primul';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Totul încape, rămân $time';
+  }
+
+  @override
+  String get blockMarkDone => 'Marchează ca făcut';
+
+  @override
+  String get blockMoveLater => 'Mută mai târziu';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Mută \"$label\" mai târziu';
+  }
+
+  @override
+  String get blockSkip => 'Sari peste acest bloc';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Elimină blocul \"$label\" și umple golul';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Șabloanele de săptămână nu s-au putut încărca. Încearcă din nou.';
+
+  @override
+  String get templatesTitle => 'Șablon de săptămână';
+
+  @override
+  String get templatesSubtitle => 'Săptămâna ta de referință';
+
+  @override
+  String get templatesNew => 'Șablon nou de săptămână';
+
+  @override
+  String get templatesEmpty => 'Niciun șablon de săptămână.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Marchează-ți angajamentele fixe; planul zilnic nu se va suprapune niciodată peste ele.';
+
+  @override
+  String get objectivesLoadError =>
+      'Obiectivele nu s-au putut încărca. Încearcă din nou.';
+
+  @override
+  String get objectivesCreateWithAi => 'Creează cu IA';
+
+  @override
+  String get objectivesNew => 'Obiectiv nou';
+
+  @override
+  String get objectivesEmpty => 'Încă nu ai obiective.';
+
+  @override
+  String get objectivesEmptyHint =>
+      'Stabilește un obiectiv măsurabil cu termen.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Scrie mai multe cu IA';
+
+  @override
+  String get planMonthly => 'Lunar';
+
+  @override
+  String get planMonthlyPrice => '4,99 € / lună';
+
+  @override
+  String get planMonthlyDetail => 'Anulezi oricând.';
+
+  @override
+  String get planYearly => 'Anual';
+
+  @override
+  String get planYearlyPrice => '39,99 € / an';
+
+  @override
+  String get planYearlyDetail => 'Revine la 3,33 € pe lună.';
+
+  @override
+  String get planYearlyBadge => 'Economisești 33%';
+
+  @override
+  String get planLifetime => 'Pe viață';
+
+  @override
+  String get planLifetimePrice => '99,99 € o singură dată';
+
+  @override
+  String get planLifetimeDetail => 'O singură plată, fără reînnoiri.';
+
+  @override
+  String get premiumBenefit1 => 'Planuri zilnice cu IA nelimitate';
+
+  @override
+  String get premiumBenefit2 => 'Sugestii când un obiectiv rămâne în urmă';
+
+  @override
+  String get premiumBenefit3 => 'Obiective și evenimente anuale nelimitate';
+
+  @override
+  String get premiumActivated => 'Premium activat! Mulțumim.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Încă nu s-a găsit plata. Dacă tocmai ai plătit, așteaptă câteva secunde.';
+
+  @override
+  String get premiumCheckFailed =>
+      'Abonamentul nu a putut fi verificat. Verifică-ți conexiunea.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Finalizează plata în browser și revino în aplicație pentru a o activa.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Browserul nu s-a putut deschide. Linkul de plată a fost copiat în clipboard.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Plata nu a putut fi finalizată. Încearcă din nou.';
+
+  @override
+  String get premiumActive => 'Premium activ';
+
+  @override
+  String get premiumThanks => 'Mulțumim că susții Calendaria Duastella.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Planul $plan. Mulțumim că susții Calendaria Duastella.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline =>
+      'Transformă-ți obiectivele în repetări zilnice.';
+
+  @override
+  String get processing => 'Se procesează…';
+
+  @override
+  String get continueLabel => 'Continuă';
+
+  @override
+  String get checking => 'Se verifică…';
+
+  @override
+  String get premiumAlreadyPaid => 'Am plătit deja: verifică abonamentul';
+
+  @override
+  String get aiModelEmpty => 'Modelul nu poate fi gol.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Setări salvate. Pentru a folosi IA mai ai nevoie de o cheie API.';
+
+  @override
+  String get settingsSaved => 'Setări salvate';
+
+  @override
+  String get saveError => 'Nu s-a putut salva. Încearcă din nou.';
+
+  @override
+  String get settingsLoadError => 'Setările nu s-au putut încărca.';
+
+  @override
+  String get retry => 'Reîncearcă';
+
+  @override
+  String get aiProviderTitle => 'Furnizor IA';
+
+  @override
+  String get saving => 'Se salvează…';
+
+  @override
+  String get save => 'Salvează';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return 'Cheie API $provider';
+  }
+
+  @override
+  String get aiModelLabel => 'Model';
+
+  @override
+  String get settingsWindowError =>
+      'Sfârșitul zilei trebuie să fie după începutul ei.';
+
+  @override
+  String get settingsUsableHours => 'Ore utile';
+
+  @override
+  String get settingsDayStart => 'Începutul zilei';
+
+  @override
+  String get settingsDayEnd => 'Sfârșitul zilei';
+
+  @override
+  String get settingsDefaultActivation => 'Activare implicită';
+
+  @override
+  String get settingsAdvanced => 'Opțiuni avansate';
+
+  @override
+  String get settingsContextSwitches => 'Schimbări de context';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Max. pe zi: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Marjă de tranziție: $minutes min';
+  }
+
+  @override
+  String get settingsEnergy => 'Energie';
+
+  @override
+  String get settingsPeakStart => 'Început vârf';
+
+  @override
+  String get settingsPeakEnd => 'Sfârșit vârf';
+
+  @override
+  String get settingsValleyStart => 'Început scădere';
+
+  @override
+  String get settingsValleyEnd => 'Sfârșit scădere';
+
+  @override
+  String get active => 'Activ';
+
+  @override
+  String get templateWhatTitle => 'Ce vei face?';
+
+  @override
+  String get templateWhatHint => 'ex. Învăț pentru examen';
+
+  @override
+  String get next => 'Înainte';
+
+  @override
+  String get category => 'Categorie';
+
+  @override
+  String get back => 'Înapoi';
+
+  @override
+  String get templateWhenTitle => 'La ce oră?';
+
+  @override
+  String get start => 'Început';
+
+  @override
+  String get end => 'Sfârșit';
+
+  @override
+  String get endAfterStart => 'Ora de sfârșit trebuie să fie după început';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Se suprapune cu un bloc existent: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Repetă în:';
+
+  @override
+  String get confirm => 'Confirmă';
+
+  @override
+  String get templateNameRequired =>
+      'Numele șablonului de săptămână este obligatoriu.';
+
+  @override
+  String get templateDeleteTitle => 'Ștergi săptămâna?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return '\"$name\" și toate blocurile sale vor fi șterse definitiv.';
+  }
+
+  @override
+  String get delete => 'Șterge';
+
+  @override
+  String get templateDeleteError =>
+      'Șablonul de săptămână nu a putut fi șters. Încearcă din nou.';
+
+  @override
+  String get templateNameHint => 'Numele șablonului de săptămână…';
+
+  @override
+  String get templateDeleteTooltip => 'Șterge șablonul de săptămână';
+
+  @override
+  String get templateNoBlocks => 'Niciun bloc în această zi';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Atinge \"Bloc nou\" pentru a adăuga angajamentele fixe.';
+
+  @override
+  String get templateDeleteBlock => 'Șterge blocul';
+
+  @override
+  String get templateNewBlock => 'Bloc nou';
+
+  @override
+  String get eventsLoadError =>
+      'Evenimentele nu s-au putut încărca. Încearcă din nou.';
+
+  @override
+  String get eventsSubtitle => 'Datele importante ale anului';
+
+  @override
+  String get eventsNew => 'Eveniment nou';
+
+  @override
+  String get eventsEmpty => 'Niciun eveniment anual';
+
+  @override
+  String get eventsEmptyHint =>
+      'Adaugă zile de naștere, aniversări\nși alte date recurente.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de zile de pregătire',
+      few: '$count zile de pregătire',
+      one: '$count zi de pregătire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de acțiuni',
+      few: '$count acțiuni',
+      one: '$count acțiune',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Acțiune ulterioară nouă';
+
+  @override
+  String get description => 'Descriere';
+
+  @override
+  String get eventPostActionHint => 'ex. Trimite un mesaj de mulțumire';
+
+  @override
+  String get eventDeadlineHours => 'Termen (ore)';
+
+  @override
+  String get enterNumberAboveZero => 'Introdu un număr mai mare decât 0';
+
+  @override
+  String get eventActionType => 'Tip de acțiune';
+
+  @override
+  String get add => 'Adaugă';
+
+  @override
+  String get eventDelete => 'Șterge evenimentul';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return 'Ștergi \"$name\"? Acțiunea nu poate fi anulată.';
+  }
+
+  @override
+  String get remove => 'Șterge';
+
+  @override
+  String get deleteError => 'Nu s-a putut șterge. Încearcă din nou.';
+
+  @override
+  String get eventEdit => 'Editează evenimentul';
+
+  @override
+  String get name => 'Nume';
+
+  @override
+  String get eventNameHint => 'ex. Ședința anuală';
+
+  @override
+  String get requiredField => 'Obligatoriu';
+
+  @override
+  String get eventDate => 'Dată';
+
+  @override
+  String get eventAnnual => 'În fiecare an';
+
+  @override
+  String get eventOneOff => 'O singură dată';
+
+  @override
+  String get eventsSearchNow => 'Caută evenimente acum';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Evenimente sugerate găsite: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Adaugă mai întâi un obiectiv pentru a căuta evenimente legate de el.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Ai atins limita de căutări de evenimente. Încearcă mai târziu.';
+
+  @override
+  String get settingsEventLocation => 'Locația pentru evenimente';
+
+  @override
+  String get settingsCity => 'Oraș';
+
+  @override
+  String get settingsCityHint => 'ex. București';
+
+  @override
+  String get settingsOnlineOnly => 'Doar evenimente online';
+
+  @override
+  String get eventsSearchError =>
+      'Nu s-au putut căuta evenimente. Încearcă din nou.';
+
+  @override
+  String get eventsSuggested => 'Sugerate';
+
+  @override
+  String get eventsSuggestedAdd => 'Adaugă';
+
+  @override
+  String get eventsSuggestedAdded =>
+      'Evenimentul a fost adăugat la evenimentele tale';
+
+  @override
+  String get eventsSuggestedAddError => 'Evenimentul nu a putut fi adăugat.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Deschide linkul';
+
+  @override
+  String get eventsSuggestedOpenError => 'Linkul nu a putut fi deschis.';
+
+  @override
+  String get eventSlot => 'Parte a zilei';
+
+  @override
+  String get eventSlotHelper => 'Blochează acea parte a zilei în plan.';
+
+  @override
+  String get eventNoSlot => 'Fără parte a zilei';
+
+  @override
+  String get duration => 'Durată';
+
+  @override
+  String get eventDurationHelper =>
+      'Acel timp se rezervă în planul zilei. Fără durată: găsești tu timpul.';
+
+  @override
+  String get noDuration => 'Fără durată';
+
+  @override
+  String get eventPrepDaysLabel => 'Zile de pregătire';
+
+  @override
+  String get enterNumberAtLeastZero => 'Introdu un număr ≥ 0';
+
+  @override
+  String get moreOptions => 'Mai multe opțiuni';
+
+  @override
+  String get eventMinActivation => 'Nivel minim de activare';
+
+  @override
+  String get eventNoMinimum => 'Fără minim';
+
+  @override
+  String get notes => 'Note';
+
+  @override
+  String get eventPostActions => 'Acțiuni ulterioare';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours h după';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Șterge acțiunea ulterioară';
+
+  @override
+  String get eventAddPostAction => 'Adaugă acțiune ulterioară';
+
+  @override
+  String get upcomingLoadError =>
+      'Lunile următoare nu s-au putut încărca. Încearcă din nou.';
+
+  @override
+  String get upcomingTitle => 'Lunile următoare';
+
+  @override
+  String get upcomingLegendEvent => 'Eveniment';
+
+  @override
+  String get upcomingLegendPlan => 'Plan salvat';
+
+  @override
+  String get upcomingLegendFinish => 'Indicator finalizat';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Își termină repetările pe $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Niciun eveniment luna aceasta';
+
+  @override
+  String get builderNoneFound =>
+      'N-am găsit obiective în text. Încearcă să spui puțin mai multe despre fiecare.';
+
+  @override
+  String get builderIntro =>
+      'Scrie-ți obiectivele cum îți vin: câte unul pe rând sau toate împreună. IA creează fiecare obiectiv cu indicatorii săi.';
+
+  @override
+  String get builderHint =>
+      'Să slăbesc 5 kg până la vară\nSă citesc 12 cărți anul acesta\nSă învăț să înot craul';
+
+  @override
+  String get builderCreating => 'Se creează…';
+
+  @override
+  String get builderCreate => 'Creează obiectivele';
+
+  @override
+  String get builderReviewIntro =>
+      'Elimină-le pe cele pe care nu le vrei. Le poți edita pe fiecare mai târziu.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Creează $count de obiective',
+      few: 'Creează $count obiective',
+      one: 'Creează $count obiectiv',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Scrie din nou';
+
+  @override
+  String get builderRemove => 'Elimină obiectivul';
+
+  @override
+  String untilDate(Object date) {
+    return 'până la $date';
+  }
+
+  @override
+  String get stepByStep => 'Pas cu pas';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Termen depășit — încă îți lipsesc $amount din \"$name\".';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return 'Ai nevoie de $amount/zi la \"$name\" ca să ajungi la timp.';
+  }
+
+  @override
+  String get reloadError => 'Nu s-a putut reîncărca. Încearcă din nou.';
+
+  @override
+  String get valueLogged => 'Valoare înregistrată';
+
+  @override
+  String get invalidNumber => 'Număr invalid';
+
+  @override
+  String get indicatorUpdated => 'Indicator actualizat';
+
+  @override
+  String get objectiveDelete => 'Șterge obiectivul';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return 'Ștergi \"$name\", indicatorii săi și tot istoricul?';
+  }
+
+  @override
+  String get objectiveEdit => 'Editează obiectivul';
+
+  @override
+  String get logProgress => 'Înregistrează progresul';
+
+  @override
+  String get value => 'Valoare';
+
+  @override
+  String get enterValue => 'Introdu o valoare';
+
+  @override
+  String get noteOptional => 'Notă (opțional)';
+
+  @override
+  String get indicators => 'Indicatori';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Pasul $number';
+  }
+
+  @override
+  String get currentLabel => 'Actual:';
+
+  @override
+  String get history => 'Istoric';
+
+  @override
+  String get noEntriesYet => 'Încă nicio înregistrare';
+
+  @override
+  String get currentValue => 'Valoare actuală';
+
+  @override
+  String afterStep(Object name) {
+    return 'După: $name';
+  }
+
+  @override
+  String get completed => 'Finalizat';
+
+  @override
+  String get currentStep => 'Pasul curent';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Altfel întârzie \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'Termenul indicatorului nu poate fi după cel al obiectivului';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Adaugă cel puțin un indicator pentru a salva obiectivul';
+
+  @override
+  String get duplicateIndicatorNames => 'Unii indicatori au același nume';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Completează numele, unitatea și ținta înainte de a genera.';
+
+  @override
+  String get goalMustBeNumber => 'Ținta trebuie să fie un număr valid.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Înlocuiești indicatorii?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'Indicatorii actuali vor fi înlocuiți cu cei sugerați de IA.';
+
+  @override
+  String get replace => 'Înlocuiește';
+
+  @override
+  String get theGoal => 'Obiectivul';
+
+  @override
+  String get objectiveNameHint => 'Abdomen lucrat, 50.000 €, Un partener…';
+
+  @override
+  String get objectiveDescriptionHint =>
+      'Ce schimbă acest obiectiv în viața ta?';
+
+  @override
+  String get unit => 'Unitate';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Țintă';
+
+  @override
+  String get mustBeAboveZero => 'Trebuie să fie mai mare decât 0';
+
+  @override
+  String get deadline => 'Termen';
+
+  @override
+  String get initialValue => 'Valoare inițială';
+
+  @override
+  String get initialValueHint =>
+      'Opțional — înregistrează acum punctul de plecare.';
+
+  @override
+  String get ai => 'IA';
+
+  @override
+  String get indicatorsHint =>
+      'Acțiuni care fac inevitabilă atingerea obiectivului.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Fără indicatori — planul nu va ști ce să programeze.';
+
+  @override
+  String get stepByStepHint =>
+      'Unul după altul, în această ordine: următorul începe când se termină cel anterior.';
+
+  @override
+  String get saveChanges => 'Salvează modificările';
+
+  @override
+  String get createGoal => 'Creează obiectivul';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Indicatorul $number';
+  }
+
+  @override
+  String get moveStepUp => 'Mută pasul în sus';
+
+  @override
+  String get moveStepDown => 'Mută pasul în jos';
+
+  @override
+  String get deleteIndicator => 'Șterge indicatorul';
+
+  @override
+  String get indicatorNameHint => '10.000 de probleme de șah';
+
+  @override
+  String get actionDescription => 'Descrierea acțiunii';
+
+  @override
+  String get actionDescriptionHint => 'Rezolvă probleme tactice pe Lichess';
+
+  @override
+  String get indicatorUnitHint => 'probleme, cărți…';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get invalid => 'Invalid';
+
+  @override
+  String get current => 'Actual';
+
+  @override
+  String get minutesPerUnit => 'Minute pe unitate';
+
+  @override
+  String get minutesPerUnitHint => 'ex. 3 min pe problemă';
+
+  @override
+  String get indicatorDeadline => 'Termenul indicatorului';
+
+  @override
+  String get oncePerDay => 'O dată pe zi';
+
+  @override
+  String get oncePerDayHint =>
+      'Cel mult o repetare pe zi, pentru obiceiuri zilnice precum băutul a 2 l de apă';
+
+  @override
+  String get onboardingSkip => 'Sari peste';
+
+  @override
+  String get onboardingNext => 'Înainte';
+
+  @override
+  String get onboardingWelcomeTitle => 'Bun venit în Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Vezi introducerea';
+
+  @override
+  String get accountTitle => 'Cont';
+
+  @override
+  String get accountSignedOut =>
+      'Opțional. Necesar pentru Premium, ca să funcționeze pe toate dispozitivele tale.';
+
+  @override
+  String get accountSignIn => 'Autentifică-te';
+
+  @override
+  String get accountSignOut => 'Deconectează-te';
+
+  @override
+  String get accountDelete => 'Șterge contul';
+
+  @override
+  String get accountDeleteConfirm =>
+      'Ștergi contul? Un abonament Premium activ este anulat, iar contul este șters de pe server. Planurile tale rămân pe acest dispozitiv.';
+
+  @override
+  String get accountDeleted => 'Cont șters.';
+
+  @override
+  String get accountDeleteError =>
+      'Contul nu a putut fi șters. Încearcă din nou.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Autentificat ca $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Introdu e-mailul și îți trimitem un cod din 6 cifre. Nu ai nevoie de parolă.';
+
+  @override
+  String get signInEmail => 'E-mail';
+
+  @override
+  String get signInSendCode => 'Trimite codul';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Am trimis un cod din 6 cifre la $email. Introdu-l mai jos.';
+  }
+
+  @override
+  String get signInCode => 'Cod din 6 cifre';
+
+  @override
+  String get signInResend => 'Trimite un cod nou';
+
+  @override
+  String get signInChangeEmail => 'Folosește alt e-mail';
+
+  @override
+  String get signInErrorEmail => 'Introdu un e-mail valid.';
+
+  @override
+  String get signInErrorCode => 'Codul este greșit sau a expirat.';
+
+  @override
+  String get signInErrorTooSoon => 'Așteaptă un minut înainte să ceri alt cod.';
+
+  @override
+  String get signInErrorTooMany =>
+      'Prea multe încercări. Cere un cod nou mai târziu.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Autentificarea nu este disponibilă acum. Încearcă mai târziu.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Serverul nu a putut fi contactat. Verifică-ți conexiunea.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Autentifică-te ca să folosești Premium: rămâne în contul tău, pe toate dispozitivele tale.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Iată cum se folosește, în 3 pași rapizi: scrie-ți obiectivele, pune-ți săptămâna fixă și adaugă evenimentele anului. Apoi aplicația îți planifică fiecare zi.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Scrie-ți obiectivele';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'În „$tab” scrii ce vrei să obții și până când, de exemplu „citesc 12 cărți până în decembrie”. Aplicația calculează cât să faci în fiecare zi.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Pune-ți săptămâna fixă';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'În „$tab” îți pui săptămâna fixă: muncă, cursuri, sală, familie… Fiecare plan al zilei respectă acele ore.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Adaugă evenimentele anului';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'În „$tab” adaugi zile de naștere, examene sau reînnoiri. Aplicația te pregătește dinainte și îți amintește ce urmează după.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Planul tău, în fiecare zi';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'În „$tab” primești planul zilei: atinge „$button”, bifează fiecare bloc terminat și ajustează-l când se schimbă planurile.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Mementouri';
+
+  @override
+  String get howtoNotifText =>
+      'Permite notificările și aplicația îți va spune când e momentul pentru fiecare lucru din plan.';
+
+  @override
+  String get howtoNotifAllow => 'Permite notificările';
+
+  @override
+  String get howtoNotifAllowed => 'Notificări permise.';
+
+  @override
+  String get howtoNotifLater =>
+      'Poți activa mementourile mai târziu din Setări.';
+
+  @override
+  String get howtoAccountTitle => 'Contul tău (opțional)';
+
+  @override
+  String get howtoAccountText =>
+      'Poți folosi aplicația fără cont. Pentru Premium (planuri cu IA și evenimente reale pentru obiectivele tale) creează un cont gratuit cu Google sau cu e-mailul.';
+
+  @override
+  String get howtoStartSetup => 'Începe configurarea';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Pasul $n din $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Scrie aici obiectivele tale';
+
+  @override
+  String get guideObjectivesText =>
+      'Atinge + sus și scrie ce vrei să obții și până când.';
+
+  @override
+  String get guideWeekTitle => 'Pune aici săptămâna ta fixă';
+
+  @override
+  String get guideWeekText =>
+      'Atinge + sus și adaugă săptămâna obișnuită: muncă, cursuri, sală…';
+
+  @override
+  String get guideEventsTitle => 'Pune aici evenimentele anului';
+
+  @override
+  String get guideEventsText =>
+      'Atinge + sus și adaugă zile de naștere, examene sau reînnoiri.';
+
+  @override
+  String get guideTodayTitle => 'Totul e gata!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Acesta este „$tab”: atinge „$button” ca să primești planul de azi. Vei primi un memento când începe fiecare lucru.';
+  }
+
+  @override
+  String get guideWaiting => 'Adaugă cel puțin unul ca să continui.';
+
+  @override
+  String get guideSkipStep => 'Sari peste';
+
+  @override
+  String get guideDone => 'Gata';
+
+  @override
+  String get guideExit => 'Închide ghidul';
+
+  @override
+  String get settingsNotifications => 'Mementouri';
+
+  @override
+  String get settingsNotificationsHint =>
+      'O notificare când începe fiecare bloc din plan.';
+
+  @override
+  String get signInTitle => 'Autentifică-te sau creează cont';
+
+  @override
+  String get signInAccountIntro =>
+      'Crearea contului și autentificarea sunt același pas: prima dată, contul tău este creat. Planurile rămân pe acest telefon.';
+
+  @override
+  String get signInWithGoogle => 'Continuă cu Google';
+
+  @override
+  String get signInOr => 'sau';
+
+  @override
+  String get signInWithEmail => 'Continuă cu e-mail';
+
+  @override
+  String get notifChannelName => 'Mementouri pentru plan';
+
+  @override
+  String get notifChannelDescription =>
+      'O notificare când începe fiecare bloc din planul zilei.';
+
+  @override
+  String get notifDefaultTitle => 'E timpul pentru următorul bloc';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Acum: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Progres și dată';
+
+  @override
+  String get planLoadError => 'Planul nu s-a putut încărca. Încearcă din nou.';
+
+  @override
+  String get pickDay => 'Alege o zi';
+
+  @override
+  String get blockStateSaveError =>
+      'Starea blocului nu s-a putut salva. Încearcă din nou.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Progresul indicatorului nu s-a putut salva. Încearcă din nou.';
+
+  @override
+  String get dataLoadError => 'Datele nu s-au putut încărca. Încearcă din nou.';
+
+  @override
+  String get generatePlanToday => 'Generează planul de azi';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Generează planul pentru $date';
+  }
+
+  @override
+  String get activationLevel => 'Nivel de activare';
+
+  @override
+  String get noWeekTemplate => 'Fără șablon de săptămână';
+
+  @override
+  String get restrictionsToday => 'Restricțiile de azi (opțional)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Restricții pentru $date (opțional)';
+  }
+
+  @override
+  String get restrictionsHint =>
+      'Ex.: Fără întâlniri înainte de 10… (citit de IA)';
+
+  @override
+  String get generatePlan => 'Generează planul';
+
+  @override
+  String get startOverTitle => 'O iei de la capăt?';
+
+  @override
+  String get startOverBody => 'Planul actual va fi înlocuit.';
+
+  @override
+  String get previousDay => 'Ziua anterioară';
+
+  @override
+  String get nextDay => 'Ziua următoare';
+
+  @override
+  String get noPlanToday => 'Niciun plan pentru azi';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Niciun plan pentru $date';
+  }
+
+  @override
+  String get noPlanHint =>
+      'Generează un plan personalizat\nca să-ți începi ziua.';
+
+  @override
+  String get generating => 'Se generează…';
+
+  @override
+  String get generateMyPlanToday => 'Generează-mi planul de azi';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Generează-mi planul pentru $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return 'Mai rămân $time';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done din $total blocuri',
+      one: '$done din $total bloc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Nu încape azi';
+
+  @override
+  String get addError => 'Nu s-a putut adăuga. Încearcă din nou.';
+
+  @override
+  String get onlyTodayBlocks => 'Poți bifa doar blocurile de azi.';
+
+  @override
+  String get howThisScheduleWasMade => 'Cum a fost făcut acest program';
+
+  @override
+  String get adjusting => 'Se ajustează…';
+
+  @override
+  String get adjustPlan => 'Ajustează planul';
+
+  @override
+  String get adjustHint =>
+      'Ex.: Mută sportul după-amiază, adaugă un pui de somn…';
+
+  @override
+  String get applyAdjustment => 'Aplică ajustarea';
+
+  @override
+  String get startOver => 'Ia-o de la capăt';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Un bloc se suprapunea peste angajamentul fix (\"$description\", $time) și a fost eliminat.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'IA a mutat, scurtat sau eliminat un angajament fix (\"$description\", $time); a fost restaurat automat.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Programul tău e plin azi: găsește timp pentru \"$name\" ($minutes min).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Au fost eliminate $count blocuri care nu erau indicatorii tăi.',
+      one:
+          'A fost eliminat $count bloc care nu era unul dintre indicatorii tăi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'Nu există nicio cheie API setată pentru $provider. Adaug-o în Setări pentru a genera planuri cu IA.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'IA a returnat un răspuns într-un format neașteptat. Încearcă din nou.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'Serviciul IA a returnat o eroare (cod $code). Încearcă din nou peste câteva minute.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'IA a returnat un răspuns care nu a putut fi înțeles. Încearcă din nou.';
+
+  @override
+  String get errorAiTimeout =>
+      'Cererea către IA a durat prea mult. Încearcă din nou.';
+
+  @override
+  String get errorAiConnection =>
+      'Nu s-a putut conecta la serviciul IA. Verifică-ți conexiunea la internet și încearcă din nou.';
+
+  @override
+  String get errorUnexpected =>
+      'A apărut o eroare neașteptată. Încearcă din nou.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Nivelul de activare a fost ridicat la \"$level\" din cauza unui eveniment apropiat.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'Indicatorii au nevoie azi de $needed min, dar sunt disponibile doar $available min; lipsesc $missing min.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Schimbări de context: $count (max. $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Timp activ ($active min) sub minim ($min min).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Timp activ ($active min) peste maxim ($max min).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Program făcut în aplicație, fără IA: întâi angajamentele fixe și evenimentele; apoi fiecare obiectiv într-un singur bloc continuu, cel mai rămas în urmă primul';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', munca mentală în vârful de energie ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' și sportul în scăderea de energie ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Scrie programul meu';
+
+  @override
+  String get templateAiTitle => 'Descrie programul tău fix';
+
+  @override
+  String get templateAiHint =>
+      'Ex.: Muncă 8:00–17:00 de luni până vineri, sală marți și joi 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Creează blocuri';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Blocuri adăugate: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Neadăugate din cauza suprapunerii: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'Nu am găsit niciun program. Încearcă cu zile și ore.';
+
+  @override
+  String get templateAiOrImage =>
+      'Sau adaugă o fotografie sau o captură de ecran a programului tău.';
+
+  @override
+  String get templateAiGallery => 'Galerie';
+
+  @override
+  String get templateAiCamera => 'Cameră';
+
+  @override
+  String get templateAiImageAdded => 'Imagine adăugată';
+
+  @override
+  String get templateAiImageRemove => 'Elimină imaginea';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Ai nevoie de Premium pentru a folosi această funcție. Premium găsește evenimente reale în apropiere, legate de obiectivele tale.';
+
+  @override
+  String get eventsSearchSeePremium => 'Vezi Premium';
+}

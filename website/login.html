@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="login.title">Sign in — Calendaria Duastella</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d0f1e">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/i18n.js"></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/site-config.js"></script>
+  <script src="/js/analytics.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/"><img src="/img/logo.svg" alt="">Calendaria Duastella</a>
+      <div class="header-actions">
+        <select class="lang-switcher" data-lang-switcher aria-label="Language" data-i18n-attr="aria-label:lang.label"></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-page">
+    <div class="container">
+      <!-- Step 1: Google, or email and password (sign in / create account /
+           reset the password with an emailed code). -->
+      <section id="login-step" class="status-card">
+        <h1 data-i18n="login.heading">Sign in or create your account</h1>
+        <p data-i18n="login.intro">Sign in with Google or with your email and password. Use the same account in the app.</p>
+
+        <div id="google-area" hidden>
+          <div id="google-button" class="google-button"></div>
+          <div class="or-divider"><span data-i18n="login.or">or</span></div>
+        </div>
+
+        <div id="mode-tabs" class="tabs" role="tablist">
+          <button class="tab" type="button" role="tab" data-mode="signin" data-i18n="login.tab_sign_in">Sign in</button>
+          <button class="tab" type="button" role="tab" data-mode="register" data-i18n="login.tab_register">Create account</button>
+        </div>
+
+        <form id="password-form" class="login-form" novalidate>
+          <label for="login-email" data-i18n="login.email_label">Email</label>
+          <input class="input" id="login-email" type="email" autocomplete="email" required placeholder="you@example.com" data-i18n-attr="placeholder:pricing.email_placeholder">
+          <label for="login-password" data-i18n="login.password_label">Password</label>
+          <input class="input" id="login-password" type="password" autocomplete="current-password" required minlength="8" maxlength="200">
+          <div id="confirm-row" class="login-form-row" hidden>
+            <label for="login-password2" data-i18n="login.password_confirm_label">Repeat password</label>
+            <input class="input" id="login-password2" type="password" autocomplete="new-password" minlength="8" maxlength="200">
+            <small class="hint" data-i18n="login.password_hint">At least 8 characters.</small>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="password-submit" data-i18n="login.verify">Sign in</button>
+          <button class="link-button forgot" type="button" id="forgot" data-i18n="login.forgot">Forgot your password?</button>
+        </form>
+
+        <form id="reset-form" class="login-form" novalidate hidden>
+          <h2 data-i18n="login.reset_heading">Reset your password</h2>
+          <p data-i18n="login.reset_intro">We’ll email you a 6-digit code to set a new password.</p>
+          <label for="reset-email" data-i18n="login.email_label">Email</label>
+          <input class="input" id="reset-email" type="email" autocomplete="email" required placeholder="you@example.com" data-i18n-attr="placeholder:pricing.email_placeholder">
+          <button class="btn btn-secondary btn-block" type="button" id="send-code" data-i18n="login.send_code">Send me a code</button>
+          <div id="reset-code-row" class="login-form-row" hidden>
+            <p id="code-sent" class="status-line" data-state="ok" role="status"></p>
+            <label for="login-code" data-i18n="login.code_label">6-digit code</label>
+            <input class="input code-input" id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+            <label for="reset-password" data-i18n="login.password_new_label">New password</label>
+            <input class="input" id="reset-password" type="password" autocomplete="new-password" minlength="8" maxlength="200">
+            <small class="hint" data-i18n="login.password_hint">At least 8 characters.</small>
+            <button class="btn btn-primary btn-block" type="submit" data-i18n="login.reset_submit">Save new password</button>
+          </div>
+          <button class="link-button" type="button" id="back-to-sign-in" data-i18n="login.back_to_sign_in">Back to sign in</button>
+        </form>
+
+        <div id="login-notice" class="notice" role="alert" hidden></div>
+      </section>
+
+      <!-- Step 3: the prices and everything each plan includes. -->
+      <section id="plans-step" class="plans-step" hidden>
+        <h1 class="section-title" data-i18n="login.plans_heading">Choose your plan</h1>
+        <p class="section-subtitle" data-i18n="login.plans_intro">These are the prices and everything each plan includes.</p>
+        <p class="signed-in">
+          <span id="signed-in-as"></span>
+          <button class="link-button" type="button" id="sign-out" data-i18n="login.sign_out">Sign out</button>
+        </p>
+
+        <div class="plans">
+          <article class="plan" data-plan-card="free">
+            <span class="badge chosen-badge" data-i18n="login.selected">Your choice</span>
+            <h3 data-i18n="plan.free">Free</h3>
+            <p class="price"><span data-price="0">0,00 €</span></p>
+            <p class="detail" data-i18n="plan.free_detail">No card needed, no time limit.</p>
+            <ul>
+              <li data-i18n="plan.feature_goals">Goals with deadlines, paced into daily reps</li>
+              <li data-i18n="plan.feature_routine">Your fixed week and your dates of the year</li>
+              <li data-i18n="plan.feature_rules">An automatic daily plan, built with clear rules</li>
+              <li data-i18n="plan.feature_reminders">A reminder when each block of your plan starts</li>
+              <li data-i18n="plan.feature_private">Your plans stay on your phone</li>
+            </ul>
+            <button class="btn btn-secondary btn-block" type="button" data-plan="free" data-i18n="plan.choose_free">Start free</button>
+          </article>
+
+          <article class="plan" data-plan-card="monthly">
+            <span class="badge chosen-badge" data-i18n="login.selected">Your choice</span>
+            <h3 data-i18n="plan.monthly">Monthly</h3>
+            <p class="price"><span data-price="4.99">4,99 €</span> <small data-i18n="plan.per_month">/ month</small></p>
+            <p class="detail" data-i18n="plan.monthly_detail">Cancel anytime.</p>
+            <ul>
+              <li data-i18n="plan.feature_all_free">Everything in Free</li>
+              <li data-i18n="plan.feature_ai">Unlimited AI daily plans</li>
+              <li data-i18n="plan.feature_suggestions">Suggestions when a goal falls behind</li>
+              <li data-i18n="plan.feature_unlimited">Unlimited goals and yearly events</li>
+              <li data-i18n="plan.feature_events">Real event suggestions for your goals</li>
+              <li data-i18n="plan.feature_devices">Premium on every device you sign in to</li>
+            </ul>
+            <button class="btn btn-secondary btn-block" type="button" data-plan="monthly" data-i18n="plan.choose_monthly">Choose Monthly</button>
+          </article>
+
+          <article class="plan" data-plan-card="yearly">
+            <span class="badge chosen-badge" data-i18n="login.selected">Your choice</span>
+            <h3 data-i18n="plan.yearly">Yearly</h3>
+            <p class="price"><span data-price="39.99">39,99 €</span> <small data-i18n="plan.per_year">/ year</small></p>
+            <p class="detail" data-i18n="plan.yearly_detail" data-i18n-vars='{"price": {"eur": 3.33}}'>Works out to 3,33 € a month.</p>
+            <ul>
+              <li data-i18n="plan.feature_all_free">Everything in Free</li>
+              <li data-i18n="plan.feature_ai">Unlimited AI daily plans</li>
+              <li data-i18n="plan.feature_suggestions">Suggestions when a goal falls behind</li>
+              <li data-i18n="plan.feature_unlimited">Unlimited goals and yearly events</li>
+              <li data-i18n="plan.feature_events">Real event suggestions for your goals</li>
+              <li data-i18n="plan.feature_devices">Premium on every device you sign in to</li>
+            </ul>
+            <button class="btn btn-secondary btn-block" type="button" data-plan="yearly" data-i18n="plan.choose_yearly">Choose Yearly</button>
+          </article>
+        </div>
+
+        <div id="checkout-notice" class="notice" role="alert" hidden></div>
+        <div id="free-actions" class="free-actions" hidden>
+          <a class="btn btn-primary" href="/#download" data-i18n="success.get_app">Get the app</a>
+        </div>
+        <p class="fine-print" data-i18n="pricing.fine_print">Secure payment by Stripe. Prices include VAT where applicable.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year">2026</span> Calendaria Duastella</span>
+    </div>
+  </footer>
+</body>
+</html>

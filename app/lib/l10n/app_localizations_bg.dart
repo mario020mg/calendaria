@@ -1,0 +1,1642 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bulgarian (`bg`).
+class AppLocalizationsBg extends AppLocalizations {
+  AppLocalizationsBg([String locale = 'bg']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Нещо се обърка. Опитай отново.';
+
+  @override
+  String get activationRecovery => 'Ден за възстановяване';
+
+  @override
+  String get activationSoft => 'Спокойно темпо';
+
+  @override
+  String get activationNormal => 'Нормален ден';
+
+  @override
+  String get activationIntense => 'Интензивен ден';
+
+  @override
+  String get activationSprint => 'Режим спринт';
+
+  @override
+  String get actionWork => 'Работа';
+
+  @override
+  String get actionMeeting => 'Среща';
+
+  @override
+  String get actionExercise => 'Спорт';
+
+  @override
+  String get actionMeal => 'Хранене';
+
+  @override
+  String get actionLearning => 'Учене';
+
+  @override
+  String get actionAdmin => 'Администрация';
+
+  @override
+  String get actionCreative => 'Творчество';
+
+  @override
+  String get actionRest => 'Почивка';
+
+  @override
+  String get actionFree => 'Свободно';
+
+  @override
+  String get actionCommute => 'Път';
+
+  @override
+  String get actionPersonal => 'Лично';
+
+  @override
+  String get slotMorning => 'Цялата сутрин';
+
+  @override
+  String get slotAfternoon => 'Целия следобед';
+
+  @override
+  String get slotEvening => 'Цялата вечер';
+
+  @override
+  String get slotAllDay => 'Целия ден';
+
+  @override
+  String get navToday => 'Днес';
+
+  @override
+  String get navObjectives => 'Цели';
+
+  @override
+  String get navEvents => 'Събития';
+
+  @override
+  String get navWeek => 'Седмица';
+
+  @override
+  String get navSettings => 'Настройки';
+
+  @override
+  String get discardChangesTitle => 'Отхвърляне на промените?';
+
+  @override
+  String get discardChangesBody => 'Незапазените промени ще бъдат загубени.';
+
+  @override
+  String get cancel => 'Отказ';
+
+  @override
+  String get discard => 'Отхвърли';
+
+  @override
+  String get difficultyEasy => 'Лесно';
+
+  @override
+  String get difficultyModerate => 'Умерено';
+
+  @override
+  String get difficultyHard => 'Трудно';
+
+  @override
+  String get difficultyVeryHard => 'Много трудно';
+
+  @override
+  String get difficultyUnreachable => 'Непостижимо';
+
+  @override
+  String get difficultyTitle => 'Трудност';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count показателя са просрочени и незавършени.',
+      one: '$count показател е просрочен и незавършен.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'Нямаш повече свободно време преди $date.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'До $date ти трябват $pct% от свободното ти време: не се събира.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'До $date ще използваш $pct% от свободното си време.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count събития преди сроковете ти',
+      one: '$count събитие преди сроковете ти',
+      zero: 'Няма събития преди сроковете ти',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count събития преди сроковете ти ($time запазени)',
+      one: '$count събитие преди сроковете ти ($time запазени)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Трябват ти $time на ден';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Имаш $time свободно на ден след постоянния график';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/ден';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/ден²';
+  }
+
+  @override
+  String get ofGoal => 'от целта';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дни',
+      one: '$count ден',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Скорост на напредък: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Ускорение на напредъка: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Нужно:';
+
+  @override
+  String get onTrack => 'По план';
+
+  @override
+  String get behind => 'Изоставане';
+
+  @override
+  String get breakdownTitle => 'Планът за днес';
+
+  @override
+  String breakdownShort(Object time) {
+    return 'Липсват $time · първо най-спешното';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Трябват ти $needed от $free свободно';
+  }
+
+  @override
+  String get breakdownStepTime => 'Налично време';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: макс. $time активно';
+  }
+
+  @override
+  String get breakdownStepReps => 'Днешни повторения';
+
+  @override
+  String get breakdownNothingDue => 'Нищо за днес';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps (остават $remaining, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Нужно време';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Общо: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Събития';
+
+  @override
+  String get breakdownNoEvents => 'Няма днес';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time запазени';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: без продължителност, ти намираш време';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Подготви $name (след $count дни)',
+      one: 'Подготви $name (след $count ден)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Чакащи действия за $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Постоянен график';
+
+  @override
+  String get breakdownNoFixed => 'Без постоянен график';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'срокът беше $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'срок днес';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'до $date, $count дни',
+      one: 'до $date, $count ден',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Свободно за показатели';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time събития';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time постоянни';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'Няма достатъчно време: липсват $time, най-спешното е първо';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Всичко се събира, остават $time';
+  }
+
+  @override
+  String get blockMarkDone => 'Отбележи като готово';
+
+  @override
+  String get blockMoveLater => 'Премести по-късно';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Премести \"$label\" по-късно';
+  }
+
+  @override
+  String get blockSkip => 'Пропусни този блок';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Премахни блока \"$label\" и запълни празнината';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Седмичните шаблони не можаха да се заредят. Опитай отново.';
+
+  @override
+  String get templatesTitle => 'Седмичен шаблон';
+
+  @override
+  String get templatesSubtitle => 'Твоята референтна седмица';
+
+  @override
+  String get templatesNew => 'Нов седмичен шаблон';
+
+  @override
+  String get templatesEmpty => 'Няма седмични шаблони.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Отбележи постоянните си ангажименти; дневният план никога няма да ги застъпва.';
+
+  @override
+  String get objectivesLoadError =>
+      'Целите не можаха да се заредят. Опитай отново.';
+
+  @override
+  String get objectivesCreateWithAi => 'Създай с ИИ';
+
+  @override
+  String get objectivesNew => 'Нова цел';
+
+  @override
+  String get objectivesEmpty => 'Все още няма цели.';
+
+  @override
+  String get objectivesEmptyHint => 'Постави измерима цел със срок.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Напиши няколко с ИИ';
+
+  @override
+  String get planMonthly => 'Месечен';
+
+  @override
+  String get planMonthlyPrice => '4,99 € / месец';
+
+  @override
+  String get planMonthlyDetail => 'Откажи по всяко време.';
+
+  @override
+  String get planYearly => 'Годишен';
+
+  @override
+  String get planYearlyPrice => '39,99 € / година';
+
+  @override
+  String get planYearlyDetail => 'Излиза 3,33 € на месец.';
+
+  @override
+  String get planYearlyBadge => 'Спести 33%';
+
+  @override
+  String get planLifetime => 'Доживотен';
+
+  @override
+  String get planLifetimePrice => '99,99 € еднократно';
+
+  @override
+  String get planLifetimeDetail => 'Едно плащане, без подновяване.';
+
+  @override
+  String get premiumBenefit1 => 'Неограничени дневни планове с ИИ';
+
+  @override
+  String get premiumBenefit2 => 'Предложения, когато цел изостава';
+
+  @override
+  String get premiumBenefit3 => 'Неограничени цели и годишни събития';
+
+  @override
+  String get premiumActivated => 'Premium е активиран! Благодарим.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Все още няма открито плащане. Ако току-що си платил, изчакай няколко секунди.';
+
+  @override
+  String get premiumCheckFailed =>
+      'Абонаментът не можа да се провери. Провери връзката си.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Завърши плащането в браузъра и се върни в приложението, за да го активираш.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Браузърът не можа да се отвори. Връзката за плащане е копирана в клипборда.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Плащането не можа да завърши. Опитай отново.';
+
+  @override
+  String get premiumActive => 'Premium е активен';
+
+  @override
+  String get premiumThanks => 'Благодарим, че подкрепяш Calendaria Duastella.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'План $plan. Благодарим, че подкрепяш Calendaria Duastella.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline => 'Превърни целите си в ежедневни повторения.';
+
+  @override
+  String get processing => 'Обработка…';
+
+  @override
+  String get continueLabel => 'Продължи';
+
+  @override
+  String get checking => 'Проверка…';
+
+  @override
+  String get premiumAlreadyPaid => 'Вече платих: провери абонамента';
+
+  @override
+  String get aiModelEmpty => 'Моделът не може да е празен.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Настройките са запазени. За да използваш ИИ, още ти трябва API ключ.';
+
+  @override
+  String get settingsSaved => 'Настройките са запазени';
+
+  @override
+  String get saveError => 'Не можа да се запази. Опитай отново.';
+
+  @override
+  String get settingsLoadError => 'Настройките не можаха да се заредят.';
+
+  @override
+  String get retry => 'Опитай пак';
+
+  @override
+  String get aiProviderTitle => 'Доставчик на ИИ';
+
+  @override
+  String get saving => 'Запазване…';
+
+  @override
+  String get save => 'Запази';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return 'API ключ за $provider';
+  }
+
+  @override
+  String get aiModelLabel => 'Модел';
+
+  @override
+  String get settingsWindowError =>
+      'Краят на деня трябва да е след началото му.';
+
+  @override
+  String get settingsUsableHours => 'Използваеми часове';
+
+  @override
+  String get settingsDayStart => 'Начало на деня';
+
+  @override
+  String get settingsDayEnd => 'Край на деня';
+
+  @override
+  String get settingsDefaultActivation => 'Активиране по подразбиране';
+
+  @override
+  String get settingsAdvanced => 'Разширени опции';
+
+  @override
+  String get settingsContextSwitches => 'Смени на контекста';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Макс. на ден: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Буфер за преход: $minutes мин';
+  }
+
+  @override
+  String get settingsEnergy => 'Енергия';
+
+  @override
+  String get settingsPeakStart => 'Начало на пика';
+
+  @override
+  String get settingsPeakEnd => 'Край на пика';
+
+  @override
+  String get settingsValleyStart => 'Начало на спада';
+
+  @override
+  String get settingsValleyEnd => 'Край на спада';
+
+  @override
+  String get active => 'Активно';
+
+  @override
+  String get templateWhatTitle => 'Какво ще правиш?';
+
+  @override
+  String get templateWhatHint => 'напр. Учене за изпита';
+
+  @override
+  String get next => 'Напред';
+
+  @override
+  String get category => 'Категория';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String get templateWhenTitle => 'В колко часа?';
+
+  @override
+  String get start => 'Начало';
+
+  @override
+  String get end => 'Край';
+
+  @override
+  String get endAfterStart => 'Часът на края трябва да е след началото';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Застъпва съществуващ блок: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Повтаряй в:';
+
+  @override
+  String get confirm => 'Потвърди';
+
+  @override
+  String get templateNameRequired =>
+      'Името на седмичния шаблон е задължително.';
+
+  @override
+  String get templateDeleteTitle => 'Изтриване на седмицата?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return '\"$name\" и всичките му блокове ще бъдат изтрити завинаги.';
+  }
+
+  @override
+  String get delete => 'Изтрий';
+
+  @override
+  String get templateDeleteError =>
+      'Седмичният шаблон не можа да се изтрие. Опитай отново.';
+
+  @override
+  String get templateNameHint => 'Име на седмичния шаблон…';
+
+  @override
+  String get templateDeleteTooltip => 'Изтрий седмичния шаблон';
+
+  @override
+  String get templateNoBlocks => 'Няма блокове този ден';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Докосни \"Нов блок\", за да добавиш постоянните си ангажименти.';
+
+  @override
+  String get templateDeleteBlock => 'Изтрий блока';
+
+  @override
+  String get templateNewBlock => 'Нов блок';
+
+  @override
+  String get eventsLoadError =>
+      'Събитията не можаха да се заредят. Опитай отново.';
+
+  @override
+  String get eventsSubtitle => 'Важни дати в годината';
+
+  @override
+  String get eventsNew => 'Ново събитие';
+
+  @override
+  String get eventsEmpty => 'Няма годишни събития';
+
+  @override
+  String get eventsEmptyHint =>
+      'Добави рождени дни, годишнини\nи други повтарящи се дати.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дни подготовка',
+      one: '$count ден подготовка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count действия',
+      one: '$count действие',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Ново последващо действие';
+
+  @override
+  String get description => 'Описание';
+
+  @override
+  String get eventPostActionHint => 'напр. Изпрати благодарствена бележка';
+
+  @override
+  String get eventDeadlineHours => 'Срок (часове)';
+
+  @override
+  String get enterNumberAboveZero => 'Въведи число, по-голямо от 0';
+
+  @override
+  String get eventActionType => 'Вид действие';
+
+  @override
+  String get add => 'Добави';
+
+  @override
+  String get eventDelete => 'Изтрий събитието';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return 'Да се изтрие ли \"$name\"? Това не може да се отмени.';
+  }
+
+  @override
+  String get remove => 'Изтрий';
+
+  @override
+  String get deleteError => 'Не можа да се изтрие. Опитай отново.';
+
+  @override
+  String get eventEdit => 'Редактирай събитието';
+
+  @override
+  String get name => 'Име';
+
+  @override
+  String get eventNameHint => 'напр. Годишна среща';
+
+  @override
+  String get requiredField => 'Задължително';
+
+  @override
+  String get eventDate => 'Дата';
+
+  @override
+  String get eventAnnual => 'Всяка година';
+
+  @override
+  String get eventOneOff => 'Еднократно';
+
+  @override
+  String get eventsSearchNow => 'Търсене на събития сега';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Намерени предложени събития: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Първо добавете цел, за да търсите свързани събития.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Достигнахте лимита за търсене на събития. Опитайте по-късно.';
+
+  @override
+  String get settingsEventLocation => 'Местоположение за събития';
+
+  @override
+  String get settingsCity => 'Град';
+
+  @override
+  String get settingsCityHint => 'напр. София';
+
+  @override
+  String get settingsOnlineOnly => 'Само онлайн събития';
+
+  @override
+  String get eventsSearchError =>
+      'Неуспешно търсене на събития. Опитайте отново.';
+
+  @override
+  String get eventsSuggested => 'Предложени';
+
+  @override
+  String get eventsSuggestedAdd => 'Добави';
+
+  @override
+  String get eventsSuggestedAdded => 'Събитието е добавено към вашите събития';
+
+  @override
+  String get eventsSuggestedAddError => 'Събитието не можа да бъде добавено.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Отвори връзката';
+
+  @override
+  String get eventsSuggestedOpenError => 'Връзката не можа да бъде отворена.';
+
+  @override
+  String get eventSlot => 'Част от деня';
+
+  @override
+  String get eventSlotHelper => 'Блокира тази част от деня в плана.';
+
+  @override
+  String get eventNoSlot => 'Без част от деня';
+
+  @override
+  String get duration => 'Продължителност';
+
+  @override
+  String get eventDurationHelper =>
+      'Това време се запазва в плана за деня. Без продължителност: ти намираш време.';
+
+  @override
+  String get noDuration => 'Без продължителност';
+
+  @override
+  String get eventPrepDaysLabel => 'Дни за подготовка';
+
+  @override
+  String get enterNumberAtLeastZero => 'Въведи число ≥ 0';
+
+  @override
+  String get moreOptions => 'Още опции';
+
+  @override
+  String get eventMinActivation => 'Минимално ниво на активиране';
+
+  @override
+  String get eventNoMinimum => 'Без минимум';
+
+  @override
+  String get notes => 'Бележки';
+
+  @override
+  String get eventPostActions => 'Последващи действия';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours ч след това';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Изтрий последващото действие';
+
+  @override
+  String get eventAddPostAction => 'Добави последващо действие';
+
+  @override
+  String get upcomingLoadError =>
+      'Следващите месеци не можаха да се заредят. Опитай отново.';
+
+  @override
+  String get upcomingTitle => 'Следващи месеци';
+
+  @override
+  String get upcomingLegendEvent => 'Събитие';
+
+  @override
+  String get upcomingLegendPlan => 'Запазен план';
+
+  @override
+  String get upcomingLegendFinish => 'Показателят е завършен';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Завършва повторенията си на $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Няма събития този месец';
+
+  @override
+  String get builderNoneFound =>
+      'Не открих цели в текста. Опитай да кажеш малко повече за всяка.';
+
+  @override
+  String get builderIntro =>
+      'Напиши целите си както ти дойдат: по една на ред или всички заедно. ИИ създава всяка с нейните показатели.';
+
+  @override
+  String get builderHint =>
+      'Да сваля 5 кг преди лятото\nДа прочета 12 книги тази година\nДа се науча да плувам кроул';
+
+  @override
+  String get builderCreating => 'Създаване…';
+
+  @override
+  String get builderCreate => 'Създай целите';
+
+  @override
+  String get builderReviewIntro =>
+      'Премахни тези, които не искаш. Можеш да редактираш всяка по-късно.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Създай $count цели',
+      one: 'Създай $count цел',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Напиши отново';
+
+  @override
+  String get builderRemove => 'Премахни целта';
+
+  @override
+  String untilDate(Object date) {
+    return 'до $date';
+  }
+
+  @override
+  String get stepByStep => 'Стъпка по стъпка';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Срокът изтече — още ти трябват $amount от \"$name\".';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return 'Трябват ти $amount/ден за \"$name\", за да успееш навреме.';
+  }
+
+  @override
+  String get reloadError => 'Не можа да се презареди. Опитай отново.';
+
+  @override
+  String get valueLogged => 'Стойността е записана';
+
+  @override
+  String get invalidNumber => 'Невалидно число';
+
+  @override
+  String get indicatorUpdated => 'Показателят е обновен';
+
+  @override
+  String get objectiveDelete => 'Изтрий целта';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return 'Да се изтрие ли \"$name\", показателите ѝ и цялата история?';
+  }
+
+  @override
+  String get objectiveEdit => 'Редактирай целта';
+
+  @override
+  String get logProgress => 'Запиши напредък';
+
+  @override
+  String get value => 'Стойност';
+
+  @override
+  String get enterValue => 'Въведи стойност';
+
+  @override
+  String get noteOptional => 'Бележка (по избор)';
+
+  @override
+  String get indicators => 'Показатели';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Стъпка $number';
+  }
+
+  @override
+  String get currentLabel => 'Текущо:';
+
+  @override
+  String get history => 'История';
+
+  @override
+  String get noEntriesYet => 'Все още няма записи';
+
+  @override
+  String get currentValue => 'Текуща стойност';
+
+  @override
+  String afterStep(Object name) {
+    return 'След: $name';
+  }
+
+  @override
+  String get completed => 'Завършено';
+
+  @override
+  String get currentStep => 'Текуща стъпка';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Иначе забавя \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'Срокът на показателя не може да е след този на целта';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Добави поне един показател, за да запазиш целта';
+
+  @override
+  String get duplicateIndicatorNames => 'Някои показатели имат едно и също име';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Попълни име, единица и целева стойност преди генериране.';
+
+  @override
+  String get goalMustBeNumber => 'Целевата стойност трябва да е валидно число.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Замяна на показателите?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'Текущите показатели ще бъдат заменени с предложените от ИИ.';
+
+  @override
+  String get replace => 'Замени';
+
+  @override
+  String get theGoal => 'Целта';
+
+  @override
+  String get objectiveNameHint => 'Плочки, 50 хил. €, Партньор…';
+
+  @override
+  String get objectiveDescriptionHint => 'Какво променя тази цел в живота ти?';
+
+  @override
+  String get unit => 'Единица';
+
+  @override
+  String get unitHint => '€, кг, /10…';
+
+  @override
+  String get goalLabel => 'Целева стойност';
+
+  @override
+  String get mustBeAboveZero => 'Трябва да е по-голямо от 0';
+
+  @override
+  String get deadline => 'Срок';
+
+  @override
+  String get initialValue => 'Начална стойност';
+
+  @override
+  String get initialValueHint => 'По избор — запиши началната точка сега.';
+
+  @override
+  String get ai => 'ИИ';
+
+  @override
+  String get indicatorsHint =>
+      'Действия, които правят постигането на целта неизбежно.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Няма показатели — планът няма да знае какво да насрочи.';
+
+  @override
+  String get stepByStepHint =>
+      'Един след друг, в този ред: следващият започва, когато предишният приключи.';
+
+  @override
+  String get saveChanges => 'Запази промените';
+
+  @override
+  String get createGoal => 'Създай цел';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Показател $number';
+  }
+
+  @override
+  String get moveStepUp => 'Премести стъпката нагоре';
+
+  @override
+  String get moveStepDown => 'Премести стъпката надолу';
+
+  @override
+  String get deleteIndicator => 'Изтрий показателя';
+
+  @override
+  String get indicatorNameHint => '10 000 шахматни задачи';
+
+  @override
+  String get actionDescription => 'Описание на действието';
+
+  @override
+  String get actionDescriptionHint => 'Решавай тактически задачи в Lichess';
+
+  @override
+  String get indicatorUnitHint => 'задачи, книги…';
+
+  @override
+  String get total => 'Общо';
+
+  @override
+  String get invalid => 'Невалидно';
+
+  @override
+  String get current => 'Текущо';
+
+  @override
+  String get minutesPerUnit => 'Минути на единица';
+
+  @override
+  String get minutesPerUnitHint => 'напр. 3 мин на задача';
+
+  @override
+  String get indicatorDeadline => 'Срок на показателя';
+
+  @override
+  String get oncePerDay => 'Веднъж на ден';
+
+  @override
+  String get oncePerDayHint =>
+      'Най-много едно повторение на ден, за ежедневни навици като пиене на 2 л вода';
+
+  @override
+  String get onboardingSkip => 'Пропусни';
+
+  @override
+  String get onboardingNext => 'Напред';
+
+  @override
+  String get onboardingWelcomeTitle => 'Добре дошъл в Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Покажи въведението';
+
+  @override
+  String get accountTitle => 'Профил';
+
+  @override
+  String get accountSignedOut =>
+      'По желание. Нужен за Premium, за да работи на всичките ти устройства.';
+
+  @override
+  String get accountSignIn => 'Вход';
+
+  @override
+  String get accountSignOut => 'Изход';
+
+  @override
+  String get accountDelete => 'Изтрий профила';
+
+  @override
+  String get accountDeleteConfirm =>
+      'Да изтрия ли профила ти? Активният абонамент Premium се прекратява, а профилът се изтрива от сървъра. Плановете ти остават на това устройство.';
+
+  @override
+  String get accountDeleted => 'Профилът е изтрит.';
+
+  @override
+  String get accountDeleteError =>
+      'Профилът не можа да бъде изтрит. Опитай отново.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Влязъл като $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Въведи имейла си и ще ти изпратим 6-цифрен код. Не е нужна парола.';
+
+  @override
+  String get signInEmail => 'Имейл';
+
+  @override
+  String get signInSendCode => 'Изпрати код';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Изпратихме 6-цифрен код на $email. Въведи го по-долу.';
+  }
+
+  @override
+  String get signInCode => '6-цифрен код';
+
+  @override
+  String get signInResend => 'Изпрати нов код';
+
+  @override
+  String get signInChangeEmail => 'Използвай друг имейл';
+
+  @override
+  String get signInErrorEmail => 'Въведи валиден имейл.';
+
+  @override
+  String get signInErrorCode => 'Кодът е грешен или е изтекъл.';
+
+  @override
+  String get signInErrorTooSoon => 'Изчакай минута, преди да поискаш нов код.';
+
+  @override
+  String get signInErrorTooMany =>
+      'Твърде много опити. Поискай нов код по-късно.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Входът в момента не е достъпен. Опитай по-късно.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Няма връзка със сървъра. Провери връзката си.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Влез, за да използваш Premium: остава в профила ти, на всичките ти устройства.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Ето как се използва, в 3 бързи стъпки: запиши целите си, въведи фиксираната си седмица и добави събитията в годината. След това приложението планира всеки твой ден.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Запиши целите си';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'В „$tab“ записваш какво искаш да постигнеш и до кога, например „да прочета 12 книги до декември“. Приложението изчислява колко да правиш всеки ден.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Въведи фиксираната си седмица';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'В „$tab“ въвеждаш фиксираната си седмица: работа, лекции, фитнес, семейство… Всеки дневен план спазва тези часове.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Добави събитията в годината';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'В „$tab“ добавяш рождени дни, изпити или подновявания. Приложението те подготвя предварително и ти напомня какво следва.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Твоят план, всеки ден';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'В „$tab“ получаваш плана за деня: докосни „$button“, отмятай всеки завършен блок и го променяй, когато плановете се сменят.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Напомняния';
+
+  @override
+  String get howtoNotifText =>
+      'Разреши известията и приложението ще ти казва кога е време за всяко нещо от плана.';
+
+  @override
+  String get howtoNotifAllow => 'Разреши известията';
+
+  @override
+  String get howtoNotifAllowed => 'Известията са разрешени.';
+
+  @override
+  String get howtoNotifLater =>
+      'Можеш да включиш напомнянията по-късно в Настройки.';
+
+  @override
+  String get howtoAccountTitle => 'Твоят профил (по желание)';
+
+  @override
+  String get howtoAccountText =>
+      'Можеш да ползваш приложението без профил. За Premium (планове с ИИ и истински събития за целите ти) създай безплатен профил с Google или с имейла си.';
+
+  @override
+  String get howtoStartSetup => 'Започни настройката';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Стъпка $n от $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Запиши тук целите си';
+
+  @override
+  String get guideObjectivesText =>
+      'Докосни + горе и запиши какво искаш да постигнеш и до кога.';
+
+  @override
+  String get guideWeekTitle => 'Въведи тук фиксираната си седмица';
+
+  @override
+  String get guideWeekText =>
+      'Докосни + горе и добави обичайната си седмица: работа, лекции, фитнес…';
+
+  @override
+  String get guideEventsTitle => 'Добави тук събитията в годината';
+
+  @override
+  String get guideEventsText =>
+      'Докосни + горе и добави рождени дни, изпити или подновявания.';
+
+  @override
+  String get guideTodayTitle => 'Всичко е готово!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Това е „$tab“: докосни „$button“, за да получиш плана за днес. Ще получаваш напомняне, когато нещо започва.';
+  }
+
+  @override
+  String get guideWaiting => 'Добави поне едно, за да продължиш.';
+
+  @override
+  String get guideSkipStep => 'Пропусни';
+
+  @override
+  String get guideDone => 'Готово';
+
+  @override
+  String get guideExit => 'Затвори ръководството';
+
+  @override
+  String get settingsNotifications => 'Напомняния';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Известие, когато започва всеки блок от плана ти.';
+
+  @override
+  String get signInTitle => 'Вход или нов профил';
+
+  @override
+  String get signInAccountIntro =>
+      'Създаването на профил и входът са една и съща стъпка: първия път профилът ти се създава. Плановете ти остават на този телефон.';
+
+  @override
+  String get signInWithGoogle => 'Продължи с Google';
+
+  @override
+  String get signInOr => 'или';
+
+  @override
+  String get signInWithEmail => 'Продължи с имейл';
+
+  @override
+  String get notifChannelName => 'Напомняния за плана';
+
+  @override
+  String get notifChannelDescription =>
+      'Известие, когато започва всеки блок от дневния ти план.';
+
+  @override
+  String get notifDefaultTitle => 'Време е за следващия блок';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Сега: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Напредък и дата';
+
+  @override
+  String get planLoadError => 'Планът не можа да се зареди. Опитай отново.';
+
+  @override
+  String get pickDay => 'Избери ден';
+
+  @override
+  String get blockStateSaveError =>
+      'Състоянието на блока не можа да се запази. Опитай отново.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Напредъкът на показателя не можа да се запази. Опитай отново.';
+
+  @override
+  String get dataLoadError => 'Данните не можаха да се заредят. Опитай отново.';
+
+  @override
+  String get generatePlanToday => 'Генерирай плана за днес';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Генерирай план за $date';
+  }
+
+  @override
+  String get activationLevel => 'Ниво на активиране';
+
+  @override
+  String get noWeekTemplate => 'Без седмичен шаблон';
+
+  @override
+  String get restrictionsToday => 'Ограничения за днес (по избор)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Ограничения за $date (по избор)';
+  }
+
+  @override
+  String get restrictionsHint => 'Напр.: Без срещи преди 10… (чете се от ИИ)';
+
+  @override
+  String get generatePlan => 'Генерирай план';
+
+  @override
+  String get startOverTitle => 'Започване отначало?';
+
+  @override
+  String get startOverBody => 'Текущият план ще бъде заменен.';
+
+  @override
+  String get previousDay => 'Предишен ден';
+
+  @override
+  String get nextDay => 'Следващ ден';
+
+  @override
+  String get noPlanToday => 'Няма план за днес';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Няма план за $date';
+  }
+
+  @override
+  String get noPlanHint => 'Генерирай личен план,\nза да започнеш деня си.';
+
+  @override
+  String get generating => 'Генериране…';
+
+  @override
+  String get generateMyPlanToday => 'Генерирай моя план за днес';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Генерирай моя план за $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return 'Остават $time';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done от $total блока',
+      one: '$done от $total блок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Не се събира днес';
+
+  @override
+  String get addError => 'Не можа да се добави. Опитай отново.';
+
+  @override
+  String get onlyTodayBlocks => 'Можеш да отмяташ само днешните блокове.';
+
+  @override
+  String get howThisScheduleWasMade => 'Как е съставен този график';
+
+  @override
+  String get adjusting => 'Коригиране…';
+
+  @override
+  String get adjustPlan => 'Коригирай плана';
+
+  @override
+  String get adjustHint => 'Напр.: Премести спорта следобед, добави дрямка…';
+
+  @override
+  String get applyAdjustment => 'Приложи корекцията';
+
+  @override
+  String get startOver => 'Започни отначало';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Блок застъпваше постоянния ангажимент (\"$description\", $time) и беше премахнат.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'ИИ премести, скъси или премахна постоянен ангажимент (\"$description\", $time); той беше възстановен автоматично.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Графикът ти е пълен днес: намери време за \"$name\" ($minutes мин).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Премахнати са $count блока, които не бяха от показателите ти.',
+      one: 'Премахнат е $count блок, който не беше от показателите ти.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'Няма зададен API ключ за $provider. Добави го в Настройки, за да генерираш планове с ИИ.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'ИИ върна отговор в неочакван формат. Опитай отново.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'Услугата за ИИ върна грешка (код $code). Опитай отново след няколко минути.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'ИИ върна отговор, който не можа да се разбере. Опитай отново.';
+
+  @override
+  String get errorAiTimeout =>
+      'Заявката към ИИ отне твърде дълго. Опитай отново.';
+
+  @override
+  String get errorAiConnection =>
+      'Не можа да се осъществи връзка с услугата за ИИ. Провери интернет връзката си и опитай отново.';
+
+  @override
+  String get errorUnexpected => 'Възникна неочаквана грешка. Опитай отново.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Нивото на активиране е повишено до \"$level\" заради предстоящо събитие.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'Показателите се нуждаят от $needed мин днес, но има само $available мин; липсват $missing мин.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Смени на контекста: $count (макс. $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Активно време ($active мин) под минимума ($min мин).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Активно време ($active мин) над максимума ($max мин).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'График, съставен в приложението, без ИИ: първо постоянните ангажименти и събития; после всяка цел в един непрекъснат блок, като най-изоставащата е първа';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', умствена работа в пика на енергията ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' и спорт в спада на енергията ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Опиши графика ми';
+
+  @override
+  String get templateAiTitle => 'Опиши постоянния си график';
+
+  @override
+  String get templateAiHint =>
+      'Напр.: Работа 8:00–17:00 от понеделник до петък, фитнес вторник и четвъртък 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Създай блокове';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Добавени блокове: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Не са добавени поради застъпване: $count';
+  }
+
+  @override
+  String get templateAiNone => 'Не намерих график. Опитай с дни и часове.';
+
+  @override
+  String get templateAiOrImage =>
+      'Или добави снимка или екранна снимка на графика си.';
+
+  @override
+  String get templateAiGallery => 'Галерия';
+
+  @override
+  String get templateAiCamera => 'Камера';
+
+  @override
+  String get templateAiImageAdded => 'Изображението е добавено';
+
+  @override
+  String get templateAiImageRemove => 'Премахни изображението';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Нужен ти е Premium, за да използваш тази функция. Premium намира реални събития близо до теб, свързани с целите ти.';
+
+  @override
+  String get eventsSearchSeePremium => 'Виж Premium';
+}

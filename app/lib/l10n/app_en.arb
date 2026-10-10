@@ -1,0 +1,1095 @@
+{
+  "@@locale": "en",
+  "appTitle": "Calendaria Duastella",
+  "errorFallback": "Something went wrong. Please try again.",
+  "activationRecovery": "Recovery day",
+  "activationSoft": "Easy pace",
+  "activationNormal": "Normal day",
+  "activationIntense": "Intense day",
+  "activationSprint": "Sprint mode",
+  "actionWork": "Work",
+  "actionMeeting": "Meeting",
+  "actionExercise": "Exercise",
+  "actionMeal": "Meal",
+  "actionLearning": "Learning",
+  "actionAdmin": "Admin",
+  "actionCreative": "Creative",
+  "actionRest": "Rest",
+  "actionFree": "Free",
+  "actionCommute": "Commute",
+  "actionPersonal": "Personal",
+  "slotMorning": "All morning",
+  "slotAfternoon": "All afternoon",
+  "slotEvening": "All evening",
+  "slotAllDay": "All day",
+  "navToday": "Today",
+  "navObjectives": "Goals",
+  "navEvents": "Events",
+  "navWeek": "Week",
+  "navSettings": "Settings",
+  "discardChangesTitle": "Discard changes?",
+  "discardChangesBody": "Unsaved changes will be lost.",
+  "cancel": "Cancel",
+  "discard": "Discard",
+  "difficultyEasy": "Easy",
+  "difficultyModerate": "Moderate",
+  "difficultyHard": "Hard",
+  "difficultyVeryHard": "Very hard",
+  "difficultyUnreachable": "Out of reach",
+  "difficultyTitle": "Difficulty",
+  "difficultyOverdue": "{count, plural, =1{{count} indicator has passed its deadline unfinished.} other{{count} indicators have passed their deadline unfinished.}}",
+  "@difficultyOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "difficultyNoFreeTime": "You have no free time left before {date}.",
+  "@difficultyNoFreeTime": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "difficultyOverLoad": "Until {date} you need {pct}% of your free time: it doesn't fit.",
+  "@difficultyOverLoad": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      },
+      "pct": {
+        "type": "Object"
+      }
+    }
+  },
+  "difficultyLoad": "Until {date} you'll use {pct}% of your free time.",
+  "@difficultyLoad": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      },
+      "pct": {
+        "type": "Object"
+      }
+    }
+  },
+  "difficultyEvents": "{count, plural, =0{No events before your deadlines} =1{{count} event before your deadlines} other{{count} events before your deadlines}}",
+  "@difficultyEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "difficultyEventsReserved": "{count, plural, =1{{count} event before your deadlines ({time} reserved)} other{{count} events before your deadlines ({time} reserved)}}",
+  "@difficultyEventsReserved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "difficultyNeededPerDay": "You need {time} a day",
+  "@difficultyNeededPerDay": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "difficultyFreePerDay": "You have {time} free a day after your fixed schedule",
+  "@difficultyFreePerDay": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "perDay": "{amount}/day",
+  "@perDay": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "perDaySquared": "{amount}/day²",
+  "@perDaySquared": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      }
+    }
+  },
+  "ofGoal": "of goal",
+  "daysCount": "{count, plural, =1{{count} day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressSpeed": "Progress speed: {value}",
+  "@progressSpeed": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressAcceleration": "Progress acceleration: {value}",
+  "@progressAcceleration": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "requiredLabel": "Required:",
+  "onTrack": "On track",
+  "behind": "Behind",
+  "breakdownTitle": "Today's plan",
+  "breakdownShort": "{time} short · most urgent first",
+  "@breakdownShort": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownNeeded": "You need {needed} of {free} free",
+  "@breakdownNeeded": {
+    "placeholders": {
+      "needed": {
+        "type": "Object"
+      },
+      "free": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownStepTime": "Time available",
+  "breakdownMaxActive": "{level}: max. {time} active",
+  "@breakdownMaxActive": {
+    "placeholders": {
+      "level": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownStepReps": "Today's reps",
+  "breakdownNothingDue": "Nothing due today",
+  "breakdownRepsLine": "{name}: {reps} ({remaining} left, {deadline})",
+  "@breakdownRepsLine": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "reps": {
+        "type": "Object"
+      },
+      "remaining": {
+        "type": "Object"
+      },
+      "deadline": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownStepNeeded": "Time needed",
+  "breakdownTotal": "Total: {time}",
+  "@breakdownTotal": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownStepEvents": "Events",
+  "breakdownNoEvents": "None today",
+  "breakdownEventReserved": "{name}: {time} reserved",
+  "@breakdownEventReserved": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownEventNoDuration": "{name}: no duration, you find the time",
+  "@breakdownEventNoDuration": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownEventPrep": "{count, plural, =1{Prepare {name} (in {count} day)} other{Prepare {name} (in {count} days)}}",
+  "@breakdownEventPrep": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breakdownEventPostActions": "Pending actions for {name}",
+  "@breakdownEventPostActions": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownStepFixed": "Fixed schedule",
+  "breakdownNoFixed": "No fixed schedule",
+  "breakdownDeadlinePassed": "was due {date}",
+  "@breakdownDeadlinePassed": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownDeadlineToday": "due today",
+  "breakdownDeadlineUntil": "{count, plural, =1{until {date}, {count} day} other{until {date}, {count} days}}",
+  "@breakdownDeadlineUntil": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breakdownFreeForIndicators": "Free for indicators",
+  "breakdownMinusEvents": "{time} events",
+  "@breakdownMinusEvents": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownMinusFixed": "{time} fixed",
+  "@breakdownMinusFixed": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownNotEnough": "Not enough time: {time} short, most urgent goes first",
+  "@breakdownNotEnough": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "breakdownAllFits": "Everything fits, {time} to spare",
+  "@breakdownAllFits": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "blockMarkDone": "Mark as done",
+  "blockMoveLater": "Move later",
+  "blockMoveLaterRequest": "Move \"{label}\" later",
+  "@blockMoveLaterRequest": {
+    "placeholders": {
+      "label": {
+        "type": "Object"
+      }
+    }
+  },
+  "blockSkip": "Skip this block",
+  "blockSkipRequest": "Remove the block \"{label}\" and fill the gap",
+  "@blockSkipRequest": {
+    "placeholders": {
+      "label": {
+        "type": "Object"
+      }
+    }
+  },
+  "templatesLoadError": "Couldn't load week templates. Please try again.",
+  "templatesTitle": "Week template",
+  "templatesSubtitle": "Your reference week",
+  "templatesNew": "New week template",
+  "templatesEmpty": "No week templates.",
+  "templatesEmptyHint": "Mark your fixed commitments; the daily plan will never overlap them.",
+  "objectivesLoadError": "Couldn't load goals. Please try again.",
+  "objectivesCreateWithAi": "Create with AI",
+  "objectivesNew": "New goal",
+  "objectivesEmpty": "No goals yet.",
+  "objectivesEmptyHint": "Set a measurable goal with a deadline.",
+  "objectivesWriteSeveralWithAi": "Write several with AI",
+  "planMonthly": "Monthly",
+  "planMonthlyPrice": "€4.99 / month",
+  "planMonthlyDetail": "Cancel anytime.",
+  "planYearly": "Yearly",
+  "planYearlyPrice": "€39.99 / year",
+  "planYearlyDetail": "Works out to €3.33 a month.",
+  "planYearlyBadge": "Save 33%",
+  "planLifetime": "Lifetime",
+  "planLifetimePrice": "€99.99 once",
+  "planLifetimeDetail": "One payment, no renewals.",
+  "premiumBenefit1": "Unlimited AI daily plans",
+  "premiumBenefit2": "Suggestions when a goal falls behind",
+  "premiumBenefit3": "Unlimited goals and annual events",
+  "premiumActivated": "Premium activated! Thank you.",
+  "premiumNoPaymentYet": "No payment found yet. If you just paid, wait a few seconds.",
+  "premiumCheckFailed": "Couldn't check the subscription. Check your connection.",
+  "premiumCompleteInBrowser": "Complete the payment in the browser and come back to the app to activate it.",
+  "premiumLinkCopied": "Couldn't open the browser. Payment link copied to the clipboard.",
+  "premiumPaymentFailed": "Couldn't complete the payment. Please try again.",
+  "premiumActive": "Premium active",
+  "premiumThanks": "Thank you for supporting Calendaria Duastella.",
+  "premiumThanksPlan": "{plan} plan. Thank you for supporting Calendaria Duastella.",
+  "@premiumThanksPlan": {
+    "placeholders": {
+      "plan": {
+        "type": "Object"
+      }
+    }
+  },
+  "premiumTitle": "Calendaria Duastella Premium",
+  "premiumHeadline": "Turn your goals into daily reps.",
+  "processing": "Processing…",
+  "continueLabel": "Continue",
+  "checking": "Checking…",
+  "premiumAlreadyPaid": "I've already paid: check subscription",
+  "aiModelEmpty": "The model can't be empty.",
+  "aiSavedMissingKey": "Settings saved. An API key is still needed to use AI.",
+  "settingsSaved": "Settings saved",
+  "saveError": "Couldn't save. Please try again.",
+  "settingsLoadError": "Couldn't load the settings.",
+  "retry": "Retry",
+  "aiProviderTitle": "AI provider",
+  "saving": "Saving…",
+  "save": "Save",
+  "aiApiKeyLabel": "{provider} API key",
+  "@aiApiKeyLabel": {
+    "placeholders": {
+      "provider": {
+        "type": "Object"
+      }
+    }
+  },
+  "aiModelLabel": "Model",
+  "settingsWindowError": "The end of the day must be after its start.",
+  "settingsUsableHours": "Usable hours",
+  "settingsDayStart": "Start of day",
+  "settingsDayEnd": "End of day",
+  "settingsDefaultActivation": "Default activation",
+  "settingsAdvanced": "Advanced options",
+  "settingsContextSwitches": "Context switches",
+  "settingsMaxPerDay": "Max per day: {count}",
+  "@settingsMaxPerDay": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "settingsTransitionBuffer": "Transition buffer: {minutes} min",
+  "@settingsTransitionBuffer": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "settingsEnergy": "Energy",
+  "settingsPeakStart": "Peak start",
+  "settingsPeakEnd": "Peak end",
+  "settingsValleyStart": "Low start",
+  "settingsValleyEnd": "Low end",
+  "active": "Active",
+  "templateWhatTitle": "What are you going to do?",
+  "templateWhatHint": "e.g. Study for the exam",
+  "next": "Next",
+  "category": "Category",
+  "back": "Back",
+  "templateWhenTitle": "At what time?",
+  "start": "Start",
+  "end": "End",
+  "endAfterStart": "The end time must be after the start",
+  "templateOverlaps": "Overlaps an existing block: {days}",
+  "@templateOverlaps": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "templateRepeatOn": "Repeat on:",
+  "confirm": "Confirm",
+  "templateNameRequired": "The week template name is required.",
+  "templateDeleteTitle": "Delete week?",
+  "templateDeleteBody": "\"{name}\" and all its blocks will be deleted forever.",
+  "@templateDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "delete": "Delete",
+  "templateDeleteError": "Couldn't delete the week template. Please try again.",
+  "templateNameHint": "Week template name…",
+  "templateDeleteTooltip": "Delete week template",
+  "templateNoBlocks": "No blocks this day",
+  "templateNoBlocksHint": "Tap \"New block\" to add your fixed commitments.",
+  "templateDeleteBlock": "Delete block",
+  "templateNewBlock": "New block",
+  "eventsLoadError": "Couldn't load events. Please try again.",
+  "eventsSubtitle": "Important dates of the year",
+  "eventsNew": "New event",
+  "eventsEmpty": "No annual events",
+  "eventsEmptyHint": "Add birthdays, anniversaries\nand other recurring dates.",
+  "eventsPrepDays": "{count, plural, =1{{count} day of preparation} other{{count} days of preparation}}",
+  "@eventsPrepDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsActionsCount": "{count, plural, =1{{count} action} other{{count} actions}}",
+  "@eventsActionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventNewPostAction": "New follow-up action",
+  "description": "Description",
+  "eventPostActionHint": "e.g. Send a thank-you note",
+  "eventDeadlineHours": "Deadline (hours)",
+  "enterNumberAboveZero": "Enter a number greater than 0",
+  "eventActionType": "Action type",
+  "add": "Add",
+  "eventDelete": "Delete event",
+  "deleteConfirmBody": "Delete \"{name}\"? This can't be undone.",
+  "@deleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "remove": "Delete",
+  "deleteError": "Couldn't delete. Please try again.",
+  "eventEdit": "Edit event",
+  "name": "Name",
+  "eventNameHint": "e.g. Annual meeting",
+  "requiredField": "Required",
+  "eventDate": "Date",
+  "eventAnnual": "Every year",
+  "eventOneOff": "Only once",
+  "eventsSearchNow": "Search for events now",
+  "eventsSearchDone": "Suggested events found: {count}",
+  "@eventsSearchDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsSearchNoObjectives": "Add an objective first to search for related events.",
+  "eventsSearchLimit": "You've reached the event search limit. Try again later.",
+  "settingsEventLocation": "Location for events",
+  "settingsCity": "City",
+  "settingsCityHint": "e.g. Madrid",
+  "settingsOnlineOnly": "Online events only",
+  "eventsSearchError": "Couldn't search for events. Please try again.",
+  "eventsSuggested": "Suggested",
+  "eventsSuggestedAdd": "Add",
+  "eventsSuggestedAdded": "Event added to your events",
+  "eventsSuggestedAddError": "Couldn't add the event.",
+  "eventsSuggestedOpenLink": "Open link",
+  "eventsSuggestedOpenError": "Couldn't open the link.",
+  "eventSlot": "Part of the day",
+  "eventSlotHelper": "Blocks that part of the day in the plan.",
+  "eventNoSlot": "No part of the day",
+  "duration": "Duration",
+  "eventDurationHelper": "That time is reserved in the day's plan. No duration: you find the time.",
+  "noDuration": "No duration",
+  "eventPrepDaysLabel": "Preparation days",
+  "enterNumberAtLeastZero": "Enter a number ≥ 0",
+  "moreOptions": "More options",
+  "eventMinActivation": "Minimum activation level",
+  "eventNoMinimum": "No minimum",
+  "notes": "Notes",
+  "eventPostActions": "Follow-up actions",
+  "eventHoursAfter": "{hours}h after",
+  "@eventHoursAfter": {
+    "placeholders": {
+      "hours": {
+        "type": "Object"
+      }
+    }
+  },
+  "eventDeletePostAction": "Delete follow-up action",
+  "eventAddPostAction": "Add follow-up action",
+  "upcomingLoadError": "Couldn't load the coming months. Please try again.",
+  "upcomingTitle": "Coming months",
+  "upcomingLegendEvent": "Event",
+  "upcomingLegendPlan": "Saved plan",
+  "upcomingLegendFinish": "Indicator completed",
+  "upcomingFinishesOn": "Completes its reps on {date}",
+  "@upcomingFinishesOn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "upcomingNoEvents": "No events this month",
+  "builderNoneFound": "I didn't find any goals in the text. Try saying a bit more about each one.",
+  "builderIntro": "Write your goals however they come: one per line or all together. The AI creates each one with its indicators.",
+  "builderHint": "Lose 5 kg before summer\nRead 12 books this year\nLearn to swim front crawl",
+  "builderCreating": "Creating…",
+  "builderCreate": "Create goals",
+  "builderReviewIntro": "Remove the ones you don't want. You can edit each one later.",
+  "builderCreateCount": "{count, plural, =1{Create {count} goal} other{Create {count} goals}}",
+  "@builderCreateCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "builderRewrite": "Write again",
+  "builderRemove": "Remove goal",
+  "untilDate": "until {date}",
+  "@untilDate": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "stepByStep": "Step by step",
+  "pacingOverdue": "Deadline passed — you still need {amount} of \"{name}\".",
+  "@pacingOverdue": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      },
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "pacingNeeded": "You need {amount}/day on \"{name}\" to make it in time.",
+  "@pacingNeeded": {
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      },
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "reloadError": "Couldn't reload. Please try again.",
+  "valueLogged": "Value logged",
+  "invalidNumber": "Invalid number",
+  "indicatorUpdated": "Indicator updated",
+  "objectiveDelete": "Delete goal",
+  "objectiveDeleteBody": "Delete \"{name}\", its indicators and all its history?",
+  "@objectiveDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "objectiveEdit": "Edit goal",
+  "logProgress": "Log progress",
+  "value": "Value",
+  "enterValue": "Enter a value",
+  "noteOptional": "Note (optional)",
+  "indicators": "Indicators",
+  "stepNumber": "Step {number}",
+  "@stepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "currentLabel": "Current:",
+  "history": "History",
+  "noEntriesYet": "No entries yet",
+  "currentValue": "Current value",
+  "afterStep": "After: {name}",
+  "@afterStep": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "completed": "Completed",
+  "currentStep": "Current step",
+  "otherwiseDelays": "Otherwise it delays \"{name}\".",
+  "@otherwiseDelays": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "metricDeadlineAfterObjective": "The indicator's deadline can't be after the goal's",
+  "addAtLeastOneIndicator": "Add at least one indicator to save the goal",
+  "duplicateIndicatorNames": "Some indicators have the same name",
+  "fillBeforeGenerating": "Fill in name, unit and goal before generating.",
+  "goalMustBeNumber": "The goal must be a valid number.",
+  "replaceIndicatorsTitle": "Replace indicators?",
+  "replaceIndicatorsBody": "This will replace the current indicators with the ones the AI suggests.",
+  "replace": "Replace",
+  "theGoal": "The goal",
+  "objectiveNameHint": "Get abs, €50k, A partner…",
+  "objectiveDescriptionHint": "What does this goal change in your life?",
+  "unit": "Unit",
+  "unitHint": "€, kg, /10…",
+  "goalLabel": "Goal",
+  "mustBeAboveZero": "Must be greater than 0",
+  "deadline": "Deadline",
+  "initialValue": "Initial value",
+  "initialValueHint": "Optional — log the starting point now.",
+  "ai": "AI",
+  "indicatorsHint": "Actions that make reaching your goal inevitable.",
+  "noIndicatorsWarning": "No indicators — the plan won't know what to schedule.",
+  "stepByStepHint": "One after another, in this order: the next starts when the previous one ends.",
+  "saveChanges": "Save changes",
+  "createGoal": "Create goal",
+  "indicatorNumber": "Indicator {number}",
+  "@indicatorNumber": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "moveStepUp": "Move step up",
+  "moveStepDown": "Move step down",
+  "deleteIndicator": "Delete indicator",
+  "indicatorNameHint": "10,000 chess puzzles",
+  "actionDescription": "Action description",
+  "actionDescriptionHint": "Solve tactics puzzles on Lichess",
+  "indicatorUnitHint": "puzzles, books…",
+  "total": "Total",
+  "invalid": "Invalid",
+  "current": "Current",
+  "minutesPerUnit": "Minutes per unit",
+  "minutesPerUnitHint": "e.g. 3 min per puzzle",
+  "indicatorDeadline": "Indicator deadline",
+  "oncePerDay": "Once a day",
+  "oncePerDayHint": "At most one rep a day, for daily habits like drinking 2 l of water",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingWelcomeTitle": "Welcome to Calendaria Duastella",
+  "settingsShowIntro": "Show the introduction",
+  "accountTitle": "Account",
+  "accountSignedOut": "Optional. Needed for Premium, so it works on all your devices.",
+  "accountSignIn": "Sign in",
+  "accountSignOut": "Sign out",
+  "accountDelete": "Delete account",
+  "accountDeleteConfirm": "Delete your account? A running Premium subscription is cancelled and your account is removed from the server. Your plans stay on this device.",
+  "accountDeleted": "Account deleted.",
+  "accountDeleteError": "Couldn’t delete the account. Try again.",
+  "accountSignedInAs": "Signed in as {email}",
+  "@accountSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "Object"
+      }
+    }
+  },
+  "signInIntro": "Enter your email and we’ll send you a 6-digit code. No password needed.",
+  "signInEmail": "Email",
+  "signInSendCode": "Send code",
+  "signInCodeSent": "We sent a 6-digit code to {email}. Enter it below.",
+  "@signInCodeSent": {
+    "placeholders": {
+      "email": {
+        "type": "Object"
+      }
+    }
+  },
+  "signInCode": "6-digit code",
+  "signInResend": "Send a new code",
+  "signInChangeEmail": "Use another email",
+  "signInErrorEmail": "Enter a valid email.",
+  "signInErrorCode": "That code is wrong or has expired.",
+  "signInErrorTooSoon": "Wait a minute before asking for another code.",
+  "signInErrorTooMany": "Too many attempts. Ask for a new code later.",
+  "signInErrorUnavailable": "Sign-in isn’t available right now. Try again later.",
+  "signInErrorNetwork": "Couldn’t reach the server. Check your connection.",
+  "premiumSignInNeeded": "Sign in to use Premium: it stays with your account on all your devices.",
+  "howtoWelcomeText": "Here’s how to use it in 3 quick steps: write your objectives, put your fixed week and add your events of the year. Then the app plans each day for you.",
+  "howtoObjectivesTitle": "1. Write your objectives",
+  "howtoObjectivesText": "In “{tab}” you write what you want to achieve and by when, for example “read 12 books by December”. The app works out how much to do each day.",
+  "@howtoObjectivesText": {
+    "placeholders": {
+      "tab": {
+        "type": "Object"
+      }
+    }
+  },
+  "howtoWeekTitle": "2. Put your fixed week",
+  "howtoWeekText": "In “{tab}” you put your fixed week: work, classes, gym, family… Every daily plan respects those hours.",
+  "@howtoWeekText": {
+    "placeholders": {
+      "tab": {
+        "type": "Object"
+      }
+    }
+  },
+  "howtoEventsTitle": "3. Add your events of the year",
+  "howtoEventsText": "In “{tab}” you add birthdays, exams or renewals. The app gets you ready before and reminds you of what comes after.",
+  "@howtoEventsText": {
+    "placeholders": {
+      "tab": {
+        "type": "Object"
+      }
+    }
+  },
+  "howtoTodayTitle": "Your plan, every day",
+  "howtoTodayText": "In “{tab}” you get the day’s plan: tap “{button}”, mark each block as done and adjust it whenever plans change.",
+  "@howtoTodayText": {
+    "placeholders": {
+      "tab": {
+        "type": "Object"
+      },
+      "button": {
+        "type": "Object"
+      }
+    }
+  },
+  "howtoNotifTitle": "Reminders",
+  "howtoNotifText": "Allow notifications and the app will tell you when it’s time for each thing in your plan.",
+  "howtoNotifAllow": "Allow notifications",
+  "howtoNotifAllowed": "Notifications allowed.",
+  "howtoNotifLater": "You can turn reminders on later in Settings.",
+  "howtoAccountTitle": "Your account (optional)",
+  "howtoAccountText": "You can use the app without an account. For Premium (AI plans and real events for your goals), create a free account with Google or your email.",
+  "howtoStartSetup": "Start setup",
+  "guideStepOf": "Step {n} of {total}",
+  "@guideStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideObjectivesTitle": "Write your objectives here",
+  "guideObjectivesText": "Tap + at the top and write what you want to achieve and by when.",
+  "guideWeekTitle": "Put your fixed week here",
+  "guideWeekText": "Tap + at the top and add your usual week: work, classes, gym…",
+  "guideEventsTitle": "Put your events of the year here",
+  "guideEventsText": "Tap + at the top and add birthdays, exams or renewals.",
+  "guideTodayTitle": "All set!",
+  "guideTodayText": "This is “{tab}”: tap “{button}” to get today’s plan. You’ll get a reminder when each thing starts.",
+  "@guideTodayText": {
+    "placeholders": {
+      "tab": {
+        "type": "Object"
+      },
+      "button": {
+        "type": "Object"
+      }
+    }
+  },
+  "guideWaiting": "Add at least one to continue.",
+  "guideSkipStep": "Skip",
+  "guideDone": "Done",
+  "guideExit": "Close the guide",
+  "settingsNotifications": "Reminders",
+  "settingsNotificationsHint": "A notification when each block of your plan starts.",
+  "signInTitle": "Sign in or create account",
+  "signInAccountIntro": "Creating an account and signing in are the same step: the first time, your account is created. Your plans stay on this phone.",
+  "signInWithGoogle": "Continue with Google",
+  "signInOr": "or",
+  "signInWithEmail": "Continue with email",
+  "notifChannelName": "Plan reminders",
+  "notifChannelDescription": "A notification when each block of your daily plan starts.",
+  "notifDefaultTitle": "Time for your next block",
+  "notifBody": "Now: {start}–{end}",
+  "@notifBody": {
+    "placeholders": {
+      "start": {
+        "type": "Object"
+      },
+      "end": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressAndDate": "Progress and date",
+  "planLoadError": "Couldn't load the plan. Please try again.",
+  "pickDay": "Pick a day",
+  "blockStateSaveError": "Couldn't save the block's state. Please try again.",
+  "indicatorProgressSaveError": "Couldn't save the indicator's progress. Please try again.",
+  "dataLoadError": "Couldn't load data. Please try again.",
+  "generatePlanToday": "Generate today's plan",
+  "generatePlanForDate": "Generate plan for {date}",
+  "@generatePlanForDate": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "activationLevel": "Activation level",
+  "noWeekTemplate": "No week template",
+  "restrictionsToday": "Today's restrictions (optional)",
+  "restrictionsForDate": "Restrictions for {date} (optional)",
+  "@restrictionsForDate": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "restrictionsHint": "E.g.: No meetings before 10… (read by the AI)",
+  "generatePlan": "Generate plan",
+  "startOverTitle": "Start over?",
+  "startOverBody": "The current plan will be replaced.",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "noPlanToday": "No plan for today",
+  "noPlanForDate": "No plan for {date}",
+  "@noPlanForDate": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "noPlanHint": "Generate a personalised plan\nto start your day.",
+  "generating": "Generating…",
+  "generateMyPlanToday": "Generate my plan for today",
+  "generateMyPlanForDate": "Generate my plan for {date}",
+  "@generateMyPlanForDate": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "timeRemaining": "{time} left",
+  "@timeRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "blocksDone": "{total, plural, =1{{done} of {total} block} other{{done} of {total} blocks}}",
+  "@blocksDone": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "done": {
+        "type": "Object"
+      }
+    }
+  },
+  "doesNotFitToday": "Doesn't fit today",
+  "addError": "Couldn't add. Please try again.",
+  "onlyTodayBlocks": "You can only tick off today's blocks.",
+  "howThisScheduleWasMade": "How this schedule was made",
+  "adjusting": "Adjusting…",
+  "adjustPlan": "Adjust plan",
+  "adjustHint": "E.g.: Move exercise to the afternoon, add a nap…",
+  "applyAdjustment": "Apply adjustment",
+  "startOver": "Start over",
+  "warnFixedOverlapRemoved": "A block overlapped the fixed commitment (\"{description}\", {time}) and was removed.",
+  "@warnFixedOverlapRemoved": {
+    "placeholders": {
+      "description": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "warnFixedRestored": "A fixed commitment (\"{description}\", {time}) was moved, shortened or removed by the AI; it was restored automatically.",
+  "@warnFixedRestored": {
+    "placeholders": {
+      "description": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "warnScheduleFull": "Your schedule is full today: find a slot for \"{name}\" ({minutes} min).",
+  "@warnScheduleFull": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "warnDroppedBlocks": "{count, plural, =1{{count} block that wasn't one of your indicators was removed.} other{{count} blocks that weren't your indicators were removed.}}",
+  "@warnDroppedBlocks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorMissingApiKey": "No API key is set for {provider}. Add it in Settings to generate plans with AI.",
+  "@errorMissingApiKey": {
+    "placeholders": {
+      "provider": {
+        "type": "Object"
+      }
+    }
+  },
+  "errorAiUnexpectedFormat": "The AI returned a response in an unexpected format. Please try again.",
+  "errorAiService": "The AI service returned an error (code {code}). Please try again in a few minutes.",
+  "@errorAiService": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "errorAiUnreadable": "The AI returned a response that couldn't be understood. Please try again.",
+  "errorAiTimeout": "The AI request took too long. Please try again.",
+  "errorAiConnection": "Couldn't connect to the AI service. Check your internet connection and try again.",
+  "errorUnexpected": "An unexpected error occurred. Please try again.",
+  "warnActivationRaised": "Activation level raised to \"{level}\" because of an upcoming event.",
+  "@warnActivationRaised": {
+    "placeholders": {
+      "level": {
+        "type": "Object"
+      }
+    }
+  },
+  "warnMetricsExceedTime": "The indicators need {needed}min today but only {available}min are available; {missing}min short.",
+  "@warnMetricsExceedTime": {
+    "placeholders": {
+      "needed": {
+        "type": "Object"
+      },
+      "available": {
+        "type": "Object"
+      },
+      "missing": {
+        "type": "Object"
+      }
+    }
+  },
+  "warnContextSwitches": "Context switches: {count} (max {max}).",
+  "@warnContextSwitches": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "max": {
+        "type": "Object"
+      }
+    }
+  },
+  "warnActiveBelowMin": "Active time ({active}min) below the minimum ({min}min).",
+  "@warnActiveBelowMin": {
+    "placeholders": {
+      "active": {
+        "type": "Object"
+      },
+      "min": {
+        "type": "Object"
+      }
+    }
+  },
+  "warnActiveAboveMax": "Active time ({active}min) above the maximum ({max}min).",
+  "@warnActiveAboveMax": {
+    "placeholders": {
+      "active": {
+        "type": "Object"
+      },
+      "max": {
+        "type": "Object"
+      }
+    }
+  },
+  "localPlanReasoning": "Schedule made in the app, without AI: first your fixed commitments and events; then each goal in one straight block, the furthest behind first",
+  "localPlanPeak": ", mental work in your energy peak ({time})",
+  "@localPlanPeak": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "localPlanValley": " and exercise in your energy low ({time})",
+  "@localPlanValley": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "templateAiButton": "Write my schedule",
+  "templateAiTitle": "Describe your fixed schedule",
+  "templateAiHint": "E.g. Work 8:00–17:00 Monday to Friday, gym Tuesday and Thursday 19:00–20:30",
+  "templateAiCreate": "Create blocks",
+  "templateAiAdded": "Blocks added: {count}",
+  "@templateAiAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateAiSkipped": "Not added because they overlap: {count}",
+  "@templateAiSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateAiNone": "No schedule found. Try with days and times.",
+  "templateAiOrImage": "Or add a photo or screenshot of your timetable.",
+  "templateAiGallery": "Gallery",
+  "templateAiCamera": "Camera",
+  "templateAiImageAdded": "Image added",
+  "templateAiImageRemove": "Remove image",
+  "eventsSearchPremiumOnly": "You need Premium to use this feature. Premium finds real events near you related to your goals.",
+  "eventsSearchSeePremium": "See Premium"
+}

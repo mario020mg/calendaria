@@ -1,0 +1,97 @@
+# lib/db/
+
+The persistence layer: one `sqflite` connection, a schema, and one DAO per
+entity.
+
+- `app_database.dart` — `AppDatabase`, a singleton (`AppDatabase.instance`)
+  owning the single `Database` connection (`db` getter, lazily opened) and
+  the `onCreate` schema (tables: `user_config`, `week_templates`,
+  `template_blocks`, `annual_events`, `post_event_actions`, `Objectives`,
+  `Objective_entries`, `metrics`, `day_plans`, `day_blocks`). This class
+  should stay limited to connection setup and table creation — entity
+  read/write logic lives in `daos/`.
+- `daos/` — one class per entity, each taking an `AppDatabase` in its
+  constructor and exposing CRUD methods that return/accept the matching
+  type from `lib/models/`:
+  - `user_config_dao.dart` — `UserConfigDao` (`getConfig`, `saveConfig`).
+    `getConfig`'s check-then-insert (lazily seeding the single settings row
+    when the table is empty) is now wrapped in `db.transaction(...)` (cycle
+    #35 fix) — `HomeScreen`'s `IndexedStack` keeps every top-level tab alive,
+    so e.g. `TodayScreen` and `SettingsScreen` both call `getConfig()` around
+    the same time on a fresh install; two concurrent un-transactioned calls
+    could each see zero rows and each insert, leaving two `user_config` rows
+    with no UNIQUE constraint to stop it, and `saveConfig`/`getConfig` then
+    silently diverging on which one is authoritative. Same fix shape as the
+    parent/child DAO transactions below (sqflite queues transactions on the
+    same connection, so a second call's query always observes the first
+    call's insert).
+  - `week_template_dao.dart` — `WeekTemplateDao` (`getTemplates`,
+    `insertTemplate`, `updateTemplate`, `deleteTemplate`)
+  - `annual_event_dao.dart` — `AnnualEventDao` (`getEvents`, `insertEvent`,
+    `updateEvent`, `deleteEvent`)
+  - `objective_dao.dart` — `ObjectiveDao` (objectives, objective entries,
+    and metrics CRUD, plus the transaction-wrapped
+    `insertObjectiveWithIndicators`/`updateObjectiveWithIndicators` — see
+    below)
+  - `day_plan_dao.dart` — `DayPlanDao` (`getPlanForDate`, `savePlan`,
+    `getRecentPlans`, `setBlockDone`, `getPlanDatesBetween` — the set of
+    days in an inclusive range that have a saved plan, no blocks read)
+
+  `WeekTemplateDao.insertTemplate`/`updateTemplate`,
+  `AnnualEventDao.insertEvent`/`updateEvent`, and `DayPlanDao.savePlan`
+  each wrap their parent-row write plus their delete-then-reinsert
+  child-row loop in `db.transaction(...)` (cycle #19 fix) — they used to run
+  as separate, un-transactioned statements, so an error or app kill
+  mid-loop could leave the DB with the old child rows deleted and only some
+  of the new ones written. `ObjectiveDao` was the one of the four
+  parent/child DAOs cycle #19 missed; cycle #22 adds
+  `insertObjectiveWithIndicators`/`updateObjectiveWithIndicators`, the same
+  transaction-wrapped fix shape, alongside (not replacing) the existing
+  fine-grained `insertObjective`/`updateObjective`/
+  `deleteIndicatorsForObjective`/`insertIndicator`/`addObjectiveEntry` —
+  `objective_form_screen.dart`'s `_save()` now calls only the two
+  consolidated methods, each rebuilding every `Metric` it writes with the
+  objective's real id rather than trusting the caller's
+  `Metric.ObjectiveId` (the create case doesn't know that id until the
+  insert happens inside the transaction), the same way
+  `WeekTemplateDao.insertTemplate`/`updateTemplate` rebuild each
+  `TemplateBlock` with the real `templateId` instead of trusting the
+  caller's.
+  `DayBlock.isDone` (cycle #25) closes a persistence gap: before this cycle
+  a block's "done" state existed only as ephemeral UI state in
+  `today_screen.dart` (a `Set<int>` of indices reset on every load/generate/
+  adjust), since `DayBlock`/`day_blocks` had no `is_done` column at all.
+  `DayPlanDao.savePlan`'s bulk insert/replace loop always (re)inserts a
+  block as not done, ignoring whatever `isDone` the caller's in-memory
+  `DayBlock` carried — the same way it already ignores the caller's `id`/
+  `planId` on every block it (re)inserts. `setBlockDone(blockId, done)` is
+  therefore the *only* write path for this flag: a single-row `UPDATE`,
+  no transaction needed unlike the delete-then-reinsert sequences above.
+  `savePlan` also now returns each block with its real DB-assigned `id`
+  (captured from `txn.insert`'s return value) instead of echoing back the
+  caller's input blocks verbatim — `today_screen.dart` needs a real id to
+  call `setBlockDone` on a block immediately after generating/adjusting a
+  plan, not only after the next reload via `getPlanForDate`.
+- `repository.dart` — `Repository`, a singleton (`Repository.instance`)
+  that wires up `AppDatabase` and all five DAOs in one place. Prefer
+  `Repository.instance.userConfig`, `Repository.instance.dayPlan`, etc.
+  from call sites; inject individual DAOs directly only where that's more
+  convenient (e.g. tests).
+
+## Adding a new entity
+
+1. Add its table to `AppDatabase._onCreate`.
+2. Add a DAO in `daos/` following the existing pattern (constructor takes
+   `AppDatabase`, methods call `await _appDb.db` per operation).
+3. Wire it into `Repository`.
+
+- **v4** adds `Objectives.sequential` (0/1, default 0) for step-by-step
+  objectives. The step order is the metrics' insertion order:
+  `ObjectiveDao.getObjectives` reads metrics `ORDER BY id`, and saving an
+  objective re-inserts its metrics in the form's list order.
+- **v5** adds `annual_events.slot` (TEXT, nullable): the `EventSlot` name
+  (`morning`/`afternoon`/`evening`/`allDay`) of the part of the day the
+  event takes, or null for none.
+- **v6** adds `annual_events.year` (INTEGER, nullable): the year of a
+  one-off event (e.g. 2026-11-15), or null for an event that repeats every
+  year.

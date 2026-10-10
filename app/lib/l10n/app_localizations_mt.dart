@@ -1,0 +1,1652 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Maltese (`mt`).
+class AppLocalizationsMt extends AppLocalizations {
+  AppLocalizationsMt([String locale = 'mt']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Xi ħaġa marret ħażin. Erġa\' pprova.';
+
+  @override
+  String get activationRecovery => 'Jum ta\' rkupru';
+
+  @override
+  String get activationSoft => 'Pass ħafif';
+
+  @override
+  String get activationNormal => 'Jum normali';
+
+  @override
+  String get activationIntense => 'Jum intensiv';
+
+  @override
+  String get activationSprint => 'Modalità sprint';
+
+  @override
+  String get actionWork => 'Xogħol';
+
+  @override
+  String get actionMeeting => 'Laqgħa';
+
+  @override
+  String get actionExercise => 'Eżerċizzju';
+
+  @override
+  String get actionMeal => 'Ikla';
+
+  @override
+  String get actionLearning => 'Tagħlim';
+
+  @override
+  String get actionAdmin => 'Amministrazzjoni';
+
+  @override
+  String get actionCreative => 'Kreattiv';
+
+  @override
+  String get actionRest => 'Mistrieħ';
+
+  @override
+  String get actionFree => 'Liberu';
+
+  @override
+  String get actionCommute => 'Vjaġġ';
+
+  @override
+  String get actionPersonal => 'Personali';
+
+  @override
+  String get slotMorning => 'Il-għodwa kollha';
+
+  @override
+  String get slotAfternoon => 'Wara nofsinhar kollu';
+
+  @override
+  String get slotEvening => 'Il-lejla kollha';
+
+  @override
+  String get slotAllDay => 'Il-jum kollu';
+
+  @override
+  String get navToday => 'Illum';
+
+  @override
+  String get navObjectives => 'Għanijiet';
+
+  @override
+  String get navEvents => 'Avvenimenti';
+
+  @override
+  String get navWeek => 'Ġimgħa';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get discardChangesTitle => 'Twarrab il-bidliet?';
+
+  @override
+  String get discardChangesBody => 'Il-bidliet mhux salvati jintilfu.';
+
+  @override
+  String get cancel => 'Ikkanċella';
+
+  @override
+  String get discard => 'Warrab';
+
+  @override
+  String get difficultyEasy => 'Faċli';
+
+  @override
+  String get difficultyModerate => 'Moderat';
+
+  @override
+  String get difficultyHard => 'Diffiċli';
+
+  @override
+  String get difficultyVeryHard => 'Diffiċli ħafna';
+
+  @override
+  String get difficultyUnreachable => 'Impossibbli';
+
+  @override
+  String get difficultyTitle => 'Diffikultà';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count indikaturi qabżu l-iskadenza tagħhom mingħajr ma tlestew.',
+      one: '$count indikatur qabeż l-iskadenza tiegħu mingħajr ma tlesta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'M\'għandekx aktar ħin liberu qabel $date.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Sa $date għandek bżonn $pct% tal-ħin liberu tiegħek: ma jidħolx.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Sa $date se tuża $pct% tal-ħin liberu tiegħek.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avvenimenti qabel l-iskadenzi tiegħek',
+      one: '$count avveniment qabel l-iskadenzi tiegħek',
+      zero: 'L-ebda avveniment qabel l-iskadenzi tiegħek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avvenimenti qabel l-iskadenzi tiegħek ($time riżervat)',
+      one: '$count avveniment qabel l-iskadenzi tiegħek ($time riżervat)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Għandek bżonn $time kuljum';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Għandek $time liberu kuljum wara l-iskeda fissa tiegħek';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/jum';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/jum²';
+  }
+
+  @override
+  String get ofGoal => 'tal-għan';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ijiem',
+      one: '$count jum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Veloċità tal-progress: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Aċċelerazzjoni tal-progress: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Meħtieġ:';
+
+  @override
+  String get onTrack => 'Fil-ħin';
+
+  @override
+  String get behind => 'Lura';
+
+  @override
+  String get breakdownTitle => 'Il-pjan tal-lum';
+
+  @override
+  String breakdownShort(Object time) {
+    return 'Jonqos $time · l-aktar urġenti l-ewwel';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Għandek bżonn $needed minn $free liberu';
+  }
+
+  @override
+  String get breakdownStepTime => 'Ħin disponibbli';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: mass. $time attiv';
+  }
+
+  @override
+  String get breakdownStepReps => 'Ir-repetizzjonijiet tal-lum';
+
+  @override
+  String get breakdownNothingDue => 'Xejn għal-lum';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps (fadal $remaining, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Ħin meħtieġ';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Total: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Avvenimenti';
+
+  @override
+  String get breakdownNoEvents => 'Xejn illum';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time riżervat';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: mingħajr tul, issib il-ħin int';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ipprepara $name (f\'$count ijiem)',
+      one: 'Ipprepara $name (f\'$count jum)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Azzjonijiet pendenti għal $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Skeda fissa';
+
+  @override
+  String get breakdownNoFixed => 'L-ebda skeda fissa';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'kien skadut fl-$date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'jiskadi llum';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sa $date, $count ijiem',
+      one: 'sa $date, $count jum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Liberu għall-indikaturi';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time avvenimenti';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time fiss';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'M\'hemmx ħin biżżejjed: jonqos $time, l-aktar urġenti jmur l-ewwel';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Kollox jidħol, fadal $time';
+  }
+
+  @override
+  String get blockMarkDone => 'Immarka bħala lest';
+
+  @override
+  String get blockMoveLater => 'Ċaqlaq aktar tard';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Ċaqlaq \"$label\" aktar tard';
+  }
+
+  @override
+  String get blockSkip => 'Aqbeż dan il-blokk';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Neħħi l-blokk \"$label\" u imla l-vojt';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Ma setgħux jitgħabbew il-mudelli tal-ġimgħa. Erġa\' pprova.';
+
+  @override
+  String get templatesTitle => 'Mudell tal-ġimgħa';
+
+  @override
+  String get templatesSubtitle => 'Il-ġimgħa ta\' referenza tiegħek';
+
+  @override
+  String get templatesNew => 'Mudell ġdid tal-ġimgħa';
+
+  @override
+  String get templatesEmpty => 'L-ebda mudell tal-ġimgħa.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Immarka l-impenji fissi tiegħek; il-pjan ta\' kuljum qatt ma jikkoinċidi magħhom.';
+
+  @override
+  String get objectivesLoadError =>
+      'Ma setgħux jitgħabbew l-għanijiet. Erġa\' pprova.';
+
+  @override
+  String get objectivesCreateWithAi => 'Oħloq bl-IA';
+
+  @override
+  String get objectivesNew => 'Għan ġdid';
+
+  @override
+  String get objectivesEmpty => 'L-ebda għan s\'issa.';
+
+  @override
+  String get objectivesEmptyHint =>
+      'Issettja għan li jista\' jitkejjel b\'skadenza.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Ikteb diversi bl-IA';
+
+  @override
+  String get planMonthly => 'Kull xahar';
+
+  @override
+  String get planMonthlyPrice => '€4.99 / xahar';
+
+  @override
+  String get planMonthlyDetail => 'Ikkanċella meta trid.';
+
+  @override
+  String get planYearly => 'Kull sena';
+
+  @override
+  String get planYearlyPrice => '€39.99 / sena';
+
+  @override
+  String get planYearlyDetail => 'Jiġi €3.33 fix-xahar.';
+
+  @override
+  String get planYearlyBadge => 'Iffranka 33%';
+
+  @override
+  String get planLifetime => 'Għal dejjem';
+
+  @override
+  String get planLifetimePrice => '€99.99 darba waħda';
+
+  @override
+  String get planLifetimeDetail => 'Ħlas wieħed, mingħajr tiġdid.';
+
+  @override
+  String get premiumBenefit1 => 'Pjanijiet ta\' kuljum bl-IA mingħajr limitu';
+
+  @override
+  String get premiumBenefit2 => 'Suġġerimenti meta għan jibqa\' lura';
+
+  @override
+  String get premiumBenefit3 =>
+      'Għanijiet u avvenimenti annwali mingħajr limitu';
+
+  @override
+  String get premiumActivated => 'Premium attivat! Grazzi.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Għadu ma nstab l-ebda ħlas. Jekk għadek kif ħallast, stenna ftit sekondi.';
+
+  @override
+  String get premiumCheckFailed =>
+      'L-abbonament ma setax jiġi ċċekkjat. Iċċekkja l-konnessjoni tiegħek.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Lesti l-ħlas fil-browser u erġa\' lura fl-app biex tattivah.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Il-browser ma setax jinfetaħ. Il-link tal-ħlas ġiet ikkupjata fil-clipboard.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Il-ħlas ma setax jitlesta. Erġa\' pprova.';
+
+  @override
+  String get premiumActive => 'Premium attiv';
+
+  @override
+  String get premiumThanks =>
+      'Grazzi talli tappoġġja lil Calendaria Duastella.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Pjan $plan. Grazzi talli tappoġġja lil Calendaria Duastella.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline =>
+      'Ibdel l-għanijiet tiegħek f\'repetizzjonijiet ta\' kuljum.';
+
+  @override
+  String get processing => 'Qed jiġi pproċessat…';
+
+  @override
+  String get continueLabel => 'Kompli';
+
+  @override
+  String get checking => 'Qed niċċekkja…';
+
+  @override
+  String get premiumAlreadyPaid => 'Diġà ħallast: iċċekkja l-abbonament';
+
+  @override
+  String get aiModelEmpty => 'Il-mudell ma jistax ikun vojt.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Is-settings ġew salvati. Għadha meħtieġa ċavetta API biex tuża l-IA.';
+
+  @override
+  String get settingsSaved => 'Is-settings ġew salvati';
+
+  @override
+  String get saveError => 'Ma setax jiġi salvat. Erġa\' pprova.';
+
+  @override
+  String get settingsLoadError => 'Is-settings ma setgħux jitgħabbew.';
+
+  @override
+  String get retry => 'Erġa\' pprova';
+
+  @override
+  String get aiProviderTitle => 'Fornitur tal-IA';
+
+  @override
+  String get saving => 'Qed jiġi salvat…';
+
+  @override
+  String get save => 'Issalva';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return 'Ċavetta API ta\' $provider';
+  }
+
+  @override
+  String get aiModelLabel => 'Mudell';
+
+  @override
+  String get settingsWindowError =>
+      'Tmiem il-jum irid ikun wara l-bidu tiegħu.';
+
+  @override
+  String get settingsUsableHours => 'Sigħat użabbli';
+
+  @override
+  String get settingsDayStart => 'Bidu tal-jum';
+
+  @override
+  String get settingsDayEnd => 'Tmiem il-jum';
+
+  @override
+  String get settingsDefaultActivation => 'Attivazzjoni awtomatika';
+
+  @override
+  String get settingsAdvanced => 'Għażliet avvanzati';
+
+  @override
+  String get settingsContextSwitches => 'Bidliet ta\' kuntest';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Mass. kuljum: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Marġni ta\' tranżizzjoni: $minutes min';
+  }
+
+  @override
+  String get settingsEnergy => 'Enerġija';
+
+  @override
+  String get settingsPeakStart => 'Bidu tal-quċċata';
+
+  @override
+  String get settingsPeakEnd => 'Tmiem il-quċċata';
+
+  @override
+  String get settingsValleyStart => 'Bidu tal-waqgħa';
+
+  @override
+  String get settingsValleyEnd => 'Tmiem il-waqgħa';
+
+  @override
+  String get active => 'Attiv';
+
+  @override
+  String get templateWhatTitle => 'X\'se tagħmel?';
+
+  @override
+  String get templateWhatHint => 'eż. Studju għall-eżami';
+
+  @override
+  String get next => 'Li jmiss';
+
+  @override
+  String get category => 'Kategorija';
+
+  @override
+  String get back => 'Lura';
+
+  @override
+  String get templateWhenTitle => 'X\'ħin?';
+
+  @override
+  String get start => 'Bidu';
+
+  @override
+  String get end => 'Tmiem';
+
+  @override
+  String get endAfterStart => 'Il-ħin tat-tmiem irid ikun wara l-bidu';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Jikkoinċidi ma\' blokk eżistenti: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Irrepeti f\':';
+
+  @override
+  String get confirm => 'Ikkonferma';
+
+  @override
+  String get templateNameRequired =>
+      'L-isem tal-mudell tal-ġimgħa huwa meħtieġ.';
+
+  @override
+  String get templateDeleteTitle => 'Tħassar il-ġimgħa?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return '\"$name\" u l-blokki kollha tiegħu jitħassru għal dejjem.';
+  }
+
+  @override
+  String get delete => 'Ħassar';
+
+  @override
+  String get templateDeleteError =>
+      'Il-mudell tal-ġimgħa ma setax jitħassar. Erġa\' pprova.';
+
+  @override
+  String get templateNameHint => 'Isem il-mudell tal-ġimgħa…';
+
+  @override
+  String get templateDeleteTooltip => 'Ħassar il-mudell tal-ġimgħa';
+
+  @override
+  String get templateNoBlocks => 'L-ebda blokk f\'dan il-jum';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Agħfas \"Blokk ġdid\" biex iżżid l-impenji fissi tiegħek.';
+
+  @override
+  String get templateDeleteBlock => 'Ħassar il-blokk';
+
+  @override
+  String get templateNewBlock => 'Blokk ġdid';
+
+  @override
+  String get eventsLoadError =>
+      'L-avvenimenti ma setgħux jitgħabbew. Erġa\' pprova.';
+
+  @override
+  String get eventsSubtitle => 'Dati importanti tas-sena';
+
+  @override
+  String get eventsNew => 'Avveniment ġdid';
+
+  @override
+  String get eventsEmpty => 'L-ebda avveniment annwali';
+
+  @override
+  String get eventsEmptyHint =>
+      'Żid għeluq snin, anniversarji\nu dati oħra li jirrepetu ruħhom.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ijiem ta\' preparazzjoni',
+      one: '$count jum ta\' preparazzjoni',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count azzjonijiet',
+      one: '$count azzjoni',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Azzjoni ta\' segwitu ġdida';
+
+  @override
+  String get description => 'Deskrizzjoni';
+
+  @override
+  String get eventPostActionHint => 'eż. Ibgħat nota ta\' ringrazzjament';
+
+  @override
+  String get eventDeadlineHours => 'Skadenza (sigħat)';
+
+  @override
+  String get enterNumberAboveZero => 'Daħħal numru akbar minn 0';
+
+  @override
+  String get eventActionType => 'Tip ta\' azzjoni';
+
+  @override
+  String get add => 'Żid';
+
+  @override
+  String get eventDelete => 'Ħassar l-avveniment';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return 'Tħassar \"$name\"? Dan ma jistax jitreġġa\' lura.';
+  }
+
+  @override
+  String get remove => 'Ħassar';
+
+  @override
+  String get deleteError => 'Ma setax jitħassar. Erġa\' pprova.';
+
+  @override
+  String get eventEdit => 'Editja l-avveniment';
+
+  @override
+  String get name => 'Isem';
+
+  @override
+  String get eventNameHint => 'eż. Laqgħa annwali';
+
+  @override
+  String get requiredField => 'Meħtieġ';
+
+  @override
+  String get eventDate => 'Data';
+
+  @override
+  String get eventAnnual => 'Kull sena';
+
+  @override
+  String get eventOneOff => 'Darba biss';
+
+  @override
+  String get eventsSearchNow => 'Fittex avvenimenti issa';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Avvenimenti suġġeriti li nstabu: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Żid għan l-ewwel biex tfittex avvenimenti relatati.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Lħaqt il-limitu tat-tfittxijiet tal-avvenimenti. Erġa\' pprova aktar tard.';
+
+  @override
+  String get settingsEventLocation => 'Post għall-avvenimenti';
+
+  @override
+  String get settingsCity => 'Belt';
+
+  @override
+  String get settingsCityHint => 'eż. Valletta';
+
+  @override
+  String get settingsOnlineOnly => 'Avvenimenti online biss';
+
+  @override
+  String get eventsSearchError =>
+      'Ma setgħux jiġu mfittxija avvenimenti. Erġa\' pprova.';
+
+  @override
+  String get eventsSuggested => 'Issuġġeriti';
+
+  @override
+  String get eventsSuggestedAdd => 'Żid';
+
+  @override
+  String get eventsSuggestedAdded =>
+      'L-avveniment żdied mal-avvenimenti tiegħek';
+
+  @override
+  String get eventsSuggestedAddError => 'Ma setax jiżdied l-avveniment.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Iftaħ il-link';
+
+  @override
+  String get eventsSuggestedOpenError => 'Ma setax jinfetaħ il-link.';
+
+  @override
+  String get eventSlot => 'Parti tal-jum';
+
+  @override
+  String get eventSlotHelper => 'Jimblokka dik il-parti tal-jum fil-pjan.';
+
+  @override
+  String get eventNoSlot => 'L-ebda parti tal-jum';
+
+  @override
+  String get duration => 'Tul';
+
+  @override
+  String get eventDurationHelper =>
+      'Dak il-ħin jiġi riżervat fil-pjan tal-jum. Mingħajr tul: issib il-ħin int.';
+
+  @override
+  String get noDuration => 'Mingħajr tul';
+
+  @override
+  String get eventPrepDaysLabel => 'Ijiem ta\' preparazzjoni';
+
+  @override
+  String get enterNumberAtLeastZero => 'Daħħal numru ≥ 0';
+
+  @override
+  String get moreOptions => 'Aktar għażliet';
+
+  @override
+  String get eventMinActivation => 'Livell minimu ta\' attivazzjoni';
+
+  @override
+  String get eventNoMinimum => 'L-ebda minimu';
+
+  @override
+  String get notes => 'Noti';
+
+  @override
+  String get eventPostActions => 'Azzjonijiet ta\' segwitu';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours siegħa wara';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Ħassar l-azzjoni ta\' segwitu';
+
+  @override
+  String get eventAddPostAction => 'Żid azzjoni ta\' segwitu';
+
+  @override
+  String get upcomingLoadError =>
+      'Ix-xhur li ġejjin ma setgħux jitgħabbew. Erġa\' pprova.';
+
+  @override
+  String get upcomingTitle => 'Ix-xhur li ġejjin';
+
+  @override
+  String get upcomingLegendEvent => 'Avveniment';
+
+  @override
+  String get upcomingLegendPlan => 'Pjan salvat';
+
+  @override
+  String get upcomingLegendFinish => 'Indikatur lest';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Itemm ir-repetizzjonijiet tiegħu fl-$date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'L-ebda avveniment dan ix-xahar';
+
+  @override
+  String get builderNoneFound =>
+      'Ma sibt l-ebda għan fit-test. Ipprova għid ftit aktar dwar kull wieħed.';
+
+  @override
+  String get builderIntro =>
+      'Ikteb l-għanijiet tiegħek kif jiġuk: wieħed f\'kull linja jew kollha flimkien. L-IA toħloq kull wieħed bl-indikaturi tiegħu.';
+
+  @override
+  String get builderHint =>
+      'Nitlef 5 kg qabel is-sajf\nNaqra 12-il ktieb din is-sena\nNitgħallem ngħum crawl';
+
+  @override
+  String get builderCreating => 'Qed jinħolqu…';
+
+  @override
+  String get builderCreate => 'Oħloq l-għanijiet';
+
+  @override
+  String get builderReviewIntro =>
+      'Neħħi dawk li ma tridx. Tista\' teditja kull wieħed aktar tard.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Oħloq $count għanijiet',
+      one: 'Oħloq $count għan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Ikteb mill-ġdid';
+
+  @override
+  String get builderRemove => 'Neħħi l-għan';
+
+  @override
+  String untilDate(Object date) {
+    return 'sa $date';
+  }
+
+  @override
+  String get stepByStep => 'Pass pass';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'L-iskadenza għaddiet — għad għandek bżonn $amount ta\' \"$name\".';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return 'Għandek bżonn $amount/jum fuq \"$name\" biex tasal fil-ħin.';
+  }
+
+  @override
+  String get reloadError => 'Ma setax jerġa\' jitgħabba. Erġa\' pprova.';
+
+  @override
+  String get valueLogged => 'Valur irreġistrat';
+
+  @override
+  String get invalidNumber => 'Numru invalidu';
+
+  @override
+  String get indicatorUpdated => 'Indikatur aġġornat';
+
+  @override
+  String get objectiveDelete => 'Ħassar l-għan';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return 'Tħassar \"$name\", l-indikaturi tiegħu u l-istorja kollha?';
+  }
+
+  @override
+  String get objectiveEdit => 'Editja l-għan';
+
+  @override
+  String get logProgress => 'Irreġistra l-progress';
+
+  @override
+  String get value => 'Valur';
+
+  @override
+  String get enterValue => 'Daħħal valur';
+
+  @override
+  String get noteOptional => 'Nota (mhux obbligatorja)';
+
+  @override
+  String get indicators => 'Indikaturi';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Pass $number';
+  }
+
+  @override
+  String get currentLabel => 'Bħalissa:';
+
+  @override
+  String get history => 'Storja';
+
+  @override
+  String get noEntriesYet => 'L-ebda entrata s\'issa';
+
+  @override
+  String get currentValue => 'Valur attwali';
+
+  @override
+  String afterStep(Object name) {
+    return 'Wara: $name';
+  }
+
+  @override
+  String get completed => 'Lest';
+
+  @override
+  String get currentStep => 'Pass attwali';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Inkella jdewwem \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'L-iskadenza tal-indikatur ma tistax tkun wara dik tal-għan';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Żid mill-inqas indikatur wieħed biex tissalva l-għan';
+
+  @override
+  String get duplicateIndicatorNames => 'Xi indikaturi għandhom l-istess isem';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Imla l-isem, l-unità u l-mira qabel ma tiġġenera.';
+
+  @override
+  String get goalMustBeNumber => 'Il-mira trid tkun numru validu.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Tibdel l-indikaturi?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'L-indikaturi attwali jinbidlu b\'dawk li tissuġġerixxi l-IA.';
+
+  @override
+  String get replace => 'Ibdel';
+
+  @override
+  String get theGoal => 'L-għan';
+
+  @override
+  String get objectiveNameHint => 'Muskoli taż-żaqq, €50k, Sieħeb…';
+
+  @override
+  String get objectiveDescriptionHint => 'X\'jibdel dan l-għan f\'ħajtek?';
+
+  @override
+  String get unit => 'Unità';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Mira';
+
+  @override
+  String get mustBeAboveZero => 'Irid ikun akbar minn 0';
+
+  @override
+  String get deadline => 'Skadenza';
+
+  @override
+  String get initialValue => 'Valur inizjali';
+
+  @override
+  String get initialValueHint =>
+      'Mhux obbligatorju — irreġistra l-punt tat-tluq issa.';
+
+  @override
+  String get ai => 'IA';
+
+  @override
+  String get indicatorsHint =>
+      'Azzjonijiet li jagħmlu l-kisba tal-għan tiegħek inevitabbli.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'L-ebda indikatur — il-pjan mhux se jkun jaf x\'jippjana.';
+
+  @override
+  String get stepByStepHint =>
+      'Wieħed wara l-ieħor, f\'din l-ordni: li jmiss jibda meta jispiċċa ta\' qablu.';
+
+  @override
+  String get saveChanges => 'Issalva l-bidliet';
+
+  @override
+  String get createGoal => 'Oħloq għan';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Indikatur $number';
+  }
+
+  @override
+  String get moveStepUp => 'Ċaqlaq il-pass \'il fuq';
+
+  @override
+  String get moveStepDown => 'Ċaqlaq il-pass \'l isfel';
+
+  @override
+  String get deleteIndicator => 'Ħassar l-indikatur';
+
+  @override
+  String get indicatorNameHint => '10,000 puzzle tal-chess';
+
+  @override
+  String get actionDescription => 'Deskrizzjoni tal-azzjoni';
+
+  @override
+  String get actionDescriptionHint => 'Solvi problemi tattiċi fuq Lichess';
+
+  @override
+  String get indicatorUnitHint => 'problemi, kotba…';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get invalid => 'Invalidu';
+
+  @override
+  String get current => 'Attwali';
+
+  @override
+  String get minutesPerUnit => 'Minuti għal kull unità';
+
+  @override
+  String get minutesPerUnitHint => 'eż. 3 min għal kull problema';
+
+  @override
+  String get indicatorDeadline => 'Skadenza tal-indikatur';
+
+  @override
+  String get oncePerDay => 'Darba kuljum';
+
+  @override
+  String get oncePerDayHint =>
+      'L-iktar ripetizzjoni waħda kuljum, għal drawwiet ta\' kuljum bħal tixrob 2 l ilma';
+
+  @override
+  String get onboardingSkip => 'Aqbeż';
+
+  @override
+  String get onboardingNext => 'Li jmiss';
+
+  @override
+  String get onboardingWelcomeTitle => 'Merħba f’Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Uri l-introduzzjoni';
+
+  @override
+  String get accountTitle => 'Kont';
+
+  @override
+  String get accountSignedOut =>
+      'Mhux obbligatorju. Meħtieġ għal Premium, biex jaħdem fuq l-apparati kollha tiegħek.';
+
+  @override
+  String get accountSignIn => 'Idħol';
+
+  @override
+  String get accountSignOut => 'Oħroġ';
+
+  @override
+  String get accountDelete => 'Ħassar il-kont';
+
+  @override
+  String get accountDeleteConfirm =>
+      'Tħassar il-kont tiegħek? Abbonament Premium attiv jiġi kkanċellat u l-kont jitneħħa mis-server. Il-pjanijiet tiegħek jibqgħu fuq dan l-apparat.';
+
+  @override
+  String get accountDeleted => 'Il-kont tħassar.';
+
+  @override
+  String get accountDeleteError => 'Ma setax jitħassar il-kont. Erġa’ pprova.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Dħalt bħala $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Daħħal l-email tiegħek u nibagħtulek kodiċi ta’ 6 ċifri. M’hemmx bżonn password.';
+
+  @override
+  String get signInEmail => 'Email';
+
+  @override
+  String get signInSendCode => 'Ibgħat kodiċi';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Bgħatna kodiċi ta’ 6 ċifri lil $email. Daħħlu hawn taħt.';
+  }
+
+  @override
+  String get signInCode => 'Kodiċi ta’ 6 ċifri';
+
+  @override
+  String get signInResend => 'Ibgħat kodiċi ġdid';
+
+  @override
+  String get signInChangeEmail => 'Uża email oħra';
+
+  @override
+  String get signInErrorEmail => 'Daħħal email valida.';
+
+  @override
+  String get signInErrorCode => 'Il-kodiċi huwa ħażin jew skada.';
+
+  @override
+  String get signInErrorTooSoon =>
+      'Stenna minuta qabel ma titlob kodiċi ieħor.';
+
+  @override
+  String get signInErrorTooMany =>
+      'Wisq tentattivi. Itlob kodiċi ġdid aktar tard.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Id-dħul mhuwiex disponibbli bħalissa. Erġa’ pprova aktar tard.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Ma stajniex nilħqu s-server. Iċċekkja l-konnessjoni tiegħek.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Idħol biex tuża Premium: jibqa’ fil-kont tiegħek, fuq l-apparati kollha tiegħek.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Hekk tużaha, fi 3 passi malajr: ikteb l-għanijiet tiegħek, daħħal il-ġimgħa fissa tiegħek u żid l-avvenimenti tas-sena. Imbagħad l-app tippjanalek kull jum.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Ikteb l-għanijiet tiegħek';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'F’“$tab” tikteb x’trid tikseb u sa meta, pereżempju “naqra 12-il ktieb sa Diċembru”. L-app tikkalkula kemm għandek tagħmel kuljum.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Daħħal il-ġimgħa fissa tiegħek';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'F’“$tab” iddaħħal il-ġimgħa fissa tiegħek: xogħol, lezzjonijiet, ġinnasju, familja… Kull pjan tal-jum jirrispetta dawk is-sigħat.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Żid l-avvenimenti tas-sena';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'F’“$tab” iżżid għeluq snin, eżamijiet jew tiġdid. L-app tħejjik minn qabel u tfakkrek x’jiġi wara.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Il-pjan tiegħek, kuljum';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'F’“$tab” ikollok il-pjan tal-jum: agħfas “$button”, immarka kull blokk lest u bdlu meta l-pjanijiet jinbidlu.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Tfakkiriet';
+
+  @override
+  String get howtoNotifText =>
+      'Ippermetti n-notifiki u l-app tgħidlek meta jkun wasal il-ħin għal kull ħaġa fil-pjan tiegħek.';
+
+  @override
+  String get howtoNotifAllow => 'Ippermetti n-notifiki';
+
+  @override
+  String get howtoNotifAllowed => 'Notifiki permessi.';
+
+  @override
+  String get howtoNotifLater =>
+      'Tista’ tixgħel it-tfakkiriet aktar tard fis-Settings.';
+
+  @override
+  String get howtoAccountTitle => 'Il-kont tiegħek (mhux obbligatorju)';
+
+  @override
+  String get howtoAccountText =>
+      'Tista’ tuża l-app mingħajr kont. Għal Premium (pjanijiet bl-IA u avvenimenti veri għall-għanijiet tiegħek), oħloq kont b’xejn b’Google jew bl-email tiegħek.';
+
+  @override
+  String get howtoStartSetup => 'Ibda s-setup';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Pass $n minn $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Ikteb l-għanijiet tiegħek hawn';
+
+  @override
+  String get guideObjectivesText =>
+      'Agħfas + fuq nett u ikteb x’trid tikseb u sa meta.';
+
+  @override
+  String get guideWeekTitle => 'Daħħal il-ġimgħa fissa tiegħek hawn';
+
+  @override
+  String get guideWeekText =>
+      'Agħfas + fuq nett u żid il-ġimgħa tas-soltu: xogħol, lezzjonijiet, ġinnasju…';
+
+  @override
+  String get guideEventsTitle => 'Żid l-avvenimenti tas-sena hawn';
+
+  @override
+  String get guideEventsText =>
+      'Agħfas + fuq nett u żid għeluq snin, eżamijiet jew tiġdid.';
+
+  @override
+  String get guideTodayTitle => 'Kollox lest!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Dan huwa “$tab”: agħfas “$button” biex ikollok il-pjan tal-lum. Tirċievi tfakkira meta tibda kull ħaġa.';
+  }
+
+  @override
+  String get guideWaiting => 'Żid mill-inqas wieħed biex tkompli.';
+
+  @override
+  String get guideSkipStep => 'Aqbeż';
+
+  @override
+  String get guideDone => 'Lest';
+
+  @override
+  String get guideExit => 'Agħlaq il-gwida';
+
+  @override
+  String get settingsNotifications => 'Tfakkiriet';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Notifika meta jibda kull blokk tal-pjan tiegħek.';
+
+  @override
+  String get signInTitle => 'Idħol jew oħloq kont';
+
+  @override
+  String get signInAccountIntro =>
+      'Il-ħolqien tal-kont u d-dħul huma l-istess pass: l-ewwel darba, il-kont tiegħek jinħoloq. Il-pjanijiet tiegħek jibqgħu fuq dan it-telefon.';
+
+  @override
+  String get signInWithGoogle => 'Kompli b’Google';
+
+  @override
+  String get signInOr => 'jew';
+
+  @override
+  String get signInWithEmail => 'Kompli bl-email';
+
+  @override
+  String get notifChannelName => 'Tfakkiriet tal-pjan';
+
+  @override
+  String get notifChannelDescription =>
+      'Notifika meta jibda kull blokk tal-pjan tal-jum tiegħek.';
+
+  @override
+  String get notifDefaultTitle => 'Wasal il-ħin għall-blokk li jmiss';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Issa: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Progress u data';
+
+  @override
+  String get planLoadError => 'Il-pjan ma setax jitgħabba. Erġa\' pprova.';
+
+  @override
+  String get pickDay => 'Agħżel jum';
+
+  @override
+  String get blockStateSaveError =>
+      'L-istat tal-blokk ma setax jiġi salvat. Erġa\' pprova.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Il-progress tal-indikatur ma setax jiġi salvat. Erġa\' pprova.';
+
+  @override
+  String get dataLoadError => 'Id-data ma setgħetx titgħabba. Erġa\' pprova.';
+
+  @override
+  String get generatePlanToday => 'Iġġenera l-pjan tal-lum';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Iġġenera pjan għal $date';
+  }
+
+  @override
+  String get activationLevel => 'Livell ta\' attivazzjoni';
+
+  @override
+  String get noWeekTemplate => 'L-ebda mudell tal-ġimgħa';
+
+  @override
+  String get restrictionsToday =>
+      'Ir-restrizzjonijiet tal-lum (mhux obbligatorji)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Restrizzjonijiet għal $date (mhux obbligatorji)';
+  }
+
+  @override
+  String get restrictionsHint => 'Eż.: L-ebda laqgħa qabel l-10… (taqrah l-IA)';
+
+  @override
+  String get generatePlan => 'Iġġenera pjan';
+
+  @override
+  String get startOverTitle => 'Tibda mill-ġdid?';
+
+  @override
+  String get startOverBody => 'Il-pjan attwali se jinbidel.';
+
+  @override
+  String get previousDay => 'Il-jum ta\' qabel';
+
+  @override
+  String get nextDay => 'Il-jum ta\' wara';
+
+  @override
+  String get noPlanToday => 'L-ebda pjan għal-lum';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'L-ebda pjan għal $date';
+  }
+
+  @override
+  String get noPlanHint =>
+      'Iġġenera pjan personalizzat\nbiex tibda l-jum tiegħek.';
+
+  @override
+  String get generating => 'Qed jiġi ġġenerat…';
+
+  @override
+  String get generateMyPlanToday => 'Iġġenera l-pjan tiegħi għal-lum';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Iġġenera l-pjan tiegħi għal $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return 'Fadal $time';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done minn $total blokki',
+      one: '$done minn $total blokk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Ma jidħolx illum';
+
+  @override
+  String get addError => 'Ma setax jiżdied. Erġa\' pprova.';
+
+  @override
+  String get onlyTodayBlocks => 'Tista\' timmarka biss il-blokki tal-lum.';
+
+  @override
+  String get howThisScheduleWasMade => 'Kif saret din l-iskeda';
+
+  @override
+  String get adjusting => 'Qed jiġi aġġustat…';
+
+  @override
+  String get adjustPlan => 'Aġġusta l-pjan';
+
+  @override
+  String get adjustHint =>
+      'Eż.: Ċaqlaq l-eżerċizzju għal wara nofsinhar, żid sieqa…';
+
+  @override
+  String get applyAdjustment => 'Applika l-aġġustament';
+
+  @override
+  String get startOver => 'Ibda mill-ġdid';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Blokk kien jikkoinċidi mal-impenn fiss (\"$description\", $time) u tneħħa.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'L-IA ċaqilqet, qassret jew neħħiet impenn fiss (\"$description\", $time); reġa\' ġie restawrat awtomatikament.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'L-iskeda tiegħek hija mimlija llum: sib ħin għal \"$name\" ($minutes min).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tneħħew $count blokki li ma kinux indikaturi tiegħek.',
+      one: 'Tneħħa $count blokk li ma kienx wieħed mill-indikaturi tiegħek.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'M\'hemm l-ebda ċavetta API għal $provider. Żidha fis-Settings biex tiġġenera pjanijiet bl-IA.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'L-IA tat tweġiba f\'format mhux mistenni. Erġa\' pprova.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'Is-servizz tal-IA ta żball (kodiċi $code). Erġa\' pprova fi ftit minuti.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'L-IA tat tweġiba li ma setgħetx tinftiehem. Erġa\' pprova.';
+
+  @override
+  String get errorAiTimeout =>
+      'It-talba lill-IA ħadet wisq żmien. Erġa\' pprova.';
+
+  @override
+  String get errorAiConnection =>
+      'Ma setax isir kuntatt mas-servizz tal-IA. Iċċekkja l-konnessjoni tal-internet u erġa\' pprova.';
+
+  @override
+  String get errorUnexpected => 'Seħħ żball mhux mistenni. Erġa\' pprova.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Il-livell ta\' attivazzjoni żdied għal \"$level\" minħabba avveniment li ġej.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'L-indikaturi għandhom bżonn $needed min illum iżda hemm biss $available min disponibbli; jonqsu $missing min.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Bidliet ta\' kuntest: $count (mass. $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Ħin attiv ($active min) taħt il-minimu ($min min).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Ħin attiv ($active min) \'il fuq mill-massimu ($max min).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Skeda magħmula fl-app, mingħajr IA: l-ewwel l-impenji fissi u l-avvenimenti tiegħek; imbagħad kull għan fi blokk kontinwu wieħed, l-aktar wieħed lura l-ewwel';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', xogħol mentali fil-quċċata tal-enerġija tiegħek ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' u eżerċizzju fil-waqgħa tal-enerġija tiegħek ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Ikteb l-iskeda tiegħi';
+
+  @override
+  String get templateAiTitle => 'Iddeskrivi l-iskeda fissa tiegħek';
+
+  @override
+  String get templateAiHint =>
+      'Eż.: Xogħol 8:00–17:00 mit-Tnejn sal-Ġimgħa, gym it-Tlieta u l-Ħamis 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Oħloq blokki';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Blokki miżjuda: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Mhux miżjuda għax jikkoinċidu: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'Ma nstabet l-ebda skeda. Ipprova b\'jiem u ħinijiet.';
+
+  @override
+  String get templateAiOrImage =>
+      'Jew żid ritratt jew screenshot tal-iskeda tiegħek.';
+
+  @override
+  String get templateAiGallery => 'Gallerija';
+
+  @override
+  String get templateAiCamera => 'Kamera';
+
+  @override
+  String get templateAiImageAdded => 'Immaġni miżjuda';
+
+  @override
+  String get templateAiImageRemove => 'Neħħi l-immaġni';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Għandek bżonn Premium biex tuża din il-funzjoni. Premium isib avvenimenti reali qribek relatati mal-għanijiet tiegħek.';
+
+  @override
+  String get eventsSearchSeePremium => 'Ara Premium';
+}

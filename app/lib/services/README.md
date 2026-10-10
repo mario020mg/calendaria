@@ -1,0 +1,225 @@
+# lib/services/
+
+- **Plans are built without AI.** `AiService.buildLocalPlan` (what Hoy's
+  "Generar" calls unless the user typed free-text restrictions) runs the
+  same repair pipeline on an empty AI answer: fixed blocks, done blocks,
+  slot/timed events, then each indicator's reps — most behind first, mental
+  work (learning/work/creative/admin, guessed from the indicator's name by
+  `_guessAction`) from the energy peak, exercise from the energy valley,
+  each subject in one run — inside the usable hours. No API key or network.
+  The AI is only used for free-text restrictions, "Ajustar plan", and
+  creating objectives. For indicator plans the context's
+  `metrics_exceed_available_time` forecast isn't shown (the breakdown's
+  budget is now the whole usable window); only reps that really didn't fit
+  are reported.
+- **AI replies in the app's language.** Screens pass
+  `Localizations.localeOf(context)` to `AiContextBuilder.buildContext`
+  (`locale:` → context `language` = `{code, name}`), `generateIndicators`
+  and `generateObjectives`. `utils/ai_language.dart` maps the 24 EU language
+  codes to English names (anything else → English) and builds the
+  `LANGUAGE:` line added to every user prompt; the system prompts tell the
+  model to write reasoning, descriptions and names in that language while
+  JSON keys and `kind`/`action` values stay in English.
+- `billing_service.dart` — `BillingService` (singleton `instance`), the
+  app's side of Premium. Talks to `server/` (base URL: `--dart-define=
+  CALENDARIA_SERVER_URL=…`, else `http://10.0.2.2:3000` for a local server
+  seen from the Android emulator; `setBaseUrl` overrides it at runtime).
+  Premium belongs to the signed-in account (`AuthService` below).
+  `startCheckout(planId)` → `POST /api/checkout` with the session's Bearer
+  token (`SignInRequiredException` while signed out or once the session
+  expired), then opens the returned URL
+  through the `calendaria/browser` method channel (`MainActivity.kt`,
+  `AppDelegate.swift`) — no `url_launcher`, since `pubspec.yaml` is locked;
+  throws `UnableToOpenUrlException` if nothing opened it. `refreshStatus()`
+  → `GET /api/auth/me` (signed out: no Premium, no request), stores the flag
+  in `shared_preferences` and publishes it on the `premium` `ValueNotifier`
+  the UI listens to. `main.dart` loads and re-syncs it at startup.
+  `getUserId()` is the anonymous install UUID, now only sent when signing in.
+- `plan_notifications.dart` — `PlanNotifications` (singleton), plan
+  reminders with `flutter_local_notifications`: `DayPlanDao.savePlan` calls
+  `schedulePlan`, which replaces that day's reminders with one per block
+  still ahead (id = block id, at its start, local time zone from
+  `flutter_timezone`); `setBlockDone` cancels the block's. Exact alarms when
+  Android allows them, else inexact. `init()` runs in `main.dart` (which
+  also reschedules today's plan); before it, everything is a no-op, so tests
+  get no reminders. `requestPermission()` (the introduction) and
+  `setEnabled()` (Settings' "Recordatorios" switch).
+- `setup_guide.dart` — `SetupGuide`, the first-run guide's current step
+  (objectives → week → events → today), saved in `shared_preferences`.
+- `auth_service.dart` — `AuthService` (singleton `instance`), the optional
+  sign-in against `server/src/auth.js`. `signInWithGoogle()` (package
+  `google_sign_in`, client IDs from `--dart-define=GOOGLE_SERVER_CLIENT_ID`
+  / `GOOGLE_IOS_CLIENT_ID`) sends Google's ID token to `/api/auth/google`;
+  or by email, with no password:
+  `requestCode(email, language:)` (the server emails a 6-digit code), then
+  `verify(email, code)` saves the session token, account id and email in
+  `shared_preferences`, publishes the `Account` on the `account`
+  `ValueNotifier` and refreshes Premium; it also sends the install ID, so
+  Premium bought on this install before accounts existed moves to the
+  account. `signOut()` and `deleteAccount()` (cancels a running
+  subscription, deletes the account on the server) both end with
+  `clearLocal()`, which also drops the premium flag. Failures throw
+  `AuthException` with an `AuthError` for the screen's message.
+- `event_suggestion_service.dart` — `EventSuggestionService` (singleton
+  `instance`), the client for `POST /api/events/suggest`. It uses
+  `BillingService`'s server URL and the session's Bearer token (signed out:
+  `EventSuggestionException(401)`, `needsSignIn`). `search(objectives:,
+  language:)` sends up to 10 objectives (`{title, description?}`), the
+  app's language, and the location from `shared_preferences`
+  (`event_location_city` / `event_location_online_only`, the keys the
+  Settings screen is meant to write; with no city it sends
+  `onlineOnly: true`, since the server requires a city otherwise). It stores
+  the returned `SuggestedEvent`s (name, full date, place, url, objective) in
+  `event_suggestions_cache` and the time in `event_suggestions_last_search`.
+  `getCached()` reads them back offline. `isSearchDue()` is true with no
+  search yet or one 7+ days old (`searchInterval`). Failures throw
+  `EventSuggestionException(statusCode, message)`. `isQuotaExceeded` means
+  `429`, and `0` means the server couldn't be reached. A failed search
+  stores nothing.
+- `ai_service.dart` — `AiService`, the app's LLM integration. Builds
+  prompts from the context `calendar_engine/` assembles, calls the
+  configured provider (`AnthropicProvider` or `OpenAiProvider`, both
+  implementing `AiProvider`), parses the response back into a `DayPlan`,
+  and validates it. API keys are stored via `shared_preferences`
+  (`ApiKeyStore`). Exposes `generatePlan`, `adjustPlan`, and
+  `generateIndicators`. Validation (`_validatePlan`) checks context-switch
+  counts and active-minute bounds. `_parseResponse` also runs
+  `_restoreFixedBlocks` (cycle #13, made self-enforcing in cycle #23) against
+  every fixed `template_blocks` entry from the prompt context: cycle #13
+  only cross-checked that each one survived generation/adjustment with the
+  same start, end, and action and appended a warning if not — enforcement of
+  `calendar_engine/`'s "never remove, shrink, or move" commitment note
+  existed only as a prompt instruction the AI could ignore, so a
+  non-compliant response still shipped with the violation intact. Cycle #23
+  closes that gap: any commitment not reproduced exactly now has every block
+  overlapping its original `[start, end)` range discarded (a block that only
+  touches the boundary, e.g. one ending exactly at the commitment's start,
+  does not overlap and is left alone) and the exact commitment re-inserted
+  with `origin: 'fixed'`, before the plan is returned — so the returned
+  `DayPlan.blocks` physically satisfies the guarantee regardless of what the
+  AI returned. A warning is still appended for each commitment that needed
+  repairing (reworded to "...se restauró automáticamente" instead of
+  claiming it was simply "movido, acortado o eliminado"), so the user still
+  sees that the AI attempted a non-compliant edit even though the final plan
+  is correct. Scope limit: if the AI moved a commitment elsewhere instead of
+  dropping it, only the original slot is guaranteed — a stray duplicate
+  placed elsewhere in the plan (matching by description is unreliable, since
+  the AI may legitimately rephrase it) is not cleaned up.
+  Cycle #24 closes a related gap in the cycle #23 fix: previously, once a
+  commitment's exact block *was* found reproduced, the loop moved on
+  without checking whether some *other* block still overlapped that same
+  `[start, end)` range, so the AI could double-book on top of an otherwise
+  intact commitment and nothing removed the stray overlap. `_restoreFixedBlocks`
+  now drops any such overlap too (the exact-match block itself is never
+  considered "overlapping"), appending a warning worded "Un bloque se
+  solapó con el compromiso fijo... y fue eliminado" — distinct from the
+  "movido, acortado o eliminado; se restauró automáticamente" wording used
+  when the commitment itself wasn't reproduced — so the two situations
+  remain distinguishable in the UI.
+  After that, `_enforceIndicatorSessions` rebuilds the plan in the daily
+  process's step order, accepting each block only if it overlaps nothing
+  already accepted and, when `is_today`, doesn't start before
+  `current_time`: fixed blocks and `done_blocks` first (a done block the AI
+  dropped is put back with `isDone: true`, so `TodayScreen._generate` keeps
+  its checkmark), then exactly one block per `today_events` entry with a
+  `duration_minutes` (resized to that length, or placed in the first free
+  gap if the AI left it out; event blocks for prep/post-action events are
+  dropped), then indicator blocks by urgency, then any missing reps in the
+  free gaps, then rests. An AI block in the past or on top of another is not
+  dropped — its reps are re-placed from now on. Nothing except fixed and
+  done blocks is kept outside `usable_start`–`usable_end`: reps that don't
+  fit are left out (least urgent first) and listed in
+  `PlanBreakdown.unplaced` — Hoy's "No caben hoy" card, where "Añadir" puts
+  them in one block right after the last one, ignoring every limit — never
+  pushed past the end time automatically. Indicator blocks only hold whole reps; a
+  fraction appears only as a session's last piece, when the target itself
+  ends in one (`ObjectivePacing.repsNeededToday` asks for at least one
+  whole rep a day). No indicator block lasts more than 5 hours
+  (`_maxBlockMinutes`), and two blocks of the same indicator stay at least
+  15 minutes apart (`_minBreakMinutes`) so they can't add up to a longer
+  one; a long session is split into several blocks. Before rests are
+  added, the day's indicator blocks are rebuilt thematically by
+  **objective** (`indicator_sessions[].objective_id`): all of one
+  objective's indicators, then the next objective (chess problems + chess
+  games, then German — never chess, German, chess), physical (exercise)
+  objectives grouped together and mental ones together, in the order each
+  first appears (today's done blocks count, so a half-done subject goes
+  first). They're re-placed from the first indicator block's start around
+  fixed/done/event blocks, which never move, each subject starting right
+  after the previous one (the energy peak/valley only decide the order and
+  where the work starts, never idle gaps between subjects). The order always wins: reps that don't fit are listed under
+  "No caben hoy" (computed from the final plan), never wedged between other
+  subjects. `_gaps` pads every block
+  by `transition_buffer` on both sides, including one ending right at the
+  search start.
+  `generateIndicators` parses each returned metric entry through
+  `_parseMetric` (cycle #19 fix), a per-item try/catch pattern intended to
+  mirror `_parseBlock` — a metrics entry that isn't a Map, or has a
+  quoted-string `target`/`minutes_per_unit` (a common LLM quirk despite the
+  schema asking for numbers), now raises a clean `AiParseException` instead
+  of a raw `TypeError` leaking English text via `describeError`'s generic
+  fallback.
+  `_parseBlock` itself didn't actually have that same protection until cycle
+  #30: `_parseResponse` used to do
+  `.map((e) => _parseBlock(e.value as Map<String, dynamic>, ...))`, casting
+  each `blocks` entry to a Map in the call-site argument expression —
+  outside `_parseBlock`'s own try/catch, unlike `_parseMetric`'s cast, which
+  sits inside its try block. A `blocks` entry that isn't a Map at all (a
+  bare string, a number, `null`) threw a raw, uncaught `TypeError` instead
+  of the intended `AiParseException`, falling through `describeError`'s
+  generic English fallback instead of the "no se pudo interpretar" message
+  every other malformed-AI-response path gets. `_parseBlock` now takes
+  `dynamic` and performs the Map cast inside its own try block, the same
+  shape `_parseMetric` already used, for both `generatePlan` and
+  `adjustPlan` (both go through `_parseResponse`).
+  `_stripMarkdownFences` strips only a single leading fence marker from the
+  true start of the trimmed response and a single trailing fence marker
+  from the true end (cycle #20 fix), instead of its previous three
+  `multiLine: true` `replaceAll`s, which stripped *any* line in the whole
+  response that happened to start/end with a fence marker — over-eager
+  enough to mangle a genuinely multi-line (pretty-printed) response before
+  `jsonDecode` ever saw it.
+  `describeError` now special-cases `SocketException` (a dropped/unreachable
+  network connection — the failure `withRetry` gives up on once every
+  attempt is exhausted) with a clean Spanish message (cycle #21 fix),
+  instead of falling all the way through to the generic fallback, which used
+  to echo the raw (English) exception text straight into the UI. That
+  generic fallback itself was the one branch cycle #21 missed: it still read
+  `'Ocurrió un error inesperado: $error'`, interpolating whatever `Object`
+  was thrown for any error type none of the `if (error is ...)` branches
+  above it recognize. Cycle #23 closes it — the fallback is now a fixed
+  `'Ocurrió un error inesperado. Inténtalo de nuevo.'` that never echoes
+  `error` (the real value is `debugPrint`-logged instead, mirroring the
+  non-AI screen catch blocks' cycle #20 pattern), the last leak of this kind
+  in the method.
+  `describeError` also now special-cases `AiApiException` with
+  `statusCode == 0` (cycle #31 fix), ahead of the generic `AiApiException`
+  branch. `AnthropicProvider.complete`/`OpenAiProvider.complete` throw that
+  exact shape — `AiApiException(provider, 0, '...')` — for a malformed-but-
+  200-OK response (an empty `content`/`choices` array, or a block missing
+  `text`/`message.content`; see the cycle #8 tests in `ai_service_test.dart`),
+  since there's no real HTTP status to report for that case. Before this fix,
+  the generic branch rendered it as "...(código 0). Inténtalo de nuevo en
+  unos minutos.", showing a status code that never came from any actual
+  response and wording that implies a transient server issue worth waiting
+  out — when the real problem is that the AI's response didn't have the
+  expected shape at all. The new branch returns a distinct message about an
+  unexpected response format instead, without changing the exception type
+  thrown by either provider, so the cycle #8 tests asserting
+  `isA<AiApiException>()` for these cases are unaffected.
+  The plan system prompt no longer tells the model that each metric has an
+  `action_type` (cycle #41 fix). `Metric` has no such field and
+  `AiContextBuilder` never sends one, so the prompt now lists only the fields
+  the context really carries (`action_description`,
+  `allocated_minutes_today`, `urgency`) and asks the model to choose each
+  block's action from the metric's `action_description`. The
+  indicator-generation prompt still asks for `action_type`, but the
+  objective form ignores it.
+- `calendar_engine/` — pure, Flutter-light scheduling logic: activation
+  pacing, annual-event windowing, context-switch analysis, plan
+  summarization, and the AI prompt-context builder. See its own
+  [README](calendar_engine/README.md).
+
+`AiService` depends on `calendar_engine/` (for prompt context and to
+sanity-check the AI's output) but not the other way around — the engine
+has no knowledge of HTTP, API keys, or the AI providers.

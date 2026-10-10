@@ -1,0 +1,1651 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Dutch Flemish (`nl`).
+class AppLocalizationsNl extends AppLocalizations {
+  AppLocalizationsNl([String locale = 'nl']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Er ging iets mis. Probeer het opnieuw.';
+
+  @override
+  String get activationRecovery => 'Hersteldag';
+
+  @override
+  String get activationSoft => 'Rustig tempo';
+
+  @override
+  String get activationNormal => 'Normale dag';
+
+  @override
+  String get activationIntense => 'Intensieve dag';
+
+  @override
+  String get activationSprint => 'Sprintmodus';
+
+  @override
+  String get actionWork => 'Werk';
+
+  @override
+  String get actionMeeting => 'Vergadering';
+
+  @override
+  String get actionExercise => 'Sport';
+
+  @override
+  String get actionMeal => 'Maaltijd';
+
+  @override
+  String get actionLearning => 'Leren';
+
+  @override
+  String get actionAdmin => 'Administratie';
+
+  @override
+  String get actionCreative => 'Creatief';
+
+  @override
+  String get actionRest => 'Rust';
+
+  @override
+  String get actionFree => 'Vrij';
+
+  @override
+  String get actionCommute => 'Reistijd';
+
+  @override
+  String get actionPersonal => 'Persoonlijk';
+
+  @override
+  String get slotMorning => 'De hele ochtend';
+
+  @override
+  String get slotAfternoon => 'De hele middag';
+
+  @override
+  String get slotEvening => 'De hele avond';
+
+  @override
+  String get slotAllDay => 'De hele dag';
+
+  @override
+  String get navToday => 'Vandaag';
+
+  @override
+  String get navObjectives => 'Doelen';
+
+  @override
+  String get navEvents => 'Evenementen';
+
+  @override
+  String get navWeek => 'Week';
+
+  @override
+  String get navSettings => 'Instellingen';
+
+  @override
+  String get discardChangesTitle => 'Wijzigingen verwerpen?';
+
+  @override
+  String get discardChangesBody => 'Niet-opgeslagen wijzigingen gaan verloren.';
+
+  @override
+  String get cancel => 'Annuleren';
+
+  @override
+  String get discard => 'Verwerpen';
+
+  @override
+  String get difficultyEasy => 'Makkelijk';
+
+  @override
+  String get difficultyModerate => 'Gemiddeld';
+
+  @override
+  String get difficultyHard => 'Moeilijk';
+
+  @override
+  String get difficultyVeryHard => 'Zeer moeilijk';
+
+  @override
+  String get difficultyUnreachable => 'Onhaalbaar';
+
+  @override
+  String get difficultyTitle => 'Moeilijkheid';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count indicatoren zijn over de deadline en niet af.',
+      one: '$count indicator is over de deadline en niet af.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'Je hebt geen vrije tijd meer vóór $date.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Tot $date heb je $pct% van je vrije tijd nodig: dat past niet.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Tot $date gebruik je $pct% van je vrije tijd.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count evenementen vóór je deadlines',
+      one: '$count evenement vóór je deadlines',
+      zero: 'Geen evenementen vóór je deadlines',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count evenementen vóór je deadlines ($time gereserveerd)',
+      one: '$count evenement vóór je deadlines ($time gereserveerd)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Je hebt $time per dag nodig';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Je hebt $time per dag vrij na je vaste rooster';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/dag';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/dag²';
+  }
+
+  @override
+  String get ofGoal => 'van het doel';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagen',
+      one: '$count dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Voortgangssnelheid: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Voortgangsversnelling: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Nodig:';
+
+  @override
+  String get onTrack => 'Op schema';
+
+  @override
+  String get behind => 'Achter';
+
+  @override
+  String get breakdownTitle => 'Plan van vandaag';
+
+  @override
+  String breakdownShort(Object time) {
+    return '$time tekort · het dringendste eerst';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Je hebt $needed nodig van $free vrij';
+  }
+
+  @override
+  String get breakdownStepTime => 'Beschikbare tijd';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: max. $time actief';
+  }
+
+  @override
+  String get breakdownStepReps => 'Herhalingen van vandaag';
+
+  @override
+  String get breakdownNothingDue => 'Vandaag niets te doen';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps ($remaining over, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Benodigde tijd';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Totaal: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Evenementen';
+
+  @override
+  String get breakdownNoEvents => 'Geen vandaag';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time gereserveerd';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: geen duur, jij zoekt de tijd';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name voorbereiden (over $count dagen)',
+      one: '$name voorbereiden (over $count dag)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Openstaande acties voor $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Vast rooster';
+
+  @override
+  String get breakdownNoFixed => 'Geen vast rooster';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'moest af op $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'vandaag af';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tot $date, $count dagen',
+      one: 'tot $date, $count dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Vrij voor indicatoren';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time evenementen';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time vast';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'Niet genoeg tijd: $time tekort, het dringendste gaat eerst';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Alles past, $time over';
+  }
+
+  @override
+  String get blockMarkDone => 'Markeren als klaar';
+
+  @override
+  String get blockMoveLater => 'Naar later verplaatsen';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Verplaats \"$label\" naar later';
+  }
+
+  @override
+  String get blockSkip => 'Dit blok overslaan';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Verwijder het blok \"$label\" en vul het gat op';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Kon de weeksjablonen niet laden. Probeer het opnieuw.';
+
+  @override
+  String get templatesTitle => 'Weeksjabloon';
+
+  @override
+  String get templatesSubtitle => 'Je referentieweek';
+
+  @override
+  String get templatesNew => 'Nieuw weeksjabloon';
+
+  @override
+  String get templatesEmpty => 'Geen weeksjablonen.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Markeer je vaste verplichtingen; het dagplan overlapt ze nooit.';
+
+  @override
+  String get objectivesLoadError =>
+      'Kon de doelen niet laden. Probeer het opnieuw.';
+
+  @override
+  String get objectivesCreateWithAi => 'Maken met AI';
+
+  @override
+  String get objectivesNew => 'Nieuw doel';
+
+  @override
+  String get objectivesEmpty => 'Nog geen doelen.';
+
+  @override
+  String get objectivesEmptyHint => 'Stel een meetbaar doel met een deadline.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Schrijf er meerdere met AI';
+
+  @override
+  String get planMonthly => 'Maandelijks';
+
+  @override
+  String get planMonthlyPrice => '€ 4,99 / maand';
+
+  @override
+  String get planMonthlyDetail => 'Altijd opzegbaar.';
+
+  @override
+  String get planYearly => 'Jaarlijks';
+
+  @override
+  String get planYearlyPrice => '€ 39,99 / jaar';
+
+  @override
+  String get planYearlyDetail => 'Komt neer op € 3,33 per maand.';
+
+  @override
+  String get planYearlyBadge => 'Bespaar 33%';
+
+  @override
+  String get planLifetime => 'Levenslang';
+
+  @override
+  String get planLifetimePrice => '€ 99,99 eenmalig';
+
+  @override
+  String get planLifetimeDetail => 'Eén betaling, geen verlengingen.';
+
+  @override
+  String get premiumBenefit1 => 'Onbeperkte AI-dagplannen';
+
+  @override
+  String get premiumBenefit2 => 'Suggesties als een doel achterloopt';
+
+  @override
+  String get premiumBenefit3 => 'Onbeperkte doelen en jaarlijkse evenementen';
+
+  @override
+  String get premiumActivated => 'Premium geactiveerd! Bedankt.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Nog geen betaling gevonden. Als je net hebt betaald, wacht een paar seconden.';
+
+  @override
+  String get premiumCheckFailed =>
+      'Kon het abonnement niet controleren. Controleer je verbinding.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Rond de betaling af in de browser en kom terug naar de app om te activeren.';
+
+  @override
+  String get premiumLinkCopied =>
+      'Kon de browser niet openen. Betaallink naar het klembord gekopieerd.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'Kon de betaling niet afronden. Probeer het opnieuw.';
+
+  @override
+  String get premiumActive => 'Premium actief';
+
+  @override
+  String get premiumThanks => 'Bedankt dat je Calendaria Duastella steunt.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Abonnement $plan. Bedankt dat je Calendaria Duastella steunt.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline => 'Maak van je doelen dagelijkse herhalingen.';
+
+  @override
+  String get processing => 'Bezig…';
+
+  @override
+  String get continueLabel => 'Doorgaan';
+
+  @override
+  String get checking => 'Controleren…';
+
+  @override
+  String get premiumAlreadyPaid => 'Ik heb al betaald: abonnement controleren';
+
+  @override
+  String get aiModelEmpty => 'Het model mag niet leeg zijn.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Instellingen opgeslagen. Er is nog een API-sleutel nodig om AI te gebruiken.';
+
+  @override
+  String get settingsSaved => 'Instellingen opgeslagen';
+
+  @override
+  String get saveError => 'Kon niet opslaan. Probeer het opnieuw.';
+
+  @override
+  String get settingsLoadError => 'Kon de instellingen niet laden.';
+
+  @override
+  String get retry => 'Opnieuw';
+
+  @override
+  String get aiProviderTitle => 'AI-aanbieder';
+
+  @override
+  String get saving => 'Opslaan…';
+
+  @override
+  String get save => 'Opslaan';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return 'API-sleutel van $provider';
+  }
+
+  @override
+  String get aiModelLabel => 'Model';
+
+  @override
+  String get settingsWindowError =>
+      'Het einde van de dag moet na het begin liggen.';
+
+  @override
+  String get settingsUsableHours => 'Bruikbare uren';
+
+  @override
+  String get settingsDayStart => 'Begin van de dag';
+
+  @override
+  String get settingsDayEnd => 'Einde van de dag';
+
+  @override
+  String get settingsDefaultActivation => 'Standaardactivatie';
+
+  @override
+  String get settingsAdvanced => 'Geavanceerde opties';
+
+  @override
+  String get settingsContextSwitches => 'Contextwisselingen';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Max. per dag: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Overgangsbuffer: $minutes min';
+  }
+
+  @override
+  String get settingsEnergy => 'Energie';
+
+  @override
+  String get settingsPeakStart => 'Begin piek';
+
+  @override
+  String get settingsPeakEnd => 'Einde piek';
+
+  @override
+  String get settingsValleyStart => 'Begin dal';
+
+  @override
+  String get settingsValleyEnd => 'Einde dal';
+
+  @override
+  String get active => 'Actief';
+
+  @override
+  String get templateWhatTitle => 'Wat ga je doen?';
+
+  @override
+  String get templateWhatHint => 'bijv. Studeren voor het examen';
+
+  @override
+  String get next => 'Volgende';
+
+  @override
+  String get category => 'Categorie';
+
+  @override
+  String get back => 'Terug';
+
+  @override
+  String get templateWhenTitle => 'Hoe laat?';
+
+  @override
+  String get start => 'Begin';
+
+  @override
+  String get end => 'Einde';
+
+  @override
+  String get endAfterStart => 'De eindtijd moet na het begin liggen';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Overlapt een bestaand blok: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Herhalen op:';
+
+  @override
+  String get confirm => 'Bevestigen';
+
+  @override
+  String get templateNameRequired =>
+      'De naam van het weeksjabloon is verplicht.';
+
+  @override
+  String get templateDeleteTitle => 'Week verwijderen?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return '\"$name\" en al zijn blokken worden definitief verwijderd.';
+  }
+
+  @override
+  String get delete => 'Verwijderen';
+
+  @override
+  String get templateDeleteError =>
+      'Kon het weeksjabloon niet verwijderen. Probeer het opnieuw.';
+
+  @override
+  String get templateNameHint => 'Naam van het weeksjabloon…';
+
+  @override
+  String get templateDeleteTooltip => 'Weeksjabloon verwijderen';
+
+  @override
+  String get templateNoBlocks => 'Geen blokken op deze dag';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Tik op \"Nieuw blok\" om je vaste verplichtingen toe te voegen.';
+
+  @override
+  String get templateDeleteBlock => 'Blok verwijderen';
+
+  @override
+  String get templateNewBlock => 'Nieuw blok';
+
+  @override
+  String get eventsLoadError =>
+      'Kon de evenementen niet laden. Probeer het opnieuw.';
+
+  @override
+  String get eventsSubtitle => 'Belangrijke data van het jaar';
+
+  @override
+  String get eventsNew => 'Nieuw evenement';
+
+  @override
+  String get eventsEmpty => 'Geen jaarlijkse evenementen';
+
+  @override
+  String get eventsEmptyHint =>
+      'Voeg verjaardagen, jubilea\nen andere terugkerende data toe.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagen voorbereiding',
+      one: '$count dag voorbereiding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count acties',
+      one: '$count actie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Nieuwe vervolgactie';
+
+  @override
+  String get description => 'Beschrijving';
+
+  @override
+  String get eventPostActionHint => 'bijv. Een bedankbriefje sturen';
+
+  @override
+  String get eventDeadlineHours => 'Deadline (uren)';
+
+  @override
+  String get enterNumberAboveZero => 'Voer een getal groter dan 0 in';
+
+  @override
+  String get eventActionType => 'Soort actie';
+
+  @override
+  String get add => 'Toevoegen';
+
+  @override
+  String get eventDelete => 'Evenement verwijderen';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return '\"$name\" verwijderen? Dit kan niet ongedaan worden gemaakt.';
+  }
+
+  @override
+  String get remove => 'Verwijderen';
+
+  @override
+  String get deleteError => 'Kon niet verwijderen. Probeer het opnieuw.';
+
+  @override
+  String get eventEdit => 'Evenement bewerken';
+
+  @override
+  String get name => 'Naam';
+
+  @override
+  String get eventNameHint => 'bijv. Jaarvergadering';
+
+  @override
+  String get requiredField => 'Verplicht';
+
+  @override
+  String get eventDate => 'Datum';
+
+  @override
+  String get eventAnnual => 'Elk jaar';
+
+  @override
+  String get eventOneOff => 'Eenmalig';
+
+  @override
+  String get eventsSearchNow => 'Nu evenementen zoeken';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Gevonden voorgestelde evenementen: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Voeg eerst een doel toe om gerelateerde evenementen te zoeken.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Je hebt de zoeklimiet voor evenementen bereikt. Probeer het later opnieuw.';
+
+  @override
+  String get settingsEventLocation => 'Locatie voor evenementen';
+
+  @override
+  String get settingsCity => 'Stad';
+
+  @override
+  String get settingsCityHint => 'bijv. Amsterdam';
+
+  @override
+  String get settingsOnlineOnly => 'Alleen online evenementen';
+
+  @override
+  String get eventsSearchError =>
+      'Kon geen evenementen zoeken. Probeer het opnieuw.';
+
+  @override
+  String get eventsSuggested => 'Voorgesteld';
+
+  @override
+  String get eventsSuggestedAdd => 'Toevoegen';
+
+  @override
+  String get eventsSuggestedAdded => 'Evenement toegevoegd aan je evenementen';
+
+  @override
+  String get eventsSuggestedAddError =>
+      'Het evenement kon niet worden toegevoegd.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Link openen';
+
+  @override
+  String get eventsSuggestedOpenError => 'De link kon niet worden geopend.';
+
+  @override
+  String get eventSlot => 'Deel van de dag';
+
+  @override
+  String get eventSlotHelper => 'Blokkeert dat deel van de dag in het plan.';
+
+  @override
+  String get eventNoSlot => 'Geen deel van de dag';
+
+  @override
+  String get duration => 'Duur';
+
+  @override
+  String get eventDurationHelper =>
+      'Die tijd wordt gereserveerd in het dagplan. Zonder duur: jij zoekt de tijd.';
+
+  @override
+  String get noDuration => 'Geen duur';
+
+  @override
+  String get eventPrepDaysLabel => 'Voorbereidingsdagen';
+
+  @override
+  String get enterNumberAtLeastZero => 'Voer een getal ≥ 0 in';
+
+  @override
+  String get moreOptions => 'Meer opties';
+
+  @override
+  String get eventMinActivation => 'Minimaal activatieniveau';
+
+  @override
+  String get eventNoMinimum => 'Geen minimum';
+
+  @override
+  String get notes => 'Notities';
+
+  @override
+  String get eventPostActions => 'Vervolgacties';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '$hours u erna';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Vervolgactie verwijderen';
+
+  @override
+  String get eventAddPostAction => 'Vervolgactie toevoegen';
+
+  @override
+  String get upcomingLoadError =>
+      'Kon de komende maanden niet laden. Probeer het opnieuw.';
+
+  @override
+  String get upcomingTitle => 'Komende maanden';
+
+  @override
+  String get upcomingLegendEvent => 'Evenement';
+
+  @override
+  String get upcomingLegendPlan => 'Opgeslagen plan';
+
+  @override
+  String get upcomingLegendFinish => 'Indicator voltooid';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Voltooit zijn herhalingen op $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Geen evenementen deze maand';
+
+  @override
+  String get builderNoneFound =>
+      'Ik vond geen doelen in de tekst. Vertel iets meer over elk doel.';
+
+  @override
+  String get builderIntro =>
+      'Schrijf je doelen zoals ze in je opkomen: één per regel of alles samen. De AI maakt elk doel met zijn indicatoren.';
+
+  @override
+  String get builderHint =>
+      '5 kg afvallen voor de zomer\nDit jaar 12 boeken lezen\nBorstcrawl leren zwemmen';
+
+  @override
+  String get builderCreating => 'Aanmaken…';
+
+  @override
+  String get builderCreate => 'Doelen aanmaken';
+
+  @override
+  String get builderReviewIntro =>
+      'Verwijder de doelen die je niet wilt. Je kunt ze later bewerken.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count doelen aanmaken',
+      one: '$count doel aanmaken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Opnieuw schrijven';
+
+  @override
+  String get builderRemove => 'Doel verwijderen';
+
+  @override
+  String untilDate(Object date) {
+    return 'tot $date';
+  }
+
+  @override
+  String get stepByStep => 'Stap voor stap';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Deadline verstreken — je hebt nog $amount nodig van \"$name\".';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return 'Je hebt $amount/dag nodig voor \"$name\" om op tijd te zijn.';
+  }
+
+  @override
+  String get reloadError => 'Kon niet herladen. Probeer het opnieuw.';
+
+  @override
+  String get valueLogged => 'Waarde vastgelegd';
+
+  @override
+  String get invalidNumber => 'Ongeldig getal';
+
+  @override
+  String get indicatorUpdated => 'Indicator bijgewerkt';
+
+  @override
+  String get objectiveDelete => 'Doel verwijderen';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return '\"$name\", de indicatoren en de hele geschiedenis verwijderen?';
+  }
+
+  @override
+  String get objectiveEdit => 'Doel bewerken';
+
+  @override
+  String get logProgress => 'Voortgang vastleggen';
+
+  @override
+  String get value => 'Waarde';
+
+  @override
+  String get enterValue => 'Voer een waarde in';
+
+  @override
+  String get noteOptional => 'Notitie (optioneel)';
+
+  @override
+  String get indicators => 'Indicatoren';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Stap $number';
+  }
+
+  @override
+  String get currentLabel => 'Huidig:';
+
+  @override
+  String get history => 'Geschiedenis';
+
+  @override
+  String get noEntriesYet => 'Nog geen invoer';
+
+  @override
+  String get currentValue => 'Huidige waarde';
+
+  @override
+  String afterStep(Object name) {
+    return 'Na: $name';
+  }
+
+  @override
+  String get completed => 'Voltooid';
+
+  @override
+  String get currentStep => 'Huidige stap';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Anders vertraagt het \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'De deadline van de indicator mag niet na die van het doel liggen';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Voeg minstens één indicator toe om het doel op te slaan';
+
+  @override
+  String get duplicateIndicatorNames =>
+      'Sommige indicatoren hebben dezelfde naam';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Vul naam, eenheid en doel in voordat je genereert.';
+
+  @override
+  String get goalMustBeNumber => 'Het doel moet een geldig getal zijn.';
+
+  @override
+  String get replaceIndicatorsTitle => 'Indicatoren vervangen?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'De huidige indicatoren worden vervangen door die van de AI.';
+
+  @override
+  String get replace => 'Vervangen';
+
+  @override
+  String get theGoal => 'Het doel';
+
+  @override
+  String get objectiveNameHint => 'Een sixpack, € 50k, Een partner…';
+
+  @override
+  String get objectiveDescriptionHint => 'Wat verandert dit doel in je leven?';
+
+  @override
+  String get unit => 'Eenheid';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Doel';
+
+  @override
+  String get mustBeAboveZero => 'Moet groter zijn dan 0';
+
+  @override
+  String get deadline => 'Deadline';
+
+  @override
+  String get initialValue => 'Beginwaarde';
+
+  @override
+  String get initialValueHint => 'Optioneel — leg nu het startpunt vast.';
+
+  @override
+  String get ai => 'AI';
+
+  @override
+  String get indicatorsHint =>
+      'Acties die het bereiken van je doel onvermijdelijk maken.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Geen indicatoren — het plan weet niet wat het moet inplannen.';
+
+  @override
+  String get stepByStepHint =>
+      'Na elkaar, in deze volgorde: de volgende begint als de vorige klaar is.';
+
+  @override
+  String get saveChanges => 'Wijzigingen opslaan';
+
+  @override
+  String get createGoal => 'Doel aanmaken';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Indicator $number';
+  }
+
+  @override
+  String get moveStepUp => 'Stap omhoog';
+
+  @override
+  String get moveStepDown => 'Stap omlaag';
+
+  @override
+  String get deleteIndicator => 'Indicator verwijderen';
+
+  @override
+  String get indicatorNameHint => '10.000 schaakpuzzels';
+
+  @override
+  String get actionDescription => 'Beschrijving van de actie';
+
+  @override
+  String get actionDescriptionHint => 'Tactiekpuzzels oplossen op Lichess';
+
+  @override
+  String get indicatorUnitHint => 'puzzels, boeken…';
+
+  @override
+  String get total => 'Totaal';
+
+  @override
+  String get invalid => 'Ongeldig';
+
+  @override
+  String get current => 'Huidig';
+
+  @override
+  String get minutesPerUnit => 'Minuten per eenheid';
+
+  @override
+  String get minutesPerUnitHint => 'bijv. 3 min per puzzel';
+
+  @override
+  String get indicatorDeadline => 'Deadline van de indicator';
+
+  @override
+  String get oncePerDay => 'Eén keer per dag';
+
+  @override
+  String get oncePerDayHint =>
+      'Hooguit één herhaling per dag, voor dagelijkse gewoontes zoals 2 l water drinken';
+
+  @override
+  String get onboardingSkip => 'Overslaan';
+
+  @override
+  String get onboardingNext => 'Volgende';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welkom bij Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Introductie bekijken';
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
+  String get accountSignedOut =>
+      'Optioneel. Nodig voor Premium, zodat het op al je apparaten werkt.';
+
+  @override
+  String get accountSignIn => 'Inloggen';
+
+  @override
+  String get accountSignOut => 'Uitloggen';
+
+  @override
+  String get accountDelete => 'Account verwijderen';
+
+  @override
+  String get accountDeleteConfirm =>
+      'Je account verwijderen? Een lopend Premium-abonnement wordt opgezegd en je account wordt van de server verwijderd. Je plannen blijven op dit apparaat.';
+
+  @override
+  String get accountDeleted => 'Account verwijderd.';
+
+  @override
+  String get accountDeleteError =>
+      'Kan het account niet verwijderen. Probeer het opnieuw.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Ingelogd als $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Vul je e-mail in en we sturen je een code van 6 cijfers. Geen wachtwoord nodig.';
+
+  @override
+  String get signInEmail => 'E-mail';
+
+  @override
+  String get signInSendCode => 'Code versturen';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'We hebben een code van 6 cijfers naar $email gestuurd. Vul hem hieronder in.';
+  }
+
+  @override
+  String get signInCode => 'Code van 6 cijfers';
+
+  @override
+  String get signInResend => 'Nieuwe code versturen';
+
+  @override
+  String get signInChangeEmail => 'Ander e-mailadres gebruiken';
+
+  @override
+  String get signInErrorEmail => 'Vul een geldig e-mailadres in.';
+
+  @override
+  String get signInErrorCode => 'Die code is onjuist of verlopen.';
+
+  @override
+  String get signInErrorTooSoon =>
+      'Wacht een minuut voordat je een nieuwe code vraagt.';
+
+  @override
+  String get signInErrorTooMany =>
+      'Te veel pogingen. Vraag later een nieuwe code.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Inloggen is nu niet beschikbaar. Probeer het later opnieuw.';
+
+  @override
+  String get signInErrorNetwork =>
+      'Kan de server niet bereiken. Controleer je verbinding.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Log in om Premium te gebruiken: het blijft bij je account, op al je apparaten.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Zo gebruik je de app, in 3 snelle stappen: schrijf je doelen op, vul je vaste week in en voeg je gebeurtenissen van het jaar toe. Daarna plant de app elke dag voor je.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Schrijf je doelen op';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'In ‘$tab’ schrijf je op wat je wilt bereiken en wanneer, bijvoorbeeld ‘12 boeken lezen vóór december’. De app berekent hoeveel je elke dag moet doen.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Vul je vaste week in';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'In ‘$tab’ vul je je vaste week in: werk, lessen, sport, familie… Elk dagplan houdt rekening met die uren.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Voeg je gebeurtenissen van het jaar toe';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'In ‘$tab’ voeg je verjaardagen, examens of verlengingen toe. De app bereidt je vooraf voor en herinnert je aan wat daarna komt.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Je plan, elke dag';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'In ‘$tab’ krijg je het dagplan: tik op ‘$button’, vink elk blok af en pas het aan als je plannen veranderen.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Herinneringen';
+
+  @override
+  String get howtoNotifText =>
+      'Sta meldingen toe en de app laat je weten wanneer het tijd is voor elk onderdeel van je plan.';
+
+  @override
+  String get howtoNotifAllow => 'Meldingen toestaan';
+
+  @override
+  String get howtoNotifAllowed => 'Meldingen toegestaan.';
+
+  @override
+  String get howtoNotifLater =>
+      'Je kunt herinneringen later aanzetten in Instellingen.';
+
+  @override
+  String get howtoAccountTitle => 'Je account (optioneel)';
+
+  @override
+  String get howtoAccountText =>
+      'Je kunt de app zonder account gebruiken. Voor Premium (AI-plannen en echte evenementen voor je doelen) maak je een gratis account met Google of je e-mail.';
+
+  @override
+  String get howtoStartSetup => 'Begin met instellen';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Stap $n van $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Schrijf hier je doelen op';
+
+  @override
+  String get guideObjectivesText =>
+      'Tik bovenaan op + en schrijf op wat je wilt bereiken en wanneer.';
+
+  @override
+  String get guideWeekTitle => 'Vul hier je vaste week in';
+
+  @override
+  String get guideWeekText =>
+      'Tik bovenaan op + en voeg je gewone week toe: werk, lessen, sport…';
+
+  @override
+  String get guideEventsTitle => 'Voeg hier je gebeurtenissen van het jaar toe';
+
+  @override
+  String get guideEventsText =>
+      'Tik bovenaan op + en voeg verjaardagen, examens of verlengingen toe.';
+
+  @override
+  String get guideTodayTitle => 'Alles klaar!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Dit is ‘$tab’: tik op ‘$button’ voor het plan van vandaag. Je krijgt een herinnering als elk onderdeel begint.';
+  }
+
+  @override
+  String get guideWaiting => 'Voeg er minstens één toe om verder te gaan.';
+
+  @override
+  String get guideSkipStep => 'Overslaan';
+
+  @override
+  String get guideDone => 'Klaar';
+
+  @override
+  String get guideExit => 'Gids sluiten';
+
+  @override
+  String get settingsNotifications => 'Herinneringen';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Een melding als elk blok van je plan begint.';
+
+  @override
+  String get signInTitle => 'Inloggen of account maken';
+
+  @override
+  String get signInAccountIntro =>
+      'Een account maken en inloggen is dezelfde stap: de eerste keer wordt je account gemaakt. Je plannen blijven op deze telefoon.';
+
+  @override
+  String get signInWithGoogle => 'Doorgaan met Google';
+
+  @override
+  String get signInOr => 'of';
+
+  @override
+  String get signInWithEmail => 'Doorgaan met e-mail';
+
+  @override
+  String get notifChannelName => 'Planherinneringen';
+
+  @override
+  String get notifChannelDescription =>
+      'Een melding als elk blok van je dagplan begint.';
+
+  @override
+  String get notifDefaultTitle => 'Tijd voor je volgende blok';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Nu: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Voortgang en datum';
+
+  @override
+  String get planLoadError => 'Kon het plan niet laden. Probeer het opnieuw.';
+
+  @override
+  String get pickDay => 'Kies een dag';
+
+  @override
+  String get blockStateSaveError =>
+      'Kon de status van het blok niet opslaan. Probeer het opnieuw.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Kon de voortgang van de indicator niet opslaan. Probeer het opnieuw.';
+
+  @override
+  String get dataLoadError =>
+      'Kon de gegevens niet laden. Probeer het opnieuw.';
+
+  @override
+  String get generatePlanToday => 'Plan voor vandaag genereren';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Plan voor $date genereren';
+  }
+
+  @override
+  String get activationLevel => 'Activatieniveau';
+
+  @override
+  String get noWeekTemplate => 'Geen weeksjabloon';
+
+  @override
+  String get restrictionsToday => 'Beperkingen van vandaag (optioneel)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Beperkingen voor $date (optioneel)';
+  }
+
+  @override
+  String get restrictionsHint =>
+      'Bijv.: Geen vergaderingen voor 10 uur… (gelezen door de AI)';
+
+  @override
+  String get generatePlan => 'Plan genereren';
+
+  @override
+  String get startOverTitle => 'Opnieuw beginnen?';
+
+  @override
+  String get startOverBody => 'Het huidige plan wordt vervangen.';
+
+  @override
+  String get previousDay => 'Vorige dag';
+
+  @override
+  String get nextDay => 'Volgende dag';
+
+  @override
+  String get noPlanToday => 'Geen plan voor vandaag';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Geen plan voor $date';
+  }
+
+  @override
+  String get noPlanHint =>
+      'Genereer een persoonlijk plan\nom je dag te beginnen.';
+
+  @override
+  String get generating => 'Genereren…';
+
+  @override
+  String get generateMyPlanToday => 'Mijn plan voor vandaag genereren';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Mijn plan voor $date genereren';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return 'nog $time';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done van $total blokken',
+      one: '$done van $total blok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'Past vandaag niet';
+
+  @override
+  String get addError => 'Kon niet toevoegen. Probeer het opnieuw.';
+
+  @override
+  String get onlyTodayBlocks =>
+      'Je kunt alleen de blokken van vandaag afvinken.';
+
+  @override
+  String get howThisScheduleWasMade => 'Hoe dit schema is gemaakt';
+
+  @override
+  String get adjusting => 'Aanpassen…';
+
+  @override
+  String get adjustPlan => 'Plan aanpassen';
+
+  @override
+  String get adjustHint => 'Bijv.: Sport naar de middag, een dutje toevoegen…';
+
+  @override
+  String get applyAdjustment => 'Aanpassing toepassen';
+
+  @override
+  String get startOver => 'Opnieuw beginnen';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Een blok overlapte de vaste verplichting (\"$description\", $time) en is verwijderd.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'Een vaste verplichting (\"$description\", $time) is door de AI verplaatst, ingekort of verwijderd; ze is automatisch hersteld.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Je agenda zit vandaag vol: zoek een moment voor \"$name\" ($minutes min).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count blokken die geen indicatoren waren, zijn verwijderd.',
+      one: '$count blok dat geen van je indicatoren was, is verwijderd.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'Er is geen API-sleutel ingesteld voor $provider. Voeg hem toe in Instellingen om plannen met AI te genereren.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'De AI gaf een antwoord in een onverwacht formaat. Probeer het opnieuw.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'De AI-dienst gaf een fout (code $code). Probeer het over een paar minuten opnieuw.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'De AI gaf een antwoord dat niet te begrijpen was. Probeer het opnieuw.';
+
+  @override
+  String get errorAiTimeout =>
+      'Het AI-verzoek duurde te lang. Probeer het opnieuw.';
+
+  @override
+  String get errorAiConnection =>
+      'Kon geen verbinding maken met de AI-dienst. Controleer je internetverbinding en probeer het opnieuw.';
+
+  @override
+  String get errorUnexpected =>
+      'Er is een onverwachte fout opgetreden. Probeer het opnieuw.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Activatieniveau verhoogd naar \"$level\" vanwege een komend evenement.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'De indicatoren hebben vandaag $needed min nodig, maar er is maar $available min beschikbaar; $missing min tekort.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Contextwisselingen: $count (max. $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Actieve tijd ($active min) onder het minimum ($min min).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Actieve tijd ($active min) boven het maximum ($max min).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Schema gemaakt in de app, zonder AI: eerst je vaste verplichtingen en evenementen; daarna elk doel in één aaneengesloten blok, het verst achterlopende eerst';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', denkwerk in je energiepiek ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' en sport in je energiedal ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Mijn rooster schrijven';
+
+  @override
+  String get templateAiTitle => 'Beschrijf je vaste rooster';
+
+  @override
+  String get templateAiHint =>
+      'Bijv.: Werk 8:00–17:00 maandag tot vrijdag, sportschool dinsdag en donderdag 19:00–20:30';
+
+  @override
+  String get templateAiCreate => 'Blokken maken';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Toegevoegde blokken: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'Niet toegevoegd omdat ze overlappen: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'Geen rooster gevonden. Probeer het met dagen en tijden.';
+
+  @override
+  String get templateAiOrImage =>
+      'Of voeg een foto of screenshot van je rooster toe.';
+
+  @override
+  String get templateAiGallery => 'Galerij';
+
+  @override
+  String get templateAiCamera => 'Camera';
+
+  @override
+  String get templateAiImageAdded => 'Afbeelding toegevoegd';
+
+  @override
+  String get templateAiImageRemove => 'Afbeelding verwijderen';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Je hebt Premium nodig om deze functie te gebruiken. Premium vindt echte evenementen bij jou in de buurt die bij je doelen passen.';
+
+  @override
+  String get eventsSearchSeePremium => 'Bekijk Premium';
+}

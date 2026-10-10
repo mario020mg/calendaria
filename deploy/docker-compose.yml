@@ -1,0 +1,42 @@
+# Production: the server behind Caddy, which serves HTTPS for duastella.com
+# with free Let's Encrypt certificates and renews them by itself.
+#
+#   cd /opt/duastella
+#   docker compose -f deploy/docker-compose.yml up -d --build
+#
+# Secrets go in server/.env (see server/.env.example); it never enters the
+# image.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    env_file: ../server/.env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_PATH: ./data/calendaria.sqlite
+    volumes:
+      - appdata:/app/server/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  appdata:
+  caddy_data:
+  caddy_config:

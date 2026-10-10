@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../l10n/l10n.dart';
+import '../services/calendar_engine/objective_difficulty.dart';
+import '../utils/duration_format.dart';
+
+/// "Dificultad": how hard it is to reach every objective (see
+/// [ObjectiveDifficulty]), with the three numbers it comes from.
+class DifficultyCard extends StatelessWidget {
+  const DifficultyCard({super.key, required this.report});
+
+  final DifficultyReport report;
+
+  static Color colorFor(DifficultyLevel level) => switch (level) {
+        DifficultyLevel.easy => const Color(0xFF22C55E),
+        DifficultyLevel.moderate => const Color(0xFF84CC16),
+        DifficultyLevel.hard => const Color(0xFFF59E0B),
+        DifficultyLevel.veryHard => const Color(0xFFF97316),
+        DifficultyLevel.unreachable => const Color(0xFFEF4444),
+      };
+
+  String _summary(BuildContext context) {
+    final l = context.l10n;
+    final r = report;
+    if (r.overdueCount > 0) {
+      return l.difficultyOverdue(r.overdueCount);
+    }
+    final date = DateFormat.MMMd(context.dateLocale).format(r.tightestDeadline);
+    if (r.load.isInfinite) {
+      return l.difficultyNoFreeTime(date);
+    }
+    final pct = (r.load * 100).round();
+    return r.load > 1
+        ? l.difficultyOverLoad(date, pct)
+        : l.difficultyLoad(date, pct);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final r = report;
+    final color = colorFor(r.level);
+    final muted =
+        theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant);
+
+    Widget row(IconData icon, String text) => Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(children: [
+            Icon(icon, size: 16, color: cs.onSurfaceVariant),
+            const SizedBox(width: 8),
+            Expanded(child: Text(text, style: muted)),
+          ]),
+        );
+
+    final events = r.eventMinutes > 0
+        ? l.difficultyEventsReserved(
+            r.eventCount, formatMinutes(r.eventMinutes))
+        : l.difficultyEvents(r.eventCount);
+
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Text(l.difficultyTitle,
+                  style: theme.textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w600)),
+              const Spacer(),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  r.level.localized(l),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  ),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            Text(_summary(context), style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 4),
+            row(Icons.timer_outlined,
+                l.difficultyNeededPerDay(formatMinutes(r.neededMinutesPerDay))),
+            row(Icons.event_available_outlined,
+                l.difficultyFreePerDay(formatMinutes(r.freeMinutesPerDay))),
+            row(Icons.celebration_outlined, events),
+          ],
+        ),
+      ),
+    );
+  }
+}

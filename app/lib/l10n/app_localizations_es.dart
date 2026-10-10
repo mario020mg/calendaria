@@ -1,0 +1,1650 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appTitle => 'Calendaria Duastella';
+
+  @override
+  String get errorFallback => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get activationRecovery => 'Día de recuperación';
+
+  @override
+  String get activationSoft => 'Ritmo suave';
+
+  @override
+  String get activationNormal => 'Día normal';
+
+  @override
+  String get activationIntense => 'Día intenso';
+
+  @override
+  String get activationSprint => 'Modo sprint';
+
+  @override
+  String get actionWork => 'Trabajo';
+
+  @override
+  String get actionMeeting => 'Reunión';
+
+  @override
+  String get actionExercise => 'Ejercicio';
+
+  @override
+  String get actionMeal => 'Comida';
+
+  @override
+  String get actionLearning => 'Aprendizaje';
+
+  @override
+  String get actionAdmin => 'Admin';
+
+  @override
+  String get actionCreative => 'Creativo';
+
+  @override
+  String get actionRest => 'Descanso';
+
+  @override
+  String get actionFree => 'Libre';
+
+  @override
+  String get actionCommute => 'Trayecto';
+
+  @override
+  String get actionPersonal => 'Personal';
+
+  @override
+  String get slotMorning => 'Toda la mañana';
+
+  @override
+  String get slotAfternoon => 'Toda la tarde';
+
+  @override
+  String get slotEvening => 'Toda la noche';
+
+  @override
+  String get slotAllDay => 'Todo el día';
+
+  @override
+  String get navToday => 'Hoy';
+
+  @override
+  String get navObjectives => 'Objetivos';
+
+  @override
+  String get navEvents => 'Eventos';
+
+  @override
+  String get navWeek => 'Semana';
+
+  @override
+  String get navSettings => 'Ajustes';
+
+  @override
+  String get discardChangesTitle => '¿Descartar cambios?';
+
+  @override
+  String get discardChangesBody => 'Los cambios sin guardar se perderán.';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get difficultyEasy => 'Fácil';
+
+  @override
+  String get difficultyModerate => 'Moderada';
+
+  @override
+  String get difficultyHard => 'Difícil';
+
+  @override
+  String get difficultyVeryHard => 'Muy difícil';
+
+  @override
+  String get difficultyUnreachable => 'Inalcanzable';
+
+  @override
+  String get difficultyTitle => 'Dificultad';
+
+  @override
+  String difficultyOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count indicadores ya pasaron su fecha límite sin terminar.',
+      one: '$count indicador ya pasó su fecha límite sin terminar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNoFreeTime(Object date) {
+    return 'No te queda tiempo libre antes del $date.';
+  }
+
+  @override
+  String difficultyOverLoad(Object date, Object pct) {
+    return 'Hasta el $date necesitas el $pct% de tu tiempo libre: no cabe.';
+  }
+
+  @override
+  String difficultyLoad(Object date, Object pct) {
+    return 'Hasta el $date usarás el $pct% de tu tiempo libre.';
+  }
+
+  @override
+  String difficultyEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eventos antes de tus fechas límite',
+      one: '$count evento antes de tus fechas límite',
+      zero: 'Sin eventos antes de tus fechas límite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyEventsReserved(int count, Object time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eventos antes de tus fechas límite ($time reservadas)',
+      one: '$count evento antes de tus fechas límite ($time reservadas)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String difficultyNeededPerDay(Object time) {
+    return 'Necesitas $time al día';
+  }
+
+  @override
+  String difficultyFreePerDay(Object time) {
+    return 'Te quedan $time libres al día tras tu horario fijo';
+  }
+
+  @override
+  String perDay(Object amount) {
+    return '$amount/día';
+  }
+
+  @override
+  String perDaySquared(Object amount) {
+    return '$amount/día²';
+  }
+
+  @override
+  String get ofGoal => 'del objetivo';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '$count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSpeed(Object value) {
+    return 'Velocidad de progreso: $value';
+  }
+
+  @override
+  String progressAcceleration(Object value) {
+    return 'Aceleración de progreso: $value';
+  }
+
+  @override
+  String get requiredLabel => 'Necesario:';
+
+  @override
+  String get onTrack => 'En ritmo';
+
+  @override
+  String get behind => 'Retrasado';
+
+  @override
+  String get breakdownTitle => 'Plan de hoy';
+
+  @override
+  String breakdownShort(Object time) {
+    return 'Faltan $time · va lo más urgente';
+  }
+
+  @override
+  String breakdownNeeded(Object needed, Object free) {
+    return 'Necesitas $needed de $free libres';
+  }
+
+  @override
+  String get breakdownStepTime => 'Tiempo disponible';
+
+  @override
+  String breakdownMaxActive(Object level, Object time) {
+    return '$level: máx. $time activas';
+  }
+
+  @override
+  String get breakdownStepReps => 'Repeticiones de hoy';
+
+  @override
+  String get breakdownNothingDue => 'Nada pendiente hoy';
+
+  @override
+  String breakdownRepsLine(
+      Object name, Object reps, Object remaining, Object deadline) {
+    return '$name: $reps (faltan $remaining, $deadline)';
+  }
+
+  @override
+  String get breakdownStepNeeded => 'Tiempo necesario';
+
+  @override
+  String breakdownTotal(Object time) {
+    return 'Total: $time';
+  }
+
+  @override
+  String get breakdownStepEvents => 'Eventos';
+
+  @override
+  String get breakdownNoEvents => 'Ninguno hoy';
+
+  @override
+  String breakdownEventReserved(Object name, Object time) {
+    return '$name: $time reservados';
+  }
+
+  @override
+  String breakdownEventNoDuration(Object name) {
+    return '$name: sin duración, tú encuentras el hueco';
+  }
+
+  @override
+  String breakdownEventPrep(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Preparar $name (en $count días)',
+      one: 'Preparar $name (en $count día)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breakdownEventPostActions(Object name) {
+    return 'Acciones pendientes de $name';
+  }
+
+  @override
+  String get breakdownStepFixed => 'Horario fijo';
+
+  @override
+  String get breakdownNoFixed => 'Sin horario fijo';
+
+  @override
+  String breakdownDeadlinePassed(Object date) {
+    return 'venció el $date';
+  }
+
+  @override
+  String get breakdownDeadlineToday => 'vence hoy';
+
+  @override
+  String breakdownDeadlineUntil(Object date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hasta el $date, $count días',
+      one: 'hasta el $date, $count día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get breakdownFreeForIndicators => 'Libre para indicadores';
+
+  @override
+  String breakdownMinusEvents(Object time) {
+    return '$time eventos';
+  }
+
+  @override
+  String breakdownMinusFixed(Object time) {
+    return '$time fijo';
+  }
+
+  @override
+  String breakdownNotEnough(Object time) {
+    return 'No hay tiempo suficiente: faltan $time, va primero lo más urgente';
+  }
+
+  @override
+  String breakdownAllFits(Object time) {
+    return 'Todo cabe, sobran $time';
+  }
+
+  @override
+  String get blockMarkDone => 'Marcar como hecho';
+
+  @override
+  String get blockMoveLater => 'Mover a más tarde';
+
+  @override
+  String blockMoveLaterRequest(Object label) {
+    return 'Mueve \"$label\" a más tarde';
+  }
+
+  @override
+  String get blockSkip => 'Saltar este bloque';
+
+  @override
+  String blockSkipRequest(Object label) {
+    return 'Elimina el bloque \"$label\" y rellena el hueco';
+  }
+
+  @override
+  String get templatesLoadError =>
+      'Error al cargar semanas tipo. Inténtalo de nuevo.';
+
+  @override
+  String get templatesTitle => 'Semana tipo';
+
+  @override
+  String get templatesSubtitle => 'Tu semana de referencia';
+
+  @override
+  String get templatesNew => 'Nueva semana tipo';
+
+  @override
+  String get templatesEmpty => 'Sin semanas tipo.';
+
+  @override
+  String get templatesEmptyHint =>
+      'Marca tus compromisos fijos; el plan diario nunca los pisará.';
+
+  @override
+  String get objectivesLoadError =>
+      'Error al cargar objetivos. Inténtalo de nuevo.';
+
+  @override
+  String get objectivesCreateWithAi => 'Crear con IA';
+
+  @override
+  String get objectivesNew => 'Nuevo objetivo';
+
+  @override
+  String get objectivesEmpty => 'Sin objetivos aún.';
+
+  @override
+  String get objectivesEmptyHint => 'Define una meta medible con fecha límite.';
+
+  @override
+  String get objectivesWriteSeveralWithAi => 'Escribir varios con IA';
+
+  @override
+  String get planMonthly => 'Mensual';
+
+  @override
+  String get planMonthlyPrice => '4,99 € / mes';
+
+  @override
+  String get planMonthlyDetail => 'Cancela cuando quieras.';
+
+  @override
+  String get planYearly => 'Anual';
+
+  @override
+  String get planYearlyPrice => '39,99 € / año';
+
+  @override
+  String get planYearlyDetail => 'Equivale a 3,33 € al mes.';
+
+  @override
+  String get planYearlyBadge => 'Ahorra 33 %';
+
+  @override
+  String get planLifetime => 'De por vida';
+
+  @override
+  String get planLifetimePrice => '99,99 € una vez';
+
+  @override
+  String get planLifetimeDetail => 'Un solo pago, sin renovaciones.';
+
+  @override
+  String get premiumBenefit1 => 'Planes diarios con IA sin límite';
+
+  @override
+  String get premiumBenefit2 => 'Sugerencias cuando un objetivo se retrasa';
+
+  @override
+  String get premiumBenefit3 => 'Objetivos y eventos anuales ilimitados';
+
+  @override
+  String get premiumActivated => '¡Premium activado! Gracias.';
+
+  @override
+  String get premiumNoPaymentYet =>
+      'Aún no consta ningún pago. Si acabas de pagar, espera unos segundos.';
+
+  @override
+  String get premiumCheckFailed =>
+      'No se pudo comprobar la suscripción. Revisa tu conexión.';
+
+  @override
+  String get premiumCompleteInBrowser =>
+      'Completa el pago en el navegador y vuelve a la app para activarlo.';
+
+  @override
+  String get premiumLinkCopied =>
+      'No se pudo abrir el navegador. Enlace de pago copiado al portapapeles.';
+
+  @override
+  String get premiumPaymentFailed =>
+      'No se pudo completar el pago. Inténtalo de nuevo.';
+
+  @override
+  String get premiumActive => 'Premium activo';
+
+  @override
+  String get premiumThanks => 'Gracias por apoyar Calendaria Duastella.';
+
+  @override
+  String premiumThanksPlan(Object plan) {
+    return 'Plan $plan. Gracias por apoyar Calendaria Duastella.';
+  }
+
+  @override
+  String get premiumTitle => 'Calendaria Duastella Premium';
+
+  @override
+  String get premiumHeadline =>
+      'Convierte tus objetivos en repeticiones diarias.';
+
+  @override
+  String get processing => 'Procesando…';
+
+  @override
+  String get continueLabel => 'Continuar';
+
+  @override
+  String get checking => 'Comprobando…';
+
+  @override
+  String get premiumAlreadyPaid => 'Ya he pagado: comprobar suscripción';
+
+  @override
+  String get aiModelEmpty => 'El modelo no puede estar vacío.';
+
+  @override
+  String get aiSavedMissingKey =>
+      'Configuración guardada. Falta la clave de API para usar la IA.';
+
+  @override
+  String get settingsSaved => 'Configuración guardada';
+
+  @override
+  String get saveError => 'Error al guardar. Inténtalo de nuevo.';
+
+  @override
+  String get settingsLoadError => 'Error al cargar la configuración.';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get aiProviderTitle => 'Proveedor de IA';
+
+  @override
+  String get saving => 'Guardando…';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String aiApiKeyLabel(Object provider) {
+    return 'API Key de $provider';
+  }
+
+  @override
+  String get aiModelLabel => 'Modelo';
+
+  @override
+  String get settingsWindowError =>
+      'La hora de fin del día debe ser posterior a la de inicio.';
+
+  @override
+  String get settingsUsableHours => 'Horas usables';
+
+  @override
+  String get settingsDayStart => 'Inicio del día';
+
+  @override
+  String get settingsDayEnd => 'Fin del día';
+
+  @override
+  String get settingsDefaultActivation => 'Activación por defecto';
+
+  @override
+  String get settingsAdvanced => 'Opciones avanzadas';
+
+  @override
+  String get settingsContextSwitches => 'Cambios de registro';
+
+  @override
+  String settingsMaxPerDay(Object count) {
+    return 'Máximo por día: $count';
+  }
+
+  @override
+  String settingsTransitionBuffer(Object minutes) {
+    return 'Buffer de transición: $minutes min';
+  }
+
+  @override
+  String get settingsEnergy => 'Energía';
+
+  @override
+  String get settingsPeakStart => 'Pico inicio';
+
+  @override
+  String get settingsPeakEnd => 'Pico fin';
+
+  @override
+  String get settingsValleyStart => 'Valle inicio';
+
+  @override
+  String get settingsValleyEnd => 'Valle fin';
+
+  @override
+  String get active => 'Activo';
+
+  @override
+  String get templateWhatTitle => '¿Qué vas a hacer?';
+
+  @override
+  String get templateWhatHint => 'p. ej. Estudiar para el examen';
+
+  @override
+  String get next => 'Siguiente';
+
+  @override
+  String get category => 'Categoría';
+
+  @override
+  String get back => 'Atrás';
+
+  @override
+  String get templateWhenTitle => '¿A qué hora?';
+
+  @override
+  String get start => 'Inicio';
+
+  @override
+  String get end => 'Fin';
+
+  @override
+  String get endAfterStart => 'La hora de fin debe ser posterior al inicio';
+
+  @override
+  String templateOverlaps(Object days) {
+    return 'Se solapa con un bloque existente: $days';
+  }
+
+  @override
+  String get templateRepeatOn => 'Repetir en:';
+
+  @override
+  String get confirm => 'Confirmar';
+
+  @override
+  String get templateNameRequired =>
+      'El nombre de la semana tipo es obligatorio.';
+
+  @override
+  String get templateDeleteTitle => '¿Borrar semana?';
+
+  @override
+  String templateDeleteBody(Object name) {
+    return 'Se eliminará \"$name\" y todos sus bloques para siempre.';
+  }
+
+  @override
+  String get delete => 'Borrar';
+
+  @override
+  String get templateDeleteError =>
+      'Error al eliminar semana tipo. Inténtalo de nuevo.';
+
+  @override
+  String get templateNameHint => 'Nombre de la semana tipo…';
+
+  @override
+  String get templateDeleteTooltip => 'Eliminar semana tipo';
+
+  @override
+  String get templateNoBlocks => 'Sin bloques este día';
+
+  @override
+  String get templateNoBlocksHint =>
+      'Pulsa \"Nuevo bloque\" para añadir tus compromisos fijos.';
+
+  @override
+  String get templateDeleteBlock => 'Eliminar bloque';
+
+  @override
+  String get templateNewBlock => 'Nuevo bloque';
+
+  @override
+  String get eventsLoadError => 'Error al cargar eventos. Inténtalo de nuevo.';
+
+  @override
+  String get eventsSubtitle => 'Fechas importantes del año';
+
+  @override
+  String get eventsNew => 'Nuevo evento';
+
+  @override
+  String get eventsEmpty => 'Sin eventos anuales';
+
+  @override
+  String get eventsEmptyHint =>
+      'Añade cumpleaños, aniversarios\ny otras fechas recurrentes.';
+
+  @override
+  String eventsPrepDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días de preparación',
+      one: '$count día de preparación',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsActionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count acciones',
+      one: '$count acción',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventNewPostAction => 'Nueva acción posterior';
+
+  @override
+  String get description => 'Descripción';
+
+  @override
+  String get eventPostActionHint => 'p. ej. Enviar agradecimiento';
+
+  @override
+  String get eventDeadlineHours => 'Plazo (horas)';
+
+  @override
+  String get enterNumberAboveZero => 'Introduce un número mayor que 0';
+
+  @override
+  String get eventActionType => 'Tipo de acción';
+
+  @override
+  String get add => 'Añadir';
+
+  @override
+  String get eventDelete => 'Eliminar evento';
+
+  @override
+  String deleteConfirmBody(Object name) {
+    return '¿Eliminar \"$name\"? Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get remove => 'Eliminar';
+
+  @override
+  String get deleteError => 'Error al eliminar. Inténtalo de nuevo.';
+
+  @override
+  String get eventEdit => 'Editar evento';
+
+  @override
+  String get name => 'Nombre';
+
+  @override
+  String get eventNameHint => 'p. ej. Reunión anual';
+
+  @override
+  String get requiredField => 'Obligatorio';
+
+  @override
+  String get eventDate => 'Fecha';
+
+  @override
+  String get eventAnnual => 'Cada año';
+
+  @override
+  String get eventOneOff => 'Solo una vez';
+
+  @override
+  String get eventsSearchNow => 'Buscar eventos ahora';
+
+  @override
+  String eventsSearchDone(int count) {
+    return 'Eventos sugeridos encontrados: $count';
+  }
+
+  @override
+  String get eventsSearchNoObjectives =>
+      'Añade primero un objetivo para buscar eventos relacionados.';
+
+  @override
+  String get eventsSearchLimit =>
+      'Has alcanzado el límite de búsquedas de eventos. Inténtalo más tarde.';
+
+  @override
+  String get settingsEventLocation => 'Ubicación para eventos';
+
+  @override
+  String get settingsCity => 'Ciudad';
+
+  @override
+  String get settingsCityHint => 'p. ej. Madrid';
+
+  @override
+  String get settingsOnlineOnly => 'Solo eventos online';
+
+  @override
+  String get eventsSearchError =>
+      'No se pudieron buscar eventos. Inténtalo de nuevo.';
+
+  @override
+  String get eventsSuggested => 'Sugeridos';
+
+  @override
+  String get eventsSuggestedAdd => 'Añadir';
+
+  @override
+  String get eventsSuggestedAdded => 'Evento añadido a tus eventos';
+
+  @override
+  String get eventsSuggestedAddError => 'No se pudo añadir el evento.';
+
+  @override
+  String get eventsSuggestedOpenLink => 'Abrir enlace';
+
+  @override
+  String get eventsSuggestedOpenError => 'No se pudo abrir el enlace.';
+
+  @override
+  String get eventSlot => 'Franja del día';
+
+  @override
+  String get eventSlotHelper => 'Bloquea esa parte del día en el plan.';
+
+  @override
+  String get eventNoSlot => 'Sin franja';
+
+  @override
+  String get duration => 'Duración';
+
+  @override
+  String get eventDurationHelper =>
+      'Se reserva ese tiempo en el plan del día. Sin duración: tú encuentras el hueco.';
+
+  @override
+  String get noDuration => 'Sin duración';
+
+  @override
+  String get eventPrepDaysLabel => 'Días de preparación';
+
+  @override
+  String get enterNumberAtLeastZero => 'Introduce un número ≥ 0';
+
+  @override
+  String get moreOptions => 'Más opciones';
+
+  @override
+  String get eventMinActivation => 'Nivel mínimo de activación';
+
+  @override
+  String get eventNoMinimum => 'Sin mínimo';
+
+  @override
+  String get notes => 'Notas';
+
+  @override
+  String get eventPostActions => 'Acciones posteriores';
+
+  @override
+  String eventHoursAfter(Object hours) {
+    return '${hours}h después';
+  }
+
+  @override
+  String get eventDeletePostAction => 'Eliminar acción posterior';
+
+  @override
+  String get eventAddPostAction => 'Añadir acción posterior';
+
+  @override
+  String get upcomingLoadError =>
+      'Error al cargar los próximos meses. Inténtalo de nuevo.';
+
+  @override
+  String get upcomingTitle => 'Próximos meses';
+
+  @override
+  String get upcomingLegendEvent => 'Evento';
+
+  @override
+  String get upcomingLegendPlan => 'Plan guardado';
+
+  @override
+  String get upcomingLegendFinish => 'Indicador completado';
+
+  @override
+  String upcomingFinishesOn(Object date) {
+    return 'Completa sus repeticiones el $date';
+  }
+
+  @override
+  String get upcomingNoEvents => 'Sin eventos este mes';
+
+  @override
+  String get builderNoneFound =>
+      'No encontré objetivos en el texto. Prueba a contar un poco más de cada uno.';
+
+  @override
+  String get builderIntro =>
+      'Escribe tus objetivos como te salgan: uno por línea o todos juntos. La IA crea cada uno con sus indicadores.';
+
+  @override
+  String get builderHint =>
+      'Perder 5 kg antes del verano\nLeer 12 libros este año\nAprender a nadar crol';
+
+  @override
+  String get builderCreating => 'Creando…';
+
+  @override
+  String get builderCreate => 'Crear objetivos';
+
+  @override
+  String get builderReviewIntro =>
+      'Quita los que no quieras. Podrás editar cada uno después.';
+
+  @override
+  String builderCreateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Crear $count objetivos',
+      one: 'Crear $count objetivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get builderRewrite => 'Volver a escribir';
+
+  @override
+  String get builderRemove => 'Quitar objetivo';
+
+  @override
+  String untilDate(Object date) {
+    return 'hasta $date';
+  }
+
+  @override
+  String get stepByStep => 'Por pasos';
+
+  @override
+  String pacingOverdue(Object amount, Object name) {
+    return 'Plazo vencido — te faltan $amount de \"$name\".';
+  }
+
+  @override
+  String pacingNeeded(Object amount, Object name) {
+    return 'Necesitas $amount/día en \"$name\" para llegar a tiempo.';
+  }
+
+  @override
+  String get reloadError => 'Error al recargar. Inténtalo de nuevo.';
+
+  @override
+  String get valueLogged => 'Valor registrado';
+
+  @override
+  String get invalidNumber => 'Número inválido';
+
+  @override
+  String get indicatorUpdated => 'Indicador actualizado';
+
+  @override
+  String get objectiveDelete => 'Eliminar objetivo';
+
+  @override
+  String objectiveDeleteBody(Object name) {
+    return '¿Eliminar \"$name\", sus indicadores y todo su historial?';
+  }
+
+  @override
+  String get objectiveEdit => 'Editar objetivo';
+
+  @override
+  String get logProgress => 'Registrar progreso';
+
+  @override
+  String get value => 'Valor';
+
+  @override
+  String get enterValue => 'Introduce un valor';
+
+  @override
+  String get noteOptional => 'Nota (opcional)';
+
+  @override
+  String get indicators => 'Indicadores';
+
+  @override
+  String stepNumber(Object number) {
+    return 'Paso $number';
+  }
+
+  @override
+  String get currentLabel => 'Actual:';
+
+  @override
+  String get history => 'Historial';
+
+  @override
+  String get noEntriesYet => 'Sin registros aún';
+
+  @override
+  String get currentValue => 'Valor actual';
+
+  @override
+  String afterStep(Object name) {
+    return 'Después de: $name';
+  }
+
+  @override
+  String get completed => 'Completado';
+
+  @override
+  String get currentStep => 'Paso actual';
+
+  @override
+  String otherwiseDelays(Object name) {
+    return 'Si no, retrasa \"$name\".';
+  }
+
+  @override
+  String get metricDeadlineAfterObjective =>
+      'La fecha límite del indicador no puede ser posterior a la del objetivo';
+
+  @override
+  String get addAtLeastOneIndicator =>
+      'Añade al menos un indicador para poder guardar el objetivo';
+
+  @override
+  String get duplicateIndicatorNames => 'Hay indicadores con el mismo nombre';
+
+  @override
+  String get fillBeforeGenerating =>
+      'Rellena nombre, unidad y objetivo antes de generar.';
+
+  @override
+  String get goalMustBeNumber => 'El objetivo debe ser un número válido.';
+
+  @override
+  String get replaceIndicatorsTitle => '¿Reemplazar indicadores?';
+
+  @override
+  String get replaceIndicatorsBody =>
+      'Esto reemplazará los indicadores actuales con los que sugiera la IA.';
+
+  @override
+  String get replace => 'Reemplazar';
+
+  @override
+  String get theGoal => 'El objetivo';
+
+  @override
+  String get objectiveNameHint => 'Tener abs, €50k, Pareja…';
+
+  @override
+  String get objectiveDescriptionHint =>
+      '¿Qué cambia en tu vida este objetivo?';
+
+  @override
+  String get unit => 'Unidad';
+
+  @override
+  String get unitHint => '€, kg, /10…';
+
+  @override
+  String get goalLabel => 'Objetivo';
+
+  @override
+  String get mustBeAboveZero => 'Debe ser mayor que 0';
+
+  @override
+  String get deadline => 'Fecha límite';
+
+  @override
+  String get initialValue => 'Valor inicial';
+
+  @override
+  String get initialValueHint =>
+      'Opcional — registra el punto de partida ahora.';
+
+  @override
+  String get ai => 'IA';
+
+  @override
+  String get indicatorsHint =>
+      'Acciones que hacen inevitable que tu objetivo se cumpla.';
+
+  @override
+  String get noIndicatorsWarning =>
+      'Sin indicadores — el plan no sabrá qué programar.';
+
+  @override
+  String get stepByStepHint =>
+      'Uno tras otro, en este orden: el siguiente empieza al terminar el anterior.';
+
+  @override
+  String get saveChanges => 'Guardar cambios';
+
+  @override
+  String get createGoal => 'Crear objetivo';
+
+  @override
+  String indicatorNumber(Object number) {
+    return 'Indicador $number';
+  }
+
+  @override
+  String get moveStepUp => 'Subir paso';
+
+  @override
+  String get moveStepDown => 'Bajar paso';
+
+  @override
+  String get deleteIndicator => 'Eliminar indicador';
+
+  @override
+  String get indicatorNameHint => '10.000 problemas de ajedrez';
+
+  @override
+  String get actionDescription => 'Descripción de la acción';
+
+  @override
+  String get actionDescriptionHint =>
+      'Resolver problemas de táctica en Lichess';
+
+  @override
+  String get indicatorUnitHint => 'problemas, libros…';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get invalid => 'Inválido';
+
+  @override
+  String get current => 'Actual';
+
+  @override
+  String get minutesPerUnit => 'Minutos por unidad';
+
+  @override
+  String get minutesPerUnitHint => 'p. ej. 3 min por problema';
+
+  @override
+  String get indicatorDeadline => 'Fecha límite del indicador';
+
+  @override
+  String get oncePerDay => 'Una vez al día';
+
+  @override
+  String get oncePerDayHint =>
+      'Como mucho una repetición al día, para hábitos diarios como beber 2 l de agua';
+
+  @override
+  String get onboardingSkip => 'Saltar';
+
+  @override
+  String get onboardingNext => 'Siguiente';
+
+  @override
+  String get onboardingWelcomeTitle =>
+      'Te damos la bienvenida a Calendaria Duastella';
+
+  @override
+  String get settingsShowIntro => 'Ver la introducción';
+
+  @override
+  String get accountTitle => 'Cuenta';
+
+  @override
+  String get accountSignedOut =>
+      'Opcional. Necesaria para Premium, para que funcione en todos tus dispositivos.';
+
+  @override
+  String get accountSignIn => 'Iniciar sesión';
+
+  @override
+  String get accountSignOut => 'Cerrar sesión';
+
+  @override
+  String get accountDelete => 'Eliminar cuenta';
+
+  @override
+  String get accountDeleteConfirm =>
+      '¿Eliminar tu cuenta? Si tienes una suscripción Premium activa, se cancela, y tu cuenta se borra del servidor. Tus planes se quedan en este dispositivo.';
+
+  @override
+  String get accountDeleted => 'Cuenta eliminada.';
+
+  @override
+  String get accountDeleteError =>
+      'No se pudo eliminar la cuenta. Inténtalo de nuevo.';
+
+  @override
+  String accountSignedInAs(Object email) {
+    return 'Sesión iniciada como $email';
+  }
+
+  @override
+  String get signInIntro =>
+      'Escribe tu email y te enviaremos un código de 6 dígitos. No hace falta contraseña.';
+
+  @override
+  String get signInEmail => 'Email';
+
+  @override
+  String get signInSendCode => 'Enviar código';
+
+  @override
+  String signInCodeSent(Object email) {
+    return 'Hemos enviado un código de 6 dígitos a $email. Escríbelo abajo.';
+  }
+
+  @override
+  String get signInCode => 'Código de 6 dígitos';
+
+  @override
+  String get signInResend => 'Enviar un código nuevo';
+
+  @override
+  String get signInChangeEmail => 'Usar otro email';
+
+  @override
+  String get signInErrorEmail => 'Escribe un email válido.';
+
+  @override
+  String get signInErrorCode => 'El código no es correcto o ha caducado.';
+
+  @override
+  String get signInErrorTooSoon =>
+      'Espera un minuto antes de pedir otro código.';
+
+  @override
+  String get signInErrorTooMany =>
+      'Demasiados intentos. Pide un código nuevo más tarde.';
+
+  @override
+  String get signInErrorUnavailable =>
+      'Ahora mismo no se puede iniciar sesión. Inténtalo más tarde.';
+
+  @override
+  String get signInErrorNetwork =>
+      'No se pudo conectar con el servidor. Revisa tu conexión.';
+
+  @override
+  String get premiumSignInNeeded =>
+      'Inicia sesión para usar Premium: se queda en tu cuenta, en todos tus dispositivos.';
+
+  @override
+  String get howtoWelcomeText =>
+      'Así se usa, en 3 pasos rápidos: escribe tus objetivos, pon tu semana fija y añade tus eventos del año. Después la app te planifica cada día.';
+
+  @override
+  String get howtoObjectivesTitle => '1. Escribe tus objetivos';
+
+  @override
+  String howtoObjectivesText(Object tab) {
+    return 'En «$tab» escribes lo que quieres conseguir y para cuándo, por ejemplo «leer 12 libros antes de diciembre». La app calcula cuánto hacer cada día.';
+  }
+
+  @override
+  String get howtoWeekTitle => '2. Pon tu semana fija';
+
+  @override
+  String howtoWeekText(Object tab) {
+    return 'En «$tab» pones tu semana fija: trabajo, clases, gimnasio, familia… Cada plan del día respeta esos horarios.';
+  }
+
+  @override
+  String get howtoEventsTitle => '3. Añade tus eventos del año';
+
+  @override
+  String howtoEventsText(Object tab) {
+    return 'En «$tab» añades cumpleaños, exámenes o renovaciones. La app te prepara antes y te recuerda lo que toca después.';
+  }
+
+  @override
+  String get howtoTodayTitle => 'Tu plan, cada día';
+
+  @override
+  String howtoTodayText(Object tab, Object button) {
+    return 'En «$tab» tienes el plan del día: pulsa «$button», marca cada bloque al terminarlo y ajústalo cuando cambien los planes.';
+  }
+
+  @override
+  String get howtoNotifTitle => 'Recordatorios';
+
+  @override
+  String get howtoNotifText =>
+      'Permite las notificaciones y la app te avisará cuando toque cada cosa de tu plan.';
+
+  @override
+  String get howtoNotifAllow => 'Permitir notificaciones';
+
+  @override
+  String get howtoNotifAllowed => 'Notificaciones permitidas.';
+
+  @override
+  String get howtoNotifLater =>
+      'Puedes activar los recordatorios más tarde en Ajustes.';
+
+  @override
+  String get howtoAccountTitle => 'Tu cuenta (opcional)';
+
+  @override
+  String get howtoAccountText =>
+      'Puedes usar la app sin cuenta. Para Premium (planes con IA y eventos reales para tus objetivos), crea una cuenta gratis con Google o con tu email.';
+
+  @override
+  String get howtoStartSetup => 'Empezar a configurar';
+
+  @override
+  String guideStepOf(int n, int total) {
+    return 'Paso $n de $total';
+  }
+
+  @override
+  String get guideObjectivesTitle => 'Escribe aquí tus objetivos';
+
+  @override
+  String get guideObjectivesText =>
+      'Pulsa + arriba y escribe lo que quieres conseguir y para cuándo.';
+
+  @override
+  String get guideWeekTitle => 'Pon aquí tu semana fija';
+
+  @override
+  String get guideWeekText =>
+      'Pulsa + arriba y añade tu semana habitual: trabajo, clases, gimnasio…';
+
+  @override
+  String get guideEventsTitle => 'Pon aquí tus eventos del año';
+
+  @override
+  String get guideEventsText =>
+      'Pulsa + arriba y añade cumpleaños, exámenes o renovaciones.';
+
+  @override
+  String get guideTodayTitle => '¡Todo listo!';
+
+  @override
+  String guideTodayText(Object tab, Object button) {
+    return 'Esto es «$tab»: pulsa «$button» para tener el plan de hoy. Te avisaremos cuando empiece cada cosa.';
+  }
+
+  @override
+  String get guideWaiting => 'Añade al menos uno para seguir.';
+
+  @override
+  String get guideSkipStep => 'Saltar';
+
+  @override
+  String get guideDone => 'Hecho';
+
+  @override
+  String get guideExit => 'Cerrar la guía';
+
+  @override
+  String get settingsNotifications => 'Recordatorios';
+
+  @override
+  String get settingsNotificationsHint =>
+      'Una notificación cuando empieza cada bloque de tu plan.';
+
+  @override
+  String get signInTitle => 'Iniciar sesión o crear cuenta';
+
+  @override
+  String get signInAccountIntro =>
+      'Crear la cuenta e iniciar sesión es el mismo paso: la primera vez se crea tu cuenta. Tus planes se quedan en este móvil.';
+
+  @override
+  String get signInWithGoogle => 'Continuar con Google';
+
+  @override
+  String get signInOr => 'o';
+
+  @override
+  String get signInWithEmail => 'Continuar con email';
+
+  @override
+  String get notifChannelName => 'Recordatorios del plan';
+
+  @override
+  String get notifChannelDescription =>
+      'Una notificación cuando empieza cada bloque de tu plan del día.';
+
+  @override
+  String get notifDefaultTitle => 'Toca tu siguiente bloque';
+
+  @override
+  String notifBody(Object start, Object end) {
+    return 'Ahora: $start–$end';
+  }
+
+  @override
+  String get progressAndDate => 'Progreso y fecha';
+
+  @override
+  String get planLoadError => 'Error al cargar el plan. Inténtalo de nuevo.';
+
+  @override
+  String get pickDay => 'Elegir día';
+
+  @override
+  String get blockStateSaveError =>
+      'Error al guardar el estado del bloque. Inténtalo de nuevo.';
+
+  @override
+  String get indicatorProgressSaveError =>
+      'Error al guardar el progreso del indicador. Inténtalo de nuevo.';
+
+  @override
+  String get dataLoadError => 'Error al cargar datos. Inténtalo de nuevo.';
+
+  @override
+  String get generatePlanToday => 'Generar plan de hoy';
+
+  @override
+  String generatePlanForDate(Object date) {
+    return 'Generar plan del $date';
+  }
+
+  @override
+  String get activationLevel => 'Nivel de activación';
+
+  @override
+  String get noWeekTemplate => 'Sin semana tipo';
+
+  @override
+  String get restrictionsToday => 'Restricciones de hoy (opcional)';
+
+  @override
+  String restrictionsForDate(Object date) {
+    return 'Restricciones del $date (opcional)';
+  }
+
+  @override
+  String get restrictionsHint =>
+      'Ej: Sin reuniones antes de las 10… (lo lee la IA)';
+
+  @override
+  String get generatePlan => 'Generar plan';
+
+  @override
+  String get startOverTitle => '¿Empezar de cero?';
+
+  @override
+  String get startOverBody => 'Se reemplazará el plan actual.';
+
+  @override
+  String get previousDay => 'Día anterior';
+
+  @override
+  String get nextDay => 'Día siguiente';
+
+  @override
+  String get noPlanToday => 'Sin plan para hoy';
+
+  @override
+  String noPlanForDate(Object date) {
+    return 'Sin plan del $date';
+  }
+
+  @override
+  String get noPlanHint => 'Genera un plan personalizado\npara empezar el día.';
+
+  @override
+  String get generating => 'Generando…';
+
+  @override
+  String get generateMyPlanToday => 'Generar mi plan de hoy';
+
+  @override
+  String generateMyPlanForDate(Object date) {
+    return 'Generar mi plan del $date';
+  }
+
+  @override
+  String timeRemaining(Object time) {
+    return '$time restantes';
+  }
+
+  @override
+  String blocksDone(int total, Object done) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done de $total bloques',
+      one: '$done de $total bloque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doesNotFitToday => 'No caben hoy';
+
+  @override
+  String get addError => 'Error al añadir. Inténtalo de nuevo.';
+
+  @override
+  String get onlyTodayBlocks => 'Solo puedes marcar bloques de hoy.';
+
+  @override
+  String get howThisScheduleWasMade => 'Cómo se hizo este horario';
+
+  @override
+  String get adjusting => 'Ajustando…';
+
+  @override
+  String get adjustPlan => 'Ajustar plan';
+
+  @override
+  String get adjustHint =>
+      'Ej: Mueve el ejercicio a la tarde, añade una siesta…';
+
+  @override
+  String get applyAdjustment => 'Aplicar ajuste';
+
+  @override
+  String get startOver => 'Empezar de cero';
+
+  @override
+  String warnFixedOverlapRemoved(Object description, Object time) {
+    return 'Un bloque se solapó con el compromiso fijo (\"$description\", $time) y fue eliminado.';
+  }
+
+  @override
+  String warnFixedRestored(Object description, Object time) {
+    return 'Un compromiso fijo (\"$description\", $time) fue movido, acortado o eliminado por la IA; se restauró automáticamente.';
+  }
+
+  @override
+  String warnScheduleFull(Object name, Object minutes) {
+    return 'Hoy tu horario está completo: busca un hueco para \"$name\" ($minutes min).';
+  }
+
+  @override
+  String warnDroppedBlocks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se quitaron $count bloques que no eran de tus indicadores.',
+      one: 'Se quitó $count bloque que no era de tus indicadores.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorMissingApiKey(Object provider) {
+    return 'No hay una clave de API configurada para $provider. Añádela en Ajustes para generar planes con IA.';
+  }
+
+  @override
+  String get errorAiUnexpectedFormat =>
+      'La IA devolvió una respuesta con un formato inesperado. Inténtalo de nuevo.';
+
+  @override
+  String errorAiService(Object code) {
+    return 'El servicio de IA respondió con un error (código $code). Inténtalo de nuevo en unos minutos.';
+  }
+
+  @override
+  String get errorAiUnreadable =>
+      'La IA devolvió una respuesta que no se pudo interpretar. Inténtalo de nuevo.';
+
+  @override
+  String get errorAiTimeout =>
+      'La solicitud a la IA tardó demasiado tiempo. Inténtalo de nuevo.';
+
+  @override
+  String get errorAiConnection =>
+      'No se pudo conectar con el servicio de IA. Revisa tu conexión a internet e inténtalo de nuevo.';
+
+  @override
+  String get errorUnexpected =>
+      'Ocurrió un error inesperado. Inténtalo de nuevo.';
+
+  @override
+  String warnActivationRaised(Object level) {
+    return 'Nivel de activación elevado a \"$level\" por un evento próximo.';
+  }
+
+  @override
+  String warnMetricsExceedTime(
+      Object needed, Object available, Object missing) {
+    return 'Los indicadores necesitan ${needed}min hoy pero solo hay ${available}min disponibles; faltan ${missing}min.';
+  }
+
+  @override
+  String warnContextSwitches(Object count, Object max) {
+    return 'Cambios de registro: $count (máximo $max).';
+  }
+
+  @override
+  String warnActiveBelowMin(Object active, Object min) {
+    return 'Tiempo activo (${active}min) por debajo del mínimo (${min}min).';
+  }
+
+  @override
+  String warnActiveAboveMax(Object active, Object max) {
+    return 'Tiempo activo (${active}min) supera el máximo (${max}min).';
+  }
+
+  @override
+  String get localPlanReasoning =>
+      'Horario hecho en la app, sin IA: primero tus compromisos fijos y eventos; después cada objetivo en un bloque seguido, lo más atrasado primero';
+
+  @override
+  String localPlanPeak(Object time) {
+    return ', el trabajo mental en tu pico de energía ($time)';
+  }
+
+  @override
+  String localPlanValley(Object time) {
+    return ' y el ejercicio en tu valle ($time)';
+  }
+
+  @override
+  String get templateAiButton => 'Escribir mi horario';
+
+  @override
+  String get templateAiTitle => 'Describe tu horario fijo';
+
+  @override
+  String get templateAiHint =>
+      'Ej.: Trabajo de 8:00 a 17:00 de lunes a viernes, gimnasio martes y jueves de 19:00 a 20:30';
+
+  @override
+  String get templateAiCreate => 'Crear bloques';
+
+  @override
+  String templateAiAdded(int count) {
+    return 'Bloques añadidos: $count';
+  }
+
+  @override
+  String templateAiSkipped(int count) {
+    return 'No añadidos por solaparse: $count';
+  }
+
+  @override
+  String get templateAiNone =>
+      'No encontré ningún horario. Prueba con días y horas.';
+
+  @override
+  String get templateAiOrImage => 'O añade una foto o captura de tu horario.';
+
+  @override
+  String get templateAiGallery => 'Galería';
+
+  @override
+  String get templateAiCamera => 'Cámara';
+
+  @override
+  String get templateAiImageAdded => 'Imagen añadida';
+
+  @override
+  String get templateAiImageRemove => 'Quitar imagen';
+
+  @override
+  String get eventsSearchPremiumOnly =>
+      'Necesitas Premium para usar esta función. Premium busca eventos reales cerca de ti relacionados con tus objetivos.';
+
+  @override
+  String get eventsSearchSeePremium => 'Ver Premium';
+}

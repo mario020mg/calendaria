@@ -1,0 +1,22 @@
+{
+  "name": "calendaria-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Calendaria Duastella backend: serves the marketing website and exposes the API (health, payments).",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "nodemailer": "^10.0.16",
+    "stripe": "^17.2.0"
+  }
+}

@@ -1,0 +1,86 @@
+# Calendaria Duastella
+
+> Calendaria Duastella is a daily planner app for Android and iOS. It turns your goals, weekly routine and important dates into a realistic plan for each day, working out how much to do today so you reach every goal on time.
+
+Write your goals, your fixed week and your dates of the year. Calendaria Duastella builds a realistic plan for every day, reminds you when to do each thing, and its AI search finds real tournaments, meetups and races near you.
+
+## Features
+
+- **Goals with real deadlines**: Track objectives like “read 40 books this year” with measurable metrics. Calendaria Duastella paces the work so you finish on time.
+- **Your weekly routine**: Describe a normal week once — work, gym, family time — and every daily plan respects it.
+- **Yearly events, prepared**: Birthdays, renewals and exams ramp up your preparation as they approach, with follow-up tasks afterwards.
+- **Energy-aware days**: Pick a level from recovery to sprint. Your plan fits your energy and stays inside your usable hours.
+- **AI that explains itself**: Ask for adjustments in plain language and get the reasoning behind each plan, plus warnings when a goal falls behind.
+- **Private by default**: Your plans, goals and events are stored on your device. No account is required to get started.
+- **Real events for your goals**: Premium finds real tournaments, meetups and races related to your goals, near you or online. Every link is checked, and one tap adds the event to your plan.
+
+## Pricing
+
+Three plans: Free, Monthly and Yearly. Choosing one on the website asks you to sign in first (or create the account with an email code).
+
+- Free: 0 EUR. Goals with deadlines, paced into daily reps; Your fixed week and your dates of the year; An automatic daily plan, built with clear rules; A reminder when each block of your plan starts; Your plans stay on your phone.
+- Monthly: 4.99 EUR
+- Yearly: 39.99 EUR
+
+Premium (Monthly or Yearly) includes everything in Free, plus: Unlimited AI daily plans; Suggestions when a goal falls behind; Unlimited goals and yearly events; Real event suggestions for your goals; Premium on every device you sign in to.
+
+Payments are handled by Stripe. Subscriptions can be cancelled anytime.
+
+## FAQ
+
+### What is Calendaria Duastella?
+
+Calendaria Duastella is a daily planner app for Android and iOS. It turns your goals, weekly routine and important dates into a realistic plan for each day, working out how much to do today so you reach every goal on time.
+
+### How does Calendaria Duastella plan my day?
+
+It starts from your weekly routine and today’s events, then fills your free hours with the work each goal needs today, only inside the hours you mark as usable. The free plan follows clear rules; Premium adds AI to adjust it in your own words.
+
+### How do event suggestions work?
+
+Every week, or whenever you ask, Premium searches the web for real events related to your goals in your city or online. Every link is checked before it is shown, and an added event gets time in your daily plan.
+
+### Is Calendaria Duastella free?
+
+Yes. Goals, weekly templates and yearly events are free. Premium adds unlimited AI planning and smart suggestions.
+
+### Can I cancel my subscription?
+
+Yes, anytime. You keep Premium until the end of the period you already paid for.
+
+### How do I unlock Premium in the app?
+
+Sign in with your email in the app’s settings and buy from the Premium screen, or sign in here and choose a plan. Premium unlocks on every device where you sign in with that email.
+
+### Which languages is it available in?
+
+The app and this website are available in all 24 official EU languages.
+
+## Links
+
+- [Home (English)](https://duastella.com/)
+- [Pricing](https://duastella.com/#pricing)
+- [FAQ](https://duastella.com/#faq)
+- [Български](https://duastella.com/bg/)
+- [Čeština](https://duastella.com/cs/)
+- [Dansk](https://duastella.com/da/)
+- [Deutsch](https://duastella.com/de/)
+- [Ελληνικά](https://duastella.com/el/)
+- [Español](https://duastella.com/es/)
+- [Eesti](https://duastella.com/et/)
+- [Suomi](https://duastella.com/fi/)
+- [Français](https://duastella.com/fr/)
+- [Gaeilge](https://duastella.com/ga/)
+- [Hrvatski](https://duastella.com/hr/)
+- [Magyar](https://duastella.com/hu/)
+- [Italiano](https://duastella.com/it/)
+- [Lietuvių](https://duastella.com/lt/)
+- [Latviešu](https://duastella.com/lv/)
+- [Malti](https://duastella.com/mt/)
+- [Nederlands](https://duastella.com/nl/)
+- [Polski](https://duastella.com/pl/)
+- [Português](https://duastella.com/pt/)
+- [Română](https://duastella.com/ro/)
+- [Slovenčina](https://duastella.com/sk/)
+- [Slovenščina](https://duastella.com/sl/)
+- [Svenska](https://duastella.com/sv/)

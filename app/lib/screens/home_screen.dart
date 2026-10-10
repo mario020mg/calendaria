@@ -1,0 +1,225 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import '../db/repository.dart';
+import '../l10n/l10n.dart';
+import '../services/ai_service.dart';
+import '../services/setup_guide.dart';
+import '../theme/app_theme.dart';
+import 'today_screen.dart';
+import 'objective_screen.dart';
+import 'events_screen.dart';
+import 'templates_screen.dart';
+import 'settings_screen.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // Tab order of the bottom bar.
+  static const _today = 0, _objectives = 1, _events = 2, _week = 3;
+
+  int _idx = 0;
+
+  // Single instance shared across all screens that need it.
+  final _aiService = AiService();
+
+  late final List<Widget> _screens;
+
+  /// Ticks each time the Objetivos tab is opened, so it re-reads progress
+  /// that changed on other tabs (see ObjectivesScreen.refresh).
+  final _objectivesOpened = ValueNotifier<int>(0);
+
+  final _guide = SetupGuide.instance;
+  // Whether the guide's current step already has something written, polled
+  // while the guide runs (the tabs save straight to the database).
+  bool _stepDone = false;
+  Timer? _poll;
+
+  @override
+  void initState() {
+    super.initState();
+    _screens = [
+      TodayScreen(aiService: _aiService),
+      ObjectivesScreen(aiService: _aiService, refresh: _objectivesOpened),
+      const EventsScreen(),
+      const TemplatesScreen(),
+      SettingsScreen(aiService: _aiService),
+    ];
+    _guide.addListener(_onGuideChanged);
+    _guide.load();
+  }
+
+  @override
+  void dispose() {
+    _guide.removeListener(_onGuideChanged);
+    _poll?.cancel();
+    _objectivesOpened.dispose();
+    super.dispose();
+  }
+
+  int? _tabFor(GuideStep? step) => switch (step) {
+        GuideStep.objectives => _objectives,
+        GuideStep.week => _week,
+        GuideStep.events => _events,
+        GuideStep.today => _today,
+        null => null,
+      };
+
+  /// A new guide step opens its tab and starts watching for its first entry.
+  void _onGuideChanged() {
+    final tab = _tabFor(_guide.step);
+    _poll?.cancel();
+    setState(() {
+      _stepDone = false;
+      if (tab != null) _select(tab);
+    });
+    if (_guide.step != null && _guide.step != GuideStep.today) {
+      _checkStep();
+      _poll = Timer.periodic(const Duration(seconds: 2), (_) => _checkStep());
+    }
+  }
+
+  Future<void> _checkStep() async {
+    final repo = Repository.instance;
+    bool done;
+    try {
+      done = switch (_guide.step) {
+        GuideStep.objectives => (await repo.objective.getObjectives()).isNotEmpty,
+        GuideStep.week => (await repo.weekTemplate.getTemplates()).isNotEmpty,
+        GuideStep.events => (await repo.annualEvent.getEvents()).isNotEmpty,
+        _ => true,
+      };
+    } catch (e) {
+      debugPrint('HomeScreen._checkStep failed: $e');
+      done = false;
+    }
+    if (mounted && done != _stepDone) setState(() => _stepDone = done);
+  }
+
+  void _select(int i) {
+    _idx = i;
+    if (i == _objectives) _objectivesOpened.value++;
+  }
+
+  Widget? _guideBanner(BuildContext context) {
+    final step = _guide.step;
+    if (step == null) return null;
+    final l = context.l10n;
+    final (title, text) = switch (step) {
+      GuideStep.objectives => (l.guideObjectivesTitle, l.guideObjectivesText),
+      GuideStep.week => (l.guideWeekTitle, l.guideWeekText),
+      GuideStep.events => (l.guideEventsTitle, l.guideEventsText),
+      GuideStep.today => (
+          l.guideTodayTitle,
+          l.guideTodayText(l.navToday, l.generatePlanToday)
+        ),
+    };
+    final last = step == GuideStep.today;
+    return Material(
+      color: AppColors.violetDim,
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(children: [
+                if (!last)
+                  Text(l.guideStepOf(step.index + 1, 3),
+                      style: const TextStyle(
+                          color: AppColors.teal,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold)),
+                const Spacer(),
+                IconButton(
+                  tooltip: l.guideExit,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.close, size: 18),
+                  onPressed: _guide.finish,
+                ),
+              ]),
+              Text(title,
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 4),
+              Text(text, style: const TextStyle(color: AppColors.onBg)),
+              Row(children: [
+                if (!last && !_stepDone)
+                  Expanded(
+                    child: Text(l.guideWaiting,
+                        style: const TextStyle(
+                            color: AppColors.onSurface, fontSize: 12)),
+                  )
+                else
+                  const Spacer(),
+                if (!last)
+                  TextButton(
+                    onPressed: _guide.next,
+                    child: Text(l.guideSkipStep),
+                  ),
+                FilledButton(
+                  onPressed: last || _stepDone ? _guide.next : null,
+                  child: Text(last ? l.guideDone : l.onboardingNext),
+                ),
+              ]),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final destinations = [
+      (icon: Icons.today_outlined, activeIcon: Icons.today, label: l.navToday),
+      (
+        icon: Icons.trending_up_outlined,
+        activeIcon: Icons.trending_up,
+        label: l.navObjectives
+      ),
+      (icon: Icons.event_outlined, activeIcon: Icons.event, label: l.navEvents),
+      (
+        icon: Icons.view_week_outlined,
+        activeIcon: Icons.view_week,
+        label: l.navWeek
+      ),
+      (
+        icon: Icons.settings_outlined,
+        activeIcon: Icons.settings,
+        label: l.navSettings
+      ),
+    ];
+    final banner = _guideBanner(context);
+    return Scaffold(
+      body: IndexedStack(
+        index: _idx,
+        children: _screens,
+      ),
+      bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
+        if (banner != null) banner,
+        NavigationBar(
+          selectedIndex: _idx,
+          onDestinationSelected: (i) => setState(() => _select(i)),
+          destinations: [
+            for (final d in destinations)
+              NavigationDestination(
+                icon: Icon(d.icon),
+                selectedIcon: Icon(d.activeIcon),
+                label: d.label,
+              ),
+          ],
+        ),
+      ]),
+    );
+  }
+}

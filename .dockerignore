@@ -1,0 +1,12 @@
+# Only server/ and website/ go into the image (see deploy/Dockerfile).
+.git
+.claude-ssh
+.idea
+.vscode
+app
+build
+branding
+deploy/backups
+**/node_modules
+server/.env
+server/data
