@@ -13,18 +13,21 @@ class PremiumPlan {
   const PremiumPlan({required this.id});
 
   String title(AppLocalizations l) => switch (id) {
+        'free' => l.planFree,
         'monthly' => l.planMonthly,
         'yearly' => l.planYearly,
         _ => l.planLifetime,
       };
 
   String price(AppLocalizations l) => switch (id) {
+        'free' => '',
         'monthly' => l.planMonthlyPrice,
         'yearly' => l.planYearlyPrice,
         _ => l.planLifetimePrice,
       };
 
   String detail(AppLocalizations l) => switch (id) {
+        'free' => l.planFreeDetail,
         'monthly' => l.planMonthlyDetail,
         'yearly' => l.planYearlyDetail,
         _ => l.planLifetimeDetail,
@@ -41,6 +44,14 @@ const premiumPlans = <PremiumPlan>[
   PremiumPlan(id: 'lifetime'),
 ];
 
+/// The introduction's plan picker ([PremiumScreen.picker]): Free, Monthly
+/// and Yearly. "free" is not a server plan; it buys nothing.
+const pickerPlans = <PremiumPlan>[
+  PremiumPlan(id: 'free'),
+  PremiumPlan(id: 'monthly'),
+  PremiumPlan(id: 'yearly'),
+];
+
 /// Monetization page (cycle #58, objective 5): what Premium adds, the three
 /// plans, and a single "Continuar" action. Pushed from `SettingsScreen`'s
 /// "⭐ Calendaria Duastella Premium" row. Premium needs an account: signed
@@ -49,11 +60,17 @@ const premiumPlans = <PremiumPlan>[
 /// Checkout session and opens it in the browser. When the user comes back to
 /// the app (or taps "Ya he pagado"), the subscription status is re-fetched
 /// and the cached premium flag ([BillingService.premium]) updated.
+///
+/// With [picker] (the introduction, after signing in for DuaStella AI) it
+/// shows [pickerPlans] instead: "Continuar" on Free pops `false`, and it
+/// pops `true` as soon as Premium is active.
 class PremiumScreen extends StatefulWidget {
   final Future<void> Function(PremiumPlan plan)? onPurchase;
   final BillingService? billing;
   final AuthService? auth;
-  const PremiumScreen({super.key, this.onPurchase, this.billing, this.auth});
+  final bool picker;
+  const PremiumScreen(
+      {super.key, this.onPurchase, this.billing, this.auth, this.picker = false});
   @override
   State<PremiumScreen> createState() => _PremiumScreenState();
 }
@@ -68,6 +85,9 @@ class _PremiumScreenState extends State<PremiumScreen>
   bool _awaitingPayment = false;
   late final BillingService _billing;
   late final AuthService _auth;
+  bool _popped = false;
+
+  List<PremiumPlan> get _plans => widget.picker ? pickerPlans : premiumPlans;
 
   @override
   void initState() {
@@ -76,13 +96,26 @@ class _PremiumScreenState extends State<PremiumScreen>
     _auth = widget.auth ?? AuthService.instance;
     _auth.load();
     WidgetsBinding.instance.addObserver(this);
+    if (widget.picker) _billing.premium.addListener(_onPremiumChanged);
     _billing.load().then((_) => _refresh(silent: true));
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _billing.premium.removeListener(_onPremiumChanged);
     super.dispose();
+  }
+
+  /// The picker is done once Premium is active.
+  void _onPremiumChanged() {
+    if (_billing.premium.value) _pop(true);
+  }
+
+  void _pop(bool premium) {
+    if (_popped || !mounted) return;
+    _popped = true;
+    Navigator.of(context).pop(premium);
   }
 
   @override
@@ -130,7 +163,11 @@ class _PremiumScreenState extends State<PremiumScreen>
 
   Future<void> _continue() async {
     if (_purchasing) return;
-    final plan = premiumPlans.firstWhere((p) => p.id == _selectedId);
+    if (_selectedId == 'free') {
+      _pop(false);
+      return;
+    }
+    final plan = _plans.firstWhere((p) => p.id == _selectedId);
     final onPurchase =
         widget.onPurchase ?? (PremiumPlan p) => _billing.startCheckout(p.id);
     if (!await _ensureSignedIn() || !mounted) return;
@@ -226,8 +263,10 @@ class _PremiumScreenState extends State<PremiumScreen>
             ),
           ],
         ]),
-        subtitle: Text('${plan.price(l)}\n${plan.detail(l)}'),
-        isThreeLine: true,
+        subtitle: Text(plan.price(l).isEmpty
+            ? plan.detail(l)
+            : '${plan.price(l)}\n${plan.detail(l)}'),
+        isThreeLine: plan.price(l).isNotEmpty,
       ),
     );
   }
@@ -237,7 +276,8 @@ class _PremiumScreenState extends State<PremiumScreen>
     final l = context.l10n;
     final benefits = [l.premiumBenefit1, l.premiumBenefit2, l.premiumBenefit3];
     return Scaffold(
-      appBar: AppBar(title: Text(l.premiumTitle)),
+      appBar: AppBar(
+          title: Text(widget.picker ? l.onboardingPlansTitle : l.premiumTitle)),
       body: ValueListenableBuilder<bool>(
         valueListenable: _billing.premium,
         builder: (context, isPremium, _) =>
@@ -261,7 +301,7 @@ class _PremiumScreenState extends State<PremiumScreen>
             ),
           if (!isPremium) ...[
             const SizedBox(height: 16),
-            for (final plan in premiumPlans) _planCard(plan),
+            for (final plan in _plans) _planCard(plan),
             const SizedBox(height: 16),
             ValueListenableBuilder<Account?>(
               valueListenable: _auth.account,

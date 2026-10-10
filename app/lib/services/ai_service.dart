@@ -510,6 +510,13 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
     await prefs.setString(_aiModeKey, mode.name);
   }
 
+  /// Forgets the choice, so the introduction asks for it again (after
+  /// picking DuaStella AI and then the Free plan).
+  static Future<void> clearAiMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_aiModeKey);
+  }
+
   // ── Public plan API ────────────────────────────────────────────────────────
 
   /// Builds the day's plan in the app, with no AI call (no API key, no

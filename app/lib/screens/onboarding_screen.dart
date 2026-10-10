@@ -4,22 +4,32 @@ import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
+import '../services/auth_service.dart';
+import '../services/billing_service.dart';
 import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ai_mode_tile.dart';
+import 'premium_screen.dart';
 import 'sign_in_screen.dart';
 
 /// The introduction: a single welcome page (the app plans your day from
 /// your objectives, dates, routine and energy, using AI), the AI choice
-/// ([AiChoice]: DuaStella's, your own key, or later), then the
-/// optional account and, after it, the notification permission (a reminder
+/// ([AiChoice]: DuaStella's, your own key, or later), then the account and,
+/// after it, the notification permission (a reminder
 /// when each plan block starts; if refused, a note that it can be turned on
 /// later in Settings). There is no per-tab
 /// tutorial: "Start setup" hands over to the step-by-step [SetupGuide],
 /// which opens each tab in turn and waits for the user to write in it.
 /// Shown once on first launch ([OnboardingScreen.isDone]) and again from
 /// Settings. There is no "Skip"; [onDone] runs on "Start setup".
+///
+/// The account page depends on the AI choice. With your own key or "Luego"
+/// it offers sign-in and "Ahora no". With DuaStella AI there is no "Ahora
+/// no": after signing in come the plans (Free, Monthly, Yearly —
+/// [PremiumScreen.picker]); Free says DuaStella AI needs Premium and goes
+/// back to the AI choice. The page can't be passed until the account has
+/// Premium.
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onDone;
   const OnboardingScreen({super.key, required this.onDone});
@@ -59,13 +69,39 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool? _notificationsAllowed;
   // The AI choice's page; "Next" stays off there until a choice is saved.
   static const _aiPage = 1;
-  bool _aiChosen = false;
+  // The account page; with DuaStella AI it can't be passed without an
+  // account and Premium.
+  static const _accountPage = 2;
+  AiMode? _aiMode;
+  // Bumped to rebuild [AiChoice] from what's saved (after Free cleared it).
+  int _aiChoiceRound = 0;
+  final _auth = AuthService.instance;
+  final _billing = BillingService.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _auth.account.addListener(_onAccountChanged);
+    _billing.premium.addListener(_onAccountChanged);
+  }
 
   @override
   void dispose() {
+    _auth.account.removeListener(_onAccountChanged);
+    _billing.premium.removeListener(_onAccountChanged);
     _pages.dispose();
     super.dispose();
   }
+
+  void _onAccountChanged() {
+    if (mounted) setState(() {});
+  }
+
+  /// Whether the account page can be passed: always, except with DuaStella
+  /// AI, which needs an account and Premium.
+  bool get _accountDone =>
+      _aiMode != AiMode.duastella ||
+      (_auth.account.value != null && _billing.premium.value);
 
   Future<void> _finish() async {
     try {
@@ -82,10 +118,59 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (mounted) setState(() => _notificationsAllowed = allowed);
   }
 
+  /// Opens [SignInScreen]; with DuaStella AI, signing in leads on to the
+  /// plans (unless the account already has Premium).
   Future<void> _signIn() async {
-    await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => const SignInScreen()),
+    final signedIn = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => SignInScreen(auth: _auth)),
     );
+    if (signedIn != true || !mounted) return;
+    if (_aiMode == AiMode.duastella && !_billing.premium.value) {
+      await _pickPlan();
+    } else if (_accountDone) {
+      _nextPage();
+    }
+  }
+
+  /// The plans: Free, Monthly, Yearly ([PremiumScreen.picker]). Premium
+  /// moves on; Free says DuaStella AI needs Premium, forgets the AI choice
+  /// and goes back to it.
+  Future<void> _pickPlan() async {
+    final premium = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+          builder: (_) =>
+              PremiumScreen(picker: true, billing: _billing, auth: _auth)),
+    );
+    if (!mounted) return;
+    if (premium == true) {
+      _nextPage();
+      return;
+    }
+    if (premium != false) return; // closed with the back arrow
+    final l = context.l10n;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: Text(l.onboardingFreeNeedsPremium),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(l.continueLabel)),
+        ],
+      ),
+    );
+    try {
+      await AiService.clearAiMode();
+    } catch (e) {
+      debugPrint('OnboardingScreen._pickPlan failed: $e');
+    }
+    if (!mounted) return;
+    setState(() {
+      _aiMode = null;
+      _aiChoiceRound++;
+    });
+    _pages.animateToPage(_aiPage,
+        duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
   }
 
   void _nextPage() => _pages.nextPage(
@@ -97,17 +182,41 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final pages = <Widget>[
       _pageView(_Page(Icons.auto_awesome, l.onboardingWelcomeTitle,
           l.onboardingWelcomeText)),
-      AiChoice(onChanged: (saved) => setState(() => _aiChosen = saved)),
-      _pageView(
-          _Page(Icons.person_outline, l.howtoAccountTitle, l.howtoAccountText)),
+      AiChoice(
+          key: ValueKey(_aiChoiceRound),
+          onChanged: (mode) => setState(() => _aiMode = mode)),
+      _pageView(_aiMode == AiMode.duastella
+          ? _Page(Icons.person_outline, l.onboardingAccountRequiredTitle,
+              l.onboardingAccountRequiredText)
+          : _Page(
+              Icons.person_outline, l.howtoAccountTitle, l.howtoAccountText)),
       _pageView(_Page(
           Icons.notifications_active, l.howtoNotifTitle, l.howtoNotifText)),
     ];
-    final accountPage = pages.length - 2;
     final last = _index == pages.length - 1;
+    final account = _auth.account.value;
 
     final Widget primary;
-    if (last && _notificationsAllowed == null) {
+    Widget? secondary;
+    if (_index == _accountPage && account == null) {
+      // Signed out: signing in comes first. "Ahora no" skips it, except
+      // with DuaStella AI, which needs the account.
+      primary = ElevatedButton(onPressed: _signIn, child: Text(l.signInTitle));
+      if (_aiMode != AiMode.duastella) {
+        secondary =
+            TextButton(onPressed: _nextPage, child: Text(l.notNow));
+      }
+    } else if (_index == _accountPage && account != null) {
+      primary = ElevatedButton(
+          onPressed: _accountDone ? _nextPage : _pickPlan,
+          child: Text(_accountDone ? l.onboardingNext : l.onboardingPlansTitle));
+      secondary = Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        child: Text(l.accountSignedInAs(account.email),
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.onSurface)),
+      );
+    } else if (last && _notificationsAllowed == null) {
       // The notification page is last: ask the system first, then show
       // the answer and "Start setup".
       primary = ElevatedButton.icon(
@@ -120,7 +229,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Text(l.howtoStartSetup));
     } else {
       primary = ElevatedButton(
-          onPressed: _index == _aiPage && !_aiChosen ? null : _nextPage,
+          onPressed: _index == _aiPage && _aiMode == null ? null : _nextPage,
           child: Text(l.onboardingNext));
     }
 
@@ -134,9 +243,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               controller: _pages,
               onPageChanged: (i) {
                 setState(() => _index = i);
-                // No swiping past the AI choice before one is saved.
-                if (i > _aiPage && !_aiChosen) {
-                  _pages.animateToPage(_aiPage,
+                // No swiping past the AI choice before one is saved, nor
+                // past the account without what DuaStella AI needs.
+                final stop = i > _aiPage && _aiMode == null
+                    ? _aiPage
+                    : i > _accountPage && !_accountDone
+                        ? _accountPage
+                        : null;
+                if (stop != null) {
+                  _pages.animateToPage(stop,
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeOut);
                 }
@@ -166,8 +281,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 primary,
-                if (_index == accountPage)
-                  TextButton(onPressed: _signIn, child: Text(l.signInTitle))
+                if (secondary != null)
+                  secondary
                 else if (last && _notificationsAllowed != null)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -223,11 +338,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 /// Anthropic/OpenAI key, or "Luego" (plans by rules; change it in Settings →
 /// AI). DuaStella and "Luego" are saved on tap; your own key only once a
 /// live call accepted it ([AiService.checkApiKey]), and then the key is
-/// kept on this device only ([SharedPrefsKeyStore]). [onChanged] says
-/// whether the choice on screen is the saved one, for "Next". A choice
-/// saved before (the introduction seen again) shows as chosen.
+/// kept on this device only ([SharedPrefsKeyStore]). [onChanged] gives the
+/// saved mode when it is the one on screen (else null), for "Next" and the
+/// account page. A choice saved before (the introduction seen again) shows
+/// as chosen.
 class AiChoice extends StatefulWidget {
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<AiMode?> onChanged;
   const AiChoice({super.key, required this.onChanged});
 
   @override
@@ -266,7 +382,7 @@ class _AiChoiceState extends State<AiChoice> {
         _provider = cfg.aiProvider;
         _keyCtrl.text = key ?? '';
       });
-      widget.onChanged(saved != null);
+      widget.onChanged(saved);
     } catch (e) {
       debugPrint('AiChoice._load failed: $e');
     }
@@ -279,14 +395,14 @@ class _AiChoiceState extends State<AiChoice> {
     });
     if (mode == AiMode.ownKey) {
       // Saved only after the key is checked.
-      widget.onChanged(_saved == AiMode.ownKey);
+      widget.onChanged(_saved == AiMode.ownKey ? AiMode.ownKey : null);
       return;
     }
     try {
       await AiService.saveAiMode(mode);
       if (!mounted) return;
       setState(() => _saved = mode);
-      widget.onChanged(_selected == mode);
+      widget.onChanged(_selected == mode ? mode : null);
     } catch (e) {
       debugPrint('AiChoice._select failed: $e');
       if (mounted) setState(() => _keyMessage = context.l10n.saveError);
@@ -341,7 +457,7 @@ class _AiChoiceState extends State<AiChoice> {
       _checking = false;
       _keyMessage = message;
     });
-    widget.onChanged(_selected == _saved);
+    widget.onChanged(_selected == _saved ? _saved : null);
   }
 
   @override
