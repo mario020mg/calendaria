@@ -2842,6 +2842,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See Premium'**
   String get eventsSearchSeePremium;
+
+  /// No description provided for @aiChoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which AI do you want to use?'**
+  String get aiChoiceTitle;
+
+  /// No description provided for @aiChoiceText.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change it at any time in Settings → AI.'**
+  String get aiChoiceText;
+
+  /// No description provided for @aiModeDuaStella.
+  ///
+  /// In en, this message translates to:
+  /// **'DuaStella AI'**
+  String get aiModeDuaStella;
+
+  /// No description provided for @aiModeDuaStellaText.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to set up: the AI runs on our server. Needs an account and Premium.'**
+  String get aiModeDuaStellaText;
+
+  /// No description provided for @aiModeOwnKey.
+  ///
+  /// In en, this message translates to:
+  /// **'My own key'**
+  String get aiModeOwnKey;
+
+  /// No description provided for @aiModeOwnKeyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your Anthropic or OpenAI key. You pay for it, and it is only stored on this phone.'**
+  String get aiModeOwnKeyText;
+
+  /// No description provided for @aiModeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get aiModeLater;
+
+  /// No description provided for @aiModeLaterText.
+  ///
+  /// In en, this message translates to:
+  /// **'The app works without AI, with plans made by rules. You can change it in Settings → AI.'**
+  String get aiModeLaterText;
+
+  /// No description provided for @aiKeyCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save'**
+  String get aiKeyCheck;
+
+  /// No description provided for @aiKeyChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get aiKeyChecking;
+
+  /// No description provided for @aiKeyValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Key works and is saved'**
+  String get aiKeyValid;
+
+  /// No description provided for @aiKeyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That key doesn't work. Check it and try again.'**
+  String get aiKeyInvalid;
+
+  /// No description provided for @errorAiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI chosen. Pick one in Settings → AI to use this.'**
+  String get errorAiOff;
+
+  /// No description provided for @errorAiNeedsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'DuaStella AI needs an account. Sign in from Settings.'**
+  String get errorAiNeedsAccount;
+
+  /// No description provided for @errorAiNeedsPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'DuaStella AI is part of Premium. Get Premium or use your own key in Settings → AI.'**
+  String get errorAiNeedsPremium;
 }
 
 class _AppLocalizationsDelegate

@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Obrázok pridaný",
   "templateAiImageRemove": "Odstrániť obrázok",
   "eventsSearchPremiumOnly": "Na použitie tejto funkcie potrebuješ Premium. Premium nájde skutočné podujatia v tvojom okolí súvisiace s tvojimi cieľmi.",
-  "eventsSearchSeePremium": "Zobraziť Premium"
+  "eventsSearchSeePremium": "Zobraziť Premium",
+  "aiChoiceTitle": "Ktorú AI chcete používať?",
+  "aiChoiceText": "Kedykoľvek ju môžete zmeniť v Nastavenia → AI.",
+  "aiModeDuaStella": "AI DuaStella",
+  "aiModeDuaStellaText": "Nič nenastavujete: AI beží na našom serveri. Vyžaduje účet a Premium.",
+  "aiModeOwnKey": "Vlastný kľúč",
+  "aiModeOwnKeyText": "Vložte svoj kľúč Anthropic alebo OpenAI. Platíte ho vy a uloží sa len v tomto telefóne.",
+  "aiModeLater": "Neskôr",
+  "aiModeLaterText": "Aplikácia funguje aj bez AI, s plánmi podľa pravidiel. Zmeníte to v Nastavenia → AI.",
+  "aiKeyCheck": "Overiť a uložiť",
+  "aiKeyChecking": "Overujem…",
+  "aiKeyValid": "Kľúč funguje a je uložený",
+  "aiKeyInvalid": "Tento kľúč nefunguje. Skontrolujte ho a skúste to znova.",
+  "errorAiOff": "Nie je vybraná žiadna AI. Vyberte ju v Nastavenia → AI.",
+  "errorAiNeedsAccount": "AI DuaStella vyžaduje účet. Prihláste sa v Nastaveniach.",
+  "errorAiNeedsPremium": "AI DuaStella je súčasťou Premium. Získajte Premium alebo použite vlastný kľúč v Nastavenia → AI."
 }

@@ -20,6 +20,10 @@ const eventsAiProvider = (process.env.EVENTS_AI_PROVIDER || 'anthropic').trim().
   ? 'openai'
   : 'anthropic';
 
+const aiProvider = (process.env.AI_PROVIDER || eventsAiProvider).trim().toLowerCase() === 'openai'
+  ? 'openai'
+  : 'anthropic';
+
 const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: Number.parseInt(process.env.PORT, 10) || 3000,
@@ -51,6 +55,17 @@ const config = {
   // in any rolling window of this many days.
   eventsSearchLimit: positiveInt(process.env.EVENTS_SEARCH_LIMIT, 10),
   eventsSearchPeriodDays: positiveInt(process.env.EVENTS_SEARCH_PERIOD_DAYS, 7),
+  // DuaStella AI (`POST /api/ai`, Premium): the provider, key and model the
+  // app's AI calls use when the user picks "IA de DuaStella". The key falls
+  // back to the event suggestions' one. Without a key the route answers 503.
+  aiProvider: aiProvider,
+  aiKey: process.env.AI_API_KEY
+    || (aiProvider === eventsAiProvider ? process.env.EVENTS_AI_API_KEY : '')
+    || (aiProvider === 'openai' ? process.env.OPENAI_API_KEY : process.env.ANTHROPIC_API_KEY)
+    || '',
+  aiModel: process.env.AI_MODEL
+    || (aiProvider === 'openai' ? 'gpt-5' : 'claude-sonnet-5-5'),
+  aiTimeoutMs: positiveInt(process.env.AI_TIMEOUT_MS, 60000),
   // SMTP server for the sign-in code emails. Without a host, codes are only
   // logged (development); in production, sign-in then answers 503.
   smtpHost: (process.env.SMTP_HOST || '').trim(),

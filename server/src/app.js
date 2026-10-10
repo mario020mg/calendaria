@@ -6,6 +6,7 @@ const Stripe = require('stripe');
 const { openDatabase } = require('./db');
 const { createPayments } = require('./payments');
 const { createEvents } = require('./events');
+const { createAi } = require('./ai');
 const { createAuth } = require('./auth');
 const { createMailer } = require('./mailer');
 
@@ -46,11 +47,17 @@ function createApp(config, deps = {}) {
     console.warn('[server] No AI API key set: event suggestions are disabled');
   }
   const events = createEvents({ config, db, auth, fetchImpl: deps.fetch });
+  if (!config.aiKey) {
+    console.warn('[server] No AI API key set: DuaStella AI (/api/ai) is disabled');
+  }
+  const ai = createAi({ config, db, auth, fetchImpl: deps.fetch });
 
   const api = express.Router();
   // The webhook needs the raw body for signature checks, so it is registered
   // before the JSON parser.
   api.post('/webhook', express.raw({ type: '*/*' }), payments.webhook);
+  // `/ai` parses its own, larger JSON bodies (images), so it also goes first.
+  api.use(ai.router);
   api.use(express.json());
 
   api.get('/health', (req, res) => {

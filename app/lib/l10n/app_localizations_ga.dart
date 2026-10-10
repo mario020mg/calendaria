@@ -1668,4 +1668,49 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Féach ar Premium';
+
+  @override
+  String get aiChoiceTitle => "Cén IS ba mhaith leat a úsáid?";
+
+  @override
+  String get aiChoiceText => "Is féidir leat é a athrú am ar bith i Socruithe → IS.";
+
+  @override
+  String get aiModeDuaStella => "IS DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "Níl aon rud le socrú: ritheann an IS ar ár bhfreastalaí. Teastaíonn cuntas agus Premium.";
+
+  @override
+  String get aiModeOwnKey => "Mo eochair féin";
+
+  @override
+  String get aiModeOwnKeyText => "Greamaigh d'eochair Anthropic nó OpenAI. Íocann tusa as, agus ní stóráiltear í ach ar an bhfón seo.";
+
+  @override
+  String get aiModeLater => "Níos déanaí";
+
+  @override
+  String get aiModeLaterText => "Oibríonn an aip gan IS, le pleananna déanta de réir rialacha. Is féidir é a athrú i Socruithe → IS.";
+
+  @override
+  String get aiKeyCheck => "Seiceáil agus sábháil";
+
+  @override
+  String get aiKeyChecking => "Á sheiceáil…";
+
+  @override
+  String get aiKeyValid => "Oibríonn an eochair agus tá sí sábháilte";
+
+  @override
+  String get aiKeyInvalid => "Ní oibríonn an eochair sin. Seiceáil í agus bain triail eile as.";
+
+  @override
+  String get errorAiOff => "Níl aon IS roghnaithe. Roghnaigh ceann i Socruithe → IS chun é seo a úsáid.";
+
+  @override
+  String get errorAiNeedsAccount => "Teastaíonn cuntas ó IS DuaStella. Sínigh isteach ó Socruithe.";
+
+  @override
+  String get errorAiNeedsPremium => "Is cuid de Premium é IS DuaStella. Faigh Premium nó úsáid d'eochair féin i Socruithe → IS.";
 }

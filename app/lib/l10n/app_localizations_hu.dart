@@ -1655,4 +1655,49 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Premium megtekintése';
+
+  @override
+  String get aiChoiceTitle => "Melyik MI-t szeretnéd használni?";
+
+  @override
+  String get aiChoiceText => "Bármikor módosíthatod: Beállítások → MI.";
+
+  @override
+  String get aiModeDuaStella => "DuaStella MI";
+
+  @override
+  String get aiModeDuaStellaText => "Nincs mit beállítani: az MI a szerverünkön fut. Fiók és Premium kell hozzá.";
+
+  @override
+  String get aiModeOwnKey => "Saját kulcs";
+
+  @override
+  String get aiModeOwnKeyText => "Illeszd be az Anthropic vagy OpenAI kulcsodat. Te fizetsz érte, és csak ezen a telefonon tároljuk.";
+
+  @override
+  String get aiModeLater => "Később";
+
+  @override
+  String get aiModeLaterText => "Az app MI nélkül is működik, szabályok alapján készült tervekkel. Módosíthatod: Beállítások → MI.";
+
+  @override
+  String get aiKeyCheck => "Ellenőrzés és mentés";
+
+  @override
+  String get aiKeyChecking => "Ellenőrzés…";
+
+  @override
+  String get aiKeyValid => "A kulcs működik és mentve";
+
+  @override
+  String get aiKeyInvalid => "Ez a kulcs nem működik. Ellenőrizd, és próbáld újra.";
+
+  @override
+  String get errorAiOff => "Nincs kiválasztott MI. Válassz egyet: Beállítások → MI.";
+
+  @override
+  String get errorAiNeedsAccount => "A DuaStella MI-hez fiók kell. Jelentkezz be a Beállításokban.";
+
+  @override
+  String get errorAiNeedsPremium => "A DuaStella MI a Premium része. Válts Premiumra, vagy használd a saját kulcsodat: Beállítások → MI.";
 }

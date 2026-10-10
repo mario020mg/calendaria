@@ -238,7 +238,12 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   them after `saveConfig`, and both are in `_snapshot()`, so editing them
   enables "Guardar". `EventSuggestionService.search` reads the same keys and
   sends `city`/`onlineOnly` with every request (no city means online only).
-- `ai_settings_screen.dart` (new in cycle #27) — AI provider/API-key/model
+- `ai_settings_screen.dart` — now starts with the same three `AiMode`
+  choices as the introduction (`AiModeTile`). The provider/key/model card
+  only shows for "Mi propia key". "Guardar" saves the mode, and for "Mi
+  propia key" it checks a new key with `AiService.checkApiKey` first: a
+  rejected key saves nothing. Choosing DuaStella or "Luego" keeps any
+  saved key. (New in cycle #27:) AI provider/API-key/model
   setup, split out of `settings_screen.dart` (see above). Takes optional
   `userConfigDao`/`aiService` constructor params, same pattern and same
   defaults as every other screen. `_save()` shows a distinct warning message
@@ -323,7 +328,13 @@ Pushed on top of a tab:
 
 - `onboarding_screen.dart` — the introduction: one welcome page
   (`onboardingWelcomeText`: the app plans your day from your objectives,
-  dates, routine and energy, and uses AI), then the optional account
+  dates, routine and energy, and uses AI), then the AI choice (`AiChoice`:
+  "IA de DuaStella" (account + Premium), "Mi propia key" (Anthropic/OpenAI
+  selector and key field; "Comprobar y guardar" checks the key with
+  `AiService.checkApiKey` before saving it on the device) or "Luego" (rules
+  only). The choice is saved as `ai_mode`, and "Siguiente" stays off, and
+  swiping past is blocked, until it is saved. A saved choice shows as
+  chosen when the introduction is seen again. Then the optional account
   ("Iniciar sesión o crear cuenta") and, after it, "Permitir
   notificaciones" (`PlanNotifications.requestPermission`; the app warns
   when each plan block starts, and a refusal shows `howtoNotifLater`, "you

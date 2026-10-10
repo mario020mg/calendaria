@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:ai_calendar/db/repository.dart';
 import 'package:flutter/material.dart';
 import '../db/daos/user_config_dao.dart';
@@ -5,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
 import '../utils/unsaved_changes.dart';
+import '../widgets/ai_mode_tile.dart';
 
 /// AI provider / API-key / model setup, split out of `SettingsScreen`
 /// (cycle #27) so that screen stays scoped to day-scheduling/energy config
@@ -42,6 +46,11 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
   // Cycle #51: "Guardar" is only enabled while `_snapshot()` differs from
   // this, taken on load and after each successful save.
   List<Object?> _initialSnapshot = const [];
+  // Which AI the app uses (the introduction's same three choices). The
+  // provider/key/model card only applies to [AiMode.ownKey].
+  AiMode _mode = AiMode.ownKey;
+  // The key as last saved, so "Guardar" only checks a key that changed.
+  String _savedKey = '';
   late final UserConfigDao _dao;
   late final AiService _aiService;
 
@@ -63,6 +72,7 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
   /// Every value `_save` writes (trimmed, as `_save` trims them), flattened
   /// for [hasUnsavedChanges].
   List<Object?> _snapshot() => [
+        _mode,
         _cfg?.aiProvider,
         _keyCtrl.text.trim(),
         _modelCtrl.text.trim(),
@@ -72,9 +82,12 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
     try {
       final cfg = await _dao.getConfig();
       final key = await _aiService.getApiKey(cfg.aiProvider);
+      final mode = await AiService.getAiMode();
       if (mounted) {
         setState(() {
           _cfg = cfg;
+          _mode = mode;
+          _savedKey = key ?? '';
           _keyCtrl.text = key ?? '';
           _modelCtrl.text = cfg.aiModel;
           _initialSnapshot = _snapshot();
@@ -100,6 +113,29 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
 
   Future<void> _save() async {
     if (_cfg == null) return;
+    if (_mode != AiMode.ownKey) {
+      // DuaStella's AI or none: only the choice changes; a saved key stays.
+      setState(() => _saving = true);
+      try {
+        await AiService.saveAiMode(_mode);
+        if (mounted) {
+          setState(() => _initialSnapshot = _snapshot());
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('✅ ${context.l10n.settingsSaved}')),
+          );
+        }
+      } catch (e) {
+        debugPrint('AiSettingsScreen._save failed: $e');
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.saveError)),
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _saving = false);
+      }
+      return;
+    }
 
     // FIX (cycle #32): the API key field above gets a dedicated blank-value
     // warning, but this field had no check at all -- no `.trim()`, no
@@ -124,12 +160,25 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
     setState(() => _saving = true);
     try {
       final apiKey = _keyCtrl.text.trim();
+      // A new key is checked with a live call before anything is saved.
+      if (apiKey.isNotEmpty &&
+          apiKey != _savedKey &&
+          !await _aiService.checkApiKey(_cfg!.aiProvider, apiKey)) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.aiKeyInvalid)),
+          );
+        }
+        return;
+      }
       final updated = _cfg!.copyWith(aiModel: model);
       await _dao.saveConfig(updated);
       await _aiService.saveApiKey(updated.aiProvider, apiKey);
+      await AiService.saveAiMode(AiMode.ownKey);
       if (mounted) {
         setState(() {
           _cfg = updated;
+          _savedKey = apiKey;
           _initialSnapshot = _snapshot();
         });
         // An empty key isn't a hard block -- the rest of the app works
@@ -149,7 +198,12 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
       debugPrint('AiSettingsScreen._save failed: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.saveError)),
+          SnackBar(
+              content: Text(e is AiApiException ||
+                      e is SocketException ||
+                      e is TimeoutException
+                  ? AiService.describeError(e, context.l10n)
+                  : context.l10n.saveError)),
         );
       }
     } finally {
@@ -194,6 +248,7 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
     if (mounted) {
       setState(() {
         _keyCtrl.text = key ?? '';
+        _savedKey = key ?? '';
         _reloadingKey = false;
       });
     }
@@ -255,6 +310,13 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
         ],
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: [
+        for (final mode in AiMode.values)
+          AiModeTile(
+              mode: mode,
+              selected: _mode == mode,
+              onTap: () => setState(() => _mode = mode)),
+        const SizedBox(height: 8),
+        if (_mode == AiMode.ownKey)
         Card(
             child: Padding(
                 padding: const EdgeInsets.all(16),

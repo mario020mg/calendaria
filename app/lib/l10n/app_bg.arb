@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Изображението е добавено",
   "templateAiImageRemove": "Премахни изображението",
   "eventsSearchPremiumOnly": "Нужен ти е Premium, за да използваш тази функция. Premium намира реални събития близо до теб, свързани с целите ти.",
-  "eventsSearchSeePremium": "Виж Premium"
+  "eventsSearchSeePremium": "Виж Premium",
+  "aiChoiceTitle": "Кой ИИ искате да използвате?",
+  "aiChoiceText": "Можете да го смените по всяко време в Настройки → ИИ.",
+  "aiModeDuaStella": "ИИ на DuaStella",
+  "aiModeDuaStellaText": "Нищо за настройване: ИИ работи на нашия сървър. Нужни са акаунт и Premium.",
+  "aiModeOwnKey": "Мой собствен ключ",
+  "aiModeOwnKeyText": "Поставете своя ключ за Anthropic или OpenAI. Вие плащате за него и той се пази само на този телефон.",
+  "aiModeLater": "По-късно",
+  "aiModeLaterText": "Приложението работи и без ИИ, с планове по правила. Можете да го смените в Настройки → ИИ.",
+  "aiKeyCheck": "Провери и запази",
+  "aiKeyChecking": "Проверка…",
+  "aiKeyValid": "Ключът работи и е запазен",
+  "aiKeyInvalid": "Този ключ не работи. Проверете го и опитайте отново.",
+  "errorAiOff": "Не е избран ИИ. Изберете в Настройки → ИИ, за да използвате това.",
+  "errorAiNeedsAccount": "ИИ на DuaStella изисква акаунт. Влезте от Настройки.",
+  "errorAiNeedsPremium": "ИИ на DuaStella е част от Premium. Вземете Premium или използвайте свой ключ в Настройки → ИИ."
 }

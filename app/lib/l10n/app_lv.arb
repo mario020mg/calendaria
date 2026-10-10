@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Attēls pievienots",
   "templateAiImageRemove": "Noņemt attēlu",
   "eventsSearchPremiumOnly": "Lai izmantotu šo funkciju, nepieciešams Premium. Premium atrod īstus pasākumus tavā tuvumā, kas saistīti ar taviem mērķiem.",
-  "eventsSearchSeePremium": "Skatīt Premium"
+  "eventsSearchSeePremium": "Skatīt Premium",
+  "aiChoiceTitle": "Kuru MI vēlaties izmantot?",
+  "aiChoiceText": "To var mainīt jebkurā laikā: Iestatījumi → MI.",
+  "aiModeDuaStella": "DuaStella MI",
+  "aiModeDuaStellaText": "Nekas nav jāiestata: MI darbojas mūsu serverī. Nepieciešams konts un Premium.",
+  "aiModeOwnKey": "Mana atslēga",
+  "aiModeOwnKeyText": "Ielīmējiet savu Anthropic vai OpenAI atslēgu. Par to maksājat jūs, un tā tiek glabāta tikai šajā tālrunī.",
+  "aiModeLater": "Vēlāk",
+  "aiModeLaterText": "Lietotne darbojas arī bez MI, ar plāniem pēc noteikumiem. To var mainīt: Iestatījumi → MI.",
+  "aiKeyCheck": "Pārbaudīt un saglabāt",
+  "aiKeyChecking": "Pārbauda…",
+  "aiKeyValid": "Atslēga darbojas un ir saglabāta",
+  "aiKeyInvalid": "Šī atslēga nedarbojas. Pārbaudiet to un mēģiniet vēlreiz.",
+  "errorAiOff": "MI nav izvēlēts. Izvēlieties to: Iestatījumi → MI.",
+  "errorAiNeedsAccount": "DuaStella MI nepieciešams konts. Piesakieties iestatījumos.",
+  "errorAiNeedsPremium": "DuaStella MI ir daļa no Premium. Iegādājieties Premium vai izmantojiet savu atslēgu: Iestatījumi → MI."
 }

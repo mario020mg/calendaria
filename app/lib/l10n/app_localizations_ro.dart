@@ -1671,4 +1671,49 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Vezi Premium';
+
+  @override
+  String get aiChoiceTitle => "Ce IA vrei să folosești?";
+
+  @override
+  String get aiChoiceText => "O poți schimba oricând din Setări → IA.";
+
+  @override
+  String get aiModeDuaStella => "IA DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "Nimic de configurat: IA rulează pe serverul nostru. Necesită cont și Premium.";
+
+  @override
+  String get aiModeOwnKey => "Cheia mea";
+
+  @override
+  String get aiModeOwnKeyText => "Lipește cheia ta Anthropic sau OpenAI. O plătești tu și se păstrează doar pe acest telefon.";
+
+  @override
+  String get aiModeLater => "Mai târziu";
+
+  @override
+  String get aiModeLaterText => "Aplicația funcționează fără IA, cu planuri făcute după reguli. Poți schimba asta din Setări → IA.";
+
+  @override
+  String get aiKeyCheck => "Verifică și salvează";
+
+  @override
+  String get aiKeyChecking => "Se verifică…";
+
+  @override
+  String get aiKeyValid => "Cheia funcționează și a fost salvată";
+
+  @override
+  String get aiKeyInvalid => "Cheia nu funcționează. Verific-o și încearcă din nou.";
+
+  @override
+  String get errorAiOff => "Nicio IA aleasă. Alege una din Setări → IA pentru a folosi asta.";
+
+  @override
+  String get errorAiNeedsAccount => "IA DuaStella necesită un cont. Conectează-te din Setări.";
+
+  @override
+  String get errorAiNeedsPremium => "IA DuaStella face parte din Premium. Treci la Premium sau folosește-ți cheia din Setări → IA.";
 }

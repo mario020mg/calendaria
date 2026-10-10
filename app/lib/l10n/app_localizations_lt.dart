@@ -1659,4 +1659,49 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Peržiūrėti Premium';
+
+  @override
+  String get aiChoiceTitle => "Kurį DI norite naudoti?";
+
+  @override
+  String get aiChoiceText => "Bet kada galite pakeisti: Nustatymai → DI.";
+
+  @override
+  String get aiModeDuaStella => "DuaStella DI";
+
+  @override
+  String get aiModeDuaStellaText => "Nieko nereikia nustatyti: DI veikia mūsų serveryje. Reikia paskyros ir Premium.";
+
+  @override
+  String get aiModeOwnKey => "Mano raktas";
+
+  @override
+  String get aiModeOwnKeyText => "Įklijuokite savo Anthropic arba OpenAI raktą. Už jį mokate jūs, ir jis saugomas tik šiame telefone.";
+
+  @override
+  String get aiModeLater => "Vėliau";
+
+  @override
+  String get aiModeLaterText => "Programėlė veikia ir be DI, su taisyklėmis paremtais planais. Galite pakeisti: Nustatymai → DI.";
+
+  @override
+  String get aiKeyCheck => "Patikrinti ir išsaugoti";
+
+  @override
+  String get aiKeyChecking => "Tikrinama…";
+
+  @override
+  String get aiKeyValid => "Raktas veikia ir išsaugotas";
+
+  @override
+  String get aiKeyInvalid => "Šis raktas neveikia. Patikrinkite jį ir bandykite dar kartą.";
+
+  @override
+  String get errorAiOff => "DI nepasirinktas. Pasirinkite jį: Nustatymai → DI.";
+
+  @override
+  String get errorAiNeedsAccount => "DuaStella DI reikia paskyros. Prisijunkite nustatymuose.";
+
+  @override
+  String get errorAiNeedsPremium => "DuaStella DI yra Premium dalis. Įsigykite Premium arba naudokite savo raktą: Nustatymai → DI.";
 }

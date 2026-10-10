@@ -1660,4 +1660,49 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Bekijk Premium';
+
+  @override
+  String get aiChoiceTitle => "Welke AI wil je gebruiken?";
+
+  @override
+  String get aiChoiceText => "Je kunt dit altijd wijzigen in Instellingen → AI.";
+
+  @override
+  String get aiModeDuaStella => "DuaStella-AI";
+
+  @override
+  String get aiModeDuaStellaText => "Niets in te stellen: de AI draait op onze server. Vereist een account en Premium.";
+
+  @override
+  String get aiModeOwnKey => "Mijn eigen sleutel";
+
+  @override
+  String get aiModeOwnKeyText => "Plak je Anthropic- of OpenAI-sleutel. Jij betaalt ervoor, en hij wordt alleen op deze telefoon bewaard.";
+
+  @override
+  String get aiModeLater => "Later";
+
+  @override
+  String get aiModeLaterText => "De app werkt zonder AI, met plannen volgens regels. Je kunt dit wijzigen in Instellingen → AI.";
+
+  @override
+  String get aiKeyCheck => "Controleren en opslaan";
+
+  @override
+  String get aiKeyChecking => "Controleren…";
+
+  @override
+  String get aiKeyValid => "De sleutel werkt en is opgeslagen";
+
+  @override
+  String get aiKeyInvalid => "Die sleutel werkt niet. Controleer hem en probeer het opnieuw.";
+
+  @override
+  String get errorAiOff => "Geen AI gekozen. Kies er een in Instellingen → AI om dit te gebruiken.";
+
+  @override
+  String get errorAiNeedsAccount => "De DuaStella-AI vereist een account. Log in via Instellingen.";
+
+  @override
+  String get errorAiNeedsPremium => "De DuaStella-AI hoort bij Premium. Neem Premium of gebruik je eigen sleutel in Instellingen → AI.";
 }

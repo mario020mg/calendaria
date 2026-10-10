@@ -1661,4 +1661,49 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Vedi Premium';
+
+  @override
+  String get aiChoiceTitle => "Quale IA vuoi usare?";
+
+  @override
+  String get aiChoiceText => "Puoi cambiarla quando vuoi in Impostazioni → IA.";
+
+  @override
+  String get aiModeDuaStella => "IA di DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "Niente da configurare: l'IA passa dal nostro server. Richiede un account e Premium.";
+
+  @override
+  String get aiModeOwnKey => "La mia chiave";
+
+  @override
+  String get aiModeOwnKeyText => "Incolla la tua chiave Anthropic o OpenAI. La paghi tu ed è salvata solo su questo telefono.";
+
+  @override
+  String get aiModeLater => "Più tardi";
+
+  @override
+  String get aiModeLaterText => "L'app funziona senza IA, con piani fatti da regole. Puoi cambiarlo in Impostazioni → IA.";
+
+  @override
+  String get aiKeyCheck => "Verifica e salva";
+
+  @override
+  String get aiKeyChecking => "Verifica in corso…";
+
+  @override
+  String get aiKeyValid => "La chiave funziona ed è salvata";
+
+  @override
+  String get aiKeyInvalid => "Questa chiave non funziona. Controllala e riprova.";
+
+  @override
+  String get errorAiOff => "Nessuna IA scelta. Scegline una in Impostazioni → IA per usare questa funzione.";
+
+  @override
+  String get errorAiNeedsAccount => "L'IA di DuaStella richiede un account. Accedi dalle Impostazioni.";
+
+  @override
+  String get errorAiNeedsPremium => "L'IA di DuaStella fa parte di Premium. Passa a Premium o usa la tua chiave in Impostazioni → IA.";
 }

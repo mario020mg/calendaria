@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Afbeelding toegevoegd",
   "templateAiImageRemove": "Afbeelding verwijderen",
   "eventsSearchPremiumOnly": "Je hebt Premium nodig om deze functie te gebruiken. Premium vindt echte evenementen bij jou in de buurt die bij je doelen passen.",
-  "eventsSearchSeePremium": "Bekijk Premium"
+  "eventsSearchSeePremium": "Bekijk Premium",
+  "aiChoiceTitle": "Welke AI wil je gebruiken?",
+  "aiChoiceText": "Je kunt dit altijd wijzigen in Instellingen → AI.",
+  "aiModeDuaStella": "DuaStella-AI",
+  "aiModeDuaStellaText": "Niets in te stellen: de AI draait op onze server. Vereist een account en Premium.",
+  "aiModeOwnKey": "Mijn eigen sleutel",
+  "aiModeOwnKeyText": "Plak je Anthropic- of OpenAI-sleutel. Jij betaalt ervoor, en hij wordt alleen op deze telefoon bewaard.",
+  "aiModeLater": "Later",
+  "aiModeLaterText": "De app werkt zonder AI, met plannen volgens regels. Je kunt dit wijzigen in Instellingen → AI.",
+  "aiKeyCheck": "Controleren en opslaan",
+  "aiKeyChecking": "Controleren…",
+  "aiKeyValid": "De sleutel werkt en is opgeslagen",
+  "aiKeyInvalid": "Die sleutel werkt niet. Controleer hem en probeer het opnieuw.",
+  "errorAiOff": "Geen AI gekozen. Kies er een in Instellingen → AI om dit te gebruiken.",
+  "errorAiNeedsAccount": "De DuaStella-AI vereist een account. Log in via Instellingen.",
+  "errorAiNeedsPremium": "De DuaStella-AI hoort bij Premium. Neem Premium of gebruik je eigen sleutel in Instellingen → AI."
 }

@@ -54,6 +54,20 @@ enum AIProvider {
   openai,
 }
 
+/// Which AI the app uses, picked in the introduction and in Settings → AI
+/// (saved in `shared_preferences` as `ai_mode`, see `AiService.getAiMode`).
+enum AiMode {
+  /// DuaStella's AI, through our server (`POST /api/ai`): needs an account
+  /// and Premium.
+  duastella,
+
+  /// The user's own Anthropic/OpenAI key, kept only on the device.
+  ownKey,
+
+  /// No AI: plans are made by rules; AI features ask to pick one.
+  none,
+}
+
 // Cycle #54: the one place the per-provider default model ids live. Update
 // these (not literals elsewhere) when a provider retires a model.
 const kDefaultAnthropicModel = 'claude-sonnet-5';

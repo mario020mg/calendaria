@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Vaizdas pridėtas",
   "templateAiImageRemove": "Pašalinti vaizdą",
   "eventsSearchPremiumOnly": "Šiai funkcijai reikia Premium. Premium suranda tikrus renginius šalia tavęs, susijusius su tavo tikslais.",
-  "eventsSearchSeePremium": "Peržiūrėti Premium"
+  "eventsSearchSeePremium": "Peržiūrėti Premium",
+  "aiChoiceTitle": "Kurį DI norite naudoti?",
+  "aiChoiceText": "Bet kada galite pakeisti: Nustatymai → DI.",
+  "aiModeDuaStella": "DuaStella DI",
+  "aiModeDuaStellaText": "Nieko nereikia nustatyti: DI veikia mūsų serveryje. Reikia paskyros ir Premium.",
+  "aiModeOwnKey": "Mano raktas",
+  "aiModeOwnKeyText": "Įklijuokite savo Anthropic arba OpenAI raktą. Už jį mokate jūs, ir jis saugomas tik šiame telefone.",
+  "aiModeLater": "Vėliau",
+  "aiModeLaterText": "Programėlė veikia ir be DI, su taisyklėmis paremtais planais. Galite pakeisti: Nustatymai → DI.",
+  "aiKeyCheck": "Patikrinti ir išsaugoti",
+  "aiKeyChecking": "Tikrinama…",
+  "aiKeyValid": "Raktas veikia ir išsaugotas",
+  "aiKeyInvalid": "Šis raktas neveikia. Patikrinkite jį ir bandykite dar kartą.",
+  "errorAiOff": "DI nepasirinktas. Pasirinkite jį: Nustatymai → DI.",
+  "errorAiNeedsAccount": "DuaStella DI reikia paskyros. Prisijunkite nustatymuose.",
+  "errorAiNeedsPremium": "DuaStella DI yra Premium dalis. Įsigykite Premium arba naudokite savo raktą: Nustatymai → DI."
 }

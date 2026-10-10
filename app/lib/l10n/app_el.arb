@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Η εικόνα προστέθηκε",
   "templateAiImageRemove": "Αφαίρεση εικόνας",
   "eventsSearchPremiumOnly": "Χρειάζεσαι Premium για να χρησιμοποιήσεις αυτή τη λειτουργία. Το Premium βρίσκει πραγματικές εκδηλώσεις κοντά σου σχετικές με τους στόχους σου.",
-  "eventsSearchSeePremium": "Δες το Premium"
+  "eventsSearchSeePremium": "Δες το Premium",
+  "aiChoiceTitle": "Ποια ΤΝ θέλετε να χρησιμοποιείτε;",
+  "aiChoiceText": "Μπορείτε να την αλλάξετε όποτε θέλετε στις Ρυθμίσεις → ΤΝ.",
+  "aiModeDuaStella": "ΤΝ της DuaStella",
+  "aiModeDuaStellaText": "Τίποτα για ρύθμιση: η ΤΝ τρέχει στον διακομιστή μας. Χρειάζεται λογαριασμό και Premium.",
+  "aiModeOwnKey": "Δικό μου κλειδί",
+  "aiModeOwnKeyText": "Επικολλήστε το κλειδί σας Anthropic ή OpenAI. Το πληρώνετε εσείς και αποθηκεύεται μόνο σε αυτό το κινητό.",
+  "aiModeLater": "Αργότερα",
+  "aiModeLaterText": "Η εφαρμογή λειτουργεί χωρίς ΤΝ, με πλάνα βάσει κανόνων. Μπορείτε να το αλλάξετε στις Ρυθμίσεις → ΤΝ.",
+  "aiKeyCheck": "Έλεγχος και αποθήκευση",
+  "aiKeyChecking": "Έλεγχος…",
+  "aiKeyValid": "Το κλειδί λειτουργεί και αποθηκεύτηκε",
+  "aiKeyInvalid": "Αυτό το κλειδί δεν λειτουργεί. Ελέγξτε το και δοκιμάστε ξανά.",
+  "errorAiOff": "Δεν έχει επιλεγεί ΤΝ. Επιλέξτε μία στις Ρυθμίσεις → ΤΝ για να το χρησιμοποιήσετε.",
+  "errorAiNeedsAccount": "Η ΤΝ της DuaStella χρειάζεται λογαριασμό. Συνδεθείτε από τις Ρυθμίσεις.",
+  "errorAiNeedsPremium": "Η ΤΝ της DuaStella είναι μέρος του Premium. Αποκτήστε Premium ή χρησιμοποιήστε δικό σας κλειδί στις Ρυθμίσεις → ΤΝ."
 }

@@ -22,6 +22,9 @@ via constructor parameters.
   `_motionText`, which keeps the old precision (2 decimals below 0.1, 1
   below 10, else none) and only swaps `.` for `,`. `formatDecimal` would
   round 0.05 up to "0,1".
+- `ai_mode_tile.dart` — `AiModeTile`, one of the three `AiMode` choices
+  as a selectable card (name and what it means). Shared by the
+  introduction's AI page and `ai_settings_screen.dart`.
 - `block_tile.dart` — `BlockTile`, a single schedule-block row (used to
   render `DayBlock`/`TemplateBlock` entries in lists).
 - `activation_chips.dart` — `ActivationChips`, the `ActivationLevel`

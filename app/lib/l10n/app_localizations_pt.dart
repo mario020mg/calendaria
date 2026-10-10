@@ -1659,4 +1659,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Ver Premium';
+
+  @override
+  String get aiChoiceTitle => "Que IA queres usar?";
+
+  @override
+  String get aiChoiceText => "Podes mudá-la quando quiseres em Definições → IA.";
+
+  @override
+  String get aiModeDuaStella => "IA da DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "Nada para configurar: a IA passa pelo nosso servidor. Requer conta e Premium.";
+
+  @override
+  String get aiModeOwnKey => "A minha chave";
+
+  @override
+  String get aiModeOwnKeyText => "Cola a tua chave da Anthropic ou da OpenAI. És tu que a pagas, e só é guardada neste telemóvel.";
+
+  @override
+  String get aiModeLater => "Mais tarde";
+
+  @override
+  String get aiModeLaterText => "A app funciona sem IA, com planos feitos por regras. Podes mudar isto em Definições → IA.";
+
+  @override
+  String get aiKeyCheck => "Verificar e guardar";
+
+  @override
+  String get aiKeyChecking => "A verificar…";
+
+  @override
+  String get aiKeyValid => "A chave funciona e foi guardada";
+
+  @override
+  String get aiKeyInvalid => "Essa chave não funciona. Verifica-a e tenta de novo.";
+
+  @override
+  String get errorAiOff => "Nenhuma IA escolhida. Escolhe uma em Definições → IA para usar isto.";
+
+  @override
+  String get errorAiNeedsAccount => "A IA da DuaStella precisa de uma conta. Inicia sessão nas Definições.";
+
+  @override
+  String get errorAiNeedsPremium => "A IA da DuaStella faz parte do Premium. Adere ao Premium ou usa a tua chave em Definições → IA.";
 }

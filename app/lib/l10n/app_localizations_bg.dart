@@ -1651,4 +1651,49 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Виж Premium';
+
+  @override
+  String get aiChoiceTitle => "Кой ИИ искате да използвате?";
+
+  @override
+  String get aiChoiceText => "Можете да го смените по всяко време в Настройки → ИИ.";
+
+  @override
+  String get aiModeDuaStella => "ИИ на DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "Нищо за настройване: ИИ работи на нашия сървър. Нужни са акаунт и Premium.";
+
+  @override
+  String get aiModeOwnKey => "Мой собствен ключ";
+
+  @override
+  String get aiModeOwnKeyText => "Поставете своя ключ за Anthropic или OpenAI. Вие плащате за него и той се пази само на този телефон.";
+
+  @override
+  String get aiModeLater => "По-късно";
+
+  @override
+  String get aiModeLaterText => "Приложението работи и без ИИ, с планове по правила. Можете да го смените в Настройки → ИИ.";
+
+  @override
+  String get aiKeyCheck => "Провери и запази";
+
+  @override
+  String get aiKeyChecking => "Проверка…";
+
+  @override
+  String get aiKeyValid => "Ключът работи и е запазен";
+
+  @override
+  String get aiKeyInvalid => "Този ключ не работи. Проверете го и опитайте отново.";
+
+  @override
+  String get errorAiOff => "Не е избран ИИ. Изберете в Настройки → ИИ, за да използвате това.";
+
+  @override
+  String get errorAiNeedsAccount => "ИИ на DuaStella изисква акаунт. Влезте от Настройки.";
+
+  @override
+  String get errorAiNeedsPremium => "ИИ на DuaStella е част от Premium. Вземете Premium или използвайте свой ключ в Настройки → ИИ.";
 }

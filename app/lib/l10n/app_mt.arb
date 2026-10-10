@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Immaġni miżjuda",
   "templateAiImageRemove": "Neħħi l-immaġni",
   "eventsSearchPremiumOnly": "Għandek bżonn Premium biex tuża din il-funzjoni. Premium isib avvenimenti reali qribek relatati mal-għanijiet tiegħek.",
-  "eventsSearchSeePremium": "Ara Premium"
+  "eventsSearchSeePremium": "Ara Premium",
+  "aiChoiceTitle": "Liema IA trid tuża?",
+  "aiChoiceText": "Tista' tibdilha meta trid f'Settings → IA.",
+  "aiModeDuaStella": "IA ta' DuaStella",
+  "aiModeDuaStellaText": "M'hemm xejn x'tissettja: l-IA taħdem fuq is-server tagħna. Teħtieġ kont u Premium.",
+  "aiModeOwnKey": "Iċ-ċavetta tiegħi",
+  "aiModeOwnKeyText": "Waħħal iċ-ċavetta tiegħek ta' Anthropic jew OpenAI. Int tħallas għaliha, u tinħażen biss fuq dan il-mowbajl.",
+  "aiModeLater": "Aktar tard",
+  "aiModeLaterText": "L-app taħdem mingħajr IA, bi pjanijiet magħmula minn regoli. Tista' tibdilha f'Settings → IA.",
+  "aiKeyCheck": "Iċċekkja u ssejvja",
+  "aiKeyChecking": "Qed jiċċekkja…",
+  "aiKeyValid": "Iċ-ċavetta taħdem u ġiet issejvjata",
+  "aiKeyInvalid": "Dik iċ-ċavetta ma taħdimx. Iċċekkjaha u erġa' pprova.",
+  "errorAiOff": "L-ebda IA magħżula. Agħżel waħda f'Settings → IA biex tuża dan.",
+  "errorAiNeedsAccount": "L-IA ta' DuaStella teħtieġ kont. Idħol minn Settings.",
+  "errorAiNeedsPremium": "L-IA ta' DuaStella hija parti minn Premium. Ħu Premium jew uża ċ-ċavetta tiegħek f'Settings → IA."
 }

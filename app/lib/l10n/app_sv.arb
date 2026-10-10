@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Bild tillagd",
   "templateAiImageRemove": "Ta bort bild",
   "eventsSearchPremiumOnly": "Du behöver Premium för att använda den här funktionen. Premium hittar riktiga evenemang nära dig som hör ihop med dina mål.",
-  "eventsSearchSeePremium": "Se Premium"
+  "eventsSearchSeePremium": "Se Premium",
+  "aiChoiceTitle": "Vilken AI vill du använda?",
+  "aiChoiceText": "Du kan ändra det när som helst i Inställningar → AI.",
+  "aiModeDuaStella": "DuaStellas AI",
+  "aiModeDuaStellaText": "Inget att ställa in: AI:n körs på vår server. Kräver ett konto och Premium.",
+  "aiModeOwnKey": "Min egen nyckel",
+  "aiModeOwnKeyText": "Klistra in din Anthropic- eller OpenAI-nyckel. Du betalar för den, och den sparas bara på den här telefonen.",
+  "aiModeLater": "Senare",
+  "aiModeLaterText": "Appen fungerar utan AI, med planer gjorda efter regler. Du kan ändra det i Inställningar → AI.",
+  "aiKeyCheck": "Kontrollera och spara",
+  "aiKeyChecking": "Kontrollerar…",
+  "aiKeyValid": "Nyckeln fungerar och är sparad",
+  "aiKeyInvalid": "Den nyckeln fungerar inte. Kontrollera den och försök igen.",
+  "errorAiOff": "Ingen AI vald. Välj en i Inställningar → AI för att använda detta.",
+  "errorAiNeedsAccount": "DuaStellas AI kräver ett konto. Logga in via Inställningar.",
+  "errorAiNeedsPremium": "DuaStellas AI ingår i Premium. Skaffa Premium eller använd din egen nyckel i Inställningar → AI."
 }

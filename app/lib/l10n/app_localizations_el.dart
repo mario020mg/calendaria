@@ -1667,4 +1667,49 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Δες το Premium';
+
+  @override
+  String get aiChoiceTitle => "Ποια ΤΝ θέλετε να χρησιμοποιείτε;";
+
+  @override
+  String get aiChoiceText => "Μπορείτε να την αλλάξετε όποτε θέλετε στις Ρυθμίσεις → ΤΝ.";
+
+  @override
+  String get aiModeDuaStella => "ΤΝ της DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "Τίποτα για ρύθμιση: η ΤΝ τρέχει στον διακομιστή μας. Χρειάζεται λογαριασμό και Premium.";
+
+  @override
+  String get aiModeOwnKey => "Δικό μου κλειδί";
+
+  @override
+  String get aiModeOwnKeyText => "Επικολλήστε το κλειδί σας Anthropic ή OpenAI. Το πληρώνετε εσείς και αποθηκεύεται μόνο σε αυτό το κινητό.";
+
+  @override
+  String get aiModeLater => "Αργότερα";
+
+  @override
+  String get aiModeLaterText => "Η εφαρμογή λειτουργεί χωρίς ΤΝ, με πλάνα βάσει κανόνων. Μπορείτε να το αλλάξετε στις Ρυθμίσεις → ΤΝ.";
+
+  @override
+  String get aiKeyCheck => "Έλεγχος και αποθήκευση";
+
+  @override
+  String get aiKeyChecking => "Έλεγχος…";
+
+  @override
+  String get aiKeyValid => "Το κλειδί λειτουργεί και αποθηκεύτηκε";
+
+  @override
+  String get aiKeyInvalid => "Αυτό το κλειδί δεν λειτουργεί. Ελέγξτε το και δοκιμάστε ξανά.";
+
+  @override
+  String get errorAiOff => "Δεν έχει επιλεγεί ΤΝ. Επιλέξτε μία στις Ρυθμίσεις → ΤΝ για να το χρησιμοποιήσετε.";
+
+  @override
+  String get errorAiNeedsAccount => "Η ΤΝ της DuaStella χρειάζεται λογαριασμό. Συνδεθείτε από τις Ρυθμίσεις.";
+
+  @override
+  String get errorAiNeedsPremium => "Η ΤΝ της DuaStella είναι μέρος του Premium. Αποκτήστε Premium ή χρησιμοποιήστε δικό σας κλειδί στις Ρυθμίσεις → ΤΝ.";
 }

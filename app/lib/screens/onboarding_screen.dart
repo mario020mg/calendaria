@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../db/repository.dart';
 import '../l10n/l10n.dart';
+import '../models/models.dart';
+import '../services/ai_service.dart';
 import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
 import '../theme/app_theme.dart';
+import '../widgets/ai_mode_tile.dart';
 import 'sign_in_screen.dart';
 
 /// The introduction: a single welcome page (the app plans your day from
-/// your objectives, dates, routine and energy, using AI), then the
+/// your objectives, dates, routine and energy, using AI), the AI choice
+/// ([AiChoice]: DuaStella's, your own key, or later), then the
 /// optional account and, after it, the notification permission (a reminder
 /// when each plan block starts; if refused, a note that it can be turned on
 /// later in Settings). There is no per-tab
@@ -52,6 +57,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _pages = PageController();
   int _index = 0;
   bool? _notificationsAllowed;
+  // The AI choice's page; "Next" stays off there until a choice is saved.
+  static const _aiPage = 1;
+  bool _aiChosen = false;
 
   @override
   void dispose() {
@@ -86,11 +94,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final pages = [
-      _Page(Icons.auto_awesome, l.onboardingWelcomeTitle,
-          l.onboardingWelcomeText),
-      _Page(Icons.person_outline, l.howtoAccountTitle, l.howtoAccountText),
-      _Page(Icons.notifications_active, l.howtoNotifTitle, l.howtoNotifText),
+    final pages = <Widget>[
+      _pageView(_Page(Icons.auto_awesome, l.onboardingWelcomeTitle,
+          l.onboardingWelcomeText)),
+      AiChoice(onChanged: (saved) => setState(() => _aiChosen = saved)),
+      _pageView(
+          _Page(Icons.person_outline, l.howtoAccountTitle, l.howtoAccountText)),
+      _pageView(_Page(
+          Icons.notifications_active, l.howtoNotifTitle, l.howtoNotifText)),
     ];
     final accountPage = pages.length - 2;
     final last = _index == pages.length - 1;
@@ -109,7 +120,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Text(l.howtoStartSetup));
     } else {
       primary = ElevatedButton(
-          onPressed: _nextPage, child: Text(l.onboardingNext));
+          onPressed: _index == _aiPage && !_aiChosen ? null : _nextPage,
+          child: Text(l.onboardingNext));
     }
 
     return Scaffold(
@@ -120,8 +132,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Expanded(
             child: PageView(
               controller: _pages,
-              onPageChanged: (i) => setState(() => _index = i),
-              children: [for (final p in pages) _pageView(p)],
+              onPageChanged: (i) {
+                setState(() => _index = i);
+                // No swiping past the AI choice before one is saved.
+                if (i > _aiPage && !_aiChosen) {
+                  _pages.animateToPage(_aiPage,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOut);
+                }
+              },
+              children: pages,
             ),
           ),
           Row(
@@ -195,6 +215,207 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               style: const TextStyle(fontSize: 16, color: AppColors.onSurface)),
         ],
       ),
+    );
+  }
+}
+
+/// The introduction's AI page: DuaStella's AI (account + Premium), your own
+/// Anthropic/OpenAI key, or "Luego" (plans by rules; change it in Settings →
+/// AI). DuaStella and "Luego" are saved on tap; your own key only once a
+/// live call accepted it ([AiService.checkApiKey]), and then the key is
+/// kept on this device only ([SharedPrefsKeyStore]). [onChanged] says
+/// whether the choice on screen is the saved one, for "Next". A choice
+/// saved before (the introduction seen again) shows as chosen.
+class AiChoice extends StatefulWidget {
+  final ValueChanged<bool> onChanged;
+  const AiChoice({super.key, required this.onChanged});
+
+  @override
+  State<AiChoice> createState() => _AiChoiceState();
+}
+
+class _AiChoiceState extends State<AiChoice> {
+  final _ai = AiService();
+  final _keyCtrl = TextEditingController();
+  AiMode? _saved;
+  AiMode? _selected;
+  AIProvider _provider = AIProvider.anthropic;
+  bool _checking = false;
+  String? _keyMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _keyCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    try {
+      final saved = await AiService.savedAiMode();
+      final cfg = await Repository.instance.userConfig.getConfig();
+      final key = await _ai.getApiKey(cfg.aiProvider);
+      if (!mounted) return;
+      setState(() {
+        _saved = _selected = saved;
+        _provider = cfg.aiProvider;
+        _keyCtrl.text = key ?? '';
+      });
+      widget.onChanged(saved != null);
+    } catch (e) {
+      debugPrint('AiChoice._load failed: $e');
+    }
+  }
+
+  Future<void> _select(AiMode mode) async {
+    setState(() {
+      _selected = mode;
+      _keyMessage = null;
+    });
+    if (mode == AiMode.ownKey) {
+      // Saved only after the key is checked.
+      widget.onChanged(_saved == AiMode.ownKey);
+      return;
+    }
+    try {
+      await AiService.saveAiMode(mode);
+      if (!mounted) return;
+      setState(() => _saved = mode);
+      widget.onChanged(_selected == mode);
+    } catch (e) {
+      debugPrint('AiChoice._select failed: $e');
+      if (mounted) setState(() => _keyMessage = context.l10n.saveError);
+    }
+  }
+
+  Future<void> _onProviderChanged(AIProvider provider) async {
+    setState(() {
+      _provider = provider;
+      _keyMessage = null;
+      _keyCtrl.clear();
+    });
+    final key = await _ai.getApiKey(provider);
+    if (mounted && _provider == provider) {
+      setState(() => _keyCtrl.text = key ?? '');
+    }
+  }
+
+  /// Checks the key with a live call; if it works, saves it (on the device
+  /// only), the provider (and its default model if it changed) and the mode.
+  Future<void> _checkAndSave() async {
+    final l = context.l10n;
+    final key = _keyCtrl.text.trim();
+    if (key.isEmpty) return;
+    final provider = _provider;
+    setState(() {
+      _checking = true;
+      _keyMessage = null;
+    });
+    String message;
+    try {
+      if (await _ai.checkApiKey(provider, key)) {
+        await _ai.saveApiKey(provider, key);
+        final dao = Repository.instance.userConfig;
+        final cfg = await dao.getConfig();
+        if (cfg.aiProvider != provider) {
+          await dao.saveConfig(cfg.copyWith(
+              aiProvider: provider, aiModel: defaultModelFor(provider)));
+        }
+        await AiService.saveAiMode(AiMode.ownKey);
+        _saved = AiMode.ownKey;
+        message = '✅ ${l.aiKeyValid}';
+      } else {
+        message = l.aiKeyInvalid;
+      }
+    } catch (e) {
+      debugPrint('AiChoice._checkAndSave failed: $e');
+      message = AiService.describeError(e, l);
+    }
+    if (!mounted) return;
+    setState(() {
+      _checking = false;
+      _keyMessage = message;
+    });
+    widget.onChanged(_selected == _saved);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return ListView(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      children: [
+        Text(l.aiChoiceTitle,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 12),
+        Text(l.aiChoiceText,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 16, color: AppColors.onSurface)),
+        const SizedBox(height: 16),
+        for (final mode in AiMode.values) ...[
+          AiModeTile(
+              mode: mode,
+              selected: _selected == mode,
+              onTap: () => _select(mode)),
+          if (mode == AiMode.ownKey && _selected == AiMode.ownKey)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SegmentedButton<AIProvider>(
+                    segments: const [
+                      ButtonSegment(
+                          value: AIProvider.anthropic,
+                          label: Text('Anthropic')),
+                      ButtonSegment(
+                          value: AIProvider.openai, label: Text('OpenAI')),
+                    ],
+                    selected: {_provider},
+                    onSelectionChanged: _checking
+                        ? null
+                        : (s) => _onProviderChanged(s.first),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _keyCtrl,
+                    obscureText: true,
+                    enabled: !_checking,
+                    // An edited key isn't the checked one any more.
+                    onChanged: (_) => setState(() => _keyMessage = null),
+                    decoration: InputDecoration(
+                      labelText: l.aiApiKeyLabel(
+                          _provider == AIProvider.anthropic
+                              ? 'Anthropic'
+                              : 'OpenAI'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    onPressed: _checking || _keyCtrl.text.trim().isEmpty
+                        ? null
+                        : _checkAndSave,
+                    child: Text(_checking ? l.aiKeyChecking : l.aiKeyCheck),
+                  ),
+                ],
+              ),
+            ),
+        ],
+        if (_keyMessage != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(_keyMessage!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.onSurface)),
+          ),
+        const SizedBox(height: 16),
+      ],
     );
   }
 }

@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Kép hozzáadva",
   "templateAiImageRemove": "Kép eltávolítása",
   "eventsSearchPremiumOnly": "Ehhez a funkcióhoz Premium szükséges. A Premium valódi eseményeket talál a közeledben, amelyek a céljaidhoz kapcsolódnak.",
-  "eventsSearchSeePremium": "Premium megtekintése"
+  "eventsSearchSeePremium": "Premium megtekintése",
+  "aiChoiceTitle": "Melyik MI-t szeretnéd használni?",
+  "aiChoiceText": "Bármikor módosíthatod: Beállítások → MI.",
+  "aiModeDuaStella": "DuaStella MI",
+  "aiModeDuaStellaText": "Nincs mit beállítani: az MI a szerverünkön fut. Fiók és Premium kell hozzá.",
+  "aiModeOwnKey": "Saját kulcs",
+  "aiModeOwnKeyText": "Illeszd be az Anthropic vagy OpenAI kulcsodat. Te fizetsz érte, és csak ezen a telefonon tároljuk.",
+  "aiModeLater": "Később",
+  "aiModeLaterText": "Az app MI nélkül is működik, szabályok alapján készült tervekkel. Módosíthatod: Beállítások → MI.",
+  "aiKeyCheck": "Ellenőrzés és mentés",
+  "aiKeyChecking": "Ellenőrzés…",
+  "aiKeyValid": "A kulcs működik és mentve",
+  "aiKeyInvalid": "Ez a kulcs nem működik. Ellenőrizd, és próbáld újra.",
+  "errorAiOff": "Nincs kiválasztott MI. Válassz egyet: Beállítások → MI.",
+  "errorAiNeedsAccount": "A DuaStella MI-hez fiók kell. Jelentkezz be a Beállításokban.",
+  "errorAiNeedsPremium": "A DuaStella MI a Premium része. Válts Premiumra, vagy használd a saját kulcsodat: Beállítások → MI."
 }

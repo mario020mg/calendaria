@@ -1651,4 +1651,49 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Se Premium';
+
+  @override
+  String get aiChoiceTitle => "Hvilken AI vil du bruge?";
+
+  @override
+  String get aiChoiceText => "Du kan altid ændre det i Indstillinger → AI.";
+
+  @override
+  String get aiModeDuaStella => "DuaStella AI";
+
+  @override
+  String get aiModeDuaStellaText => "Intet at sætte op: AI'en kører på vores server. Kræver en konto og Premium.";
+
+  @override
+  String get aiModeOwnKey => "Min egen nøgle";
+
+  @override
+  String get aiModeOwnKeyText => "Indsæt din Anthropic- eller OpenAI-nøgle. Du betaler for den, og den gemmes kun på denne telefon.";
+
+  @override
+  String get aiModeLater => "Senere";
+
+  @override
+  String get aiModeLaterText => "Appen virker uden AI, med planer lavet efter regler. Du kan ændre det i Indstillinger → AI.";
+
+  @override
+  String get aiKeyCheck => "Tjek og gem";
+
+  @override
+  String get aiKeyChecking => "Tjekker…";
+
+  @override
+  String get aiKeyValid => "Nøglen virker og er gemt";
+
+  @override
+  String get aiKeyInvalid => "Den nøgle virker ikke. Tjek den og prøv igen.";
+
+  @override
+  String get errorAiOff => "Ingen AI valgt. Vælg en i Indstillinger → AI for at bruge dette.";
+
+  @override
+  String get errorAiNeedsAccount => "DuaStella AI kræver en konto. Log ind fra Indstillinger.";
+
+  @override
+  String get errorAiNeedsPremium => "DuaStella AI er en del af Premium. Få Premium, eller brug din egen nøgle i Indstillinger → AI.";
 }

@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Slika dodana",
   "templateAiImageRemove": "Ukloni sliku",
   "eventsSearchPremiumOnly": "Za ovu značajku trebaš Premium. Premium pronalazi stvarne događaje u tvojoj blizini povezane s tvojim ciljevima.",
-  "eventsSearchSeePremium": "Pogledaj Premium"
+  "eventsSearchSeePremium": "Pogledaj Premium",
+  "aiChoiceTitle": "Koju UI želite koristiti?",
+  "aiChoiceText": "Možete je promijeniti bilo kada u Postavke → UI.",
+  "aiModeDuaStella": "UI DuaStella",
+  "aiModeDuaStellaText": "Ništa za postavljanje: UI radi na našem poslužitelju. Potrebni su račun i Premium.",
+  "aiModeOwnKey": "Moj vlastiti ključ",
+  "aiModeOwnKeyText": "Zalijepite svoj Anthropic ili OpenAI ključ. Vi ga plaćate i sprema se samo na ovom mobitelu.",
+  "aiModeLater": "Kasnije",
+  "aiModeLaterText": "Aplikacija radi i bez UI, s planovima po pravilima. To možete promijeniti u Postavke → UI.",
+  "aiKeyCheck": "Provjeri i spremi",
+  "aiKeyChecking": "Provjeravam…",
+  "aiKeyValid": "Ključ radi i spremljen je",
+  "aiKeyInvalid": "Taj ključ ne radi. Provjerite ga i pokušajte ponovno.",
+  "errorAiOff": "Nije odabrana UI. Odaberite je u Postavke → UI.",
+  "errorAiNeedsAccount": "UI DuaStella traži račun. Prijavite se u Postavkama.",
+  "errorAiNeedsPremium": "UI DuaStella dio je Premiuma. Uzmite Premium ili koristite svoj ključ u Postavke → UI."
 }

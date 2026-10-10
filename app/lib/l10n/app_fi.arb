@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Kuva lisätty",
   "templateAiImageRemove": "Poista kuva",
   "eventsSearchPremiumOnly": "Tarvitset Premiumin käyttääksesi tätä toimintoa. Premium löytää lähelläsi oikeita tapahtumia, jotka liittyvät tavoitteisiisi.",
-  "eventsSearchSeePremium": "Katso Premium"
+  "eventsSearchSeePremium": "Katso Premium",
+  "aiChoiceTitle": "Mitä tekoälyä haluat käyttää?",
+  "aiChoiceText": "Voit vaihtaa sen milloin tahansa kohdassa Asetukset → Tekoäly.",
+  "aiModeDuaStella": "DuaStellan tekoäly",
+  "aiModeDuaStellaText": "Ei mitään määritettävää: tekoäly toimii palvelimellamme. Vaatii tilin ja Premiumin.",
+  "aiModeOwnKey": "Oma avain",
+  "aiModeOwnKeyText": "Liitä Anthropic- tai OpenAI-avaimesi. Maksat sen itse, ja se tallennetaan vain tähän puhelimeen.",
+  "aiModeLater": "Myöhemmin",
+  "aiModeLaterText": "Sovellus toimii ilman tekoälyä, sääntöjen mukaan tehdyillä suunnitelmilla. Voit vaihtaa sen kohdassa Asetukset → Tekoäly.",
+  "aiKeyCheck": "Tarkista ja tallenna",
+  "aiKeyChecking": "Tarkistetaan…",
+  "aiKeyValid": "Avain toimii ja on tallennettu",
+  "aiKeyInvalid": "Avain ei toimi. Tarkista se ja yritä uudelleen.",
+  "errorAiOff": "Tekoälyä ei ole valittu. Valitse se kohdassa Asetukset → Tekoäly.",
+  "errorAiNeedsAccount": "DuaStellan tekoäly vaatii tilin. Kirjaudu sisään asetuksista.",
+  "errorAiNeedsPremium": "DuaStellan tekoäly kuuluu Premiumiin. Hanki Premium tai käytä omaa avaintasi kohdassa Asetukset → Tekoäly."
 }

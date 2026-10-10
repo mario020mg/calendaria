@@ -1657,4 +1657,49 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Katso Premium';
+
+  @override
+  String get aiChoiceTitle => "Mitä tekoälyä haluat käyttää?";
+
+  @override
+  String get aiChoiceText => "Voit vaihtaa sen milloin tahansa kohdassa Asetukset → Tekoäly.";
+
+  @override
+  String get aiModeDuaStella => "DuaStellan tekoäly";
+
+  @override
+  String get aiModeDuaStellaText => "Ei mitään määritettävää: tekoäly toimii palvelimellamme. Vaatii tilin ja Premiumin.";
+
+  @override
+  String get aiModeOwnKey => "Oma avain";
+
+  @override
+  String get aiModeOwnKeyText => "Liitä Anthropic- tai OpenAI-avaimesi. Maksat sen itse, ja se tallennetaan vain tähän puhelimeen.";
+
+  @override
+  String get aiModeLater => "Myöhemmin";
+
+  @override
+  String get aiModeLaterText => "Sovellus toimii ilman tekoälyä, sääntöjen mukaan tehdyillä suunnitelmilla. Voit vaihtaa sen kohdassa Asetukset → Tekoäly.";
+
+  @override
+  String get aiKeyCheck => "Tarkista ja tallenna";
+
+  @override
+  String get aiKeyChecking => "Tarkistetaan…";
+
+  @override
+  String get aiKeyValid => "Avain toimii ja on tallennettu";
+
+  @override
+  String get aiKeyInvalid => "Avain ei toimi. Tarkista se ja yritä uudelleen.";
+
+  @override
+  String get errorAiOff => "Tekoälyä ei ole valittu. Valitse se kohdassa Asetukset → Tekoäly.";
+
+  @override
+  String get errorAiNeedsAccount => "DuaStellan tekoäly vaatii tilin. Kirjaudu sisään asetuksista.";
+
+  @override
+  String get errorAiNeedsPremium => "DuaStellan tekoäly kuuluu Premiumiin. Hanki Premium tai käytä omaa avaintasi kohdassa Asetukset → Tekoäly.";
 }

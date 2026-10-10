@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Bild hinzugefügt",
   "templateAiImageRemove": "Bild entfernen",
   "eventsSearchPremiumOnly": "Für diese Funktion brauchst du Premium. Premium findet echte Veranstaltungen in deiner Nähe, die zu deinen Zielen passen.",
-  "eventsSearchSeePremium": "Premium ansehen"
+  "eventsSearchSeePremium": "Premium ansehen",
+  "aiChoiceTitle": "Welche KI möchtest du nutzen?",
+  "aiChoiceText": "Du kannst sie jederzeit unter Einstellungen → KI ändern.",
+  "aiModeDuaStella": "DuaStella-KI",
+  "aiModeDuaStellaText": "Nichts einzurichten: Die KI läuft über unseren Server. Braucht ein Konto und Premium.",
+  "aiModeOwnKey": "Eigener Schlüssel",
+  "aiModeOwnKeyText": "Füge deinen Anthropic- oder OpenAI-Schlüssel ein. Du bezahlst ihn, und er wird nur auf diesem Handy gespeichert.",
+  "aiModeLater": "Später",
+  "aiModeLaterText": "Die App funktioniert auch ohne KI, mit Plänen nach Regeln. Du kannst das unter Einstellungen → KI ändern.",
+  "aiKeyCheck": "Prüfen und speichern",
+  "aiKeyChecking": "Wird geprüft…",
+  "aiKeyValid": "Der Schlüssel funktioniert und ist gespeichert",
+  "aiKeyInvalid": "Dieser Schlüssel funktioniert nicht. Prüfe ihn und versuche es erneut.",
+  "errorAiOff": "Keine KI gewählt. Wähle eine unter Einstellungen → KI, um das zu nutzen.",
+  "errorAiNeedsAccount": "Die DuaStella-KI braucht ein Konto. Melde dich in den Einstellungen an.",
+  "errorAiNeedsPremium": "Die DuaStella-KI ist Teil von Premium. Hol dir Premium oder nutze deinen eigenen Schlüssel unter Einstellungen → KI."
 }

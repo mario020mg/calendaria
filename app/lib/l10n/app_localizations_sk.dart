@@ -1665,4 +1665,49 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Zobraziť Premium';
+
+  @override
+  String get aiChoiceTitle => "Ktorú AI chcete používať?";
+
+  @override
+  String get aiChoiceText => "Kedykoľvek ju môžete zmeniť v Nastavenia → AI.";
+
+  @override
+  String get aiModeDuaStella => "AI DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "Nič nenastavujete: AI beží na našom serveri. Vyžaduje účet a Premium.";
+
+  @override
+  String get aiModeOwnKey => "Vlastný kľúč";
+
+  @override
+  String get aiModeOwnKeyText => "Vložte svoj kľúč Anthropic alebo OpenAI. Platíte ho vy a uloží sa len v tomto telefóne.";
+
+  @override
+  String get aiModeLater => "Neskôr";
+
+  @override
+  String get aiModeLaterText => "Aplikácia funguje aj bez AI, s plánmi podľa pravidiel. Zmeníte to v Nastavenia → AI.";
+
+  @override
+  String get aiKeyCheck => "Overiť a uložiť";
+
+  @override
+  String get aiKeyChecking => "Overujem…";
+
+  @override
+  String get aiKeyValid => "Kľúč funguje a je uložený";
+
+  @override
+  String get aiKeyInvalid => "Tento kľúč nefunguje. Skontrolujte ho a skúste to znova.";
+
+  @override
+  String get errorAiOff => "Nie je vybraná žiadna AI. Vyberte ju v Nastavenia → AI.";
+
+  @override
+  String get errorAiNeedsAccount => "AI DuaStella vyžaduje účet. Prihláste sa v Nastaveniach.";
+
+  @override
+  String get errorAiNeedsPremium => "AI DuaStella je súčasťou Premium. Získajte Premium alebo použite vlastný kľúč v Nastavenia → AI.";
 }

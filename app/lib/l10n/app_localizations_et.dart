@@ -1652,4 +1652,49 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Vaata Premiumit';
+
+  @override
+  String get aiChoiceTitle => "Millist tehisintellekti soovid kasutada?";
+
+  @override
+  String get aiChoiceText => "Saad seda igal ajal muuta: Seaded → TI.";
+
+  @override
+  String get aiModeDuaStella => "DuaStella TI";
+
+  @override
+  String get aiModeDuaStellaText => "Midagi pole vaja seadistada: TI töötab meie serveris. Vajab kontot ja Premiumit.";
+
+  @override
+  String get aiModeOwnKey => "Minu oma võti";
+
+  @override
+  String get aiModeOwnKeyText => "Kleebi oma Anthropicu või OpenAI võti. Maksad selle eest ise ja see salvestatakse ainult selles telefonis.";
+
+  @override
+  String get aiModeLater => "Hiljem";
+
+  @override
+  String get aiModeLaterText => "Rakendus töötab ka ilma TI-ta, reeglite põhjal tehtud plaanidega. Saad seda muuta: Seaded → TI.";
+
+  @override
+  String get aiKeyCheck => "Kontrolli ja salvesta";
+
+  @override
+  String get aiKeyChecking => "Kontrollin…";
+
+  @override
+  String get aiKeyValid => "Võti töötab ja on salvestatud";
+
+  @override
+  String get aiKeyInvalid => "See võti ei tööta. Kontrolli seda ja proovi uuesti.";
+
+  @override
+  String get errorAiOff => "TI pole valitud. Vali see jaotises Seaded → TI.";
+
+  @override
+  String get errorAiNeedsAccount => "DuaStella TI vajab kontot. Logi sisse seadetest.";
+
+  @override
+  String get errorAiNeedsPremium => "DuaStella TI on osa Premiumist. Hangi Premium või kasuta oma võtit: Seaded → TI.";
 }

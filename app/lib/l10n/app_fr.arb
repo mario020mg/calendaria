@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Image ajoutée",
   "templateAiImageRemove": "Retirer l'image",
   "eventsSearchPremiumOnly": "Tu as besoin de Premium pour utiliser cette fonction. Premium trouve de vrais événements près de chez toi liés à tes objectifs.",
-  "eventsSearchSeePremium": "Voir Premium"
+  "eventsSearchSeePremium": "Voir Premium",
+  "aiChoiceTitle": "Quelle IA voulez-vous utiliser ?",
+  "aiChoiceText": "Vous pouvez la changer à tout moment dans Réglages → IA.",
+  "aiModeDuaStella": "IA de DuaStella",
+  "aiModeDuaStellaText": "Rien à configurer : l'IA passe par notre serveur. Nécessite un compte et Premium.",
+  "aiModeOwnKey": "Ma propre clé",
+  "aiModeOwnKeyText": "Collez votre clé Anthropic ou OpenAI. Vous la payez, et elle n'est enregistrée que sur ce téléphone.",
+  "aiModeLater": "Plus tard",
+  "aiModeLaterText": "L'app fonctionne sans IA, avec des plans faits par des règles. Vous pouvez changer cela dans Réglages → IA.",
+  "aiKeyCheck": "Vérifier et enregistrer",
+  "aiKeyChecking": "Vérification…",
+  "aiKeyValid": "La clé fonctionne et est enregistrée",
+  "aiKeyInvalid": "Cette clé ne fonctionne pas. Vérifiez-la et réessayez.",
+  "errorAiOff": "Aucune IA choisie. Choisissez-en une dans Réglages → IA pour utiliser ceci.",
+  "errorAiNeedsAccount": "L'IA de DuaStella nécessite un compte. Connectez-vous depuis les Réglages.",
+  "errorAiNeedsPremium": "L'IA de DuaStella fait partie de Premium. Passez à Premium ou utilisez votre propre clé dans Réglages → IA."
 }

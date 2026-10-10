@@ -1651,4 +1651,49 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Skatīt Premium';
+
+  @override
+  String get aiChoiceTitle => "Kuru MI vēlaties izmantot?";
+
+  @override
+  String get aiChoiceText => "To var mainīt jebkurā laikā: Iestatījumi → MI.";
+
+  @override
+  String get aiModeDuaStella => "DuaStella MI";
+
+  @override
+  String get aiModeDuaStellaText => "Nekas nav jāiestata: MI darbojas mūsu serverī. Nepieciešams konts un Premium.";
+
+  @override
+  String get aiModeOwnKey => "Mana atslēga";
+
+  @override
+  String get aiModeOwnKeyText => "Ielīmējiet savu Anthropic vai OpenAI atslēgu. Par to maksājat jūs, un tā tiek glabāta tikai šajā tālrunī.";
+
+  @override
+  String get aiModeLater => "Vēlāk";
+
+  @override
+  String get aiModeLaterText => "Lietotne darbojas arī bez MI, ar plāniem pēc noteikumiem. To var mainīt: Iestatījumi → MI.";
+
+  @override
+  String get aiKeyCheck => "Pārbaudīt un saglabāt";
+
+  @override
+  String get aiKeyChecking => "Pārbauda…";
+
+  @override
+  String get aiKeyValid => "Atslēga darbojas un ir saglabāta";
+
+  @override
+  String get aiKeyInvalid => "Šī atslēga nedarbojas. Pārbaudiet to un mēģiniet vēlreiz.";
+
+  @override
+  String get errorAiOff => "MI nav izvēlēts. Izvēlieties to: Iestatījumi → MI.";
+
+  @override
+  String get errorAiNeedsAccount => "DuaStella MI nepieciešams konts. Piesakieties iestatījumos.";
+
+  @override
+  String get errorAiNeedsPremium => "DuaStella MI ir daļa no Premium. Iegādājieties Premium vai izmantojiet savu atslēgu: Iestatījumi → MI.";
 }

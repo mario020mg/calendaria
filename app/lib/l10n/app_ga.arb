@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Íomhá curtha leis",
   "templateAiImageRemove": "Bain an íomhá",
   "eventsSearchPremiumOnly": "Teastaíonn Premium uait chun an ghné seo a úsáid. Aimsíonn Premium imeachtaí fíora in aice leat a bhaineann le do spriocanna.",
-  "eventsSearchSeePremium": "Féach ar Premium"
+  "eventsSearchSeePremium": "Féach ar Premium",
+  "aiChoiceTitle": "Cén IS ba mhaith leat a úsáid?",
+  "aiChoiceText": "Is féidir leat é a athrú am ar bith i Socruithe → IS.",
+  "aiModeDuaStella": "IS DuaStella",
+  "aiModeDuaStellaText": "Níl aon rud le socrú: ritheann an IS ar ár bhfreastalaí. Teastaíonn cuntas agus Premium.",
+  "aiModeOwnKey": "Mo eochair féin",
+  "aiModeOwnKeyText": "Greamaigh d'eochair Anthropic nó OpenAI. Íocann tusa as, agus ní stóráiltear í ach ar an bhfón seo.",
+  "aiModeLater": "Níos déanaí",
+  "aiModeLaterText": "Oibríonn an aip gan IS, le pleananna déanta de réir rialacha. Is féidir é a athrú i Socruithe → IS.",
+  "aiKeyCheck": "Seiceáil agus sábháil",
+  "aiKeyChecking": "Á sheiceáil…",
+  "aiKeyValid": "Oibríonn an eochair agus tá sí sábháilte",
+  "aiKeyInvalid": "Ní oibríonn an eochair sin. Seiceáil í agus bain triail eile as.",
+  "errorAiOff": "Níl aon IS roghnaithe. Roghnaigh ceann i Socruithe → IS chun é seo a úsáid.",
+  "errorAiNeedsAccount": "Teastaíonn cuntas ó IS DuaStella. Sínigh isteach ó Socruithe.",
+  "errorAiNeedsPremium": "Is cuid de Premium é IS DuaStella. Faigh Premium nó úsáid d'eochair féin i Socruithe → IS."
 }

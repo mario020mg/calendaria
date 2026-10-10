@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Imagine adăugată",
   "templateAiImageRemove": "Elimină imaginea",
   "eventsSearchPremiumOnly": "Ai nevoie de Premium pentru a folosi această funcție. Premium găsește evenimente reale în apropiere, legate de obiectivele tale.",
-  "eventsSearchSeePremium": "Vezi Premium"
+  "eventsSearchSeePremium": "Vezi Premium",
+  "aiChoiceTitle": "Ce IA vrei să folosești?",
+  "aiChoiceText": "O poți schimba oricând din Setări → IA.",
+  "aiModeDuaStella": "IA DuaStella",
+  "aiModeDuaStellaText": "Nimic de configurat: IA rulează pe serverul nostru. Necesită cont și Premium.",
+  "aiModeOwnKey": "Cheia mea",
+  "aiModeOwnKeyText": "Lipește cheia ta Anthropic sau OpenAI. O plătești tu și se păstrează doar pe acest telefon.",
+  "aiModeLater": "Mai târziu",
+  "aiModeLaterText": "Aplicația funcționează fără IA, cu planuri făcute după reguli. Poți schimba asta din Setări → IA.",
+  "aiKeyCheck": "Verifică și salvează",
+  "aiKeyChecking": "Se verifică…",
+  "aiKeyValid": "Cheia funcționează și a fost salvată",
+  "aiKeyInvalid": "Cheia nu funcționează. Verific-o și încearcă din nou.",
+  "errorAiOff": "Nicio IA aleasă. Alege una din Setări → IA pentru a folosi asta.",
+  "errorAiNeedsAccount": "IA DuaStella necesită un cont. Conectează-te din Setări.",
+  "errorAiNeedsPremium": "IA DuaStella face parte din Premium. Treci la Premium sau folosește-ți cheia din Setări → IA."
 }

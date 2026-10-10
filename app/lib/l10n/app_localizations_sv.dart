@@ -1650,4 +1650,49 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Se Premium';
+
+  @override
+  String get aiChoiceTitle => "Vilken AI vill du använda?";
+
+  @override
+  String get aiChoiceText => "Du kan ändra det när som helst i Inställningar → AI.";
+
+  @override
+  String get aiModeDuaStella => "DuaStellas AI";
+
+  @override
+  String get aiModeDuaStellaText => "Inget att ställa in: AI:n körs på vår server. Kräver ett konto och Premium.";
+
+  @override
+  String get aiModeOwnKey => "Min egen nyckel";
+
+  @override
+  String get aiModeOwnKeyText => "Klistra in din Anthropic- eller OpenAI-nyckel. Du betalar för den, och den sparas bara på den här telefonen.";
+
+  @override
+  String get aiModeLater => "Senare";
+
+  @override
+  String get aiModeLaterText => "Appen fungerar utan AI, med planer gjorda efter regler. Du kan ändra det i Inställningar → AI.";
+
+  @override
+  String get aiKeyCheck => "Kontrollera och spara";
+
+  @override
+  String get aiKeyChecking => "Kontrollerar…";
+
+  @override
+  String get aiKeyValid => "Nyckeln fungerar och är sparad";
+
+  @override
+  String get aiKeyInvalid => "Den nyckeln fungerar inte. Kontrollera den och försök igen.";
+
+  @override
+  String get errorAiOff => "Ingen AI vald. Välj en i Inställningar → AI för att använda detta.";
+
+  @override
+  String get errorAiNeedsAccount => "DuaStellas AI kräver ett konto. Logga in via Inställningar.";
+
+  @override
+  String get errorAiNeedsPremium => "DuaStellas AI ingår i Premium. Skaffa Premium eller använd din egen nyckel i Inställningar → AI.";
 }

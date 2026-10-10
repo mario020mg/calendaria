@@ -20,6 +20,7 @@ Node.js + Express backend for Calendaria Duastella. It:
 - `src/mailer.js` — sends the code email over SMTP (24 languages).
 - `src/payments.js` — checkout, Stripe webhook and subscription-status routes.
 - `src/events.js` — event suggestions: AI web search for real, dated events.
+- `src/ai.js` — DuaStella AI: the app's AI calls with the server's key (Premium).
 - `src/linkCheck.js` — checks that each suggested event's link answers.
 - `src/db.js` — SQLite storage (`customers`, `subscriptions`, `event_searches`,
   `accounts`, `login_codes`, `sessions`).
@@ -59,6 +60,10 @@ automatically if it exists (it is git-ignored). See `.env.example`:
 | `GOOGLE_WEB_CLIENT_ID`  | —                       | Web client ID for the website's Google button (also accepted above). Its Authorized JavaScript origins must include `PUBLIC_URL`. |
 | `TRUST_PROXY`           | `loopback, linklocal, uniquelocal` | Proxies trusted for the client IP (Express `trust proxy`). |
 | `DATABASE_PATH`         | `./data/calendaria.sqlite` | SQLite file (`:memory:` for a throwaway DB). |
+| `AI_PROVIDER`           | `EVENTS_AI_PROVIDER`    | DuaStella AI (`/api/ai`): `anthropic` or `openai`. |
+| `AI_API_KEY`            | —                       | Its key (falls back to `EVENTS_AI_API_KEY` for the same provider, then `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`). |
+| `AI_MODEL`              | `claude-sonnet-5-5` / `gpt-5` | Model for DuaStella AI.              |
+| `AI_TIMEOUT_MS`         | `60000`                 | Timeout for each DuaStella AI call.        |
 | `EVENTS_AI_PROVIDER`    | `anthropic`             | AI used for event suggestions: `anthropic` or `openai`. |
 | `EVENTS_AI_API_KEY`     | —                       | Server-side key for that provider (falls back to `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`). |
 | `EVENTS_AI_MODEL`       | `claude-sonnet-5-5` / `gpt-5` | Model used for the search.            |
@@ -72,7 +77,7 @@ automatically if it exists (it is git-ignored). See `.env.example`:
 
 Without `STRIPE_SECRET_KEY` the server still runs, but `POST /api/checkout`
 and the webhook answer `503`. Without an AI key, `POST /api/events/suggest`
-answers `503`. Without `SMTP_HOST` sign-in codes are only printed in the log
+and `POST /api/ai` answer `503`. Without `SMTP_HOST` sign-in codes are only printed in the log
 (for local development); with `NODE_ENV=production`, `POST /api/auth/code`
 then answers `503`.
 
@@ -96,6 +101,7 @@ then answers `503`.
 | `POST` | `/api/webhook`               | Stripe webhook (signature-verified with `STRIPE_WEBHOOK_SECRET`). |
 | `GET`  | `/api/subscription/:userId`  | `{ userId, premium, plan, status, currentPeriodEnd }` (the website's success page). |
 | `POST` | `/api/events/suggest`        | Bearer token; body `{ objectives, city?, onlineOnly?, language? }` → `{ events, from, to, quota }`. Premium only. |
+| `POST` | `/api/ai`                    | DuaStella AI. Bearer token; body `{ system, prompt, maxTokens?, images?: [{ mediaType, data }] }` (base64, up to 4, 12 MB body) → `{ text }`. `401` signed out, `403` not Premium, `503` no AI key, `429`/`502` the AI call failed. |
 
 ### Accounts
 

@@ -1661,4 +1661,49 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Ara Premium';
+
+  @override
+  String get aiChoiceTitle => "Liema IA trid tuża?";
+
+  @override
+  String get aiChoiceText => "Tista' tibdilha meta trid f'Settings → IA.";
+
+  @override
+  String get aiModeDuaStella => "IA ta' DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "M'hemm xejn x'tissettja: l-IA taħdem fuq is-server tagħna. Teħtieġ kont u Premium.";
+
+  @override
+  String get aiModeOwnKey => "Iċ-ċavetta tiegħi";
+
+  @override
+  String get aiModeOwnKeyText => "Waħħal iċ-ċavetta tiegħek ta' Anthropic jew OpenAI. Int tħallas għaliha, u tinħażen biss fuq dan il-mowbajl.";
+
+  @override
+  String get aiModeLater => "Aktar tard";
+
+  @override
+  String get aiModeLaterText => "L-app taħdem mingħajr IA, bi pjanijiet magħmula minn regoli. Tista' tibdilha f'Settings → IA.";
+
+  @override
+  String get aiKeyCheck => "Iċċekkja u ssejvja";
+
+  @override
+  String get aiKeyChecking => "Qed jiċċekkja…";
+
+  @override
+  String get aiKeyValid => "Iċ-ċavetta taħdem u ġiet issejvjata";
+
+  @override
+  String get aiKeyInvalid => "Dik iċ-ċavetta ma taħdimx. Iċċekkjaha u erġa' pprova.";
+
+  @override
+  String get errorAiOff => "L-ebda IA magħżula. Agħżel waħda f'Settings → IA biex tuża dan.";
+
+  @override
+  String get errorAiNeedsAccount => "L-IA ta' DuaStella teħtieġ kont. Idħol minn Settings.";
+
+  @override
+  String get errorAiNeedsPremium => "L-IA ta' DuaStella hija parti minn Premium. Ħu Premium jew uża ċ-ċavetta tiegħek f'Settings → IA.";
 }

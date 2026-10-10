@@ -12,6 +12,8 @@ import '../models/models.dart';
 import '../utils/ai_language.dart';
 import '../utils/rep_split.dart';
 import '../utils/step_deadlines.dart';
+import './auth_service.dart';
+import './billing_service.dart';
 import './calendar_engine/calendar_engine.dart';
 
 // ── Exceptions ─────────────────────────────────────────────────────────────────
@@ -33,6 +35,26 @@ class AiApiException implements Exception {
 
   @override
   String toString() => '${provider.name} API error $statusCode: $body';
+}
+
+/// The user chose "Luego" ([AiMode.none]): AI features ask to pick an AI in
+/// Settings → AI.
+class AiDisabledException implements Exception {
+  const AiDisabledException();
+
+  @override
+  String toString() => 'No AI chosen. Pick one in Settings → AI.';
+}
+
+/// Why DuaStella AI ([AiMode.duastella]) refused a call.
+enum DuaStellaAiError { signedOut, notPremium }
+
+class DuaStellaAiException implements Exception {
+  final DuaStellaAiError error;
+  const DuaStellaAiException(this.error);
+
+  @override
+  String toString() => 'DuaStella AI unavailable: ${error.name}';
 }
 
 class AiParseException implements Exception {
@@ -208,6 +230,66 @@ final class OpenAIProvider implements AiProvider {
   }
 }
 
+/// DuaStella AI: the same call, sent to our server (`POST /api/ai`, see
+/// `server/src/ai.js`) with the account's session instead of an API key.
+/// The server picks the provider and model and pays for the call, for
+/// Premium accounts only. [apiKey] and [model] are ignored.
+final class DuaStellaProvider implements AiProvider {
+  final http.Client _client;
+  final AuthService _auth;
+  const DuaStellaProvider(this._client, this._auth);
+
+  @override
+  Future<String> complete({
+    required String systemPrompt,
+    required String userPrompt,
+    required String model,
+    required String apiKey,
+    int maxTokens = 2048,
+    List<AiImage> images = const [],
+  }) async {
+    final headers = await _auth.authHeaders();
+    if (headers.isEmpty) {
+      throw const DuaStellaAiException(DuaStellaAiError.signedOut);
+    }
+    final base = await BillingService.instance.getBaseUrl();
+    final response = await _client.post(
+      Uri.parse('$base/api/ai'),
+      headers: {
+        HttpHeaders.contentTypeHeader: 'application/json',
+        ...headers,
+      },
+      body: jsonEncode({
+        'system': systemPrompt,
+        'prompt': userPrompt,
+        'maxTokens': maxTokens,
+        'images': [
+          for (final i in images)
+            {'mediaType': i.mediaType, 'data': i.base64Data},
+        ],
+      }),
+    );
+
+    if (response.statusCode == 401) {
+      throw const DuaStellaAiException(DuaStellaAiError.signedOut);
+    }
+    if (response.statusCode == 403) {
+      throw const DuaStellaAiException(DuaStellaAiError.notPremium);
+    }
+    if (response.statusCode != 200) {
+      throw AiApiException(
+          AIProvider.anthropic, response.statusCode, response.body);
+    }
+    final decoded = jsonDecode(response.body);
+    final text = decoded is Map ? decoded['text'] : null;
+    if (text is! String) {
+      throw const AiApiException(AIProvider.anthropic, 0,
+          'Malformed response: missing "text" field');
+    }
+    return text;
+  }
+}
+
 // ── Key store ──────────────────────────────────────────────────────────────────
 
 abstract interface class ApiKeyStore {
@@ -353,24 +435,31 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
 ''';
 
   final ApiKeyStore _keyStore;
-  final Map<AIProvider, AiProvider> _providers;
+  late final Map<AIProvider, AiProvider> _providers = _buildProviders(_client);
+  final http.Client _client;
+  final AuthService? _authOverride;
   final int _maxTokens;
   final Duration _timeout;
 
   AiService({
     ApiKeyStore? keyStore,
     http.Client? httpClient,
+    AuthService? auth,
     int maxTokens = 2048,
     Duration timeout = const Duration(seconds: 60),
   })  : _keyStore = keyStore ?? SharedPrefsKeyStore(),
+        _client = httpClient ?? http.Client(),
+        _authOverride = auth,
         _maxTokens = maxTokens,
-        _timeout = timeout,
-        _providers = _buildProviders(httpClient ?? http.Client());
+        _timeout = timeout;
 
   static Map<AIProvider, AiProvider> _buildProviders(http.Client client) => {
         AIProvider.anthropic: AnthropicProvider(client),
         AIProvider.openai: OpenAIProvider(client),
       };
+
+  AiProvider get _duaStella =>
+      DuaStellaProvider(_client, _authOverride ?? AuthService.instance);
 
   // ── Key management ─────────────────────────────────────────────────────────
 
@@ -378,6 +467,48 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
       _keyStore.save(provider, key);
 
   Future<String?> getApiKey(AIProvider provider) => _keyStore.load(provider);
+
+  /// Checks [key] against [provider] with a live, free call (listing the
+  /// models): true if the provider accepts it, false if it answers 401/403.
+  /// Any other answer throws [AiApiException]; no network throws as `http`
+  /// does (see [describeError]). Nothing is saved.
+  Future<bool> checkApiKey(AIProvider provider, String key) async {
+    final request = switch (provider) {
+      AIProvider.anthropic => _client.get(
+          Uri.parse('https://api.anthropic.com/v1/models?limit=1'),
+          headers: {'x-api-key': key, 'anthropic-version': '2023-06-01'}),
+      AIProvider.openai => _client.get(
+          Uri.parse('https://api.openai.com/v1/models'),
+          headers: {HttpHeaders.authorizationHeader: 'Bearer $key'}),
+    };
+    final response = await request.timeout(const Duration(seconds: 20));
+    if (response.statusCode == 200) return true;
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      return false;
+    }
+    throw AiApiException(provider, response.statusCode, response.body);
+  }
+
+  // ── AI mode ────────────────────────────────────────────────────────────────
+
+  static const _aiModeKey = 'ai_mode';
+
+  /// The saved [AiMode], or null if none was ever chosen.
+  static Future<AiMode?> savedAiMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    final name = prefs.getString(_aiModeKey);
+    return AiMode.values.where((m) => m.name == name).firstOrNull;
+  }
+
+  /// The [AiMode] AI calls use. Installs from before the choice existed
+  /// (nothing saved) keep working as they did: with their own key.
+  static Future<AiMode> getAiMode() async =>
+      await savedAiMode() ?? AiMode.ownKey;
+
+  static Future<void> saveAiMode(AiMode mode) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_aiModeKey, mode.name);
+  }
 
   // ── Public plan API ────────────────────────────────────────────────────────
 
@@ -881,6 +1012,21 @@ keep JSON keys in English.
       {String? systemPrompt,
       int? maxTokens,
       List<AiImage> images = const []}) async {
+    switch (await getAiMode()) {
+      case AiMode.none:
+        throw const AiDisabledException();
+      case AiMode.duastella:
+        return _duaStella.complete(
+          systemPrompt: systemPrompt ?? _systemPrompt,
+          userPrompt: prompt,
+          model: '',
+          apiKey: '',
+          maxTokens: maxTokens ?? _maxTokens,
+          images: images,
+        );
+      case AiMode.ownKey:
+        break;
+    }
     final key = await _keyStore.load(cfg.aiProvider);
     if (key == null || key.isEmpty) {
       throw MissingApiKeyException(cfg.aiProvider);
@@ -1051,6 +1197,14 @@ keep JSON keys in English.
     final texts = l ?? deviceL10n();
     if (error is MissingApiKeyException) {
       return texts.errorMissingApiKey(error.provider.name);
+    }
+    if (error is AiDisabledException) {
+      return texts.errorAiOff;
+    }
+    if (error is DuaStellaAiException) {
+      return error.error == DuaStellaAiError.signedOut
+          ? texts.errorAiNeedsAccount
+          : texts.errorAiNeedsPremium;
     }
     if (error is AiApiException) {
       // FIX (cycle #31): AnthropicProvider.complete/OpenAIProvider.complete

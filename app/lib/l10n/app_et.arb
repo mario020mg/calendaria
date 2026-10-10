@@ -449,5 +449,20 @@
   "templateAiImageAdded": "Pilt lisatud",
   "templateAiImageRemove": "Eemalda pilt",
   "eventsSearchPremiumOnly": "Selle funktsiooni kasutamiseks on vaja Premiumit. Premium leiab sinu lähedalt päris üritusi, mis on seotud sinu eesmärkidega.",
-  "eventsSearchSeePremium": "Vaata Premiumit"
+  "eventsSearchSeePremium": "Vaata Premiumit",
+  "aiChoiceTitle": "Millist tehisintellekti soovid kasutada?",
+  "aiChoiceText": "Saad seda igal ajal muuta: Seaded → TI.",
+  "aiModeDuaStella": "DuaStella TI",
+  "aiModeDuaStellaText": "Midagi pole vaja seadistada: TI töötab meie serveris. Vajab kontot ja Premiumit.",
+  "aiModeOwnKey": "Minu oma võti",
+  "aiModeOwnKeyText": "Kleebi oma Anthropicu või OpenAI võti. Maksad selle eest ise ja see salvestatakse ainult selles telefonis.",
+  "aiModeLater": "Hiljem",
+  "aiModeLaterText": "Rakendus töötab ka ilma TI-ta, reeglite põhjal tehtud plaanidega. Saad seda muuta: Seaded → TI.",
+  "aiKeyCheck": "Kontrolli ja salvesta",
+  "aiKeyChecking": "Kontrollin…",
+  "aiKeyValid": "Võti töötab ja on salvestatud",
+  "aiKeyInvalid": "See võti ei tööta. Kontrolli seda ja proovi uuesti.",
+  "errorAiOff": "TI pole valitud. Vali see jaotises Seaded → TI.",
+  "errorAiNeedsAccount": "DuaStella TI vajab kontot. Logi sisse seadetest.",
+  "errorAiNeedsPremium": "DuaStella TI on osa Premiumist. Hangi Premium või kasuta oma võtit: Seaded → TI."
 }

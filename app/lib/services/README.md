@@ -12,6 +12,16 @@
   `metrics_exceed_available_time` forecast isn't shown (the breakdown's
   budget is now the whole usable window); only reps that really didn't fit
   are reported.
+- **Which AI: `AiMode`** (`ai_mode` in `shared_preferences`, chosen in the
+  introduction and in Settings → AI; `AiService.getAiMode` treats "never
+  chosen" as `ownKey`, so older installs keep their key). `_callAi`
+  dispatches on it: `ownKey` uses the saved key as before; `duastella`
+  sends the call to our server through `DuaStellaProvider` (`POST /api/ai`
+  with the session token, no key; `401` → `DuaStellaAiException.signedOut`,
+  `403` → `.notPremium`); `none` throws `AiDisabledException`. All three
+  have their own `describeError` message. `checkApiKey` checks a key with a
+  live, free call (listing the provider's models): true on `200`, false on
+  `401`/`403`.
 - **AI replies in the app's language.** Screens pass
   `Localizations.localeOf(context)` to `AiContextBuilder.buildContext`
   (`locale:` → context `language` = `{code, name}`), `generateIndicators`

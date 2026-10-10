@@ -1673,4 +1673,49 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Premium ansehen';
+
+  @override
+  String get aiChoiceTitle => "Welche KI möchtest du nutzen?";
+
+  @override
+  String get aiChoiceText => "Du kannst sie jederzeit unter Einstellungen → KI ändern.";
+
+  @override
+  String get aiModeDuaStella => "DuaStella-KI";
+
+  @override
+  String get aiModeDuaStellaText => "Nichts einzurichten: Die KI läuft über unseren Server. Braucht ein Konto und Premium.";
+
+  @override
+  String get aiModeOwnKey => "Eigener Schlüssel";
+
+  @override
+  String get aiModeOwnKeyText => "Füge deinen Anthropic- oder OpenAI-Schlüssel ein. Du bezahlst ihn, und er wird nur auf diesem Handy gespeichert.";
+
+  @override
+  String get aiModeLater => "Später";
+
+  @override
+  String get aiModeLaterText => "Die App funktioniert auch ohne KI, mit Plänen nach Regeln. Du kannst das unter Einstellungen → KI ändern.";
+
+  @override
+  String get aiKeyCheck => "Prüfen und speichern";
+
+  @override
+  String get aiKeyChecking => "Wird geprüft…";
+
+  @override
+  String get aiKeyValid => "Der Schlüssel funktioniert und ist gespeichert";
+
+  @override
+  String get aiKeyInvalid => "Dieser Schlüssel funktioniert nicht. Prüfe ihn und versuche es erneut.";
+
+  @override
+  String get errorAiOff => "Keine KI gewählt. Wähle eine unter Einstellungen → KI, um das zu nutzen.";
+
+  @override
+  String get errorAiNeedsAccount => "Die DuaStella-KI braucht ein Konto. Melde dich in den Einstellungen an.";
+
+  @override
+  String get errorAiNeedsPremium => "Die DuaStella-KI ist Teil von Premium. Hol dir Premium oder nutze deinen eigenen Schlüssel unter Einstellungen → KI.";
 }

@@ -1656,4 +1656,49 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get eventsSearchSeePremium => 'Pogledaj Premium';
+
+  @override
+  String get aiChoiceTitle => "Koju UI želite koristiti?";
+
+  @override
+  String get aiChoiceText => "Možete je promijeniti bilo kada u Postavke → UI.";
+
+  @override
+  String get aiModeDuaStella => "UI DuaStella";
+
+  @override
+  String get aiModeDuaStellaText => "Ništa za postavljanje: UI radi na našem poslužitelju. Potrebni su račun i Premium.";
+
+  @override
+  String get aiModeOwnKey => "Moj vlastiti ključ";
+
+  @override
+  String get aiModeOwnKeyText => "Zalijepite svoj Anthropic ili OpenAI ključ. Vi ga plaćate i sprema se samo na ovom mobitelu.";
+
+  @override
+  String get aiModeLater => "Kasnije";
+
+  @override
+  String get aiModeLaterText => "Aplikacija radi i bez UI, s planovima po pravilima. To možete promijeniti u Postavke → UI.";
+
+  @override
+  String get aiKeyCheck => "Provjeri i spremi";
+
+  @override
+  String get aiKeyChecking => "Provjeravam…";
+
+  @override
+  String get aiKeyValid => "Ključ radi i spremljen je";
+
+  @override
+  String get aiKeyInvalid => "Taj ključ ne radi. Provjerite ga i pokušajte ponovno.";
+
+  @override
+  String get errorAiOff => "Nije odabrana UI. Odaberite je u Postavke → UI.";
+
+  @override
+  String get errorAiNeedsAccount => "UI DuaStella traži račun. Prijavite se u Postavkama.";
+
+  @override
+  String get errorAiNeedsPremium => "UI DuaStella dio je Premiuma. Uzmite Premium ili koristite svoj ključ u Postavke → UI.";
 }

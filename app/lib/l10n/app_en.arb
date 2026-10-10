@@ -1094,5 +1094,20 @@
   "templateAiImageAdded": "Image added",
   "templateAiImageRemove": "Remove image",
   "eventsSearchPremiumOnly": "You need Premium to use this feature. Premium finds real events near you related to your goals.",
-  "eventsSearchSeePremium": "See Premium"
+  "eventsSearchSeePremium": "See Premium",
+  "aiChoiceTitle": "Which AI do you want to use?",
+  "aiChoiceText": "You can change it at any time in Settings → AI.",
+  "aiModeDuaStella": "DuaStella AI",
+  "aiModeDuaStellaText": "Nothing to set up: the AI runs on our server. Needs an account and Premium.",
+  "aiModeOwnKey": "My own key",
+  "aiModeOwnKeyText": "Paste your Anthropic or OpenAI key. You pay for it, and it is only stored on this phone.",
+  "aiModeLater": "Later",
+  "aiModeLaterText": "The app works without AI, with plans made by rules. You can change it in Settings → AI.",
+  "aiKeyCheck": "Check and save",
+  "aiKeyChecking": "Checking…",
+  "aiKeyValid": "Key works and is saved",
+  "aiKeyInvalid": "That key doesn't work. Check it and try again.",
+  "errorAiOff": "No AI chosen. Pick one in Settings → AI to use this.",
+  "errorAiNeedsAccount": "DuaStella AI needs an account. Sign in from Settings.",
+  "errorAiNeedsPremium": "DuaStella AI is part of Premium. Get Premium or use your own key in Settings → AI."
 }
