@@ -3,8 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// The steps of the first-run setup guide, in order: the user sets their
 /// usable hours, then their fixed week, then their objectives and their
-/// events of the year, and ends on Today.
-enum GuideStep { usableHours, week, objectives, events, today }
+/// events of the year. Finishing the last step opens Today and generates
+/// the day's first plan (see [SetupGuide.generateFirstPlan]).
+enum GuideStep { usableHours, week, objectives, events }
 
 /// Where the setup guide is. `HomeScreen` shows its banner and opens the
 /// matching tab; the introduction starts it. Saved in `shared_preferences`,
@@ -22,6 +23,10 @@ class SetupGuide extends ChangeNotifier {
   /// Whether the guide was never finished on this install. Then it is
   /// compulsory: no exit, and only the events step can be skipped.
   bool firstRun = true;
+
+  /// Set when the last step is finished. `HomeScreen` then opens Today, and
+  /// `TodayScreen` generates today's plan and clears it.
+  final generateFirstPlan = ValueNotifier<bool>(false);
 
   Future<void> load() async {
     try {
@@ -49,6 +54,8 @@ class SetupGuide extends ChangeNotifier {
       } catch (e) {
         debugPrint('SetupGuide.next failed: $e');
       }
+      // Before finish(), so HomeScreen's listener already sees it.
+      if (s != null) generateFirstPlan.value = true;
       return finish();
     }
     return _set(GuideStep.values[s.index + 1]);

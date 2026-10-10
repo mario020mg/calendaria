@@ -55,12 +55,14 @@ class _HomeScreenState extends State<HomeScreen> {
       SettingsScreen(aiService: _aiService),
     ];
     _guide.addListener(_onGuideChanged);
+    _guide.generateFirstPlan.addListener(_onFirstPlan);
     _guide.load();
   }
 
   @override
   void dispose() {
     _guide.removeListener(_onGuideChanged);
+    _guide.generateFirstPlan.removeListener(_onFirstPlan);
     _poll?.cancel();
     _objectivesOpened.dispose();
     super.dispose();
@@ -72,9 +74,13 @@ class _HomeScreenState extends State<HomeScreen> {
         GuideStep.objectives => _objectives,
         GuideStep.week => _week,
         GuideStep.events => _events,
-        GuideStep.today => _today,
         null => null,
       };
+
+  /// The guide just ended: show Today, which generates the first plan.
+  void _onFirstPlan() {
+    if (_guide.generateFirstPlan.value) setState(() => _select(_today));
+  }
 
   /// A new guide step opens its tab and starts watching for its first entry.
   void _onGuideChanged() {
@@ -84,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _stepDone = false;
       if (tab != null) _select(tab);
     });
-    if (_guide.step != null && _guide.step != GuideStep.today) {
+    if (_guide.step != null) {
       _checkStep();
       _poll = Timer.periodic(const Duration(seconds: 2), (_) => _checkStep());
     }
@@ -102,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
             .any((o) => o.metrics.isNotEmpty),
         GuideStep.week => (await repo.weekTemplate.getTemplates()).isNotEmpty,
         GuideStep.events => (await repo.annualEvent.getEvents()).isNotEmpty,
-        _ => true,
+        null => true,
       };
     } catch (e) {
       debugPrint('HomeScreen._checkStep failed: $e');
@@ -125,16 +131,13 @@ class _HomeScreenState extends State<HomeScreen> {
       GuideStep.objectives => (l.guideObjectivesTitle, l.guideObjectivesText),
       GuideStep.week => (l.guideWeekTitle, l.guideWeekText),
       GuideStep.events => (l.guideEventsTitle, l.guideEventsText),
-      GuideStep.today => (
-          l.guideTodayTitle,
-          l.guideTodayText(l.navToday, l.generatePlanToday)
-        ),
     };
-    final last = step == GuideStep.today;
+    // Finishing the last step opens Today and generates the first plan.
+    final last = step == GuideStep.values.last;
     // The first time, only events can be skipped and the guide can't be
     // closed; a replay lifts both restrictions.
     final firstRun = _guide.firstRun;
-    final canSkip = !last && (!firstRun || step == GuideStep.events);
+    final canSkip = !firstRun || step == GuideStep.events;
     final waiting = switch (step) {
       GuideStep.usableHours => null, // the step's text already says it
       GuideStep.objectives => l.guideObjectivesWaiting,
@@ -152,12 +155,11 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Row(children: [
-                if (!last)
-                  Text(l.guideStepOf(step.index + 1, GuideStep.today.index),
-                      style: const TextStyle(
-                          color: AppColors.teal,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold)),
+                Text(l.guideStepOf(step.index + 1, GuideStep.values.length),
+                    style: const TextStyle(
+                        color: AppColors.teal,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold)),
                 const Spacer(),
                 if (!firstRun)
                   IconButton(
@@ -179,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   onPressed: step.index > 0 ? _guide.back : null,
                   child: Text(l.back),
                 ),
-                if (!last && !_stepDone && waiting != null)
+                if (!_stepDone && waiting != null)
                   Expanded(
                     child: Text(waiting,
                         style: const TextStyle(
@@ -193,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Text(l.guideSkipStep),
                   ),
                 FilledButton(
-                  onPressed: last || _stepDone ? _guide.next : null,
+                  onPressed: _stepDone ? _guide.next : null,
                   child: Text(last ? l.guideDone : l.onboardingNext),
                 ),
               ]),

@@ -15,6 +15,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 
 import '../services/ai_service.dart';
+import '../services/setup_guide.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
 import '../widgets/plan_breakdown_card.dart';
@@ -102,6 +103,7 @@ class _TodayScreenState extends State<TodayScreen> {
     _objectiveDao = widget.objectiveDao ?? Repository.instance.objective;
     _aiService = widget.aiService ?? AiService();
     _load();
+    SetupGuide.instance.generateFirstPlan.addListener(_generateFirstPlan);
     // Tick every 30 seconds to keep "now" metric and date fresh.
     _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (mounted) setState(() => _now = DateTime.now());
@@ -110,6 +112,7 @@ class _TodayScreenState extends State<TodayScreen> {
 
   @override
   void dispose() {
+    SetupGuide.instance.generateFirstPlan.removeListener(_generateFirstPlan);
     _clockTimer.cancel();
     _promptCtrl.dispose();
     _adjustCtrl.dispose();
@@ -418,6 +421,53 @@ class _TodayScreenState extends State<TodayScreen> {
                 ),
               ),
             ));
+  }
+
+  /// The setup guide just ended: show today and generate its plan without a
+  /// tap, at the default level and with today's week template. A plan that
+  /// already exists for today (a replayed guide) is shown, not replaced.
+  Future<void> _generateFirstPlan() async {
+    final flag = SetupGuide.instance.generateFirstPlan;
+    if (!flag.value || _generating) return;
+    final today = DateUtils.dateOnly(DateTime.now());
+    setState(() {
+      _now = DateTime.now();
+      _selectedDate = today;
+      _loading = true;
+      _warningsDismissed = false;
+      _reasoningExpanded = false;
+    });
+    try {
+      final existing = await _dayPlanDao.getPlanForDate(today);
+      // Cleared after an await, so HomeScreen's listener has seen it too.
+      flag.value = false;
+      if (!mounted || !DateUtils.isSameDay(today, _selectedDate)) return;
+      if (existing != null) {
+        setState(() {
+          _plan = existing;
+          _loading = false;
+          _doneBlocks = _doneIndicesOf(existing);
+        });
+        return;
+      }
+      final cfg = await _userConfigDao.getConfig();
+      final templates = await _weekTemplateDao.getTemplates();
+      if (!mounted) return;
+      setState(() {
+        _plan = null;
+        _doneBlocks = {};
+        _loading = false;
+      });
+      await _generate(cfg.defaultActivation,
+          ObjectiveDifficulty.templateForDay(templates, today.weekday - 1));
+    } catch (e) {
+      debugPrint('TodayScreen._generateFirstPlan failed: $e');
+      flag.value = false;
+      if (mounted) {
+        setState(() => _loading = false);
+        _showError(context.l10n.dataLoadError);
+      }
+    }
   }
 
   Future<void> _generate(ActivationLevel level, WeekTemplate? template) async {

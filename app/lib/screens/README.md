@@ -336,8 +336,13 @@ Pushed on top of a tab:
 
 - `home_screen.dart` — the bottom bar, plus the setup guide's banner above
   it while `SetupGuide.step` is set: step 1 opens Ajustes on "Horas
-  usables", step 2 Semana, step 3 Objetivos, step 4 Eventos, and the last
-  one Hoy ("¡Todo listo!"). "Siguiente" stays disabled until the step has
+  usables", step 2 Semana, step 3 Objetivos, step 4 Eventos. Finishing
+  Eventos ("Siguiente" or "Saltar") sets `SetupGuide.generateFirstPlan`:
+  the shell switches to Hoy, and `TodayScreen._generateFirstPlan` shows
+  today and calls `_generate` with `UserConfig.defaultActivation` and the
+  day's template, with no tap (the rules planner, as for "Generar"). An
+  existing plan for today, after a replay, is shown instead of replaced.
+  "Siguiente" stays disabled until the step has
   something saved (polled every 2 s): the hours saved once from Ajustes
   (`SetupGuide.usableHoursSaved`; until then Ajustes' "Guardar" is enabled
   even without changes), a week template, an objective with a metric
