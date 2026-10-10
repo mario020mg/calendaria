@@ -369,6 +369,8 @@
   "guideSkipStep": "Overslaan",
   "guideDone": "Klaar",
   "guideExit": "Gids sluiten",
+  "guideHoursText": "Stel bovenaan in wanneer je dag begint en eindigt: het plan gebruikt alleen die uren. Sla op om verder te gaan.",
+  "guideObjectivesWaiting": "Voeg een doel met een deadline en een meetwaarde toe om verder te gaan.",
   "settingsNotifications": "Herinneringen",
   "settingsNotificationsHint": "Een melding als elk blok van je plan begint.",
   "signInTitle": "Inloggen of account maken",

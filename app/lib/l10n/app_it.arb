@@ -369,6 +369,8 @@
   "guideSkipStep": "Salta",
   "guideDone": "Fatto",
   "guideExit": "Chiudi la guida",
+  "guideHoursText": "Indica in alto quando inizia e finisce la tua giornata: il piano userà solo quelle ore. Salva per continuare.",
+  "guideObjectivesWaiting": "Aggiungi un obiettivo con scadenza e metrica per continuare.",
   "settingsNotifications": "Promemoria",
   "settingsNotificationsHint": "Una notifica quando inizia ogni blocco del tuo piano.",
   "signInTitle": "Accedi o crea un account",

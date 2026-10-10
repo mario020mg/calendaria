@@ -369,6 +369,8 @@
   "guideSkipStep": "Passer",
   "guideDone": "Terminé",
   "guideExit": "Fermer le guide",
+  "guideHoursText": "Indique en haut quand ta journée commence et se termine : le plan n'utilisera que ces heures. Enregistre pour continuer.",
+  "guideObjectivesWaiting": "Ajoute un objectif avec une échéance et un indicateur pour continuer.",
   "settingsNotifications": "Rappels",
   "settingsNotificationsHint": "Une notification au début de chaque bloc de ton plan.",
   "signInTitle": "Se connecter ou créer un compte",

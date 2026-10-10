@@ -1342,6 +1342,14 @@ class AppLocalizationsCs extends AppLocalizations {
   String get guideExit => 'Zavřít průvodce';
 
   @override
+  String get guideHoursText =>
+      'Nahoře nastavte, kdy váš den začíná a končí: plán použije jen tyto hodiny. Pro pokračování uložte.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Pro pokračování přidejte cíl s termínem a metrikou.';
+
+  @override
   String get settingsNotifications => 'Připomenutí';
 
   @override

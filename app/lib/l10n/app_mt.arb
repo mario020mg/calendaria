@@ -369,6 +369,8 @@
   "guideSkipStep": "Aqbeż",
   "guideDone": "Lest",
   "guideExit": "Agħlaq il-gwida",
+  "guideHoursText": "Issettja hawn fuq meta jibda u jispiċċa jumek: il-pjan juża biss dawk is-sigħat. Issejvja biex tkompli.",
+  "guideObjectivesWaiting": "Żid għan b'data tal-għeluq u metrika biex tkompli.",
   "settingsNotifications": "Tfakkiriet",
   "settingsNotificationsHint": "Notifika meta jibda kull blokk tal-pjan tiegħek.",
   "signInTitle": "Idħol jew oħloq kont",

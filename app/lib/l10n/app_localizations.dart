@@ -2357,6 +2357,18 @@ abstract class AppLocalizations {
   /// **'Close the guide'**
   String get guideExit;
 
+  /// No description provided for @guideHoursText.
+  ///
+  /// In en, this message translates to:
+  /// **'Set above when your day starts and ends: the plan will only use those hours. Save to continue.'**
+  String get guideHoursText;
+
+  /// No description provided for @guideObjectivesWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an objective with a deadline and a metric to continue.'**
+  String get guideObjectivesWaiting;
+
   /// No description provided for @settingsNotifications.
   ///
   /// In en, this message translates to:

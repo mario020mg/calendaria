@@ -329,16 +329,22 @@ Pushed on top of a tab:
   when each plan block starts, and a refusal shows `howtoNotifLater`, "you
   can turn them on later in Settings"). There are no per-tab pages: the
   guided setup covers each tab. "Empezar a configurar" starts the
-  step-by-step `SetupGuide`; "Saltar" skips both. `main.dart`'s `_StartGate` shows it on first launch
+  step-by-step `SetupGuide`; there is no "Saltar", so the first run can't
+  bypass the guide. `main.dart`'s `_StartGate` shows it on first launch
   (`onboarding_done` in `shared_preferences`), before `HomeScreen`;
   Settings' "Ver la introducción" opens it again.
 
 - `home_screen.dart` — the bottom bar, plus the setup guide's banner above
-  it while `SetupGuide.step` is set: step 1 opens Objetivos ("Escribe aquí
-  tus objetivos…"), step 2 Semana, step 3 Eventos, and the last one Hoy
-  ("¡Todo listo!"). "Siguiente" stays disabled until that tab has at least
-  one entry (polled from the DAOs every 2 s); "Saltar" moves on, ✕ closes
-  the guide.
+  it while `SetupGuide.step` is set: step 1 opens Ajustes on "Horas
+  usables", step 2 Semana, step 3 Objetivos, step 4 Eventos, and the last
+  one Hoy ("¡Todo listo!"). "Siguiente" stays disabled until the step has
+  something saved (polled every 2 s): the hours saved once from Ajustes
+  (`SetupGuide.usableHoursSaved`; until then Ajustes' "Guardar" is enabled
+  even without changes), a week template, an objective with a metric
+  (every objective has a deadline), an event. "Atrás" goes back a step.
+  While `SetupGuide.firstRun` (the guide was never finished) there is no ✕
+  and only Eventos has "Saltar"; a replay gets ✕ and "Saltar" on every
+  step.
 
 - `objective_form_screen.dart` / `objective_detail_screen.dart` — create,
   edit, log progress on, and delete a single `Objective` and its metrics.

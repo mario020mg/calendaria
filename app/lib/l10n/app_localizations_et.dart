@@ -1337,6 +1337,14 @@ class AppLocalizationsEt extends AppLocalizations {
   String get guideExit => 'Sulge juhend';
 
   @override
+  String get guideHoursText =>
+      'Määra üleval, millal su päev algab ja lõpeb: plaan kasutab ainult neid tunde. Jätkamiseks salvesta.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Jätkamiseks lisa eesmärk tähtaja ja mõõdikuga.';
+
+  @override
   String get settingsNotifications => 'Meeldetuletused';
 
   @override

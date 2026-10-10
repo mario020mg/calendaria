@@ -21,7 +21,11 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   // Tab order of the bottom bar.
-  static const _today = 0, _objectives = 1, _events = 2, _week = 3;
+  static const _today = 0,
+      _objectives = 1,
+      _events = 2,
+      _week = 3,
+      _settings = 4;
 
   int _idx = 0;
 
@@ -63,6 +67,8 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   int? _tabFor(GuideStep? step) => switch (step) {
+        // Settings opens on its "Horas usables" card.
+        GuideStep.usableHours => _settings,
         GuideStep.objectives => _objectives,
         GuideStep.week => _week,
         GuideStep.events => _events,
@@ -89,7 +95,11 @@ class _HomeScreenState extends State<HomeScreen> {
     bool done;
     try {
       done = switch (_guide.step) {
-        GuideStep.objectives => (await repo.objective.getObjectives()).isNotEmpty,
+        GuideStep.usableHours => await SetupGuide.usableHoursSaved(),
+        // Every objective has a deadline (it is required); only count the
+        // ones that also have a metric to work on.
+        GuideStep.objectives => (await repo.objective.getObjectives())
+            .any((o) => o.metrics.isNotEmpty),
         GuideStep.week => (await repo.weekTemplate.getTemplates()).isNotEmpty,
         GuideStep.events => (await repo.annualEvent.getEvents()).isNotEmpty,
         _ => true,
@@ -111,6 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (step == null) return null;
     final l = context.l10n;
     final (title, text) = switch (step) {
+      GuideStep.usableHours => (l.settingsUsableHours, l.guideHoursText),
       GuideStep.objectives => (l.guideObjectivesTitle, l.guideObjectivesText),
       GuideStep.week => (l.guideWeekTitle, l.guideWeekText),
       GuideStep.events => (l.guideEventsTitle, l.guideEventsText),
@@ -120,6 +131,15 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
     };
     final last = step == GuideStep.today;
+    // The first time, only events can be skipped and the guide can't be
+    // closed; a replay lifts both restrictions.
+    final firstRun = _guide.firstRun;
+    final canSkip = !last && (!firstRun || step == GuideStep.events);
+    final waiting = switch (step) {
+      GuideStep.usableHours => null, // the step's text already says it
+      GuideStep.objectives => l.guideObjectivesWaiting,
+      _ => l.guideWaiting,
+    };
     return Material(
       color: AppColors.violetDim,
       child: SafeArea(
@@ -133,18 +153,21 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Row(children: [
                 if (!last)
-                  Text(l.guideStepOf(step.index + 1, 3),
+                  Text(l.guideStepOf(step.index + 1, GuideStep.today.index),
                       style: const TextStyle(
                           color: AppColors.teal,
                           fontSize: 12,
                           fontWeight: FontWeight.bold)),
                 const Spacer(),
-                IconButton(
-                  tooltip: l.guideExit,
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.close, size: 18),
-                  onPressed: _guide.finish,
-                ),
+                if (!firstRun)
+                  IconButton(
+                    tooltip: l.guideExit,
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.close, size: 18),
+                    onPressed: _guide.finish,
+                  )
+                else
+                  const SizedBox(height: 40),
               ]),
               Text(title,
                   style: const TextStyle(
@@ -152,15 +175,19 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 4),
               Text(text, style: const TextStyle(color: AppColors.onBg)),
               Row(children: [
-                if (!last && !_stepDone)
+                TextButton(
+                  onPressed: step.index > 0 ? _guide.back : null,
+                  child: Text(l.back),
+                ),
+                if (!last && !_stepDone && waiting != null)
                   Expanded(
-                    child: Text(l.guideWaiting,
+                    child: Text(waiting,
                         style: const TextStyle(
                             color: AppColors.onSurface, fontSize: 12)),
                   )
                 else
                   const Spacer(),
-                if (!last)
+                if (canSkip)
                   TextButton(
                     onPressed: _guide.next,
                     child: Text(l.guideSkipStep),

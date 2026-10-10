@@ -369,6 +369,8 @@
   "guideSkipStep": "Saltar",
   "guideDone": "Feito",
   "guideExit": "Fechar o guia",
+  "guideHoursText": "Indica em cima quando começa e acaba o teu dia: o plano só usará essas horas. Guarda para continuar.",
+  "guideObjectivesWaiting": "Adiciona um objetivo com prazo e métrica para continuar.",
   "settingsNotifications": "Lembretes",
   "settingsNotificationsHint": "Uma notificação quando começa cada bloco do teu plano.",
   "signInTitle": "Iniciar sessão ou criar conta",

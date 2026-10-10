@@ -1341,6 +1341,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String get guideExit => 'Gids sluiten';
 
   @override
+  String get guideHoursText =>
+      'Stel bovenaan in wanneer je dag begint en eindigt: het plan gebruikt alleen die uren. Sla op om verder te gaan.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Voeg een doel met een deadline en een meetwaarde toe om verder te gaan.';
+
+  @override
   String get settingsNotifications => 'Herinneringen';
 
   @override

@@ -1340,6 +1340,14 @@ class AppLocalizationsHr extends AppLocalizations {
   String get guideExit => 'Zatvori vodič';
 
   @override
+  String get guideHoursText =>
+      'Gore postavite kada vam dan počinje i završava: plan će koristiti samo te sate. Spremite za nastavak.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Dodajte cilj s rokom i mjerilom za nastavak.';
+
+  @override
   String get settingsNotifications => 'Podsjetnici';
 
   @override

@@ -45,7 +45,11 @@
   get no reminders. `requestPermission()` (the introduction) and
   `setEnabled()` (Settings' "Recordatorios" switch).
 - `setup_guide.dart` — `SetupGuide`, the first-run guide's current step
-  (objectives → week → events → today), saved in `shared_preferences`.
+  (usableHours → week → objectives → events → today, with `next()` and
+  `back()`), saved in `shared_preferences`. `firstRun` stays true until the
+  guide is finished once (`setup_guide_completed`); `usableHoursSaved()` /
+  `markUsableHoursSaved()` (Settings' `_save`) track whether the hours
+  were ever saved, since the config row always exists with defaults.
 - `auth_service.dart` — `AuthService` (singleton `instance`), the optional
   sign-in against `server/src/auth.js`. `signInWithGoogle()` (package
   `google_sign_in`, client IDs from `--dart-define=GOOGLE_SERVER_CLIENT_ID`

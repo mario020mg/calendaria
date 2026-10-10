@@ -369,6 +369,8 @@
   "guideSkipStep": "Hoppa över",
   "guideDone": "Klar",
   "guideExit": "Stäng guiden",
+  "guideHoursText": "Ange överst när din dag börjar och slutar: planen använder bara de timmarna. Spara för att fortsätta.",
+  "guideObjectivesWaiting": "Lägg till ett mål med en deadline och ett mått för att fortsätta.",
   "settingsNotifications": "Påminnelser",
   "settingsNotificationsHint": "En avisering när varje block i din plan börjar.",
   "signInTitle": "Logga in eller skapa konto",

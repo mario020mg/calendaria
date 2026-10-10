@@ -1344,6 +1344,14 @@ class AppLocalizationsMt extends AppLocalizations {
   String get guideExit => 'Agħlaq il-gwida';
 
   @override
+  String get guideHoursText =>
+      'Issettja hawn fuq meta jibda u jispiċċa jumek: il-pjan juża biss dawk is-sigħat. Issejvja biex tkompli.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Żid għan b\'data tal-għeluq u metrika biex tkompli.';
+
+  @override
   String get settingsNotifications => 'Tfakkiriet';
 
   @override

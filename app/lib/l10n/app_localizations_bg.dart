@@ -1338,6 +1338,14 @@ class AppLocalizationsBg extends AppLocalizations {
   String get guideExit => 'Затвори ръководството';
 
   @override
+  String get guideHoursText =>
+      'Задайте горе кога започва и свършва денят ви: планът ще използва само тези часове. Запазете, за да продължите.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Добавете цел с краен срок и показател, за да продължите.';
+
+  @override
   String get settingsNotifications => 'Напомняния';
 
   @override

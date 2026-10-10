@@ -1339,6 +1339,14 @@ class AppLocalizationsFi extends AppLocalizations {
   String get guideExit => 'Sulje opas';
 
   @override
+  String get guideHoursText =>
+      'Aseta ylhäällä, milloin päiväsi alkaa ja päättyy: suunnitelma käyttää vain niitä tunteja. Tallenna jatkaaksesi.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Lisää tavoite, jolla on määräaika ja mittari, jatkaaksesi.';
+
+  @override
   String get settingsNotifications => 'Muistutukset';
 
   @override

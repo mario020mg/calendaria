@@ -369,6 +369,8 @@
   "guideSkipStep": "Preskoči",
   "guideDone": "Gotovo",
   "guideExit": "Zatvori vodič",
+  "guideHoursText": "Gore postavite kada vam dan počinje i završava: plan će koristiti samo te sate. Spremite za nastavak.",
+  "guideObjectivesWaiting": "Dodajte cilj s rokom i mjerilom za nastavak.",
   "settingsNotifications": "Podsjetnici",
   "settingsNotificationsHint": "Obavijest kad počinje svaki blok tvog plana.",
   "signInTitle": "Prijava ili novi račun",

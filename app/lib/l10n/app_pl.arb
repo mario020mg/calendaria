@@ -369,6 +369,8 @@
   "guideSkipStep": "Pomiń",
   "guideDone": "Gotowe",
   "guideExit": "Zamknij przewodnik",
+  "guideHoursText": "Ustaw u góry, kiedy zaczyna się i kończy twój dzień: plan użyje tylko tych godzin. Zapisz, aby kontynuować.",
+  "guideObjectivesWaiting": "Dodaj cel z terminem i miarą, aby kontynuować.",
   "settingsNotifications": "Przypomnienia",
   "settingsNotificationsHint": "Powiadomienie, gdy zaczyna się każdy blok planu.",
   "signInTitle": "Zaloguj się lub załóż konto",

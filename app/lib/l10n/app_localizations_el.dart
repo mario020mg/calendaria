@@ -1347,6 +1347,14 @@ class AppLocalizationsEl extends AppLocalizations {
   String get guideExit => 'Κλείσιμο οδηγού';
 
   @override
+  String get guideHoursText =>
+      'Όρισε επάνω πότε αρχίζει και τελειώνει η μέρα σου: το πλάνο θα χρησιμοποιεί μόνο αυτές τις ώρες. Αποθήκευσε για να συνεχίσεις.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Πρόσθεσε έναν στόχο με προθεσμία και μετρική για να συνεχίσεις.';
+
+  @override
   String get settingsNotifications => 'Υπενθυμίσεις';
 
   @override

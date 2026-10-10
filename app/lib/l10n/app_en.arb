@@ -830,6 +830,8 @@
   "guideSkipStep": "Skip",
   "guideDone": "Done",
   "guideExit": "Close the guide",
+  "guideHoursText": "Set above when your day starts and ends: the plan will only use those hours. Save to continue.",
+  "guideObjectivesWaiting": "Add an objective with a deadline and a metric to continue.",
   "settingsNotifications": "Reminders",
   "settingsNotificationsHint": "A notification when each block of your plan starts.",
   "signInTitle": "Sign in or create account",

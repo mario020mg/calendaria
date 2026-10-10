@@ -369,6 +369,8 @@
   "guideSkipStep": "Scipeáil",
   "guideDone": "Déanta",
   "guideExit": "Dún an treoir",
+  "guideHoursText": "Socraigh thuas cathain a thosaíonn agus a chríochnaíonn do lá: ní úsáidfidh an plean ach na huaireanta sin. Sábháil chun leanúint ar aghaidh.",
+  "guideObjectivesWaiting": "Cuir sprioc le spriocdháta agus méadrach leis chun leanúint ar aghaidh.",
   "settingsNotifications": "Meabhrúcháin",
   "settingsNotificationsHint": "Fógra nuair a thosaíonn gach bloc de do phlean.",
   "signInTitle": "Sínigh isteach nó cruthaigh cuntas",

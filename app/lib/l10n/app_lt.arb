@@ -369,6 +369,8 @@
   "guideSkipStep": "Praleisti",
   "guideDone": "Atlikta",
   "guideExit": "Uždaryti vedlį",
+  "guideHoursText": "Viršuje nurodykite, kada prasideda ir baigiasi jūsų diena: planas naudos tik tas valandas. Išsaugokite, kad tęstumėte.",
+  "guideObjectivesWaiting": "Norėdami tęsti, pridėkite tikslą su terminu ir rodikliu.",
   "settingsNotifications": "Priminimai",
   "settingsNotificationsHint": "Pranešimas, kai prasideda kiekvienas tavo plano blokas.",
   "signInTitle": "Prisijungti arba sukurti paskyrą",

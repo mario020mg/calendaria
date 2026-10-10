@@ -1349,6 +1349,14 @@ class AppLocalizationsGa extends AppLocalizations {
   String get guideExit => 'Dún an treoir';
 
   @override
+  String get guideHoursText =>
+      'Socraigh thuas cathain a thosaíonn agus a chríochnaíonn do lá: ní úsáidfidh an plean ach na huaireanta sin. Sábháil chun leanúint ar aghaidh.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Cuir sprioc le spriocdháta agus méadrach leis chun leanúint ar aghaidh.';
+
+  @override
   String get settingsNotifications => 'Meabhrúcháin';
 
   @override

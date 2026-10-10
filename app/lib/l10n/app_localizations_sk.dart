@@ -1348,6 +1348,14 @@ class AppLocalizationsSk extends AppLocalizations {
   String get guideExit => 'Zavrieť sprievodcu';
 
   @override
+  String get guideHoursText =>
+      'Hore nastavte, kedy sa váš deň začína a končí: plán použije len tieto hodiny. Na pokračovanie uložte.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Na pokračovanie pridajte cieľ s termínom a metrikou.';
+
+  @override
   String get settingsNotifications => 'Pripomienky';
 
   @override

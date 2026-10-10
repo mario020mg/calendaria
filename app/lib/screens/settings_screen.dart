@@ -10,6 +10,7 @@ import '../services/auth_service.dart';
 import '../services/billing_service.dart';
 import '../services/event_suggestion_service.dart';
 import '../services/plan_notifications.dart';
+import '../services/setup_guide.dart';
 import '../theme/app_theme.dart';
 import '../utils/unsaved_changes.dart';
 import '../widgets/activation_chips.dart';
@@ -66,6 +67,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // Cycle #51: "Guardar" is only enabled while `_snapshot()` differs from
   // this, taken on load and after each successful save.
   List<Object?> _initialSnapshot = const [];
+  // Until the usable hours are saved once, "Guardar" stays enabled so the
+  // guide's usable-hours step can be completed with the default hours.
+  bool _hoursSaved = true;
   // Where to look for suggested events. Kept in shared_preferences under
   // EventSuggestionService's keys, which every search request reads.
   final _cityCtrl = TextEditingController();
@@ -96,6 +100,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _load() async {
     try {
       final cfg = await _dao.getConfig();
+      final hoursSaved = await SetupGuide.usableHoursSaved();
       var city = '';
       var onlineOnly = false;
       try {
@@ -109,6 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (mounted) {
         setState(() {
           _cfg = cfg;
+          _hoursSaved = hoursSaved;
           _cityCtrl.text = city;
           _onlineOnly = onlineOnly;
           _initialSnapshot = _snapshot();
@@ -150,8 +156,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await prefs.setString(
           EventSuggestionService.cityKey, _cityCtrl.text.trim());
       await prefs.setBool(EventSuggestionService.onlineOnlyKey, _onlineOnly);
+      await SetupGuide.markUsableHoursSaved();
       if (mounted) {
-        setState(() => _initialSnapshot = _snapshot());
+        setState(() {
+          _initialSnapshot = _snapshot();
+          _hoursSaved = true;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('✅ ${context.l10n.settingsSaved}')),
         );
@@ -371,7 +381,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style:
                 TextButton.styleFrom(foregroundColor: const Color(0xFF7C6AF7)),
             onPressed:
-                _saving || !hasUnsavedChanges(_initialSnapshot, _snapshot())
+                _saving ||
+                        (_hoursSaved &&
+                            !hasUnsavedChanges(_initialSnapshot, _snapshot()))
                     ? null
                     : _save,
             child: Text(_saving ? l.saving : l.save),

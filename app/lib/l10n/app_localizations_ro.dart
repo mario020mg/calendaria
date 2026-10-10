@@ -1352,6 +1352,14 @@ class AppLocalizationsRo extends AppLocalizations {
   String get guideExit => 'Închide ghidul';
 
   @override
+  String get guideHoursText =>
+      'Setează sus când începe și se termină ziua ta: planul va folosi doar acele ore. Salvează pentru a continua.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Adaugă un obiectiv cu termen și indicator pentru a continua.';
+
+  @override
   String get settingsNotifications => 'Mementouri';
 
   @override

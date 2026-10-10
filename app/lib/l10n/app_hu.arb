@@ -369,6 +369,8 @@
   "guideSkipStep": "Kihagyás",
   "guideDone": "Kész",
   "guideExit": "Útmutató bezárása",
+  "guideHoursText": "Fent add meg, mikor kezdődik és ér véget a napod: a terv csak ezeket az órákat használja. A folytatáshoz ments.",
+  "guideObjectivesWaiting": "A folytatáshoz adj hozzá egy célt határidővel és mérőszámmal.",
   "settingsNotifications": "Emlékeztetők",
   "settingsNotificationsHint": "Értesítés, amikor a terved egy blokkja kezdődik.",
   "signInTitle": "Bejelentkezés vagy fiók létrehozása",

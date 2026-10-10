@@ -369,6 +369,8 @@
   "guideSkipStep": "Spring over",
   "guideDone": "Færdig",
   "guideExit": "Luk guiden",
+  "guideHoursText": "Angiv øverst, hvornår din dag starter og slutter: planen bruger kun de timer. Gem for at fortsætte.",
+  "guideObjectivesWaiting": "Tilføj et mål med en frist og en måling for at fortsætte.",
   "settingsNotifications": "Påmindelser",
   "settingsNotificationsHint": "En notifikation, når hver blok i din plan begynder.",
   "signInTitle": "Log ind eller opret konto",

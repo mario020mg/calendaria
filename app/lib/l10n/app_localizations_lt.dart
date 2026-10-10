@@ -1345,6 +1345,14 @@ class AppLocalizationsLt extends AppLocalizations {
   String get guideExit => 'Uždaryti vedlį';
 
   @override
+  String get guideHoursText =>
+      'Viršuje nurodykite, kada prasideda ir baigiasi jūsų diena: planas naudos tik tas valandas. Išsaugokite, kad tęstumėte.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Norėdami tęsti, pridėkite tikslą su terminu ir rodikliu.';
+
+  @override
   String get settingsNotifications => 'Priminimai';
 
   @override

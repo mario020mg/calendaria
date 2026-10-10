@@ -1347,6 +1347,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideExit => 'Fermer le guide';
 
   @override
+  String get guideHoursText =>
+      'Indique en haut quand ta journée commence et se termine : le plan n\'utilisera que ces heures. Enregistre pour continuer.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Ajoute un objectif avec une échéance et un indicateur pour continuer.';
+
+  @override
   String get settingsNotifications => 'Rappels';
 
   @override

@@ -369,6 +369,8 @@
   "guideSkipStep": "Jäta vahele",
   "guideDone": "Valmis",
   "guideExit": "Sulge juhend",
+  "guideHoursText": "Määra üleval, millal su päev algab ja lõpeb: plaan kasutab ainult neid tunde. Jätkamiseks salvesta.",
+  "guideObjectivesWaiting": "Jätkamiseks lisa eesmärk tähtaja ja mõõdikuga.",
   "settingsNotifications": "Meeldetuletused",
   "settingsNotificationsHint": "Teavitus, kui sinu plaani mõni plokk algab.",
   "signInTitle": "Logi sisse või loo konto",

@@ -1337,6 +1337,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get guideExit => 'Útmutató bezárása';
 
   @override
+  String get guideHoursText =>
+      'Fent add meg, mikor kezdődik és ér véget a napod: a terv csak ezeket az órákat használja. A folytatáshoz ments.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'A folytatáshoz adj hozzá egy célt határidővel és mérőszámmal.';
+
+  @override
   String get settingsNotifications => 'Emlékeztetők';
 
   @override

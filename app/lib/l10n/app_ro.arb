@@ -369,6 +369,8 @@
   "guideSkipStep": "Sari peste",
   "guideDone": "Gata",
   "guideExit": "Închide ghidul",
+  "guideHoursText": "Setează sus când începe și se termină ziua ta: planul va folosi doar acele ore. Salvează pentru a continua.",
+  "guideObjectivesWaiting": "Adaugă un obiectiv cu termen și indicator pentru a continua.",
   "settingsNotifications": "Mementouri",
   "settingsNotificationsHint": "O notificare când începe fiecare bloc din plan.",
   "signInTitle": "Autentifică-te sau creează cont",

@@ -1336,6 +1336,14 @@ class AppLocalizationsDa extends AppLocalizations {
   String get guideExit => 'Luk guiden';
 
   @override
+  String get guideHoursText =>
+      'Angiv øverst, hvornår din dag starter og slutter: planen bruger kun de timer. Gem for at fortsætte.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Tilføj et mål med en frist og en måling for at fortsætte.';
+
+  @override
   String get settingsNotifications => 'Påmindelser';
 
   @override

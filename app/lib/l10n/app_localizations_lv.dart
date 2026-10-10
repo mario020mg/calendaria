@@ -1336,6 +1336,14 @@ class AppLocalizationsLv extends AppLocalizations {
   String get guideExit => 'Aizvērt ceļvedi';
 
   @override
+  String get guideHoursText =>
+      'Augšā norādi, kad sākas un beidzas tava diena: plāns izmantos tikai šīs stundas. Saglabā, lai turpinātu.';
+
+  @override
+  String get guideObjectivesWaiting =>
+      'Lai turpinātu, pievieno mērķi ar termiņu un rādītāju.';
+
+  @override
   String get settingsNotifications => 'Atgādinājumi';
 
   @override

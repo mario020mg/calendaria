@@ -369,6 +369,8 @@
   "guideSkipStep": "Ohita",
   "guideDone": "Valmis",
   "guideExit": "Sulje opas",
+  "guideHoursText": "Aseta ylhäällä, milloin päiväsi alkaa ja päättyy: suunnitelma käyttää vain niitä tunteja. Tallenna jatkaaksesi.",
+  "guideObjectivesWaiting": "Lisää tavoite, jolla on määräaika ja mittari, jatkaaksesi.",
   "settingsNotifications": "Muistutukset",
   "settingsNotificationsHint": "Ilmoitus, kun suunnitelmasi jokin lohko alkaa.",
   "signInTitle": "Kirjaudu tai luo tili",

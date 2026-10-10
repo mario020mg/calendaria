@@ -14,7 +14,7 @@ import 'sign_in_screen.dart';
 /// tutorial: "Start setup" hands over to the step-by-step [SetupGuide],
 /// which opens each tab in turn and waits for the user to write in it.
 /// Shown once on first launch ([OnboardingScreen.isDone]) and again from
-/// Settings. [onDone] runs on "Start setup" or "Skip".
+/// Settings. There is no "Skip"; [onDone] runs on "Start setup".
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onDone;
   const OnboardingScreen({super.key, required this.onDone});
@@ -59,10 +59,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  Future<void> _finish({required bool guide}) async {
+  Future<void> _finish() async {
     try {
       await OnboardingScreen.markDone();
-      if (guide) await SetupGuide.instance.start();
+      await SetupGuide.instance.start();
     } catch (e) {
       debugPrint('OnboardingScreen._finish failed: $e');
     }
@@ -105,7 +105,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           label: Text(l.howtoNotifAllow));
     } else if (last) {
       primary = ElevatedButton(
-          onPressed: () => _finish(guide: true),
+          onPressed: _finish,
           child: Text(l.howtoStartSetup));
     } else {
       primary = ElevatedButton(
@@ -115,14 +115,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Scaffold(
       body: SafeArea(
         child: Column(children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: last
-                ? const SizedBox(height: 48)
-                : TextButton(
-                    onPressed: () => _finish(guide: false),
-                    child: Text(l.onboardingSkip)),
-          ),
+          // No "Skip": the guide after the introduction is compulsory.
+          const SizedBox(height: 48),
           Expanded(
             child: PageView(
               controller: _pages,

@@ -369,6 +369,8 @@
   "guideSkipStep": "Preskočiť",
   "guideDone": "Hotovo",
   "guideExit": "Zavrieť sprievodcu",
+  "guideHoursText": "Hore nastavte, kedy sa váš deň začína a končí: plán použije len tieto hodiny. Na pokračovanie uložte.",
+  "guideObjectivesWaiting": "Na pokračovanie pridajte cieľ s termínom a metrikou.",
   "settingsNotifications": "Pripomienky",
   "settingsNotificationsHint": "Upozornenie, keď začína každý blok tvojho plánu.",
   "signInTitle": "Prihlásiť sa alebo vytvoriť účet",
