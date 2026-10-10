@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Tvoj načrt vsak dan",
   "howtoTodayText": "V razdelku »{tab}« dobiš načrt dneva: tapni »{button}«, odkljukaj vsak opravljen blok in ga prilagodi, ko se načrti spremenijo.",
   "howtoNotifTitle": "Opomniki",
-  "howtoNotifText": "Dovoli obvestila in aplikacija ti bo povedala, kdaj je čas za vsako stvar v tvojem načrtu.",
+  "howtoNotifText": "Dovoli obvestila in aplikacija ti bo sporočila, ko se začne vsak blok tvojega načrta.",
   "howtoNotifAllow": "Dovoli obvestila",
   "howtoNotifAllowed": "Obvestila dovoljena.",
   "howtoNotifLater": "Opomnike lahko vklopiš pozneje v Nastavitvah.",

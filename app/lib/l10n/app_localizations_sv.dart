@@ -1267,7 +1267,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Tillåt aviseringar så säger appen till när det är dags för varje sak i din plan.';
+      'Tillåt aviseringar så säger appen till när varje block i din plan börjar.';
 
   @override
   String get howtoNotifAllow => 'Tillåt aviseringar';

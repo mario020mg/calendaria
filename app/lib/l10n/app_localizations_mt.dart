@@ -1275,7 +1275,7 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Ippermetti n-notifiki u l-app tgħidlek meta jkun wasal il-ħin għal kull ħaġa fil-pjan tiegħek.';
+      'Ippermetti n-notifiki u l-app tgħidlek meta jibda kull blokk tal-pjan tiegħek.';
 
   @override
   String get howtoNotifAllow => 'Ippermetti n-notifiki';

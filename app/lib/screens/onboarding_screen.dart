@@ -8,7 +8,9 @@ import 'sign_in_screen.dart';
 
 /// The introduction: a single welcome page (the app plans your day from
 /// your objectives, dates, routine and energy, using AI), then the
-/// notification permission and the optional account. There is no per-tab
+/// optional account and, after it, the notification permission (a reminder
+/// when each plan block starts; if refused, a note that it can be turned on
+/// later in Settings). There is no per-tab
 /// tutorial: "Start setup" hands over to the step-by-step [SetupGuide],
 /// which opens each tab in turn and waits for the user to write in it.
 /// Shown once on first launch ([OnboardingScreen.isDone]) and again from
@@ -87,25 +89,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final pages = [
       _Page(Icons.auto_awesome, l.onboardingWelcomeTitle,
           l.onboardingWelcomeText),
-      _Page(Icons.notifications_active, l.howtoNotifTitle, l.howtoNotifText),
       _Page(Icons.person_outline, l.howtoAccountTitle, l.howtoAccountText),
+      _Page(Icons.notifications_active, l.howtoNotifTitle, l.howtoNotifText),
     ];
-    final notifPage = pages.length - 2;
+    final accountPage = pages.length - 2;
     final last = _index == pages.length - 1;
 
     final Widget primary;
-    if (last) {
+    if (last && _notificationsAllowed == null) {
+      // The notification page is last: ask the system first, then show
+      // the answer and "Start setup".
+      primary = ElevatedButton.icon(
+          onPressed: _allowNotifications,
+          icon: const Icon(Icons.notifications_active_outlined),
+          label: Text(l.howtoNotifAllow));
+    } else if (last) {
       primary = ElevatedButton(
           onPressed: () => _finish(guide: true),
           child: Text(l.howtoStartSetup));
-    } else if (_index == notifPage && _notificationsAllowed == null) {
-      primary = ElevatedButton.icon(
-          onPressed: () async {
-            await _allowNotifications();
-            _nextPage();
-          },
-          icon: const Icon(Icons.notifications_active_outlined),
-          label: Text(l.howtoNotifAllow));
     } else {
       primary = ElevatedButton(
           onPressed: _nextPage, child: Text(l.onboardingNext));
@@ -151,9 +152,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 primary,
-                if (last)
+                if (_index == accountPage)
                   TextButton(onPressed: _signIn, child: Text(l.signInTitle))
-                else if (_index == notifPage && _notificationsAllowed != null)
+                else if (last && _notificationsAllowed != null)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     child: Text(

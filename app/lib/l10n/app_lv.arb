@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Tavs plāns katru dienu",
   "howtoTodayText": "Sadaļā “{tab}” tu saņem dienas plānu: pieskaries “{button}”, atzīmē katru paveikto bloku un pielāgo plānu, kad kaut kas mainās.",
   "howtoNotifTitle": "Atgādinājumi",
-  "howtoNotifText": "Atļauj paziņojumus, un lietotne pateiks, kad pienācis laiks katrai lietai tavā plānā.",
+  "howtoNotifText": "Atļauj paziņojumus, un lietotne pateiks, kad sākas katrs tava plāna bloks.",
   "howtoNotifAllow": "Atļaut paziņojumus",
   "howtoNotifAllowed": "Paziņojumi atļauti.",
   "howtoNotifLater": "Atgādinājumus vari ieslēgt vēlāk iestatījumos.",

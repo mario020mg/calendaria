@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Ton plan, chaque jour",
   "howtoTodayText": "Dans « {tab} », tu as le plan du jour : touche « {button} », coche chaque bloc terminé et ajuste-le quand tes plans changent.",
   "howtoNotifTitle": "Rappels",
-  "howtoNotifText": "Autorise les notifications et l’app te dira quand c’est le moment de chaque chose de ton plan.",
+  "howtoNotifText": "Autorise les notifications et l’app te préviendra au début de chaque bloc de ton plan.",
   "howtoNotifAllow": "Autoriser les notifications",
   "howtoNotifAllowed": "Notifications autorisées.",
   "howtoNotifLater": "Tu pourras activer les rappels plus tard dans les Réglages.",

@@ -323,9 +323,11 @@ Pushed on top of a tab:
 
 - `onboarding_screen.dart` — the introduction: one welcome page
   (`onboardingWelcomeText`: the app plans your day from your objectives,
-  dates, routine and energy, and uses AI), then "Permitir notificaciones"
-  (`PlanNotifications.requestPermission`) and the optional account
-  ("Iniciar sesión o crear cuenta"). There are no per-tab pages: the
+  dates, routine and energy, and uses AI), then the optional account
+  ("Iniciar sesión o crear cuenta") and, after it, "Permitir
+  notificaciones" (`PlanNotifications.requestPermission`; the app warns
+  when each plan block starts, and a refusal shows `howtoNotifLater`, "you
+  can turn them on later in Settings"). There are no per-tab pages: the
   guided setup covers each tab. "Empezar a configurar" starts the
   step-by-step `SetupGuide`; "Saltar" skips both. `main.dart`'s `_StartGate` shows it on first launch
   (`onboarding_done` in `shared_preferences`), before `HomeScreen`;

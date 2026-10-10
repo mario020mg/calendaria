@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Il-pjan tiegħek, kuljum",
   "howtoTodayText": "F’“{tab}” ikollok il-pjan tal-jum: agħfas “{button}”, immarka kull blokk lest u bdlu meta l-pjanijiet jinbidlu.",
   "howtoNotifTitle": "Tfakkiriet",
-  "howtoNotifText": "Ippermetti n-notifiki u l-app tgħidlek meta jkun wasal il-ħin għal kull ħaġa fil-pjan tiegħek.",
+  "howtoNotifText": "Ippermetti n-notifiki u l-app tgħidlek meta jibda kull blokk tal-pjan tiegħek.",
   "howtoNotifAllow": "Ippermetti n-notifiki",
   "howtoNotifAllowed": "Notifiki permessi.",
   "howtoNotifLater": "Tista’ tixgħel it-tfakkiriet aktar tard fis-Settings.",

@@ -1269,7 +1269,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Разреши известията и приложението ще ти казва кога е време за всяко нещо от плана.';
+      'Разреши известията и приложението ще ти казва, когато започва всеки блок от плана.';
 
   @override
   String get howtoNotifAllow => 'Разреши известията';

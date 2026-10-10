@@ -1273,7 +1273,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Povol oznámení a aplikace ti řekne, kdy je čas na každou věc z tvého plánu.';
+      'Povol oznámení a aplikace ti dá vědět, když začne každý blok tvého plánu.';
 
   @override
   String get howtoNotifAllow => 'Povolit oznámení';

@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Tvoj plán na každý deň",
   "howtoTodayText": "V sekcii „{tab}“ máš plán dňa: ťukni na „{button}“, odškrtávaj hotové bloky a uprav ho, keď sa plány zmenia.",
   "howtoNotifTitle": "Pripomienky",
-  "howtoNotifText": "Povoľ upozornenia a aplikácia ti povie, kedy je čas na každú vec z tvojho plánu.",
+  "howtoNotifText": "Povoľ upozornenia a aplikácia ti dá vedieť, keď sa začne každý blok tvojho plánu.",
   "howtoNotifAllow": "Povoliť upozornenia",
   "howtoNotifAllowed": "Upozornenia povolené.",
   "howtoNotifLater": "Pripomienky môžeš zapnúť neskôr v Nastaveniach.",

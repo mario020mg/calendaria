@@ -1285,7 +1285,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Dovoli obvestila in aplikacija ti bo povedala, kdaj je čas za vsako stvar v tvojem načrtu.';
+      'Dovoli obvestila in aplikacija ti bo sporočila, ko se začne vsak blok tvojega načrta.';
 
   @override
   String get howtoNotifAllow => 'Dovoli obvestila';

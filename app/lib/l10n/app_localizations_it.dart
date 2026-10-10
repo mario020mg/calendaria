@@ -1274,7 +1274,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Consenti le notifiche e l’app ti dirà quando è il momento di ogni cosa del tuo piano.';
+      'Consenti le notifiche e l’app ti avviserà all’inizio di ogni blocco del tuo piano.';
 
   @override
   String get howtoNotifAllow => 'Consenti notifiche';

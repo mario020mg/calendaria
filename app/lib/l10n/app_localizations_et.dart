@@ -1268,7 +1268,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Luba teavitused ja rakendus annab teada, millal on aeg iga asja jaoks sinu plaanis.';
+      'Luba teavitused ja rakendus annab teada, kui sinu plaani iga plokk algab.';
 
   @override
   String get howtoNotifAllow => 'Luba teavitused';

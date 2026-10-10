@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Twój plan na każdy dzień",
   "howtoTodayText": "W „{tab}” masz plan dnia: dotknij „{button}”, odhaczaj każdy blok i zmieniaj plan, gdy coś się zmieni.",
   "howtoNotifTitle": "Przypomnienia",
-  "howtoNotifText": "Zezwól na powiadomienia, a aplikacja powie ci, kiedy przyszła pora na każdą rzecz z planu.",
+  "howtoNotifText": "Zezwól na powiadomienia, a aplikacja da ci znać, gdy zaczyna się każdy blok planu.",
   "howtoNotifAllow": "Zezwól na powiadomienia",
   "howtoNotifAllowed": "Powiadomienia włączone.",
   "howtoNotifLater": "Przypomnienia możesz włączyć później w Ustawieniach.",

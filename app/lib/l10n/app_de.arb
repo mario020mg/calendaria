@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Dein Plan, jeden Tag",
   "howtoTodayText": "Unter „{tab}“ bekommst du den Tagesplan: Tippe auf „{button}“, hak jeden Block ab und pass ihn an, wenn sich etwas ändert.",
   "howtoNotifTitle": "Erinnerungen",
-  "howtoNotifText": "Erlaube Benachrichtigungen, dann sagt dir die App, wann was in deinem Plan dran ist.",
+  "howtoNotifText": "Erlaube Benachrichtigungen, dann meldet sich die App, wenn ein Block deines Plans beginnt.",
   "howtoNotifAllow": "Benachrichtigungen erlauben",
   "howtoNotifAllowed": "Benachrichtigungen erlaubt.",
   "howtoNotifLater": "Du kannst Erinnerungen später in den Einstellungen einschalten.",

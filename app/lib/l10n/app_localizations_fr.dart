@@ -1278,7 +1278,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Autorise les notifications et l’app te dira quand c’est le moment de chaque chose de ton plan.';
+      'Autorise les notifications et l’app te préviendra au début de chaque bloc de ton plan.';
 
   @override
   String get howtoNotifAllow => 'Autoriser les notifications';

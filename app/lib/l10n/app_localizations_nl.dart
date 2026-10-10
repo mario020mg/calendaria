@@ -1272,7 +1272,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Sta meldingen toe en de app laat je weten wanneer het tijd is voor elk onderdeel van je plan.';
+      'Sta meldingen toe en de app laat je weten wanneer elk blok van je plan begint.';
 
   @override
   String get howtoNotifAllow => 'Meldingen toestaan';

@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Planul tău, în fiecare zi",
   "howtoTodayText": "În „{tab}” primești planul zilei: atinge „{button}”, bifează fiecare bloc terminat și ajustează-l când se schimbă planurile.",
   "howtoNotifTitle": "Mementouri",
-  "howtoNotifText": "Permite notificările și aplicația îți va spune când e momentul pentru fiecare lucru din plan.",
+  "howtoNotifText": "Permite notificările și aplicația te va anunța când începe fiecare bloc din planul tău.",
   "howtoNotifAllow": "Permite notificările",
   "howtoNotifAllowed": "Notificări permise.",
   "howtoNotifLater": "Poți activa mementourile mai târziu din Setări.",

@@ -790,7 +790,7 @@
     }
   },
   "howtoNotifTitle": "Reminders",
-  "howtoNotifText": "Allow notifications and the app will tell you when it’s time for each thing in your plan.",
+  "howtoNotifText": "Allow notifications and the app will let you know when each block of your plan starts.",
   "howtoNotifAllow": "Allow notifications",
   "howtoNotifAllowed": "Notifications allowed.",
   "howtoNotifLater": "You can turn reminders on later in Settings.",

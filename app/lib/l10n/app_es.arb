@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Tu plan, cada día",
   "howtoTodayText": "En «{tab}» tienes el plan del día: pulsa «{button}», marca cada bloque al terminarlo y ajústalo cuando cambien los planes.",
   "howtoNotifTitle": "Recordatorios",
-  "howtoNotifText": "Permite las notificaciones y la app te avisará cuando toque cada cosa de tu plan.",
+  "howtoNotifText": "Permite las notificaciones y la app te avisará al empezar cada bloque de tu plan.",
   "howtoNotifAllow": "Permitir notificaciones",
   "howtoNotifAllowed": "Notificaciones permitidas.",
   "howtoNotifLater": "Puedes activar los recordatorios más tarde en Ajustes.",

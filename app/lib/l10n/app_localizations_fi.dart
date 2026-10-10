@@ -1270,7 +1270,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Salli ilmoitukset, niin sovellus kertoo, milloin on minkäkin asian aika suunnitelmassasi.';
+      'Salli ilmoitukset, niin sovellus kertoo, kun suunnitelmasi jokainen jakso alkaa.';
 
   @override
   String get howtoNotifAllow => 'Salli ilmoitukset';

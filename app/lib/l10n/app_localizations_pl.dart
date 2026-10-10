@@ -1282,7 +1282,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Zezwól na powiadomienia, a aplikacja powie ci, kiedy przyszła pora na każdą rzecz z planu.';
+      'Zezwól na powiadomienia, a aplikacja da ci znać, gdy zaczyna się każdy blok planu.';
 
   @override
   String get howtoNotifAllow => 'Zezwól na powiadomienia';

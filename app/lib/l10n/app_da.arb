@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Din plan, hver dag",
   "howtoTodayText": "Under “{tab}” får du dagens plan: tryk på “{button}”, sæt flueben ved hver blok og tilpas den, når planerne ændrer sig.",
   "howtoNotifTitle": "Påmindelser",
-  "howtoNotifText": "Tillad notifikationer, så siger appen til, når det er tid til hver ting i din plan.",
+  "howtoNotifText": "Tillad notifikationer, så siger appen til, når hver blok i din plan begynder.",
   "howtoNotifAllow": "Tillad notifikationer",
   "howtoNotifAllowed": "Notifikationer tilladt.",
   "howtoNotifLater": "Du kan slå påmindelser til senere under Indstillinger.",

@@ -1279,7 +1279,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Povoľ upozornenia a aplikácia ti povie, kedy je čas na každú vec z tvojho plánu.';
+      'Povoľ upozornenia a aplikácia ti dá vedieť, keď sa začne každý blok tvojho plánu.';
 
   @override
   String get howtoNotifAllow => 'Povoliť upozornenia';

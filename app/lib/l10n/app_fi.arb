@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Suunnitelmasi joka päivä",
   "howtoTodayText": "Kohdassa ”{tab}” saat päivän suunnitelman: napauta ”{button}”, kuittaa jokainen lohko tehdyksi ja muokkaa sitä, kun suunnitelmat muuttuvat.",
   "howtoNotifTitle": "Muistutukset",
-  "howtoNotifText": "Salli ilmoitukset, niin sovellus kertoo, milloin on minkäkin asian aika suunnitelmassasi.",
+  "howtoNotifText": "Salli ilmoitukset, niin sovellus kertoo, kun suunnitelmasi jokainen jakso alkaa.",
   "howtoNotifAllow": "Salli ilmoitukset",
   "howtoNotifAllowed": "Ilmoitukset sallittu.",
   "howtoNotifLater": "Voit ottaa muistutukset käyttöön myöhemmin asetuksista.",

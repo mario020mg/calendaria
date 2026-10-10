@@ -349,7 +349,7 @@
   "howtoTodayTitle": "O teu plano, todos os dias",
   "howtoTodayText": "Em «{tab}» tens o plano do dia: toca em «{button}», marca cada bloco concluído e ajusta-o quando os planos mudarem.",
   "howtoNotifTitle": "Lembretes",
-  "howtoNotifText": "Permite as notificações e a app avisa-te quando chega a hora de cada coisa do teu plano.",
+  "howtoNotifText": "Permite as notificações e a app avisa-te quando começa cada bloco do teu plano.",
   "howtoNotifAllow": "Permitir notificações",
   "howtoNotifAllowed": "Notificações permitidas.",
   "howtoNotifLater": "Podes ativar os lembretes mais tarde nas Definições.",

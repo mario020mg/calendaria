@@ -1281,7 +1281,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Erlaube Benachrichtigungen, dann sagt dir die App, wann was in deinem Plan dran ist.';
+      'Erlaube Benachrichtigungen, dann meldet sich die App, wenn ein Block deines Plans beginnt.';
 
   @override
   String get howtoNotifAllow => 'Benachrichtigungen erlauben';

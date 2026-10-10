@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Tavo planas kasdien",
   "howtoTodayText": "Skiltyje „{tab}“ gauni dienos planą: paliesk „{button}“, pažymėk kiekvieną atliktą bloką ir koreguok, kai planai keičiasi.",
   "howtoNotifTitle": "Priminimai",
-  "howtoNotifText": "Leisk pranešimus, ir programėlė pasakys, kada atėjo laikas kiekvienam tavo plano darbui.",
+  "howtoNotifText": "Leisk pranešimus, ir programėlė praneš, kai prasidės kiekvienas tavo plano blokas.",
   "howtoNotifAllow": "Leisti pranešimus",
   "howtoNotifAllowed": "Pranešimai leidžiami.",
   "howtoNotifLater": "Priminimus galėsi įjungti vėliau nustatymuose.",

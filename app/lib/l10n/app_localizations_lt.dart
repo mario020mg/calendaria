@@ -1276,7 +1276,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Leisk pranešimus, ir programėlė pasakys, kada atėjo laikas kiekvienam tavo plano darbui.';
+      'Leisk pranešimus, ir programėlė praneš, kai prasidės kiekvienas tavo plano blokas.';
 
   @override
   String get howtoNotifAllow => 'Leisti pranešimus';

@@ -1279,7 +1279,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Ceadaigh fógraí agus inseoidh an aip duit cathain atá sé in am do gach rud i do phlean.';
+      'Ceadaigh fógraí agus inseoidh an aip duit nuair a thosaíonn gach bloc de do phlean.';
 
   @override
   String get howtoNotifAllow => 'Ceadaigh fógraí';

@@ -1278,7 +1278,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Επίτρεψε τις ειδοποιήσεις και η εφαρμογή θα σου λέει πότε είναι ώρα για κάθε πράγμα του πλάνου σου.';
+      'Επίτρεψε τις ειδοποιήσεις και η εφαρμογή θα σε ειδοποιεί όταν ξεκινά κάθε μπλοκ του πλάνου σου.';
 
   @override
   String get howtoNotifAllow => 'Επίτρεψε ειδοποιήσεις';

@@ -1274,7 +1274,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Permite las notificaciones y la app te avisará cuando toque cada cosa de tu plan.';
+      'Permite las notificaciones y la app te avisará al empezar cada bloque de tu plan.';
 
   @override
   String get howtoNotifAllow => 'Permitir notificaciones';

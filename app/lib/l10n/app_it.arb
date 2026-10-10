@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Il tuo piano, ogni giorno",
   "howtoTodayText": "In «{tab}» trovi il piano del giorno: tocca «{button}», segna ogni blocco completato e modificalo quando cambiano i programmi.",
   "howtoNotifTitle": "Promemoria",
-  "howtoNotifText": "Consenti le notifiche e l’app ti dirà quando è il momento di ogni cosa del tuo piano.",
+  "howtoNotifText": "Consenti le notifiche e l’app ti avviserà all’inizio di ogni blocco del tuo piano.",
   "howtoNotifAllow": "Consenti notifiche",
   "howtoNotifAllowed": "Notifiche consentite.",
   "howtoNotifLater": "Puoi attivare i promemoria più tardi nelle Impostazioni.",

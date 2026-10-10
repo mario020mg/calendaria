@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Sinu plaan iga päev",
   "howtoTodayText": "Jaotises „{tab}“ saad päeva plaani: puuduta „{button}“, märgi iga plokk tehtuks ja muuda plaani, kui asjad muutuvad.",
   "howtoNotifTitle": "Meeldetuletused",
-  "howtoNotifText": "Luba teavitused ja rakendus annab teada, millal on aeg iga asja jaoks sinu plaanis.",
+  "howtoNotifText": "Luba teavitused ja rakendus annab teada, kui sinu plaani iga plokk algab.",
   "howtoNotifAllow": "Luba teavitused",
   "howtoNotifAllowed": "Teavitused lubatud.",
   "howtoNotifLater": "Meeldetuletused saad hiljem sisse lülitada seadetes.",

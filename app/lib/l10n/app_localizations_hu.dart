@@ -1268,7 +1268,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Engedélyezd az értesítéseket, és az alkalmazás szól, amikor a terved egyes elemeinek ideje van.';
+      'Engedélyezd az értesítéseket, és az alkalmazás szól, amikor a terved egy-egy blokkja elkezdődik.';
 
   @override
   String get howtoNotifAllow => 'Értesítések engedélyezése';

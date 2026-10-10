@@ -349,7 +349,7 @@
   "howtoTodayTitle": "A terved, minden nap",
   "howtoTodayText": "A(z) „{tab}” részben kapod meg a napi tervet: koppints a(z) „{button}” gombra, pipáld ki a kész blokkokat, és módosítsd, ha változnak a terveid.",
   "howtoNotifTitle": "Emlékeztetők",
-  "howtoNotifText": "Engedélyezd az értesítéseket, és az alkalmazás szól, amikor a terved egyes elemeinek ideje van.",
+  "howtoNotifText": "Engedélyezd az értesítéseket, és az alkalmazás szól, amikor a terved egy-egy blokkja elkezdődik.",
   "howtoNotifAllow": "Értesítések engedélyezése",
   "howtoNotifAllowed": "Értesítések engedélyezve.",
   "howtoNotifLater": "Az emlékeztetőket később a Beállításokban is bekapcsolhatod.",

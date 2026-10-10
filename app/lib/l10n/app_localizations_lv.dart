@@ -1267,7 +1267,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Atļauj paziņojumus, un lietotne pateiks, kad pienācis laiks katrai lietai tavā plānā.';
+      'Atļauj paziņojumus, un lietotne pateiks, kad sākas katrs tava plāna bloks.';
 
   @override
   String get howtoNotifAllow => 'Atļaut paziņojumus';

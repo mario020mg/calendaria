@@ -1283,7 +1283,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Permite notificările și aplicația îți va spune când e momentul pentru fiecare lucru din plan.';
+      'Permite notificările și aplicația te va anunța când începe fiecare bloc din planul tău.';
 
   @override
   String get howtoNotifAllow => 'Permite notificările';

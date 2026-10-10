@@ -1271,7 +1271,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Dopusti obavijesti i aplikacija će ti javiti kad je vrijeme za svaku stvar iz tvog plana.';
+      'Dopusti obavijesti i aplikacija će ti javiti kad počinje svaki blok tvog plana.';
 
   @override
   String get howtoNotifAllow => 'Dopusti obavijesti';

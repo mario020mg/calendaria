@@ -1267,7 +1267,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get howtoNotifText =>
-      'Tillad notifikationer, så siger appen til, når det er tid til hver ting i din plan.';
+      'Tillad notifikationer, så siger appen til, når hver blok i din plan begynder.';
 
   @override
   String get howtoNotifAllow => 'Tillad notifikationer';

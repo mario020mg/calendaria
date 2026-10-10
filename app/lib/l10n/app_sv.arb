@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Din plan, varje dag",
   "howtoTodayText": "Under ”{tab}” får du dagens plan: tryck på ”{button}”, bocka av varje block och justera när planerna ändras.",
   "howtoNotifTitle": "Påminnelser",
-  "howtoNotifText": "Tillåt aviseringar så säger appen till när det är dags för varje sak i din plan.",
+  "howtoNotifText": "Tillåt aviseringar så säger appen till när varje block i din plan börjar.",
   "howtoNotifAllow": "Tillåt aviseringar",
   "howtoNotifAllowed": "Aviseringar tillåtna.",
   "howtoNotifLater": "Du kan slå på påminnelser senare i Inställningar.",

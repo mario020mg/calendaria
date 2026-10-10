@@ -349,7 +349,7 @@
   "howtoTodayTitle": "Tvoj plan, svaki dan",
   "howtoTodayText": "U odjeljku „{tab}” dobiješ plan dana: dodirni „{button}”, označi svaki gotov blok i prilagodi ga kad se planovi promijene.",
   "howtoNotifTitle": "Podsjetnici",
-  "howtoNotifText": "Dopusti obavijesti i aplikacija će ti javiti kad je vrijeme za svaku stvar iz tvog plana.",
+  "howtoNotifText": "Dopusti obavijesti i aplikacija će ti javiti kad počinje svaki blok tvog plana.",
   "howtoNotifAllow": "Dopusti obavijesti",
   "howtoNotifAllowed": "Obavijesti dopuštene.",
   "howtoNotifLater": "Podsjetnike možeš uključiti kasnije u Postavkama.",
