@@ -77,12 +77,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _aiChoiceRound = 0;
   final _auth = AuthService.instance;
   final _billing = BillingService.instance;
+  // The AI mode saved before this introduction (it is seen again from
+  // Settings); "Gratis" puts it back instead of leaving no mode at all.
+  AiMode? _modeBefore;
 
   @override
   void initState() {
     super.initState();
     _auth.account.addListener(_onAccountChanged);
     _billing.premium.addListener(_onAccountChanged);
+    _readSaved();
+  }
+
+  /// Seen again: keeps the saved AI mode, and shows notifications already
+  /// allowed instead of asking for them.
+  Future<void> _readSaved() async {
+    try {
+      _modeBefore = await AiService.savedAiMode();
+    } catch (e) {
+      debugPrint('OnboardingScreen._readSaved failed: $e');
+    }
+    final allowed = await PlanNotifications.instance.isAllowed();
+    if (allowed && mounted && _notificationsAllowed == null) {
+      setState(() => _notificationsAllowed = true);
+    }
   }
 
   @override
@@ -134,7 +152,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   /// The plans: Free, Monthly, Yearly ([PremiumScreen.picker]). Premium
   /// moves on; Free says DuaStella AI needs Premium, forgets the AI choice
-  /// and goes back to it.
+  /// (or puts back the one saved before this introduction) and goes back
+  /// to it.
   Future<void> _pickPlan() async {
     final premium = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
@@ -159,8 +178,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       ),
     );
+    final before = _modeBefore;
     try {
-      await AiService.clearAiMode();
+      if (before != null && before != AiMode.duastella) {
+        await AiService.saveAiMode(before);
+      } else {
+        await AiService.clearAiMode();
+      }
     } catch (e) {
       debugPrint('OnboardingScreen._pickPlan failed: $e');
     }
@@ -376,13 +400,17 @@ class _AiChoiceState extends State<AiChoice> {
       final saved = await AiService.savedAiMode();
       final cfg = await Repository.instance.userConfig.getConfig();
       final key = await _ai.getApiKey(cfg.aiProvider);
+      // Installs from before the choice existed have no mode saved but use
+      // their own key ([AiService.getAiMode]); show that as chosen.
+      final mode = saved ??
+          (key != null && key.isNotEmpty ? AiMode.ownKey : null);
       if (!mounted) return;
       setState(() {
-        _saved = _selected = saved;
+        _saved = _selected = mode;
         _provider = cfg.aiProvider;
         _keyCtrl.text = key ?? '';
       });
-      widget.onChanged(saved);
+      widget.onChanged(mode);
     } catch (e) {
       debugPrint('AiChoice._load failed: $e');
     }

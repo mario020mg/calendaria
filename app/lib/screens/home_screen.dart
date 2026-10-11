@@ -101,7 +101,9 @@ class _HomeScreenState extends State<HomeScreen> {
     bool done;
     try {
       done = switch (_guide.step) {
-        GuideStep.usableHours => await SetupGuide.usableHoursSaved(),
+        // A finished guide (seen again from Settings) already set them.
+        GuideStep.usableHours =>
+          !_guide.firstRun || await SetupGuide.usableHoursSaved(),
         // Every objective has a deadline (it is required); only count the
         // ones that also have a metric to work on.
         GuideStep.objectives => (await repo.objective.getObjectives())

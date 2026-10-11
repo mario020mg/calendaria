@@ -351,7 +351,15 @@ Pushed on top of a tab:
   step-by-step `SetupGuide`; there is no "Saltar", so the first run can't
   bypass the guide. `main.dart`'s `_StartGate` shows it on first launch
   (`onboarding_done` in `shared_preferences`), before `HomeScreen`;
-  Settings' "Ver la introducción" opens it again.
+  Settings' "Ver la introducción" opens it again. Seen again, it only reads
+  what's saved and never deletes anything: the AI page shows the saved
+  mode (or "Mi propia key" for an older install with a key but no mode,
+  as `AiService.getAiMode` does), so "Siguiente" is on at once; the account
+  page reads the live sign-in and Premium state; notifications already
+  allowed (`PlanNotifications.isAllowed`, no system prompt) show as
+  allowed with "Empezar a configurar"; and "Gratis" puts back the mode
+  saved before the introduction instead of clearing it. The guide then
+  restarts at step 1 over the existing data.
 
 - `home_screen.dart` — the bottom bar, plus the setup guide's banner above
   it while `SetupGuide.step` is set: step 1 opens Ajustes on "Horas
@@ -363,7 +371,8 @@ Pushed on top of a tab:
   existing plan for today, after a replay, is shown instead of replaced.
   "Siguiente" stays disabled until the step has
   something saved (polled every 2 s): the hours saved once from Ajustes
-  (`SetupGuide.usableHoursSaved`; until then Ajustes' "Guardar" is enabled
+  (`SetupGuide.usableHoursSaved`, or any time after the guide was finished
+  once; until then Ajustes' "Guardar" is enabled
   even without changes), a week template, an objective with a metric
   (every objective has a deadline), an event. "Atrás" goes back a step.
   While `SetupGuide.firstRun` (the guide was never finished) there is no ✕

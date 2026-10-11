@@ -82,6 +82,27 @@ class PlanNotifications {
     return false;
   }
 
+  /// Whether notifications are already allowed, without asking the system
+  /// (the introduction seen again shows it instead of asking).
+  Future<bool> isAllowed() async {
+    if (!_ready) return false;
+    try {
+      final android = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      if (android != null) {
+        return await android.areNotificationsEnabled() ?? false;
+      }
+      final ios = _plugin.resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin>();
+      if (ios != null) {
+        return (await ios.checkPermissions())?.isEnabled ?? false;
+      }
+    } catch (e) {
+      debugPrint('PlanNotifications.isAllowed failed: $e');
+    }
+    return false;
+  }
+
   /// Switches reminders on or off; off also cancels the pending ones.
   Future<void> setEnabled(bool on) async {
     enabled.value = on;
