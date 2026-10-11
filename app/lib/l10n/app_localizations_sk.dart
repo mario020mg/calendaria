@@ -1710,4 +1710,25 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "AI DuaStella je súčasťou Premium. Získajte Premium alebo použite vlastný kľúč v Nastavenia → AI.";
+
+  @override
+  String get notNow => "Teraz nie";
+
+  @override
+  String get planFree => "Zadarmo";
+
+  @override
+  String get planFreeDetail => "Bez AI DuaStella: plány podľa pravidiel alebo s vaším vlastným kľúčom.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Váš účet";
+
+  @override
+  String get onboardingAccountRequiredText => "AI DuaStella beží cez náš server, preto potrebuje účet. Prihláste sa cez Google alebo e-mailom.";
+
+  @override
+  String get onboardingPlansTitle => "Vyberte si plán";
+
+  @override
+  String get onboardingFreeNeedsPremium => "AI DuaStella vyžaduje Premium. Vyberte inú možnosť AI.";
 }

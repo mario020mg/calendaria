@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Ez a kulcs nem működik. Ellenőrizd, és próbáld újra.",
   "errorAiOff": "Nincs kiválasztott MI. Válassz egyet: Beállítások → MI.",
   "errorAiNeedsAccount": "A DuaStella MI-hez fiók kell. Jelentkezz be a Beállításokban.",
-  "errorAiNeedsPremium": "A DuaStella MI a Premium része. Válts Premiumra, vagy használd a saját kulcsodat: Beállítások → MI."
+  "errorAiNeedsPremium": "A DuaStella MI a Premium része. Válts Premiumra, vagy használd a saját kulcsodat: Beállítások → MI.",
+  "notNow": "Most nem",
+  "planFree": "Ingyenes",
+  "planFreeDetail": "DuaStella MI nélkül: szabályok szerinti tervek vagy a saját kulcsoddal.",
+  "onboardingAccountRequiredTitle": "A fiókod",
+  "onboardingAccountRequiredText": "A DuaStella MI a szerverünkön fut, ezért fiók kell hozzá. Jelentkezz be Google-lel vagy az e-mail-címeddel.",
+  "onboardingPlansTitle": "Válassz csomagot",
+  "onboardingFreeNeedsPremium": "A DuaStella MI-hez Premium kell. Válassz másik MI-lehetőséget."
 }

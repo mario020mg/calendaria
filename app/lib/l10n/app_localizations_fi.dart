@@ -1702,4 +1702,25 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "DuaStellan tekoäly kuuluu Premiumiin. Hanki Premium tai käytä omaa avaintasi kohdassa Asetukset → Tekoäly.";
+
+  @override
+  String get notNow => "Ei nyt";
+
+  @override
+  String get planFree => "Ilmainen";
+
+  @override
+  String get planFreeDetail => "Ilman DuaStellan tekoälyä: suunnitelmat sääntöjen mukaan tai omalla avaimellasi.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Tilisi";
+
+  @override
+  String get onboardingAccountRequiredText => "DuaStellan tekoäly toimii palvelimemme kautta, joten se vaatii tilin. Kirjaudu Googlella tai sähköpostillasi.";
+
+  @override
+  String get onboardingPlansTitle => "Valitse tilaus";
+
+  @override
+  String get onboardingFreeNeedsPremium => "DuaStellan tekoäly vaatii Premiumin. Valitse toinen tekoälyvaihtoehto.";
 }

@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Avain ei toimi. Tarkista se ja yritä uudelleen.",
   "errorAiOff": "Tekoälyä ei ole valittu. Valitse se kohdassa Asetukset → Tekoäly.",
   "errorAiNeedsAccount": "DuaStellan tekoäly vaatii tilin. Kirjaudu sisään asetuksista.",
-  "errorAiNeedsPremium": "DuaStellan tekoäly kuuluu Premiumiin. Hanki Premium tai käytä omaa avaintasi kohdassa Asetukset → Tekoäly."
+  "errorAiNeedsPremium": "DuaStellan tekoäly kuuluu Premiumiin. Hanki Premium tai käytä omaa avaintasi kohdassa Asetukset → Tekoäly.",
+  "notNow": "Ei nyt",
+  "planFree": "Ilmainen",
+  "planFreeDetail": "Ilman DuaStellan tekoälyä: suunnitelmat sääntöjen mukaan tai omalla avaimellasi.",
+  "onboardingAccountRequiredTitle": "Tilisi",
+  "onboardingAccountRequiredText": "DuaStellan tekoäly toimii palvelimemme kautta, joten se vaatii tilin. Kirjaudu Googlella tai sähköpostillasi.",
+  "onboardingPlansTitle": "Valitse tilaus",
+  "onboardingFreeNeedsPremium": "DuaStellan tekoäly vaatii Premiumin. Valitse toinen tekoälyvaihtoehto."
 }

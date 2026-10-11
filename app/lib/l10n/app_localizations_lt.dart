@@ -1704,4 +1704,25 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "DuaStella DI yra Premium dalis. Įsigykite Premium arba naudokite savo raktą: Nustatymai → DI.";
+
+  @override
+  String get notNow => "Ne dabar";
+
+  @override
+  String get planFree => "Nemokamai";
+
+  @override
+  String get planFreeDetail => "Be DuaStella DI: planai pagal taisykles arba su jūsų raktu.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Jūsų paskyra";
+
+  @override
+  String get onboardingAccountRequiredText => "DuaStella DI veikia per mūsų serverį, todėl reikia paskyros. Prisijunkite su Google arba el. paštu.";
+
+  @override
+  String get onboardingPlansTitle => "Pasirinkite planą";
+
+  @override
+  String get onboardingFreeNeedsPremium => "DuaStella DI reikia Premium. Pasirinkite kitą DI parinktį.";
 }

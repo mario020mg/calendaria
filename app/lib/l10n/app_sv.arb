@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Den nyckeln fungerar inte. Kontrollera den och försök igen.",
   "errorAiOff": "Ingen AI vald. Välj en i Inställningar → AI för att använda detta.",
   "errorAiNeedsAccount": "DuaStellas AI kräver ett konto. Logga in via Inställningar.",
-  "errorAiNeedsPremium": "DuaStellas AI ingår i Premium. Skaffa Premium eller använd din egen nyckel i Inställningar → AI."
+  "errorAiNeedsPremium": "DuaStellas AI ingår i Premium. Skaffa Premium eller använd din egen nyckel i Inställningar → AI.",
+  "notNow": "Inte nu",
+  "planFree": "Gratis",
+  "planFreeDetail": "Utan DuaStellas AI: planer enligt regler eller med din egen nyckel.",
+  "onboardingAccountRequiredTitle": "Ditt konto",
+  "onboardingAccountRequiredText": "DuaStellas AI körs via vår server, så den kräver ett konto. Logga in med Google eller med din e-post.",
+  "onboardingPlansTitle": "Välj din plan",
+  "onboardingFreeNeedsPremium": "DuaStellas AI kräver Premium. Välj ett annat AI-alternativ."
 }

@@ -316,7 +316,10 @@ Pushed on top of a tab:
   while a purchase is in flight. Premium needs an account: signed out, a
   line under the plans says so and "Continuar" first opens
   `SignInScreen`; once signed in it goes on to checkout (unless signing in
-  already brought Premium from another device).
+  already brought Premium from another device). With `picker: true` (the
+  introduction) it lists `pickerPlans` (Gratis, Mensual, Anual) instead,
+  pops `false` on "Continuar" with Gratis, and pops `true` once Premium is
+  active.
 
 - `sign_in_screen.dart` — "Iniciar sesión o crear cuenta" (`AuthService`):
   the first sign-in creates the account, which the screen says. "Continuar
@@ -334,8 +337,13 @@ Pushed on top of a tab:
   `AiService.checkApiKey` before saving it on the device) or "Luego" (rules
   only). The choice is saved as `ai_mode`, and "Siguiente" stays off, and
   swiping past is blocked, until it is saved. A saved choice shows as
-  chosen when the introduction is seen again. Then the optional account
-  ("Iniciar sesión o crear cuenta") and, after it, "Permitir
+  chosen when the introduction is seen again. Then the account page, which
+  depends on the choice: with "Mi propia key" or "Luego" it offers sign-in
+  and "Ahora no"; with DuaStella AI there is no "Ahora no", signing in
+  leads to `PremiumScreen(picker: true)` (Gratis, Mensual, Anual), and
+  Gratis shows `onboardingFreeNeedsPremium`, clears `ai_mode` and goes
+  back to the AI page. With DuaStella AI the account page can't be passed
+  (button or swipe) until the account has Premium. After it comes "Permitir
   notificaciones" (`PlanNotifications.requestPermission`; the app warns
   when each plan block starts, and a refusal shows `howtoNotifLater`, "you
   can turn them on later in Settings"). There are no per-tab pages: the

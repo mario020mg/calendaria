@@ -1696,4 +1696,25 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "ИИ на DuaStella е част от Premium. Вземете Premium или използвайте свой ключ в Настройки → ИИ.";
+
+  @override
+  String get notNow => "Не сега";
+
+  @override
+  String get planFree => "Безплатно";
+
+  @override
+  String get planFreeDetail => "Без ИИ на DuaStella: планове по правила или с ваш собствен ключ.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Вашият акаунт";
+
+  @override
+  String get onboardingAccountRequiredText => "ИИ на DuaStella работи през нашия сървър, затова изисква акаунт. Влезте с Google или с имейла си.";
+
+  @override
+  String get onboardingPlansTitle => "Изберете план";
+
+  @override
+  String get onboardingFreeNeedsPremium => "ИИ на DuaStella изисква Premium. Изберете друга опция за ИИ.";
 }

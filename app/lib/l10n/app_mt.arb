@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Dik iċ-ċavetta ma taħdimx. Iċċekkjaha u erġa' pprova.",
   "errorAiOff": "L-ebda IA magħżula. Agħżel waħda f'Settings → IA biex tuża dan.",
   "errorAiNeedsAccount": "L-IA ta' DuaStella teħtieġ kont. Idħol minn Settings.",
-  "errorAiNeedsPremium": "L-IA ta' DuaStella hija parti minn Premium. Ħu Premium jew uża ċ-ċavetta tiegħek f'Settings → IA."
+  "errorAiNeedsPremium": "L-IA ta' DuaStella hija parti minn Premium. Ħu Premium jew uża ċ-ċavetta tiegħek f'Settings → IA.",
+  "notNow": "Mhux issa",
+  "planFree": "B'xejn",
+  "planFreeDetail": "Mingħajr l-IA ta' DuaStella: pjanijiet b'regoli jew biċ-ċavetta tiegħek.",
+  "onboardingAccountRequiredTitle": "Il-kont tiegħek",
+  "onboardingAccountRequiredText": "L-IA ta' DuaStella taħdem fuq is-server tagħna, għalhekk teħtieġ kont. Idħol b'Google jew bl-email tiegħek.",
+  "onboardingPlansTitle": "Agħżel il-pjan tiegħek",
+  "onboardingFreeNeedsPremium": "L-IA ta' DuaStella teħtieġ Premium. Agħżel għażla oħra ta' IA."
 }

@@ -1718,4 +1718,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "Die DuaStella-KI ist Teil von Premium. Hol dir Premium oder nutze deinen eigenen Schlüssel unter Einstellungen → KI.";
+
+  @override
+  String get notNow => "Jetzt nicht";
+
+  @override
+  String get planFree => "Kostenlos";
+
+  @override
+  String get planFreeDetail => "Ohne DuaStella-KI: Pläne nach Regeln oder mit deinem eigenen Schlüssel.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Dein Konto";
+
+  @override
+  String get onboardingAccountRequiredText => "Die DuaStella-KI läuft über unseren Server und braucht deshalb ein Konto. Melde dich mit Google oder deiner E-Mail an.";
+
+  @override
+  String get onboardingPlansTitle => "Wähle deinen Plan";
+
+  @override
+  String get onboardingFreeNeedsPremium => "Die DuaStella-KI braucht Premium. Wähle eine andere KI-Option.";
 }

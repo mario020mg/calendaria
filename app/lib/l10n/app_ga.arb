@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Ní oibríonn an eochair sin. Seiceáil í agus bain triail eile as.",
   "errorAiOff": "Níl aon IS roghnaithe. Roghnaigh ceann i Socruithe → IS chun é seo a úsáid.",
   "errorAiNeedsAccount": "Teastaíonn cuntas ó IS DuaStella. Sínigh isteach ó Socruithe.",
-  "errorAiNeedsPremium": "Is cuid de Premium é IS DuaStella. Faigh Premium nó úsáid d'eochair féin i Socruithe → IS."
+  "errorAiNeedsPremium": "Is cuid de Premium é IS DuaStella. Faigh Premium nó úsáid d'eochair féin i Socruithe → IS.",
+  "notNow": "Ní anois",
+  "planFree": "Saor in aisce",
+  "planFreeDetail": "Gan IS DuaStella: pleananna de réir rialacha nó le d'eochair féin.",
+  "onboardingAccountRequiredTitle": "Do chuntas",
+  "onboardingAccountRequiredText": "Ritheann IS DuaStella ar ár bhfreastalaí, mar sin teastaíonn cuntas. Sínigh isteach le Google nó le do ríomhphost.",
+  "onboardingPlansTitle": "Roghnaigh do phlean",
+  "onboardingFreeNeedsPremium": "Teastaíonn Premium ó IS DuaStella. Roghnaigh rogha IS eile."
 }

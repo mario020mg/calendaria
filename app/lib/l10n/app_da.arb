@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Den nøgle virker ikke. Tjek den og prøv igen.",
   "errorAiOff": "Ingen AI valgt. Vælg en i Indstillinger → AI for at bruge dette.",
   "errorAiNeedsAccount": "DuaStella AI kræver en konto. Log ind fra Indstillinger.",
-  "errorAiNeedsPremium": "DuaStella AI er en del af Premium. Få Premium, eller brug din egen nøgle i Indstillinger → AI."
+  "errorAiNeedsPremium": "DuaStella AI er en del af Premium. Få Premium, eller brug din egen nøgle i Indstillinger → AI.",
+  "notNow": "Ikke nu",
+  "planFree": "Gratis",
+  "planFreeDetail": "Uden DuaStella AI: planer efter regler eller med din egen nøgle.",
+  "onboardingAccountRequiredTitle": "Din konto",
+  "onboardingAccountRequiredText": "DuaStella AI kører via vores server, så den kræver en konto. Log ind med Google eller med din e-mail.",
+  "onboardingPlansTitle": "Vælg din plan",
+  "onboardingFreeNeedsPremium": "DuaStella AI kræver Premium. Vælg en anden AI-mulighed."
 }

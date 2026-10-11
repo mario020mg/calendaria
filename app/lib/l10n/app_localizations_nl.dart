@@ -1705,4 +1705,25 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "De DuaStella-AI hoort bij Premium. Neem Premium of gebruik je eigen sleutel in Instellingen → AI.";
+
+  @override
+  String get notNow => "Niet nu";
+
+  @override
+  String get planFree => "Gratis";
+
+  @override
+  String get planFreeDetail => "Zonder DuaStella-AI: plannen volgens regels of met je eigen sleutel.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Je account";
+
+  @override
+  String get onboardingAccountRequiredText => "De DuaStella-AI draait op onze server, dus er is een account nodig. Log in met Google of met je e-mail.";
+
+  @override
+  String get onboardingPlansTitle => "Kies je abonnement";
+
+  @override
+  String get onboardingFreeNeedsPremium => "De DuaStella-AI heeft Premium nodig. Kies een andere AI-optie.";
 }

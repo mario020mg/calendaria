@@ -2932,6 +2932,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DuaStella AI is part of Premium. Get Premium or use your own key in Settings → AI.'**
   String get errorAiNeedsPremium;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @planFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get planFree;
+
+  /// No description provided for @planFreeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'No DuaStella AI: plans by rules or with your own key.'**
+  String get planFreeDetail;
+
+  /// No description provided for @onboardingAccountRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get onboardingAccountRequiredTitle;
+
+  /// No description provided for @onboardingAccountRequiredText.
+  ///
+  /// In en, this message translates to:
+  /// **'DuaStella AI runs on our server, so it needs an account. Sign in with Google or with your email.'**
+  String get onboardingAccountRequiredText;
+
+  /// No description provided for @onboardingPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your plan'**
+  String get onboardingPlansTitle;
+
+  /// No description provided for @onboardingFreeNeedsPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'DuaStella AI needs Premium. Choose another AI option.'**
+  String get onboardingFreeNeedsPremium;
 }
 
 class _AppLocalizationsDelegate

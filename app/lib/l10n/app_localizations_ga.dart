@@ -1713,4 +1713,25 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "Is cuid de Premium é IS DuaStella. Faigh Premium nó úsáid d'eochair féin i Socruithe → IS.";
+
+  @override
+  String get notNow => "Ní anois";
+
+  @override
+  String get planFree => "Saor in aisce";
+
+  @override
+  String get planFreeDetail => "Gan IS DuaStella: pleananna de réir rialacha nó le d'eochair féin.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Do chuntas";
+
+  @override
+  String get onboardingAccountRequiredText => "Ritheann IS DuaStella ar ár bhfreastalaí, mar sin teastaíonn cuntas. Sínigh isteach le Google nó le do ríomhphost.";
+
+  @override
+  String get onboardingPlansTitle => "Roghnaigh do phlean";
+
+  @override
+  String get onboardingFreeNeedsPremium => "Teastaíonn Premium ó IS DuaStella. Roghnaigh rogha IS eile.";
 }

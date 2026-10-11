@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Šī atslēga nedarbojas. Pārbaudiet to un mēģiniet vēlreiz.",
   "errorAiOff": "MI nav izvēlēts. Izvēlieties to: Iestatījumi → MI.",
   "errorAiNeedsAccount": "DuaStella MI nepieciešams konts. Piesakieties iestatījumos.",
-  "errorAiNeedsPremium": "DuaStella MI ir daļa no Premium. Iegādājieties Premium vai izmantojiet savu atslēgu: Iestatījumi → MI."
+  "errorAiNeedsPremium": "DuaStella MI ir daļa no Premium. Iegādājieties Premium vai izmantojiet savu atslēgu: Iestatījumi → MI.",
+  "notNow": "Ne tagad",
+  "planFree": "Bez maksas",
+  "planFreeDetail": "Bez DuaStella MI: plāni pēc noteikumiem vai ar jūsu atslēgu.",
+  "onboardingAccountRequiredTitle": "Jūsu konts",
+  "onboardingAccountRequiredText": "DuaStella MI darbojas caur mūsu serveri, tāpēc vajag kontu. Pierakstieties ar Google vai e-pastu.",
+  "onboardingPlansTitle": "Izvēlieties plānu",
+  "onboardingFreeNeedsPremium": "DuaStella MI vajag Premium. Izvēlieties citu MI iespēju."
 }

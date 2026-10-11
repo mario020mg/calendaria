@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Ta ključ ne deluje. Preverite ga in poskusite znova.",
   "errorAiOff": "UI ni izbrana. Izberite jo v Nastavitve → UI.",
   "errorAiNeedsAccount": "UI DuaStella potrebuje račun. Prijavite se v Nastavitvah.",
-  "errorAiNeedsPremium": "UI DuaStella je del Premium. Pridobite Premium ali uporabite svoj ključ v Nastavitve → UI."
+  "errorAiNeedsPremium": "UI DuaStella je del Premium. Pridobite Premium ali uporabite svoj ključ v Nastavitve → UI.",
+  "notNow": "Ne zdaj",
+  "planFree": "Brezplačno",
+  "planFreeDetail": "Brez UI DuaStella: načrti po pravilih ali z vašim lastnim ključem.",
+  "onboardingAccountRequiredTitle": "Vaš račun",
+  "onboardingAccountRequiredText": "UI DuaStella deluje prek našega strežnika, zato potrebuje račun. Prijavite se z Googlom ali e-pošto.",
+  "onboardingPlansTitle": "Izberite paket",
+  "onboardingFreeNeedsPremium": "UI DuaStella potrebuje Premium. Izberite drugo možnost UI."
 }

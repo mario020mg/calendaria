@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Šis raktas neveikia. Patikrinkite jį ir bandykite dar kartą.",
   "errorAiOff": "DI nepasirinktas. Pasirinkite jį: Nustatymai → DI.",
   "errorAiNeedsAccount": "DuaStella DI reikia paskyros. Prisijunkite nustatymuose.",
-  "errorAiNeedsPremium": "DuaStella DI yra Premium dalis. Įsigykite Premium arba naudokite savo raktą: Nustatymai → DI."
+  "errorAiNeedsPremium": "DuaStella DI yra Premium dalis. Įsigykite Premium arba naudokite savo raktą: Nustatymai → DI.",
+  "notNow": "Ne dabar",
+  "planFree": "Nemokamai",
+  "planFreeDetail": "Be DuaStella DI: planai pagal taisykles arba su jūsų raktu.",
+  "onboardingAccountRequiredTitle": "Jūsų paskyra",
+  "onboardingAccountRequiredText": "DuaStella DI veikia per mūsų serverį, todėl reikia paskyros. Prisijunkite su Google arba el. paštu.",
+  "onboardingPlansTitle": "Pasirinkite planą",
+  "onboardingFreeNeedsPremium": "DuaStella DI reikia Premium. Pasirinkite kitą DI parinktį."
 }

@@ -1706,4 +1706,25 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "L-IA ta' DuaStella hija parti minn Premium. Ħu Premium jew uża ċ-ċavetta tiegħek f'Settings → IA.";
+
+  @override
+  String get notNow => "Mhux issa";
+
+  @override
+  String get planFree => "B'xejn";
+
+  @override
+  String get planFreeDetail => "Mingħajr l-IA ta' DuaStella: pjanijiet b'regoli jew biċ-ċavetta tiegħek.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Il-kont tiegħek";
+
+  @override
+  String get onboardingAccountRequiredText => "L-IA ta' DuaStella taħdem fuq is-server tagħna, għalhekk teħtieġ kont. Idħol b'Google jew bl-email tiegħek.";
+
+  @override
+  String get onboardingPlansTitle => "Agħżel il-pjan tiegħek";
+
+  @override
+  String get onboardingFreeNeedsPremium => "L-IA ta' DuaStella teħtieġ Premium. Agħżel għażla oħra ta' IA.";
 }

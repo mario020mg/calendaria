@@ -1695,4 +1695,25 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "DuaStellas AI ingår i Premium. Skaffa Premium eller använd din egen nyckel i Inställningar → AI.";
+
+  @override
+  String get notNow => "Inte nu";
+
+  @override
+  String get planFree => "Gratis";
+
+  @override
+  String get planFreeDetail => "Utan DuaStellas AI: planer enligt regler eller med din egen nyckel.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Ditt konto";
+
+  @override
+  String get onboardingAccountRequiredText => "DuaStellas AI körs via vår server, så den kräver ett konto. Logga in med Google eller med din e-post.";
+
+  @override
+  String get onboardingPlansTitle => "Välj din plan";
+
+  @override
+  String get onboardingFreeNeedsPremium => "DuaStellas AI kräver Premium. Välj ett annat AI-alternativ.";
 }

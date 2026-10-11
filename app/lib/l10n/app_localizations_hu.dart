@@ -1700,4 +1700,25 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "A DuaStella MI a Premium része. Válts Premiumra, vagy használd a saját kulcsodat: Beállítások → MI.";
+
+  @override
+  String get notNow => "Most nem";
+
+  @override
+  String get planFree => "Ingyenes";
+
+  @override
+  String get planFreeDetail => "DuaStella MI nélkül: szabályok szerinti tervek vagy a saját kulcsoddal.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "A fiókod";
+
+  @override
+  String get onboardingAccountRequiredText => "A DuaStella MI a szerverünkön fut, ezért fiók kell hozzá. Jelentkezz be Google-lel vagy az e-mail-címeddel.";
+
+  @override
+  String get onboardingPlansTitle => "Válassz csomagot";
+
+  @override
+  String get onboardingFreeNeedsPremium => "A DuaStella MI-hez Premium kell. Válassz másik MI-lehetőséget.";
 }

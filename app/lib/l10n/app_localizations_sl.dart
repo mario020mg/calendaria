@@ -1715,4 +1715,25 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "UI DuaStella je del Premium. Pridobite Premium ali uporabite svoj ključ v Nastavitve → UI.";
+
+  @override
+  String get notNow => "Ne zdaj";
+
+  @override
+  String get planFree => "Brezplačno";
+
+  @override
+  String get planFreeDetail => "Brez UI DuaStella: načrti po pravilih ali z vašim lastnim ključem.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Vaš račun";
+
+  @override
+  String get onboardingAccountRequiredText => "UI DuaStella deluje prek našega strežnika, zato potrebuje račun. Prijavite se z Googlom ali e-pošto.";
+
+  @override
+  String get onboardingPlansTitle => "Izberite paket";
+
+  @override
+  String get onboardingFreeNeedsPremium => "UI DuaStella potrebuje Premium. Izberite drugo možnost UI.";
 }

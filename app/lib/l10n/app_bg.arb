@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Този ключ не работи. Проверете го и опитайте отново.",
   "errorAiOff": "Не е избран ИИ. Изберете в Настройки → ИИ, за да използвате това.",
   "errorAiNeedsAccount": "ИИ на DuaStella изисква акаунт. Влезте от Настройки.",
-  "errorAiNeedsPremium": "ИИ на DuaStella е част от Premium. Вземете Premium или използвайте свой ключ в Настройки → ИИ."
+  "errorAiNeedsPremium": "ИИ на DuaStella е част от Premium. Вземете Premium или използвайте свой ключ в Настройки → ИИ.",
+  "notNow": "Не сега",
+  "planFree": "Безплатно",
+  "planFreeDetail": "Без ИИ на DuaStella: планове по правила или с ваш собствен ключ.",
+  "onboardingAccountRequiredTitle": "Вашият акаунт",
+  "onboardingAccountRequiredText": "ИИ на DuaStella работи през нашия сървър, затова изисква акаунт. Влезте с Google или с имейла си.",
+  "onboardingPlansTitle": "Изберете план",
+  "onboardingFreeNeedsPremium": "ИИ на DuaStella изисква Premium. Изберете друга опция за ИИ."
 }

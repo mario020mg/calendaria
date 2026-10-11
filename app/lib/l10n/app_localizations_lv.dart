@@ -1696,4 +1696,25 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "DuaStella MI ir daļa no Premium. Iegādājieties Premium vai izmantojiet savu atslēgu: Iestatījumi → MI.";
+
+  @override
+  String get notNow => "Ne tagad";
+
+  @override
+  String get planFree => "Bez maksas";
+
+  @override
+  String get planFreeDetail => "Bez DuaStella MI: plāni pēc noteikumiem vai ar jūsu atslēgu.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Jūsu konts";
+
+  @override
+  String get onboardingAccountRequiredText => "DuaStella MI darbojas caur mūsu serveri, tāpēc vajag kontu. Pierakstieties ar Google vai e-pastu.";
+
+  @override
+  String get onboardingPlansTitle => "Izvēlieties plānu";
+
+  @override
+  String get onboardingFreeNeedsPremium => "DuaStella MI vajag Premium. Izvēlieties citu MI iespēju.";
 }

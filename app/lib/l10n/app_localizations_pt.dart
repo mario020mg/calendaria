@@ -1704,4 +1704,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "A IA da DuaStella faz parte do Premium. Adere ao Premium ou usa a tua chave em Definições → IA.";
+
+  @override
+  String get notNow => "Agora não";
+
+  @override
+  String get planFree => "Grátis";
+
+  @override
+  String get planFreeDetail => "Sem a IA da DuaStella: planos por regras ou com a tua própria chave.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "A tua conta";
+
+  @override
+  String get onboardingAccountRequiredText => "A IA da DuaStella passa pelo nosso servidor, por isso precisa de uma conta. Inicia sessão com o Google ou com o teu email.";
+
+  @override
+  String get onboardingPlansTitle => "Escolhe o teu plano";
+
+  @override
+  String get onboardingFreeNeedsPremium => "A IA da DuaStella precisa de Premium. Escolhe outra opção de IA.";
 }

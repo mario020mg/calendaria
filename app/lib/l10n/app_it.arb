@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Questa chiave non funziona. Controllala e riprova.",
   "errorAiOff": "Nessuna IA scelta. Scegline una in Impostazioni → IA per usare questa funzione.",
   "errorAiNeedsAccount": "L'IA di DuaStella richiede un account. Accedi dalle Impostazioni.",
-  "errorAiNeedsPremium": "L'IA di DuaStella fa parte di Premium. Passa a Premium o usa la tua chiave in Impostazioni → IA."
+  "errorAiNeedsPremium": "L'IA di DuaStella fa parte di Premium. Passa a Premium o usa la tua chiave in Impostazioni → IA.",
+  "notNow": "Non ora",
+  "planFree": "Gratis",
+  "planFreeDetail": "Senza l'IA di DuaStella: piani con regole o con la tua chiave.",
+  "onboardingAccountRequiredTitle": "Il tuo account",
+  "onboardingAccountRequiredText": "L'IA di DuaStella passa dal nostro server, quindi serve un account. Accedi con Google o con la tua email.",
+  "onboardingPlansTitle": "Scegli il tuo piano",
+  "onboardingFreeNeedsPremium": "L'IA di DuaStella richiede Premium. Scegli un'altra opzione di IA."
 }

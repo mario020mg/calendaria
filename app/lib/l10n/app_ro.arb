@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Cheia nu funcționează. Verific-o și încearcă din nou.",
   "errorAiOff": "Nicio IA aleasă. Alege una din Setări → IA pentru a folosi asta.",
   "errorAiNeedsAccount": "IA DuaStella necesită un cont. Conectează-te din Setări.",
-  "errorAiNeedsPremium": "IA DuaStella face parte din Premium. Treci la Premium sau folosește-ți cheia din Setări → IA."
+  "errorAiNeedsPremium": "IA DuaStella face parte din Premium. Treci la Premium sau folosește-ți cheia din Setări → IA.",
+  "notNow": "Nu acum",
+  "planFree": "Gratuit",
+  "planFreeDetail": "Fără IA DuaStella: planuri după reguli sau cu propria ta cheie.",
+  "onboardingAccountRequiredTitle": "Contul tău",
+  "onboardingAccountRequiredText": "IA DuaStella rulează pe serverul nostru, deci are nevoie de un cont. Conectează-te cu Google sau cu e-mailul tău.",
+  "onboardingPlansTitle": "Alege-ți planul",
+  "onboardingFreeNeedsPremium": "IA DuaStella necesită Premium. Alege altă opțiune de IA."
 }

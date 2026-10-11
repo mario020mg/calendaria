@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Αυτό το κλειδί δεν λειτουργεί. Ελέγξτε το και δοκιμάστε ξανά.",
   "errorAiOff": "Δεν έχει επιλεγεί ΤΝ. Επιλέξτε μία στις Ρυθμίσεις → ΤΝ για να το χρησιμοποιήσετε.",
   "errorAiNeedsAccount": "Η ΤΝ της DuaStella χρειάζεται λογαριασμό. Συνδεθείτε από τις Ρυθμίσεις.",
-  "errorAiNeedsPremium": "Η ΤΝ της DuaStella είναι μέρος του Premium. Αποκτήστε Premium ή χρησιμοποιήστε δικό σας κλειδί στις Ρυθμίσεις → ΤΝ."
+  "errorAiNeedsPremium": "Η ΤΝ της DuaStella είναι μέρος του Premium. Αποκτήστε Premium ή χρησιμοποιήστε δικό σας κλειδί στις Ρυθμίσεις → ΤΝ.",
+  "notNow": "Όχι τώρα",
+  "planFree": "Δωρεάν",
+  "planFreeDetail": "Χωρίς την ΤΝ της DuaStella: πλάνα με κανόνες ή με το δικό σας κλειδί.",
+  "onboardingAccountRequiredTitle": "Ο λογαριασμός σας",
+  "onboardingAccountRequiredText": "Η ΤΝ της DuaStella λειτουργεί μέσω του διακομιστή μας, γι' αυτό χρειάζεται λογαριασμό. Συνδεθείτε με Google ή με το email σας.",
+  "onboardingPlansTitle": "Επιλέξτε πλάνο",
+  "onboardingFreeNeedsPremium": "Η ΤΝ της DuaStella χρειάζεται Premium. Επιλέξτε άλλη επιλογή ΤΝ."
 }

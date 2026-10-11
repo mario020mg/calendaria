@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Tento klíč nefunguje. Zkontrolujte ho a zkuste to znovu.",
   "errorAiOff": "Není vybrána žádná AI. Vyberte ji v Nastavení → AI.",
   "errorAiNeedsAccount": "AI DuaStella vyžaduje účet. Přihlaste se v Nastavení.",
-  "errorAiNeedsPremium": "AI DuaStella je součástí Premium. Pořiďte si Premium nebo použijte vlastní klíč v Nastavení → AI."
+  "errorAiNeedsPremium": "AI DuaStella je součástí Premium. Pořiďte si Premium nebo použijte vlastní klíč v Nastavení → AI.",
+  "notNow": "Teď ne",
+  "planFree": "Zdarma",
+  "planFreeDetail": "Bez AI DuaStella: plány podle pravidel nebo s vaším vlastním klíčem.",
+  "onboardingAccountRequiredTitle": "Váš účet",
+  "onboardingAccountRequiredText": "AI DuaStella běží přes náš server, proto potřebuje účet. Přihlaste se přes Google nebo e-mailem.",
+  "onboardingPlansTitle": "Vyberte si plán",
+  "onboardingFreeNeedsPremium": "AI DuaStella vyžaduje Premium. Vyberte jinou možnost AI."
 }

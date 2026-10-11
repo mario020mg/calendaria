@@ -464,5 +464,12 @@
   "aiKeyInvalid": "Die sleutel werkt niet. Controleer hem en probeer het opnieuw.",
   "errorAiOff": "Geen AI gekozen. Kies er een in Instellingen → AI om dit te gebruiken.",
   "errorAiNeedsAccount": "De DuaStella-AI vereist een account. Log in via Instellingen.",
-  "errorAiNeedsPremium": "De DuaStella-AI hoort bij Premium. Neem Premium of gebruik je eigen sleutel in Instellingen → AI."
+  "errorAiNeedsPremium": "De DuaStella-AI hoort bij Premium. Neem Premium of gebruik je eigen sleutel in Instellingen → AI.",
+  "notNow": "Niet nu",
+  "planFree": "Gratis",
+  "planFreeDetail": "Zonder DuaStella-AI: plannen volgens regels of met je eigen sleutel.",
+  "onboardingAccountRequiredTitle": "Je account",
+  "onboardingAccountRequiredText": "De DuaStella-AI draait op onze server, dus er is een account nodig. Log in met Google of met je e-mail.",
+  "onboardingPlansTitle": "Kies je abonnement",
+  "onboardingFreeNeedsPremium": "De DuaStella-AI heeft Premium nodig. Kies een andere AI-optie."
 }

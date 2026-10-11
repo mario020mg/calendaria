@@ -1712,4 +1712,25 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "Η ΤΝ της DuaStella είναι μέρος του Premium. Αποκτήστε Premium ή χρησιμοποιήστε δικό σας κλειδί στις Ρυθμίσεις → ΤΝ.";
+
+  @override
+  String get notNow => "Όχι τώρα";
+
+  @override
+  String get planFree => "Δωρεάν";
+
+  @override
+  String get planFreeDetail => "Χωρίς την ΤΝ της DuaStella: πλάνα με κανόνες ή με το δικό σας κλειδί.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Ο λογαριασμός σας";
+
+  @override
+  String get onboardingAccountRequiredText => "Η ΤΝ της DuaStella λειτουργεί μέσω του διακομιστή μας, γι' αυτό χρειάζεται λογαριασμό. Συνδεθείτε με Google ή με το email σας.";
+
+  @override
+  String get onboardingPlansTitle => "Επιλέξτε πλάνο";
+
+  @override
+  String get onboardingFreeNeedsPremium => "Η ΤΝ της DuaStella χρειάζεται Premium. Επιλέξτε άλλη επιλογή ΤΝ.";
 }

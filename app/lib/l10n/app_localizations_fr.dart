@@ -1715,4 +1715,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "L'IA de DuaStella fait partie de Premium. Passez à Premium ou utilisez votre propre clé dans Réglages → IA.";
+
+  @override
+  String get notNow => "Pas maintenant";
+
+  @override
+  String get planFree => "Gratuit";
+
+  @override
+  String get planFreeDetail => "Sans l'IA de DuaStella : plans par règles ou avec votre propre clé.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Votre compte";
+
+  @override
+  String get onboardingAccountRequiredText => "L'IA de DuaStella passe par notre serveur, elle demande donc un compte. Connectez-vous avec Google ou votre e-mail.";
+
+  @override
+  String get onboardingPlansTitle => "Choisissez votre offre";
+
+  @override
+  String get onboardingFreeNeedsPremium => "L'IA de DuaStella nécessite Premium. Choisissez une autre option d'IA.";
 }

@@ -1697,4 +1697,25 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "DuaStella TI on osa Premiumist. Hangi Premium või kasuta oma võtit: Seaded → TI.";
+
+  @override
+  String get notNow => "Mitte praegu";
+
+  @override
+  String get planFree => "Tasuta";
+
+  @override
+  String get planFreeDetail => "Ilma DuaStella TI-ta: plaanid reeglite järgi või sinu oma võtmega.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Sinu konto";
+
+  @override
+  String get onboardingAccountRequiredText => "DuaStella TI töötab meie serveri kaudu, seega on vaja kontot. Logi sisse Google'i või oma e-postiga.";
+
+  @override
+  String get onboardingPlansTitle => "Vali oma pakett";
+
+  @override
+  String get onboardingFreeNeedsPremium => "DuaStella TI vajab Premiumit. Vali mõni muu TI valik.";
 }

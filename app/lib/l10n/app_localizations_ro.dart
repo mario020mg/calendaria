@@ -1716,4 +1716,25 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get errorAiNeedsPremium => "IA DuaStella face parte din Premium. Treci la Premium sau folosește-ți cheia din Setări → IA.";
+
+  @override
+  String get notNow => "Nu acum";
+
+  @override
+  String get planFree => "Gratuit";
+
+  @override
+  String get planFreeDetail => "Fără IA DuaStella: planuri după reguli sau cu propria ta cheie.";
+
+  @override
+  String get onboardingAccountRequiredTitle => "Contul tău";
+
+  @override
+  String get onboardingAccountRequiredText => "IA DuaStella rulează pe serverul nostru, deci are nevoie de un cont. Conectează-te cu Google sau cu e-mailul tău.";
+
+  @override
+  String get onboardingPlansTitle => "Alege-ți planul";
+
+  @override
+  String get onboardingFreeNeedsPremium => "IA DuaStella necesită Premium. Alege altă opțiune de IA.";
 }
