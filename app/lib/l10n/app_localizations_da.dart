@@ -1337,7 +1337,23 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Angiv øverst, hvornår din dag starter og slutter: planen bruger kun de timer. Gem for at fortsætte.';
+      'Angiv øverst, hvornår du står op og går i seng, og hvilke timer der kan planlægges: planen bruger kun dem. Gem for at fortsætte.';
+
+  @override
+  String get settingsWakeTime => 'Opvågning';
+
+  @override
+  String get settingsBedTime => 'Sengetid';
+
+  @override
+  String get settingsPlanFrom => 'Planlæg fra';
+
+  @override
+  String get settingsPlanUntil => 'Planlæg til';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'De planlægbare timer skal ligge mellem det tidspunkt, du står op, og sengetid.';
 
   @override
   String get guideObjectivesWaiting =>

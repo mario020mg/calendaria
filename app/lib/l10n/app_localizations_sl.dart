@@ -1354,7 +1354,23 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Zgoraj nastavite, kdaj se vaš dan začne in konča: načrt bo uporabljal samo te ure. Za nadaljevanje shranite.';
+      'Zgoraj nastavite, kdaj vstanete in greste spat ter katere ure se lahko načrtujejo: načrt bo uporabljal samo te. Za nadaljevanje shranite.';
+
+  @override
+  String get settingsWakeTime => 'Čas vstajanja';
+
+  @override
+  String get settingsBedTime => 'Čas spanja';
+
+  @override
+  String get settingsPlanFrom => 'Načrtuj od';
+
+  @override
+  String get settingsPlanUntil => 'Načrtuj do';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Ure za načrtovanje morajo biti med časom vstajanja in časom spanja.';
 
   @override
   String get guideObjectivesWaiting =>

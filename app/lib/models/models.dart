@@ -83,6 +83,12 @@ String defaultModelFor(AIProvider provider) => switch (provider) {
 
 class UserConfig {
   final int? id;
+
+  /// When the user gets up and goes to bed. The plannable window
+  /// ([usableStart]–[usableEnd]) must sit inside it; a [bedTime] at or
+  /// before [wakeTime] means after midnight.
+  final TimeOfDay wakeTime;
+  final TimeOfDay bedTime;
   final TimeOfDay usableStart;
   final TimeOfDay usableEnd;
   final int maxContextSwitches;
@@ -97,6 +103,8 @@ class UserConfig {
 
   const UserConfig({
     this.id,
+    this.wakeTime = const TimeOfDay(hour: 7, minute: 0),
+    this.bedTime = const TimeOfDay(hour: 23, minute: 0),
     this.usableStart = const TimeOfDay(hour: 7, minute: 0),
     this.usableEnd = const TimeOfDay(hour: 23, minute: 0),
     this.maxContextSwitches = 8,
@@ -120,6 +128,8 @@ class UserConfig {
 
   UserConfig copyWith({
     int? id,
+    TimeOfDay? wakeTime,
+    TimeOfDay? bedTime,
     TimeOfDay? usableStart,
     TimeOfDay? usableEnd,
     int? maxContextSwitches,
@@ -134,6 +144,8 @@ class UserConfig {
   }) {
     return UserConfig(
       id: id ?? this.id,
+      wakeTime: wakeTime ?? this.wakeTime,
+      bedTime: bedTime ?? this.bedTime,
       usableStart: usableStart ?? this.usableStart,
       usableEnd: usableEnd ?? this.usableEnd,
       maxContextSwitches: maxContextSwitches ?? this.maxContextSwitches,
@@ -151,6 +163,8 @@ class UserConfig {
 
   Map<String, dynamic> toMap() => {
         if (id != null) 'id': id,
+        'wake_time': _timeToStr(wakeTime),
+        'bed_time': _timeToStr(bedTime),
         'usable_start': _timeToStr(usableStart),
         'usable_end': _timeToStr(usableEnd),
         'max_context_switches': maxContextSwitches,
@@ -165,10 +179,17 @@ class UserConfig {
       };
 
   factory UserConfig.fromMap(Map<String, dynamic> m) {
+    final usableStart = _strToTime(m['usable_start']);
+    final usableEnd = _strToTime(m['usable_end']);
     return UserConfig(
       id: m['id'],
-      usableStart: _strToTime(m['usable_start']),
-      usableEnd: _strToTime(m['usable_end']),
+      // Rows saved before v8 have no wake/bed time: the usable window was the
+      // whole day then, so it stands in for both.
+      wakeTime:
+          m['wake_time'] == null ? usableStart : _strToTime(m['wake_time']),
+      bedTime: m['bed_time'] == null ? usableEnd : _strToTime(m['bed_time']),
+      usableStart: usableStart,
+      usableEnd: usableEnd,
       maxContextSwitches: m['max_context_switches'],
       defaultActivation: ActivationLevel.values.byName(m['default_activation']),
       transitionBufferMinutes: m['transition_buffer_minutes'],

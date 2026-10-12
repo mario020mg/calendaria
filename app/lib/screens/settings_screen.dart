@@ -30,14 +30,23 @@ import 'sign_in_screen.dart';
 /// bounds, and the generate-plan sheet's displayed hour ranges (cycle #26
 /// fix). Scoped to the usable-day window only -- the energy peak/valley
 /// pairs are purely descriptive strings in the AI context with no
-/// minute-math consumer. The message is in [l]'s language (the device's when
-/// omitted).
-String? validateUsableWindow(TimeOfDay start, TimeOfDay end,
+/// minute-math consumer. The window must also sit inside [wake]–[bed]; a
+/// [bed] at or before [wake] counts as after midnight. The message is in
+/// [l]'s language (the device's when omitted).
+String? validateUsableWindow(
+    TimeOfDay start, TimeOfDay end, TimeOfDay wake, TimeOfDay bed,
     [AppLocalizations? l]) {
-  final startMinutes = start.hour * 60 + start.minute;
-  final endMinutes = end.hour * 60 + end.minute;
+  int minutes(TimeOfDay t) => t.hour * 60 + t.minute;
+  final startMinutes = minutes(start);
+  final endMinutes = minutes(end);
   if (endMinutes <= startMinutes) {
     return (l ?? deviceL10n()).settingsWindowError;
+  }
+  final wakeMinutes = minutes(wake);
+  var bedMinutes = minutes(bed);
+  if (bedMinutes <= wakeMinutes) bedMinutes += 24 * 60;
+  if (startMinutes < wakeMinutes || endMinutes > bedMinutes) {
+    return (l ?? deviceL10n()).settingsWindowOutsideDay;
   }
   return null;
 }
@@ -141,8 +150,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _save() async {
     if (_cfg == null) return;
-    final windowError =
-        validateUsableWindow(_cfg!.usableStart, _cfg!.usableEnd, context.l10n);
+    final windowError = validateUsableWindow(_cfg!.usableStart,
+        _cfg!.usableEnd, _cfg!.wakeTime, _cfg!.bedTime, context.l10n);
     if (windowError != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(windowError)),
@@ -183,6 +192,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final c = _cfg;
     if (c == null) return const [];
     return [
+      c.wakeTime,
+      c.bedTime,
       c.usableStart,
       c.usableEnd,
       c.defaultActivation,
@@ -303,6 +314,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _pickTime(String field) async {
     if (_cfg == null) return;
     final current = switch (field) {
+      'wakeTime' => _cfg!.wakeTime,
+      'bedTime' => _cfg!.bedTime,
       'usableStart' => _cfg!.usableStart,
       'usableEnd' => _cfg!.usableEnd,
       'peakStart' => _cfg!.energyPeakStart,
@@ -315,6 +328,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (picked == null || !mounted) return;
     setState(() {
       _cfg = switch (field) {
+        'wakeTime' => _cfg!.copyWith(wakeTime: picked),
+        'bedTime' => _cfg!.copyWith(bedTime: picked),
         'usableStart' => _cfg!.copyWith(usableStart: picked),
         'usableEnd' => _cfg!.copyWith(usableEnd: picked),
         'peakStart' => _cfg!.copyWith(energyPeakStart: picked),
@@ -397,8 +412,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
               title: Text('⏰ ${l.settingsUsableHours}',
                   style: const TextStyle(fontWeight: FontWeight.bold))),
-          _timeTile(l.settingsDayStart, 'usableStart', _cfg!.usableStart),
-          _timeTile(l.settingsDayEnd, 'usableEnd', _cfg!.usableEnd),
+          _timeTile(l.settingsWakeTime, 'wakeTime', _cfg!.wakeTime),
+          _timeTile(l.settingsBedTime, 'bedTime', _cfg!.bedTime),
+          _timeTile(l.settingsPlanFrom, 'usableStart', _cfg!.usableStart),
+          _timeTile(l.settingsPlanUntil, 'usableEnd', _cfg!.usableEnd),
         ])),
         const SizedBox(height: 12),
 

@@ -1340,7 +1340,23 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Aseta ylhäällä, milloin päiväsi alkaa ja päättyy: suunnitelma käyttää vain niitä tunteja. Tallenna jatkaaksesi.';
+      'Aseta ylhäällä, milloin heräät ja menet nukkumaan ja mitkä tunnit voi suunnitella: suunnitelma käyttää vain niitä. Tallenna jatkaaksesi.';
+
+  @override
+  String get settingsWakeTime => 'Heräämisaika';
+
+  @override
+  String get settingsBedTime => 'Nukkumaanmenoaika';
+
+  @override
+  String get settingsPlanFrom => 'Suunnittele alkaen';
+
+  @override
+  String get settingsPlanUntil => 'Suunnittele asti';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Suunniteltavien tuntien on oltava heräämis- ja nukkumaanmenoajan välillä.';
 
   @override
   String get guideObjectivesWaiting =>

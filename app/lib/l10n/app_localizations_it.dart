@@ -1344,7 +1344,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Indica in alto quando inizia e finisce la tua giornata: il piano userà solo quelle ore. Salva per continuare.';
+      'Indica in alto a che ora ti svegli e vai a letto, e quali ore si possono pianificare: il piano userà solo quelle. Salva per continuare.';
+
+  @override
+  String get settingsWakeTime => 'Ora della sveglia';
+
+  @override
+  String get settingsBedTime => 'Ora di andare a letto';
+
+  @override
+  String get settingsPlanFrom => 'Pianifica dalle';
+
+  @override
+  String get settingsPlanUntil => 'Pianifica fino alle';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Le ore pianificabili devono essere tra l\'ora della sveglia e quella di andare a letto.';
 
   @override
   String get guideObjectivesWaiting =>

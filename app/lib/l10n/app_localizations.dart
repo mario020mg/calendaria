@@ -2360,8 +2360,38 @@ abstract class AppLocalizations {
   /// No description provided for @guideHoursText.
   ///
   /// In en, this message translates to:
-  /// **'Set above when your day starts and ends: the plan will only use those hours. Save to continue.'**
+  /// **'Set above when you wake up and go to bed, and which of those hours can be planned: the plan will only use those. Save to continue.'**
   String get guideHoursText;
+
+  /// No description provided for @settingsWakeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up time'**
+  String get settingsWakeTime;
+
+  /// No description provided for @settingsBedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime'**
+  String get settingsBedTime;
+
+  /// No description provided for @settingsPlanFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan from'**
+  String get settingsPlanFrom;
+
+  /// No description provided for @settingsPlanUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan until'**
+  String get settingsPlanUntil;
+
+  /// No description provided for @settingsWindowOutsideDay.
+  ///
+  /// In en, this message translates to:
+  /// **'The plannable hours must fall between your wake-up time and bedtime.'**
+  String get settingsWindowOutsideDay;
 
   /// No description provided for @guideObjectivesWaiting.
   ///

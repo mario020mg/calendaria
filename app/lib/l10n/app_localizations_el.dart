@@ -1348,7 +1348,23 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Όρισε επάνω πότε αρχίζει και τελειώνει η μέρα σου: το πλάνο θα χρησιμοποιεί μόνο αυτές τις ώρες. Αποθήκευσε για να συνεχίσεις.';
+      'Όρισε επάνω πότε ξυπνάς και πότε κοιμάσαι, και ποιες ώρες μπορούν να προγραμματιστούν: το πλάνο θα χρησιμοποιεί μόνο αυτές. Αποθήκευσε για να συνεχίσεις.';
+
+  @override
+  String get settingsWakeTime => 'Ώρα αφύπνισης';
+
+  @override
+  String get settingsBedTime => 'Ώρα ύπνου';
+
+  @override
+  String get settingsPlanFrom => 'Προγραμματισμός από';
+
+  @override
+  String get settingsPlanUntil => 'Προγραμματισμός έως';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Οι ώρες προγραμματισμού πρέπει να είναι ανάμεσα στην ώρα αφύπνισης και την ώρα ύπνου.';
 
   @override
   String get guideObjectivesWaiting =>

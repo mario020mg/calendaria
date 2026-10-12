@@ -1350,7 +1350,23 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Socraigh thuas cathain a thosaíonn agus a chríochnaíonn do lá: ní úsáidfidh an plean ach na huaireanta sin. Sábháil chun leanúint ar aghaidh.';
+      'Socraigh thuas cathain a dhúisíonn tú agus a théann tú a chodladh, agus cé na huaireanta is féidir a phleanáil: ní úsáidfidh an plean ach iad sin. Sábháil chun leanúint ar aghaidh.';
+
+  @override
+  String get settingsWakeTime => 'Am múscailte';
+
+  @override
+  String get settingsBedTime => 'Am codlata';
+
+  @override
+  String get settingsPlanFrom => 'Pleanáil ó';
+
+  @override
+  String get settingsPlanUntil => 'Pleanáil go dtí';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Caithfidh na huaireanta inphleanáilte a bheith idir am múscailte agus am codlata.';
 
   @override
   String get guideObjectivesWaiting =>

@@ -1346,7 +1346,23 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Viršuje nurodykite, kada prasideda ir baigiasi jūsų diena: planas naudos tik tas valandas. Išsaugokite, kad tęstumėte.';
+      'Viršuje nurodykite, kada keliatės ir einate miegoti bei kurias valandas galima planuoti: planas naudos tik jas. Išsaugokite, kad tęstumėte.';
+
+  @override
+  String get settingsWakeTime => 'Kėlimosi laikas';
+
+  @override
+  String get settingsBedTime => 'Miego laikas';
+
+  @override
+  String get settingsPlanFrom => 'Planuoti nuo';
+
+  @override
+  String get settingsPlanUntil => 'Planuoti iki';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Planuojamos valandos turi būti tarp kėlimosi ir miego laiko.';
 
   @override
   String get guideObjectivesWaiting =>

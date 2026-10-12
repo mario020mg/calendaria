@@ -1337,7 +1337,23 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Ange överst när din dag börjar och slutar: planen använder bara de timmarna. Spara för att fortsätta.';
+      'Ange överst när du vaknar och går och lägger dig, och vilka timmar som kan planeras: planen använder bara dem. Spara för att fortsätta.';
+
+  @override
+  String get settingsWakeTime => 'Vaknar';
+
+  @override
+  String get settingsBedTime => 'Läggdags';
+
+  @override
+  String get settingsPlanFrom => 'Planera från';
+
+  @override
+  String get settingsPlanUntil => 'Planera till';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'De planerbara timmarna måste ligga mellan när du vaknar och läggdags.';
 
   @override
   String get guideObjectivesWaiting =>

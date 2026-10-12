@@ -1338,7 +1338,23 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Määra üleval, millal su päev algab ja lõpeb: plaan kasutab ainult neid tunde. Jätkamiseks salvesta.';
+      'Määra üleval, millal sa ärkad ja magama lähed ning milliseid tunde saab planeerida: plaan kasutab ainult neid. Jätkamiseks salvesta.';
+
+  @override
+  String get settingsWakeTime => 'Ärkamisaeg';
+
+  @override
+  String get settingsBedTime => 'Magamaminekuaeg';
+
+  @override
+  String get settingsPlanFrom => 'Planeeri alates';
+
+  @override
+  String get settingsPlanUntil => 'Planeeri kuni';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Planeeritavad tunnid peavad jääma ärkamis- ja magamaminekuaja vahele.';
 
   @override
   String get guideObjectivesWaiting =>

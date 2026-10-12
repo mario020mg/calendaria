@@ -1339,7 +1339,23 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Задайте горе кога започва и свършва денят ви: планът ще използва само тези часове. Запазете, за да продължите.';
+      'Задайте горе кога ставате и си лягате и кои часове могат да се планират: планът ще използва само тях. Запазете, за да продължите.';
+
+  @override
+  String get settingsWakeTime => 'Час на ставане';
+
+  @override
+  String get settingsBedTime => 'Час на лягане';
+
+  @override
+  String get settingsPlanFrom => 'Планиране от';
+
+  @override
+  String get settingsPlanUntil => 'Планиране до';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Часовете за планиране трябва да са между часа на ставане и часа на лягане.';
 
   @override
   String get guideObjectivesWaiting =>

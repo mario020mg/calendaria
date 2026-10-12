@@ -1337,7 +1337,23 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Augšā norādi, kad sākas un beidzas tava diena: plāns izmantos tikai šīs stundas. Saglabā, lai turpinātu.';
+      'Augšā norādi, kad tu celies un ej gulēt un kuras stundas var plānot: plāns izmantos tikai tās. Saglabā, lai turpinātu.';
+
+  @override
+  String get settingsWakeTime => 'Celšanās laiks';
+
+  @override
+  String get settingsBedTime => 'Gulētiešanas laiks';
+
+  @override
+  String get settingsPlanFrom => 'Plānot no';
+
+  @override
+  String get settingsPlanUntil => 'Plānot līdz';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Plānojamām stundām jābūt starp celšanās un gulētiešanas laiku.';
 
   @override
   String get guideObjectivesWaiting =>

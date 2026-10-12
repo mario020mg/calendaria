@@ -1343,7 +1343,23 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Nahoře nastavte, kdy váš den začíná a končí: plán použije jen tyto hodiny. Pro pokračování uložte.';
+      'Nahoře nastavte, kdy vstáváte a chodíte spát a které hodiny lze plánovat: plán použije jen ty. Pro pokračování uložte.';
+
+  @override
+  String get settingsWakeTime => 'Čas vstávání';
+
+  @override
+  String get settingsBedTime => 'Čas spánku';
+
+  @override
+  String get settingsPlanFrom => 'Plánovat od';
+
+  @override
+  String get settingsPlanUntil => 'Plánovat do';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Plánovatelné hodiny musí být mezi časem vstávání a časem spánku.';
 
   @override
   String get guideObjectivesWaiting =>

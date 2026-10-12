@@ -1338,7 +1338,23 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Fent add meg, mikor kezdődik és ér véget a napod: a terv csak ezeket az órákat használja. A folytatáshoz ments.';
+      'Fent add meg, mikor kelsz és fekszel le, és mely órák tervezhetők: a terv csak ezeket használja. A folytatáshoz ments.';
+
+  @override
+  String get settingsWakeTime => 'Ébredés';
+
+  @override
+  String get settingsBedTime => 'Lefekvés';
+
+  @override
+  String get settingsPlanFrom => 'Tervezés ettől';
+
+  @override
+  String get settingsPlanUntil => 'Tervezés eddig';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'A tervezhető óráknak az ébredés és a lefekvés közé kell esniük.';
 
   @override
   String get guideObjectivesWaiting =>

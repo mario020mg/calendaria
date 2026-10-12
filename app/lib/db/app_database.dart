@@ -16,7 +16,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 7,
+      version: 8,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -56,12 +56,20 @@ class AppDatabase {
       // Metric.maxRepsPerDay); null = no limit.
       await db.execute('ALTER TABLE metrics ADD COLUMN max_reps_per_day REAL');
     }
+    if (oldVersion < 8) {
+      // v8: wake-up time and bedtime (see UserConfig.wakeTime); null = the
+      // usable window's ends.
+      await db.execute('ALTER TABLE user_config ADD COLUMN wake_time TEXT');
+      await db.execute('ALTER TABLE user_config ADD COLUMN bed_time TEXT');
+    }
   }
 
   Future<void> _onCreate(Database db, int version) async {
     await db.execute('''
       CREATE TABLE user_config (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+        wake_time TEXT,
+        bed_time TEXT,
         usable_start TEXT NOT NULL,
         usable_end TEXT NOT NULL,
         max_context_switches INTEGER NOT NULL,

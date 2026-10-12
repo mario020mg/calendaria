@@ -1353,7 +1353,23 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Setează sus când începe și se termină ziua ta: planul va folosi doar acele ore. Salvează pentru a continua.';
+      'Setează sus când te trezești și te culci și ce ore pot fi planificate: planul va folosi doar acelea. Salvează pentru a continua.';
+
+  @override
+  String get settingsWakeTime => 'Ora de trezire';
+
+  @override
+  String get settingsBedTime => 'Ora de culcare';
+
+  @override
+  String get settingsPlanFrom => 'Planifică de la';
+
+  @override
+  String get settingsPlanUntil => 'Planifică până la';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Orele planificabile trebuie să fie între ora de trezire și ora de culcare.';
 
   @override
   String get guideObjectivesWaiting =>

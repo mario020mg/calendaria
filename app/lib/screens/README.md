@@ -164,6 +164,13 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   validator before touching its dao. Scoped to the usable-day window
   only — the energy peak/valley time pairs are purely descriptive strings
   in the AI context with no minute-math consumer.
+  The "Horas usables" card (the guide's first step) asks for the wake-up
+  time and bedtime (`UserConfig.wakeTime`/`bedTime`, DB v8 columns
+  `wake_time`/`bed_time`; older rows fall back to the usable window) and
+  then the plannable window ("Planificar desde/hasta"). The validator,
+  `validateUsableWindow(start, end, wake, bed)`, also rejects a window that
+  starts before waking or ends after bedtime; a bedtime at or before the
+  wake-up time means after midnight.
   Since cycle #27, this screen no longer owns AI-provider/API-key/model
   setup directly — that was a second, unrelated concern bundled onto the
   same screen (usable-hours/energy/pacing config vs. AI integration setup),

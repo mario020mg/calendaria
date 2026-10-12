@@ -1342,7 +1342,23 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Stel bovenaan in wanneer je dag begint en eindigt: het plan gebruikt alleen die uren. Sla op om verder te gaan.';
+      'Stel bovenaan in wanneer je opstaat en naar bed gaat, en welke uren gepland kunnen worden: het plan gebruikt alleen die. Sla op om verder te gaan.';
+
+  @override
+  String get settingsWakeTime => 'Opstaan';
+
+  @override
+  String get settingsBedTime => 'Bedtijd';
+
+  @override
+  String get settingsPlanFrom => 'Plannen vanaf';
+
+  @override
+  String get settingsPlanUntil => 'Plannen tot';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'De planbare uren moeten tussen je opstaantijd en bedtijd liggen.';
 
   @override
   String get guideObjectivesWaiting =>

@@ -1345,7 +1345,23 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Issettja hawn fuq meta jibda u jispiċċa jumek: il-pjan juża biss dawk is-sigħat. Issejvja biex tkompli.';
+      'Issettja hawn fuq meta tqum u meta tmur torqod, u liema sigħat jistgħu jiġu ppjanati: il-pjan juża biss dawk. Issejvja biex tkompli.';
+
+  @override
+  String get settingsWakeTime => 'Ħin tal-qawmien';
+
+  @override
+  String get settingsBedTime => 'Ħin tal-irqad';
+
+  @override
+  String get settingsPlanFrom => 'Ippjana minn';
+
+  @override
+  String get settingsPlanUntil => 'Ippjana sa';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'Is-sigħat li jistgħu jiġu ppjanati għandhom ikunu bejn il-ħin tal-qawmien u l-ħin tal-irqad.';
 
   @override
   String get guideObjectivesWaiting =>

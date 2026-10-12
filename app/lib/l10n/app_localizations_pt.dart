@@ -1342,7 +1342,23 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get guideHoursText =>
-      'Indica em cima quando começa e acaba o teu dia: o plano só usará essas horas. Guarda para continuar.';
+      'Indica em cima a que horas acordas e te deitas, e que horas se podem planear: o plano só usará essas. Guarda para continuar.';
+
+  @override
+  String get settingsWakeTime => 'Hora de acordar';
+
+  @override
+  String get settingsBedTime => 'Hora de deitar';
+
+  @override
+  String get settingsPlanFrom => 'Planear a partir de';
+
+  @override
+  String get settingsPlanUntil => 'Planear até';
+
+  @override
+  String get settingsWindowOutsideDay =>
+      'As horas planeáveis têm de ficar entre a hora de acordar e a de deitar.';
 
   @override
   String get guideObjectivesWaiting =>
