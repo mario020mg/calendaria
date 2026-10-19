@@ -1405,9 +1405,27 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Joprojām pie tā?';
+
+  @override
+  String get notifActionDone => 'Izdarīts';
+
+  @override
+  String get notifActionMoveLater => 'Pārcelt uz vēlāku';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Sākas pēc 5 min: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Joprojām pie tā?';
+
+  @override
+  String get notifActionDone => 'Izdarīts';
+
+  @override
+  String get notifActionMoveLater => 'Pārcelt uz vēlāku';
 
   @override
   String get progressAndDate => 'Progress un datums';

@@ -1410,6 +1410,15 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Stadig i gang?';
+
+  @override
+  String get notifActionDone => 'Færdig';
+
+  @override
+  String get notifActionMoveLater => 'Flyt til senere';
+
+  @override
   String get progressAndDate => 'Fremskridt og dato';
 
   @override

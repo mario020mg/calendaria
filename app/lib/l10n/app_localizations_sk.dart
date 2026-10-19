@@ -1417,9 +1417,27 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Stále na tom?';
+
+  @override
+  String get notifActionDone => 'Hotovo';
+
+  @override
+  String get notifActionMoveLater => 'Presunúť na neskôr';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Začína o 5 min: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Stále na tom?';
+
+  @override
+  String get notifActionDone => 'Hotovo';
+
+  @override
+  String get notifActionMoveLater => 'Presunúť na neskôr';
 
   @override
   String get progressAndDate => 'Pokrok a dátum';

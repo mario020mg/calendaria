@@ -1405,9 +1405,27 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Fortfarande igång?';
+
+  @override
+  String get notifActionDone => 'Klar';
+
+  @override
+  String get notifActionMoveLater => 'Flytta senare';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Börjar om 5 min: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Fortfarande igång?';
+
+  @override
+  String get notifActionDone => 'Klar';
+
+  @override
+  String get notifActionMoveLater => 'Flytta senare';
 
   @override
   String get progressAndDate => 'Framsteg och datum';

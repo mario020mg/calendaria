@@ -1418,9 +1418,27 @@ class AppLocalizationsGa extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Fós air?';
+
+  @override
+  String get notifActionDone => 'Déanta';
+
+  @override
+  String get notifActionMoveLater => 'Bog níos déanaí';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Ag tosú i gceann 5 nóim: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Fós air?';
+
+  @override
+  String get notifActionDone => 'Déanta';
+
+  @override
+  String get notifActionMoveLater => 'Bog níos déanaí';
 
   @override
   String get progressAndDate => 'Dul chun cinn agus dáta';

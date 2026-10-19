@@ -1425,6 +1425,15 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Noch dabei?';
+
+  @override
+  String get notifActionDone => 'Erledigt';
+
+  @override
+  String get notifActionMoveLater => 'Auf später verschieben';
+
+  @override
   String get progressAndDate => 'Fortschritt und Datum';
 
   @override

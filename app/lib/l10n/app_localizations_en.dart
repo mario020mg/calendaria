@@ -1409,6 +1409,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Still on it?';
+
+  @override
+  String get notifActionDone => 'Done';
+
+  @override
+  String get notifActionMoveLater => 'Move to later';
+
+  @override
   String get progressAndDate => 'Progress and date';
 
   @override

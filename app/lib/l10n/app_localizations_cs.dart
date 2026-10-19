@@ -1416,6 +1416,15 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Pořád na tom?';
+
+  @override
+  String get notifActionDone => 'Hotovo';
+
+  @override
+  String get notifActionMoveLater => 'Přesunout na později';
+
+  @override
   String get progressAndDate => 'Pokrok a datum';
 
   @override

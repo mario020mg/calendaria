@@ -1421,9 +1421,27 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Încă lucrezi la asta?';
+
+  @override
+  String get notifActionDone => 'Gata';
+
+  @override
+  String get notifActionMoveLater => 'Mută mai târziu';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Începe în 5 min: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Încă lucrezi la asta?';
+
+  @override
+  String get notifActionDone => 'Gata';
+
+  @override
+  String get notifActionMoveLater => 'Mută mai târziu';
 
   @override
   String get progressAndDate => 'Progres și dată';

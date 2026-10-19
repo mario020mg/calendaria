@@ -1408,9 +1408,27 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Vieläkö työn alla?';
+
+  @override
+  String get notifActionDone => 'Valmis';
+
+  @override
+  String get notifActionMoveLater => 'Siirrä myöhemmäksi';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Alkaa 5 min päästä: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Vieläkö työn alla?';
+
+  @override
+  String get notifActionDone => 'Valmis';
+
+  @override
+  String get notifActionMoveLater => 'Siirrä myöhemmäksi';
 
   @override
   String get progressAndDate => 'Edistyminen ja päivämäärä';

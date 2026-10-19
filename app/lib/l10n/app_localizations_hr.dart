@@ -1409,9 +1409,27 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Još si na tome?';
+
+  @override
+  String get notifActionDone => 'Gotovo';
+
+  @override
+  String get notifActionMoveLater => 'Premjesti na kasnije';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Počinje za 5 min: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Još si na tome?';
+
+  @override
+  String get notifActionDone => 'Gotovo';
+
+  @override
+  String get notifActionMoveLater => 'Premjesti na kasnije';
 
   @override
   String get progressAndDate => 'Napredak i datum';

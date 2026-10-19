@@ -1406,9 +1406,27 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Ikka selle kallal?';
+
+  @override
+  String get notifActionDone => 'Tehtud';
+
+  @override
+  String get notifActionMoveLater => 'Lükka hilisemaks';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Algab 5 min pärast: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Ikka selle kallal?';
+
+  @override
+  String get notifActionDone => 'Tehtud';
+
+  @override
+  String get notifActionMoveLater => 'Lükka hilisemaks';
 
   @override
   String get progressAndDate => 'Edenemine ja kuupäev';

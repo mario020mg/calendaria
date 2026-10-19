@@ -1420,9 +1420,27 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => 'Nadal nad tym?';
+
+  @override
+  String get notifActionDone => 'Zrobione';
+
+  @override
+  String get notifActionMoveLater => 'Przenieś na później';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Za 5 min: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => 'Nadal nad tym?';
+
+  @override
+  String get notifActionDone => 'Zrobione';
+
+  @override
+  String get notifActionMoveLater => 'Przenieś na później';
 
   @override
   String get progressAndDate => 'Postęp i data';

@@ -1412,9 +1412,27 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get notifStillOnItTitle => '¿Sigues con ello?';
+
+  @override
+  String get notifActionDone => 'Hecho';
+
+  @override
+  String get notifActionMoveLater => 'Mover a más tarde';
+
+  @override
   String notifHeadsUpTitle(Object task) {
     return 'Empieza en 5 min: $task';
   }
+
+  @override
+  String get notifStillOnItTitle => '¿Sigues con ello?';
+
+  @override
+  String get notifActionDone => 'Hecho';
+
+  @override
+  String get notifActionMoveLater => 'Mover a más tarde';
 
   @override
   String get progressAndDate => 'Progreso y fecha';
