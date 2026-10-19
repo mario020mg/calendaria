@@ -1369,6 +1369,13 @@ class AppLocalizationsBg extends AppLocalizations {
       'Известие, когато започва всеки блок от плана ти.';
 
   @override
+  String get settingsCoachMode => 'Мек коуч';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Когато е трудно да започнеш: напомняне 5 минути преди всеки блок и „Още ли си на него?“ в края му.';
+
+  @override
   String get signInTitle => 'Вход или нов профил';
 
   @override

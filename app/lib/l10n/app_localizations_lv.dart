@@ -1367,6 +1367,13 @@ class AppLocalizationsLv extends AppLocalizations {
       'Paziņojums, kad sākas katrs tava plāna bloks.';
 
   @override
+  String get settingsCoachMode => 'Saudzīgs treneris';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kad ir grūti sākt: atgādinājums 5 minūtes pirms katra bloka un “Vēl joprojām pie tā?”, kad tas beidzas.';
+
+  @override
   String get signInTitle => 'Pieteikties vai izveidot kontu';
 
   @override

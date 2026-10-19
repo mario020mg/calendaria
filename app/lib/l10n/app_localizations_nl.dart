@@ -1372,6 +1372,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een melding als elk blok van je plan begint.';
 
   @override
+  String get settingsCoachMode => 'Zachte coach';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Voor als beginnen moeilijk is: een seintje 5 minuten voor elk blok en een \"Nog bezig?\" als het afloopt.';
+
+  @override
   String get signInTitle => 'Inloggen of account maken';
 
   @override

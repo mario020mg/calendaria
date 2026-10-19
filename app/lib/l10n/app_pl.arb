@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Dodaj cel z terminem i miarą, aby kontynuować.",
   "settingsNotifications": "Przypomnienia",
   "settingsNotificationsHint": "Powiadomienie, gdy zaczyna się każdy blok planu.",
+  "settingsCoachMode": "Łagodny coach",
+  "settingsCoachModeHint": "Gdy trudno zacząć: przypomnienie 5 minut przed każdym blokiem i „Nadal przy tym?”, gdy się kończy.",
   "signInTitle": "Zaloguj się lub załóż konto",
   "signInAccountIntro": "Założenie konta i logowanie to ten sam krok: za pierwszym razem konto zostanie utworzone. Twoje plany zostają na tym telefonie.",
   "signInWithGoogle": "Kontynuuj z Google",

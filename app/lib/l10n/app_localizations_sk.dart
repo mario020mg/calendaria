@@ -1379,6 +1379,13 @@ class AppLocalizationsSk extends AppLocalizations {
       'Upozornenie, keď začína každý blok tvojho plánu.';
 
   @override
+  String get settingsCoachMode => 'Láskavý kouč';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Keď je ťažké začať: upozornenie 5 minút pred každým blokom a „Stále na tom?“, keď skončí.';
+
+  @override
   String get signInTitle => 'Prihlásiť sa alebo vytvoriť účet';
 
   @override

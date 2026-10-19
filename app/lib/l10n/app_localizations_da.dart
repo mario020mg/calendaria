@@ -1367,6 +1367,13 @@ class AppLocalizationsDa extends AppLocalizations {
       'En notifikation, når hver blok i din plan begynder.';
 
   @override
+  String get settingsCoachMode => 'Venlig coach';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Når det er svært at komme i gang: en påmindelse 5 minutter før hver blok og et \"stadig i gang?\", når den slutter.';
+
+  @override
   String get signInTitle => 'Log ind eller opret konto';
 
   @override

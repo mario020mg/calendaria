@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Pro pokračování přidejte cíl s termínem a metrikou.",
   "settingsNotifications": "Připomenutí",
   "settingsNotificationsHint": "Oznámení, když začíná každý blok tvého plánu.",
+  "settingsCoachMode": "Laskavý kouč",
+  "settingsCoachModeHint": "Když je těžké začít: upozornění 5 minut před každým blokem a „Pořád na tom?“, když skončí.",
   "signInTitle": "Přihlásit se nebo vytvořit účet",
   "signInAccountIntro": "Vytvoření účtu a přihlášení je stejný krok: poprvé se tvůj účet vytvoří. Tvé plány zůstanou v tomto telefonu.",
   "signInWithGoogle": "Pokračovat přes Google",

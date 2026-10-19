@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Füge ein Ziel mit Frist und Kennzahl hinzu, um fortzufahren.",
   "settingsNotifications": "Erinnerungen",
   "settingsNotificationsHint": "Eine Benachrichtigung, wenn ein Block deines Plans beginnt.",
+  "settingsCoachMode": "Sanfter Coach",
+  "settingsCoachModeHint": "Wenn der Anfang schwerfällt: ein Hinweis 5 Minuten vor jedem Block und ein „Noch dabei?“, wenn er endet.",
   "signInTitle": "Anmelden oder Konto erstellen",
   "signInAccountIntro": "Konto erstellen und anmelden ist derselbe Schritt: Beim ersten Mal wird dein Konto erstellt. Deine Pläne bleiben auf diesem Handy.",
   "signInWithGoogle": "Weiter mit Google",

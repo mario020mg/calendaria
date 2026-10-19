@@ -1382,6 +1382,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Powiadomienie, gdy zaczyna się każdy blok planu.';
 
   @override
+  String get settingsCoachMode => 'Łagodny coach';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Gdy trudno zacząć: przypomnienie 5 minut przed każdym blokiem i „Nadal przy tym?”, gdy się kończy.';
+
+  @override
   String get signInTitle => 'Zaloguj się lub załóż konto';
 
   @override

@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Adaugă un obiectiv cu termen și indicator pentru a continua.",
   "settingsNotifications": "Mementouri",
   "settingsNotificationsHint": "O notificare când începe fiecare bloc din plan.",
+  "settingsCoachMode": "Antrenor blând",
+  "settingsCoachModeHint": "Când e greu să începi: o atenționare cu 5 minute înainte de fiecare bloc și un „Încă la asta?” la final.",
   "signInTitle": "Autentifică-te sau creează cont",
   "signInAccountIntro": "Crearea contului și autentificarea sunt același pas: prima dată, contul tău este creat. Planurile rămân pe acest telefon.",
   "signInWithGoogle": "Continuă cu Google",

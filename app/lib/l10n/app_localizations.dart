@@ -2411,6 +2411,18 @@ abstract class AppLocalizations {
   /// **'A notification when each block of your plan starts.'**
   String get settingsNotificationsHint;
 
+  /// No description provided for @settingsCoachMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle coach'**
+  String get settingsCoachMode;
+
+  /// No description provided for @settingsCoachModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For when getting started is hard: a heads-up 5 minutes before each block and a \"still on it?\" check when it ends.'**
+  String get settingsCoachModeHint;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:

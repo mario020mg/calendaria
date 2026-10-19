@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Cuir sprioc le spriocdháta agus méadrach leis chun leanúint ar aghaidh.",
   "settingsNotifications": "Meabhrúcháin",
   "settingsNotificationsHint": "Fógra nuair a thosaíonn gach bloc de do phlean.",
+  "settingsCoachMode": "Cóitseálaí séimh",
+  "settingsCoachModeHint": "Nuair is deacair tosú: rabhadh 5 nóiméad roimh gach bloc agus \"Fós ag obair air?\" nuair a chríochnaíonn sé.",
   "signInTitle": "Sínigh isteach nó cruthaigh cuntas",
   "signInAccountIntro": "Is ionann cuntas a chruthú agus síniú isteach: an chéad uair, cruthaítear do chuntas. Fanann do phleananna ar an bhfón seo.",
   "signInWithGoogle": "Lean ar aghaidh le Google",

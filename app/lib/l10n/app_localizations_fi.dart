@@ -1370,6 +1370,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'Ilmoitus, kun suunnitelmasi jokin lohko alkaa.';
 
   @override
+  String get settingsCoachMode => 'Lempeä valmentaja';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kun aloittaminen on vaikeaa: muistutus 5 minuuttia ennen jokaista lohkoa ja ”Vieläkö sen parissa?” sen päättyessä.';
+
+  @override
   String get signInTitle => 'Kirjaudu tai luo tili';
 
   @override

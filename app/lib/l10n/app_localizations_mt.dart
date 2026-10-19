@@ -1375,6 +1375,13 @@ class AppLocalizationsMt extends AppLocalizations {
       'Notifika meta jibda kull blokk tal-pjan tiegħek.';
 
   @override
+  String get settingsCoachMode => 'Kowċ ġentili';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Meta jkun diffiċli tibda: twissija 5 minuti qabel kull blokk u \"Għadek fuqu?\" meta jispiċċa.';
+
+  @override
   String get signInTitle => 'Idħol jew oħloq kont';
 
   @override

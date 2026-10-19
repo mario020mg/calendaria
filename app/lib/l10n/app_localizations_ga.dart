@@ -1380,6 +1380,13 @@ class AppLocalizationsGa extends AppLocalizations {
       'Fógra nuair a thosaíonn gach bloc de do phlean.';
 
   @override
+  String get settingsCoachMode => 'Cóitseálaí séimh';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Nuair is deacair tosú: rabhadh 5 nóiméad roimh gach bloc agus \"Fós ag obair air?\" nuair a chríochnaíonn sé.';
+
+  @override
   String get signInTitle => 'Sínigh isteach nó cruthaigh cuntas';
 
   @override

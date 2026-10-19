@@ -1368,6 +1368,13 @@ class AppLocalizationsHu extends AppLocalizations {
       'Értesítés, amikor a terved egy blokkja kezdődik.';
 
   @override
+  String get settingsCoachMode => 'Kedves edző';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Amikor nehéz elkezdeni: figyelmeztetés 5 perccel minden blokk előtt, és egy „Még rajta vagy?” a végén.';
+
+  @override
   String get signInTitle => 'Bejelentkezés vagy fiók létrehozása';
 
   @override

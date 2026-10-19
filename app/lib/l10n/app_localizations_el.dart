@@ -1378,6 +1378,13 @@ class AppLocalizationsEl extends AppLocalizations {
       'Μια ειδοποίηση όταν αρχίζει κάθε μπλοκ του πλάνου σου.';
 
   @override
+  String get settingsCoachMode => 'Ήπιος προπονητής';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Όταν δυσκολεύεσαι να ξεκινήσεις: ειδοποίηση 5 λεπτά πριν από κάθε μπλοκ και ένα «Ακόμα σε αυτό;» όταν τελειώνει.';
+
+  @override
   String get signInTitle => 'Σύνδεση ή νέος λογαριασμός';
 
   @override

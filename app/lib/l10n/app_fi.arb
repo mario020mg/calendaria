@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Lisää tavoite, jolla on määräaika ja mittari, jatkaaksesi.",
   "settingsNotifications": "Muistutukset",
   "settingsNotificationsHint": "Ilmoitus, kun suunnitelmasi jokin lohko alkaa.",
+  "settingsCoachMode": "Lempeä valmentaja",
+  "settingsCoachModeHint": "Kun aloittaminen on vaikeaa: muistutus 5 minuuttia ennen jokaista lohkoa ja ”Vieläkö sen parissa?” sen päättyessä.",
   "signInTitle": "Kirjaudu tai luo tili",
   "signInAccountIntro": "Tilin luominen ja kirjautuminen on sama vaihe: ensimmäisellä kerralla tilisi luodaan. Suunnitelmasi pysyvät tässä puhelimessa.",
   "signInWithGoogle": "Jatka Googlella",

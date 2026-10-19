@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Lai turpinātu, pievieno mērķi ar termiņu un rādītāju.",
   "settingsNotifications": "Atgādinājumi",
   "settingsNotificationsHint": "Paziņojums, kad sākas katrs tava plāna bloks.",
+  "settingsCoachMode": "Saudzīgs treneris",
+  "settingsCoachModeHint": "Kad ir grūti sākt: atgādinājums 5 minūtes pirms katra bloka un “Vēl joprojām pie tā?”, kad tas beidzas.",
   "signInTitle": "Pieteikties vai izveidot kontu",
   "signInAccountIntro": "Konta izveide un pieteikšanās ir viens un tas pats solis: pirmajā reizē tiek izveidots tavs konts. Tavi plāni paliek šajā tālrunī.",
   "signInWithGoogle": "Turpināt ar Google",

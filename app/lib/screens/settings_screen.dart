@@ -542,6 +542,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
         )),
         const SizedBox(height: 12),
 
+        // Gentle coach: a heads-up before each block and a "still on it?"
+        // check at its end, on top of the plan reminders.
+        Card(
+            child: ValueListenableBuilder<bool>(
+          valueListenable: PlanNotifications.instance.coachMode,
+          builder: (context, on, _) => SwitchListTile(
+            title: Text('🧭 ${l.settingsCoachMode}',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text(l.settingsCoachModeHint),
+            value: on,
+            onChanged: (v) => PlanNotifications.instance.setCoachMode(v),
+          ),
+        )),
+        const SizedBox(height: 12),
+
         _accountCard(),
         const SizedBox(height: 12),
 

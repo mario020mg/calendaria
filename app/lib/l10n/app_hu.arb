@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "A folytatáshoz adj hozzá egy célt határidővel és mérőszámmal.",
   "settingsNotifications": "Emlékeztetők",
   "settingsNotificationsHint": "Értesítés, amikor a terved egy blokkja kezdődik.",
+  "settingsCoachMode": "Kedves edző",
+  "settingsCoachModeHint": "Amikor nehéz elkezdeni: figyelmeztetés 5 perccel minden blokk előtt, és egy „Még rajta vagy?” a végén.",
   "signInTitle": "Bejelentkezés vagy fiók létrehozása",
   "signInAccountIntro": "A fiók létrehozása és a bejelentkezés ugyanaz a lépés: első alkalommal létrejön a fiókod. A terveid ezen a telefonon maradnak.",
   "signInWithGoogle": "Folytatás Google-lel",

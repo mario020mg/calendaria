@@ -1373,6 +1373,13 @@ class AppLocalizationsCs extends AppLocalizations {
       'Oznámení, když začíná každý blok tvého plánu.';
 
   @override
+  String get settingsCoachMode => 'Laskavý kouč';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Když je těžké začít: upozornění 5 minut před každým blokem a „Pořád na tom?“, když skončí.';
+
+  @override
   String get signInTitle => 'Přihlásit se nebo vytvořit účet';
 
   @override

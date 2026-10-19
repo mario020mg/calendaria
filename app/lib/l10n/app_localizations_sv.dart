@@ -1367,6 +1367,13 @@ class AppLocalizationsSv extends AppLocalizations {
       'En avisering när varje block i din plan börjar.';
 
   @override
+  String get settingsCoachMode => 'Mild coach';
+
+  @override
+  String get settingsCoachModeHint =>
+      'När det är svårt att komma igång: en påminnelse 5 minuter före varje block och ett \"Fortfarande igång?\" när det slutar.';
+
+  @override
   String get signInTitle => 'Logga in eller skapa konto';
 
   @override

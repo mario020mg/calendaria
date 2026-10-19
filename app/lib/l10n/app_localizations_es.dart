@@ -1374,6 +1374,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una notificación cuando empieza cada bloque de tu plan.';
 
   @override
+  String get settingsCoachMode => 'Coach amable';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Para cuando cuesta empezar: un aviso 5 minutos antes de cada bloque y un \"¿sigues con ello?\" al terminar.';
+
+  @override
   String get signInTitle => 'Iniciar sesión o crear cuenta';
 
   @override

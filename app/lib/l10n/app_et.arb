@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Jätkamiseks lisa eesmärk tähtaja ja mõõdikuga.",
   "settingsNotifications": "Meeldetuletused",
   "settingsNotificationsHint": "Teavitus, kui sinu plaani mõni plokk algab.",
+  "settingsCoachMode": "Leebe treener",
+  "settingsCoachModeHint": "Kui alustamine on raske: meeldetuletus 5 minutit enne iga plokki ja „Ikka veel sellega?“, kui see lõpeb.",
   "signInTitle": "Logi sisse või loo konto",
   "signInAccountIntro": "Konto loomine ja sisselogimine on sama samm: esimesel korral luuakse sinu konto. Sinu plaanid jäävad sellesse telefoni.",
   "signInWithGoogle": "Jätka Google’iga",

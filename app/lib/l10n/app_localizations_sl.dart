@@ -1384,6 +1384,13 @@ class AppLocalizationsSl extends AppLocalizations {
       'Obvestilo, ko se začne vsak blok tvojega načrta.';
 
   @override
+  String get settingsCoachMode => 'Nežen trener';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Ko je težko začeti: opomnik 5 minut pred vsakim blokom in »Še vedno pri tem?«, ko se konča.';
+
+  @override
   String get signInTitle => 'Prijava ali nov račun';
 
   @override

@@ -1376,6 +1376,13 @@ class AppLocalizationsLt extends AppLocalizations {
       'Pranešimas, kai prasideda kiekvienas tavo plano blokas.';
 
   @override
+  String get settingsCoachMode => 'Švelnus treneris';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kai sunku pradėti: priminimas 5 minutės prieš kiekvieną bloką ir „Vis dar užsiėmęs?“, kai jis baigiasi.';
+
+  @override
   String get signInTitle => 'Prisijungti arba sukurti paskyrą';
 
   @override

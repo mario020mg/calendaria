@@ -1372,6 +1372,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Uma notificação quando começa cada bloco do teu plano.';
 
   @override
+  String get settingsCoachMode => 'Coach gentil';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Para quando é difícil começar: um aviso 5 minutos antes de cada bloco e um \"Ainda nisso?\" quando termina.';
+
+  @override
   String get signInTitle => 'Iniciar sessão ou criar conta';
 
   @override

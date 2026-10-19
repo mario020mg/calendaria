@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Voeg een doel met een deadline en een meetwaarde toe om verder te gaan.",
   "settingsNotifications": "Herinneringen",
   "settingsNotificationsHint": "Een melding als elk blok van je plan begint.",
+  "settingsCoachMode": "Zachte coach",
+  "settingsCoachModeHint": "Voor als beginnen moeilijk is: een seintje 5 minuten voor elk blok en een \"Nog bezig?\" als het afloopt.",
   "signInTitle": "Inloggen of account maken",
   "signInAccountIntro": "Een account maken en inloggen is dezelfde stap: de eerste keer wordt je account gemaakt. Je plannen blijven op deze telefoon.",
   "signInWithGoogle": "Doorgaan met Google",

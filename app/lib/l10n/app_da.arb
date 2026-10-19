@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Tilføj et mål med en frist og en måling for at fortsætte.",
   "settingsNotifications": "Påmindelser",
   "settingsNotificationsHint": "En notifikation, når hver blok i din plan begynder.",
+  "settingsCoachMode": "Venlig coach",
+  "settingsCoachModeHint": "Når det er svært at komme i gang: en påmindelse 5 minutter før hver blok og et \"stadig i gang?\", når den slutter.",
   "signInTitle": "Log ind eller opret konto",
   "signInAccountIntro": "At oprette en konto og logge ind er samme trin: første gang oprettes din konto. Dine planer bliver på denne telefon.",
   "signInWithGoogle": "Fortsæt med Google",

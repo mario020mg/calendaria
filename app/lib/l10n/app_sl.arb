@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Za nadaljevanje dodajte cilj z rokom in meritvijo.",
   "settingsNotifications": "Opomniki",
   "settingsNotificationsHint": "Obvestilo, ko se začne vsak blok tvojega načrta.",
+  "settingsCoachMode": "Nežen trener",
+  "settingsCoachModeHint": "Ko je težko začeti: opomnik 5 minut pred vsakim blokom in »Še vedno pri tem?«, ko se konča.",
   "signInTitle": "Prijava ali nov račun",
   "signInAccountIntro": "Ustvarjanje računa in prijava sta isti korak: prvič se tvoj račun ustvari. Tvoji načrti ostanejo na tem telefonu.",
   "signInWithGoogle": "Nadaljuj z Googlom",

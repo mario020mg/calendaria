@@ -1366,6 +1366,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'A notification when each block of your plan starts.';
 
   @override
+  String get settingsCoachMode => 'Gentle coach';
+
+  @override
+  String get settingsCoachModeHint =>
+      'For when getting started is hard: a heads-up 5 minutes before each block and a \"still on it?\" check when it ends.';
+
+  @override
   String get signInTitle => 'Sign in or create account';
 
   @override

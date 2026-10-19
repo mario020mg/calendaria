@@ -1383,6 +1383,13 @@ class AppLocalizationsRo extends AppLocalizations {
       'O notificare când începe fiecare bloc din plan.';
 
   @override
+  String get settingsCoachMode => 'Antrenor blând';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Când e greu să începi: o atenționare cu 5 minute înainte de fiecare bloc și un „Încă la asta?” la final.';
+
+  @override
   String get signInTitle => 'Autentifică-te sau creează cont';
 
   @override

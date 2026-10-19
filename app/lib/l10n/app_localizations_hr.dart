@@ -1371,6 +1371,13 @@ class AppLocalizationsHr extends AppLocalizations {
       'Obavijest kad počinje svaki blok tvog plana.';
 
   @override
+  String get settingsCoachMode => 'Blagi trener';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kad je teško započeti: upozorenje 5 minuta prije svakog bloka i „Još si na tome?” kad završi.';
+
+  @override
   String get signInTitle => 'Prijava ili novi račun';
 
   @override

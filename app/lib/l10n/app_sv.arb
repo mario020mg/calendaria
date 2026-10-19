@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Lägg till ett mål med en deadline och ett mått för att fortsätta.",
   "settingsNotifications": "Påminnelser",
   "settingsNotificationsHint": "En avisering när varje block i din plan börjar.",
+  "settingsCoachMode": "Mild coach",
+  "settingsCoachModeHint": "När det är svårt att komma igång: en påminnelse 5 minuter före varje block och ett \"Fortfarande igång?\" när det slutar.",
   "signInTitle": "Logga in eller skapa konto",
   "signInAccountIntro": "Att skapa konto och logga in är samma steg: första gången skapas ditt konto. Dina planer stannar på den här telefonen.",
   "signInWithGoogle": "Fortsätt med Google",

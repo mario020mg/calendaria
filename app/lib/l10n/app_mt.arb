@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Żid għan b'data tal-għeluq u metrika biex tkompli.",
   "settingsNotifications": "Tfakkiriet",
   "settingsNotificationsHint": "Notifika meta jibda kull blokk tal-pjan tiegħek.",
+  "settingsCoachMode": "Kowċ ġentili",
+  "settingsCoachModeHint": "Meta jkun diffiċli tibda: twissija 5 minuti qabel kull blokk u \"Għadek fuqu?\" meta jispiċċa.",
   "signInTitle": "Idħol jew oħloq kont",
   "signInAccountIntro": "Il-ħolqien tal-kont u d-dħul huma l-istess pass: l-ewwel darba, il-kont tiegħek jinħoloq. Il-pjanijiet tiegħek jibqgħu fuq dan it-telefon.",
   "signInWithGoogle": "Kompli b’Google",

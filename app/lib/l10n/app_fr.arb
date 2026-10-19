@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Ajoute un objectif avec une échéance et un indicateur pour continuer.",
   "settingsNotifications": "Rappels",
   "settingsNotificationsHint": "Une notification au début de chaque bloc de ton plan.",
+  "settingsCoachMode": "Coach bienveillant",
+  "settingsCoachModeHint": "Quand démarrer est difficile : une alerte 5 minutes avant chaque bloc et un « Toujours dessus ? » à la fin.",
   "signInTitle": "Se connecter ou créer un compte",
   "signInAccountIntro": "Créer un compte et se connecter, c’est la même étape : la première fois, ton compte est créé. Tes plans restent sur ce téléphone.",
   "signInWithGoogle": "Continuer avec Google",

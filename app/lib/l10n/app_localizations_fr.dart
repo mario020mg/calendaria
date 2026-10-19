@@ -1378,6 +1378,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une notification au début de chaque bloc de ton plan.';
 
   @override
+  String get settingsCoachMode => 'Coach bienveillant';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Quand démarrer est difficile : une alerte 5 minutes avant chaque bloc et un « Toujours dessus ? » à la fin.';
+
+  @override
   String get signInTitle => 'Se connecter ou créer un compte';
 
   @override

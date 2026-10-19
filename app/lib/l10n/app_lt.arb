@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Norėdami tęsti, pridėkite tikslą su terminu ir rodikliu.",
   "settingsNotifications": "Priminimai",
   "settingsNotificationsHint": "Pranešimas, kai prasideda kiekvienas tavo plano blokas.",
+  "settingsCoachMode": "Švelnus treneris",
+  "settingsCoachModeHint": "Kai sunku pradėti: priminimas 5 minutės prieš kiekvieną bloką ir „Vis dar užsiėmęs?“, kai jis baigiasi.",
   "signInTitle": "Prisijungti arba sukurti paskyrą",
   "signInAccountIntro": "Paskyros sukūrimas ir prisijungimas yra tas pats žingsnis: pirmą kartą sukuriama tavo paskyra. Tavo planai lieka šiame telefone.",
   "signInWithGoogle": "Tęsti su „Google“",

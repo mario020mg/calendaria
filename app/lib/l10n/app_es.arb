@@ -378,6 +378,8 @@
   "guideObjectivesWaiting": "Añade un objetivo con fecha límite y métrica para seguir.",
   "settingsNotifications": "Recordatorios",
   "settingsNotificationsHint": "Una notificación cuando empieza cada bloque de tu plan.",
+  "settingsCoachMode": "Coach amable",
+  "settingsCoachModeHint": "Para cuando cuesta empezar: un aviso 5 minutos antes de cada bloque y un \"¿sigues con ello?\" al terminar.",
   "signInTitle": "Iniciar sesión o crear cuenta",
   "signInAccountIntro": "Crear la cuenta e iniciar sesión es el mismo paso: la primera vez se crea tu cuenta. Tus planes se quedan en este móvil.",
   "signInWithGoogle": "Continuar con Google",

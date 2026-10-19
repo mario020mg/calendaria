@@ -1368,6 +1368,13 @@ class AppLocalizationsEt extends AppLocalizations {
       'Teavitus, kui sinu plaani mõni plokk algab.';
 
   @override
+  String get settingsCoachMode => 'Leebe treener';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kui alustamine on raske: meeldetuletus 5 minutit enne iga plokki ja „Ikka veel sellega?“, kui see lõpeb.';
+
+  @override
   String get signInTitle => 'Logi sisse või loo konto';
 
   @override

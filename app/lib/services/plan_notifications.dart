@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 
@@ -20,6 +21,7 @@ class PlanNotifications {
   static final PlanNotifications instance = PlanNotifications();
 
   static const _enabledKey = 'plan_notifications_enabled';
+  static const _coachKey = 'plan_notifications_coach_mode';
   static const _channelId = 'plan_blocks';
 
   final _plugin = FlutterLocalNotificationsPlugin();
@@ -27,6 +29,10 @@ class PlanNotifications {
 
   /// Whether the user wants reminders (default on once allowed).
   final ValueNotifier<bool> enabled = ValueNotifier(true);
+
+  /// Gentle coach mode (default off): extra heads-up and "still on it?"
+  /// notifications around each block, for users who struggle to start.
+  final ValueNotifier<bool> coachMode = ValueNotifier(false);
 
   /// Sets up the plugin and the local time zone. Safe to call once at start.
   Future<void> init() async {
@@ -47,6 +53,7 @@ class PlanNotifications {
       );
       final prefs = await SharedPreferences.getInstance();
       enabled.value = prefs.getBool(_enabledKey) ?? true;
+      coachMode.value = prefs.getBool(_coachKey) ?? false;
       _ready = true;
     } catch (e) {
       debugPrint('PlanNotifications.init failed: $e');
@@ -113,6 +120,22 @@ class PlanNotifications {
       await requestPermission();
     } else {
       await _plugin.cancelAll();
+    }
+  }
+
+  /// Switches gentle coach mode on or off and reschedules today's saved plan
+  /// so its coach notifications appear or go away.
+  Future<void> setCoachMode(bool on) async {
+    coachMode.value = on;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_coachKey, on);
+    if (!_ready) return;
+    try {
+      final plan =
+          await Repository.instance.dayPlan.getPlanForDate(DateTime.now());
+      if (plan != null) await schedulePlan(plan);
+    } catch (e) {
+      debugPrint('PlanNotifications.setCoachMode failed: $e');
     }
   }
 
