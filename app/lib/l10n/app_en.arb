@@ -868,6 +868,9 @@
       }
     }
   },
+  "notifStillOnItTitle": "Still on it?",
+  "notifActionDone": "Done",
+  "notifActionMoveLater": "Move to later",
   "progressAndDate": "Progress and date",
   "planLoadError": "Couldn't load the plan. Please try again.",
   "pickDay": "Pick a day",

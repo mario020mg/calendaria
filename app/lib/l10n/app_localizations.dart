@@ -2483,6 +2483,24 @@ abstract class AppLocalizations {
   /// **'Starting in 5 min: {task}'**
   String notifHeadsUpTitle(Object task);
 
+  /// No description provided for @notifStillOnItTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still on it?'**
+  String get notifStillOnItTitle;
+
+  /// No description provided for @notifActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get notifActionDone;
+
+  /// No description provided for @notifActionMoveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to later'**
+  String get notifActionMoveLater;
+
   /// No description provided for @progressAndDate.
   ///
   /// In en, this message translates to:

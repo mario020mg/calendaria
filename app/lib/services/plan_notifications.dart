@@ -18,7 +18,8 @@ import '../models/models.dart';
 /// (tests and desktop builds simply get no reminders), and while the user
 /// has them switched off ([setEnabled]). With gentle coach mode on
 /// ([setCoachMode]) each block also gets a heads-up [headsUpLead] before it
-/// starts ([headsUpId]).
+/// starts ([headsUpId]) and a "still on it?" check-in with "Done" / "Move to
+/// later" buttons when it should end ([stillOnItId]).
 class PlanNotifications {
   static final PlanNotifications instance = PlanNotifications();
 
@@ -37,6 +38,15 @@ class PlanNotifications {
   /// Id of the coach's heads-up before block [blockId].
   static int headsUpId(int blockId) => _coachIdOffset + blockId;
 
+  /// Id of the coach's "still on it?" check-in at the end of block [blockId].
+  static int stillOnItId(int blockId) => 2 * _coachIdOffset + blockId;
+
+  /// Action buttons of the "still on it?" check-in (Android action ids and
+  /// iOS action identifiers), and the iOS category that carries them.
+  static const actionDone = 'coach_done';
+  static const actionMoveLater = 'coach_move_later';
+  static const stillOnItCategory = 'coach_still_on_it';
+
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
@@ -54,13 +64,27 @@ class PlanNotifications {
       tzdata.initializeTimeZones();
       final local = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(local.identifier));
+      final l = deviceL10n();
       await _plugin.initialize(
-        settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        settings: InitializationSettings(
+          android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
           iOS: DarwinInitializationSettings(
             requestAlertPermission: false,
             requestBadgePermission: false,
             requestSoundPermission: false,
+            notificationCategories: [
+              DarwinNotificationCategory(
+                stillOnItCategory,
+                actions: [
+                  DarwinNotificationAction.plain(actionDone, l.notifActionDone),
+                  DarwinNotificationAction.plain(
+                    actionMoveLater,
+                    l.notifActionMoveLater,
+                    options: {DarwinNotificationActionOption.foreground},
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       );
@@ -180,24 +204,46 @@ class PlanNotifications {
         ),
         iOS: const DarwinNotificationDetails(),
       );
+      // The "still on it?" ping carries "Done" / "Move to later" buttons.
+      final stillOnItDetails = NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelId,
+          l.notifChannelName,
+          channelDescription: l.notifChannelDescription,
+          importance: Importance.high,
+          priority: Priority.high,
+          actions: [
+            AndroidNotificationAction(actionDone, l.notifActionDone),
+            AndroidNotificationAction(
+              actionMoveLater,
+              l.notifActionMoveLater,
+              showsUserInterface: true,
+            ),
+          ],
+        ),
+        iOS: const DarwinNotificationDetails(
+          categoryIdentifier: stillOnItCategory,
+        ),
+      );
       final now = tz.TZDateTime.now(tz.local);
       for (final b in plan.blocks) {
         final id = b.id;
         if (id == null || b.isFree || b.isDone) continue;
         final at = tz.TZDateTime(tz.local, plan.targetDate.year,
             plan.targetDate.month, plan.targetDate.day, b.start.hour, b.start.minute);
-        if (!at.isAfter(now)) continue;
         final task =
             b.description.isEmpty ? l.notifDefaultTitle : b.description;
-        await _plugin.zonedSchedule(
-          id: id,
-          title: task,
-          body: l.notifBody(_hm(b.start), _hm(b.end)),
-          scheduledDate: at,
-          notificationDetails: details,
-          androidScheduleMode: mode,
-          payload: day,
-        );
+        if (at.isAfter(now)) {
+          await _plugin.zonedSchedule(
+            id: id,
+            title: task,
+            body: l.notifBody(_hm(b.start), _hm(b.end)),
+            scheduledDate: at,
+            notificationDetails: details,
+            androidScheduleMode: mode,
+            payload: day,
+          );
+        }
         if (!coachMode.value) continue;
 
         // Gentle coach: a heads-up 5 minutes before the block starts, so
@@ -210,6 +256,24 @@ class PlanNotifications {
             body: '${_hm(b.start)}–${_hm(b.end)}',
             scheduledDate: headsUpAt,
             notificationDetails: details,
+            androidScheduleMode: mode,
+            payload: day,
+          );
+        }
+
+        // ...and a "still on it?" check-in when it should end, also for a
+        // block already under way. A block ending at or before its start
+        // runs past midnight.
+        var endAt = tz.TZDateTime(tz.local, plan.targetDate.year,
+            plan.targetDate.month, plan.targetDate.day, b.end.hour, b.end.minute);
+        if (!endAt.isAfter(at)) endAt = endAt.add(const Duration(days: 1));
+        if (endAt.isAfter(now)) {
+          await _plugin.zonedSchedule(
+            id: stillOnItId(id),
+            title: l.notifStillOnItTitle,
+            body: task,
+            scheduledDate: endAt,
+            notificationDetails: stillOnItDetails,
             androidScheduleMode: mode,
             payload: day,
           );
