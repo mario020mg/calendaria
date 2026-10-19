@@ -389,6 +389,7 @@
   "notifChannelDescription": "Powiadomienie, gdy zaczyna się każdy blok planu dnia.",
   "notifDefaultTitle": "Czas na kolejny blok",
   "notifBody": "Teraz: {start}–{end}",
+  "notifHeadsUpTitle": "Za 5 min: {task}",
   "progressAndDate": "Postęp i data",
   "planLoadError": "Nie udało się wczytać planu. Spróbuj ponownie.",
   "pickDay": "Wybierz dzień",

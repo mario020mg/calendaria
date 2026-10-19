@@ -389,6 +389,7 @@
   "notifChannelDescription": "Obvestilo, ko se začne vsak blok tvojega dnevnega načrta.",
   "notifDefaultTitle": "Čas za naslednji blok",
   "notifBody": "Zdaj: {start}–{end}",
+  "notifHeadsUpTitle": "Začne se čez 5 min: {task}",
   "progressAndDate": "Napredek in datum",
   "planLoadError": "Načrta ni bilo mogoče naložiti. Poskusi znova.",
   "pickDay": "Izberi dan",

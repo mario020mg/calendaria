@@ -389,6 +389,7 @@
   "notifChannelDescription": "Известие, когато започва всеки блок от дневния ти план.",
   "notifDefaultTitle": "Време е за следващия блок",
   "notifBody": "Сега: {start}–{end}",
+  "notifHeadsUpTitle": "Започва след 5 мин: {task}",
   "progressAndDate": "Напредък и дата",
   "planLoadError": "Планът не можа да се зареди. Опитай отново.",
   "pickDay": "Избери ден",

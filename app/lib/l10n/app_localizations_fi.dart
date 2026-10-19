@@ -1408,6 +1408,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Alkaa 5 min päästä: $task';
+  }
+
+  @override
   String get progressAndDate => 'Edistyminen ja päivämäärä';
 
   @override

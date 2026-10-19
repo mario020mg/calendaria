@@ -389,6 +389,7 @@
   "notifChannelDescription": "Ilmoitus, kun päiväsuunnitelmasi jokin lohko alkaa.",
   "notifDefaultTitle": "Seuraavan lohkon aika",
   "notifBody": "Nyt: {start}–{end}",
+  "notifHeadsUpTitle": "Alkaa 5 min päästä: {task}",
   "progressAndDate": "Edistyminen ja päivämäärä",
   "planLoadError": "Suunnitelman lataus epäonnistui. Yritä uudelleen.",
   "pickDay": "Valitse päivä",

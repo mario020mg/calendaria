@@ -389,6 +389,7 @@
   "notifChannelDescription": "Fógra nuair a thosaíonn gach bloc de do phlean laethúil.",
   "notifDefaultTitle": "Am don chéad bhloc eile",
   "notifBody": "Anois: {start}–{end}",
+  "notifHeadsUpTitle": "Ag tosú i gceann 5 nóim: {task}",
   "progressAndDate": "Dul chun cinn agus dáta",
   "planLoadError": "Níorbh fhéidir an plean a lódáil. Bain triail eile as.",
   "pickDay": "Roghnaigh lá",

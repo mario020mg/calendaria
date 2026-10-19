@@ -1420,6 +1420,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Za 5 min: $task';
+  }
+
+  @override
   String get progressAndDate => 'Postęp i data';
 
   @override

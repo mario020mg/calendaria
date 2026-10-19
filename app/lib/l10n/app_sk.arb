@@ -389,6 +389,7 @@
   "notifChannelDescription": "Upozornenie, keď začína každý blok tvojho denného plánu.",
   "notifDefaultTitle": "Čas na ďalší blok",
   "notifBody": "Teraz: {start}–{end}",
+  "notifHeadsUpTitle": "Začína o 5 min: {task}",
   "progressAndDate": "Pokrok a dátum",
   "planLoadError": "Plán sa nepodarilo načítať. Skús to znova.",
   "pickDay": "Vyber deň",

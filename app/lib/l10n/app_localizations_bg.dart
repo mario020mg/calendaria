@@ -1407,6 +1407,11 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Започва след 5 мин: $task';
+  }
+
+  @override
   String get progressAndDate => 'Напредък и дата';
 
   @override

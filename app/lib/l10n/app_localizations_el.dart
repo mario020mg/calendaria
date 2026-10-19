@@ -1416,6 +1416,11 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Ξεκινά σε 5 λεπτά: $task';
+  }
+
+  @override
   String get progressAndDate => 'Πρόοδος και ημερομηνία';
 
   @override

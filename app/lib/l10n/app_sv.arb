@@ -389,6 +389,7 @@
   "notifChannelDescription": "En avisering när varje block i din dagsplan börjar.",
   "notifDefaultTitle": "Dags för nästa block",
   "notifBody": "Nu: {start}–{end}",
+  "notifHeadsUpTitle": "Börjar om 5 min: {task}",
   "progressAndDate": "Framsteg och datum",
   "planLoadError": "Det gick inte att läsa in planen. Försök igen.",
   "pickDay": "Välj en dag",

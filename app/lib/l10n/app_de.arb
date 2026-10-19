@@ -389,6 +389,7 @@
   "notifChannelDescription": "Eine Benachrichtigung, wenn ein Block deines Tagesplans beginnt.",
   "notifDefaultTitle": "Zeit für deinen nächsten Block",
   "notifBody": "Jetzt: {start}–{end}",
+  "notifHeadsUpTitle": "Beginnt in 5 Min.: {task}",
   "progressAndDate": "Fortschritt und Datum",
   "planLoadError": "Der Plan konnte nicht geladen werden. Bitte versuche es erneut.",
   "pickDay": "Tag wählen",

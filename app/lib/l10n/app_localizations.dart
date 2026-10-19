@@ -2477,6 +2477,12 @@ abstract class AppLocalizations {
   /// **'Now: {start}–{end}'**
   String notifBody(Object start, Object end);
 
+  /// No description provided for @notifHeadsUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting in 5 min: {task}'**
+  String notifHeadsUpTitle(Object task);
+
   /// No description provided for @progressAndDate.
   ///
   /// In en, this message translates to:

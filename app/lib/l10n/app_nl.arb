@@ -389,6 +389,7 @@
   "notifChannelDescription": "Een melding als elk blok van je dagplan begint.",
   "notifDefaultTitle": "Tijd voor je volgende blok",
   "notifBody": "Nu: {start}–{end}",
+  "notifHeadsUpTitle": "Begint over 5 min: {task}",
   "progressAndDate": "Voortgang en datum",
   "planLoadError": "Kon het plan niet laden. Probeer het opnieuw.",
   "pickDay": "Kies een dag",

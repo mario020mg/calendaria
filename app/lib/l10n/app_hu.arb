@@ -389,6 +389,7 @@
   "notifChannelDescription": "Értesítés, amikor a napi terved egy blokkja kezdődik.",
   "notifDefaultTitle": "Itt a következő blokk ideje",
   "notifBody": "Most: {start}–{end}",
+  "notifHeadsUpTitle": "5 perc múlva kezdődik: {task}",
   "progressAndDate": "Haladás és dátum",
   "planLoadError": "Nem sikerült betölteni a tervet. Próbáld újra.",
   "pickDay": "Válassz napot",

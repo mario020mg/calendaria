@@ -16,13 +16,26 @@ import '../models/models.dart';
 /// and replaces that day's reminders; marking a block done cancels its own
 /// ([cancelBlock]). A reminder's id is its block's id. Off until [init] ran
 /// (tests and desktop builds simply get no reminders), and while the user
-/// has them switched off ([setEnabled]).
+/// has them switched off ([setEnabled]). With gentle coach mode on
+/// ([setCoachMode]) each block also gets a heads-up [headsUpLead] before it
+/// starts ([headsUpId]).
 class PlanNotifications {
   static final PlanNotifications instance = PlanNotifications();
 
   static const _enabledKey = 'plan_notifications_enabled';
   static const _coachKey = 'plan_notifications_coach_mode';
   static const _channelId = 'plan_blocks';
+
+  /// How long before a block the coach's heads-up arrives.
+  static const headsUpLead = Duration(minutes: 5);
+
+  /// Coach notifications get their own ids, derived from the block id so
+  /// they never clash with its start reminder (whose id is the block id).
+  /// Block ids stay far below this offset; Android ids are 32-bit.
+  static const _coachIdOffset = 700000000;
+
+  /// Id of the coach's heads-up before block [blockId].
+  static int headsUpId(int blockId) => _coachIdOffset + blockId;
 
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
@@ -153,6 +166,9 @@ class PlanNotifications {
       final android = _plugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
       final exact = await android?.canScheduleExactNotifications() ?? true;
+      final mode = exact
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle;
       final l = deviceL10n();
       final details = NotificationDetails(
         android: AndroidNotificationDetails(
@@ -171,17 +187,33 @@ class PlanNotifications {
         final at = tz.TZDateTime(tz.local, plan.targetDate.year,
             plan.targetDate.month, plan.targetDate.day, b.start.hour, b.start.minute);
         if (!at.isAfter(now)) continue;
+        final task =
+            b.description.isEmpty ? l.notifDefaultTitle : b.description;
         await _plugin.zonedSchedule(
           id: id,
-          title: b.description.isEmpty ? l.notifDefaultTitle : b.description,
+          title: task,
           body: l.notifBody(_hm(b.start), _hm(b.end)),
           scheduledDate: at,
           notificationDetails: details,
-          androidScheduleMode: exact
-              ? AndroidScheduleMode.exactAllowWhileIdle
-              : AndroidScheduleMode.inexactAllowWhileIdle,
+          androidScheduleMode: mode,
           payload: day,
         );
+        if (!coachMode.value) continue;
+
+        // Gentle coach: a heads-up 5 minutes before the block starts, so
+        // getting going isn't a surprise.
+        final headsUpAt = at.subtract(headsUpLead);
+        if (headsUpAt.isAfter(now)) {
+          await _plugin.zonedSchedule(
+            id: headsUpId(id),
+            title: l.notifHeadsUpTitle(task),
+            body: '${_hm(b.start)}–${_hm(b.end)}',
+            scheduledDate: headsUpAt,
+            notificationDetails: details,
+            androidScheduleMode: mode,
+            payload: day,
+          );
+        }
       }
     } catch (e) {
       debugPrint('PlanNotifications.schedulePlan failed: $e');

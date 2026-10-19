@@ -389,6 +389,7 @@
   "notifChannelDescription": "Paziņojums, kad sākas katrs tava dienas plāna bloks.",
   "notifDefaultTitle": "Laiks nākamajam blokam",
   "notifBody": "Tagad: {start}–{end}",
+  "notifHeadsUpTitle": "Sākas pēc 5 min: {task}",
   "progressAndDate": "Progress un datums",
   "planLoadError": "Neizdevās ielādēt plānu. Mēģini vēlreiz.",
   "pickDay": "Izvēlies dienu",

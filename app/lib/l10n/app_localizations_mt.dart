@@ -1413,6 +1413,11 @@ class AppLocalizationsMt extends AppLocalizations {
   }
 
   @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Jibda fi 5 min: $task';
+  }
+
+  @override
   String get progressAndDate => 'Progress u data';
 
   @override

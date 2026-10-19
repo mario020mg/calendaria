@@ -389,6 +389,7 @@
   "notifChannelDescription": "Teavitus, kui sinu päevaplaani mõni plokk algab.",
   "notifDefaultTitle": "Järgmise ploki aeg",
   "notifBody": "Nüüd: {start}–{end}",
+  "notifHeadsUpTitle": "Algab 5 min pärast: {task}",
   "progressAndDate": "Edenemine ja kuupäev",
   "planLoadError": "Plaani laadimine ebaõnnestus. Proovi uuesti.",
   "pickDay": "Vali päev",

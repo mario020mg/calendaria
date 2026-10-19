@@ -389,6 +389,7 @@
   "notifChannelDescription": "Pranešimas, kai prasideda kiekvienas tavo dienos plano blokas.",
   "notifDefaultTitle": "Laikas kitam blokui",
   "notifBody": "Dabar: {start}–{end}",
+  "notifHeadsUpTitle": "Prasideda po 5 min.: {task}",
   "progressAndDate": "Pažanga ir data",
   "planLoadError": "Nepavyko įkelti plano. Bandyk dar kartą.",
   "pickDay": "Pasirink dieną",

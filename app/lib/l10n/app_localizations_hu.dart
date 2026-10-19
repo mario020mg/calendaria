@@ -1406,6 +1406,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String notifHeadsUpTitle(Object task) {
+    return '5 perc múlva kezdődik: $task';
+  }
+
+  @override
   String get progressAndDate => 'Haladás és dátum';
 
   @override

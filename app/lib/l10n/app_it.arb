@@ -389,6 +389,7 @@
   "notifChannelDescription": "Una notifica quando inizia ogni blocco del tuo piano del giorno.",
   "notifDefaultTitle": "È ora del prossimo blocco",
   "notifBody": "Ora: {start}–{end}",
+  "notifHeadsUpTitle": "Inizia tra 5 min: {task}",
   "progressAndDate": "Progresso e data",
   "planLoadError": "Impossibile caricare il piano. Riprova.",
   "pickDay": "Scegli giorno",

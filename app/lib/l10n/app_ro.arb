@@ -389,6 +389,7 @@
   "notifChannelDescription": "O notificare când începe fiecare bloc din planul zilei.",
   "notifDefaultTitle": "E timpul pentru următorul bloc",
   "notifBody": "Acum: {start}–{end}",
+  "notifHeadsUpTitle": "Începe în 5 min: {task}",
   "progressAndDate": "Progres și dată",
   "planLoadError": "Planul nu s-a putut încărca. Încearcă din nou.",
   "pickDay": "Alege o zi",

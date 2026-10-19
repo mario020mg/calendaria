@@ -1405,6 +1405,11 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Starter om 5 min: $task';
+  }
+
+  @override
   String get progressAndDate => 'Fremskridt og dato';
 
   @override

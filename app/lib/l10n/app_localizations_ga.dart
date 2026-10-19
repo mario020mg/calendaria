@@ -1418,6 +1418,11 @@ class AppLocalizationsGa extends AppLocalizations {
   }
 
   @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Ag tosú i gceann 5 nóim: $task';
+  }
+
+  @override
   String get progressAndDate => 'Dul chun cinn agus dáta';
 
   @override
