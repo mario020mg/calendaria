@@ -559,5 +559,7 @@
   "introGoalNoFit": "Ní luíonn sé isteach mar atá. Nuair a shábhálann tú é is féidir an spriocdháta a chur siar nó an sprioc a laghdú.",
   "aiRecommended": "Molta",
   "settingsCalendarPick": "Féilirí le seiceáil",
-  "settingsCalendarNoAccess": "Níl rochtain ar do chuid féilirí. Tapáil chun é a cheadú."
+  "settingsCalendarNoAccess": "Níl rochtain ar do chuid féilirí. Tapáil chun é a cheadú.",
+  "todayExternalEventLabel": "Imeacht féilire",
+  "todayExternalEventBusy": "Gafa"
 }

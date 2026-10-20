@@ -2047,4 +2047,10 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Níl rochtain ar do chuid féilirí. Tapáil chun é a cheadú.';
+
+  @override
+  String get todayExternalEventLabel => 'Imeacht féilire';
+
+  @override
+  String get todayExternalEventBusy => 'Gafa';
 }

@@ -559,5 +559,7 @@
   "introGoalNoFit": "Taip netelpa. Išsaugodamas gali atidėti terminą arba sumažinti tikslą.",
   "aiRecommended": "Rekomenduojama",
   "settingsCalendarPick": "Tikrinami kalendoriai",
-  "settingsCalendarNoAccess": "Nėra prieigos prie tavo kalendorių. Bakstelėk, kad leistum."
+  "settingsCalendarNoAccess": "Nėra prieigos prie tavo kalendorių. Bakstelėk, kad leistum.",
+  "todayExternalEventLabel": "Kalendoriaus įvykis",
+  "todayExternalEventBusy": "Užimta"
 }

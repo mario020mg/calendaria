@@ -559,5 +559,7 @@
   "introGoalNoFit": "Zo past het niet. Bij het opslaan kun je de deadline opschuiven of het doel verlagen.",
   "aiRecommended": "Aanbevolen",
   "settingsCalendarPick": "Agenda's om te controleren",
-  "settingsCalendarNoAccess": "Geen toegang tot je agenda's. Tik om het toe te staan."
+  "settingsCalendarNoAccess": "Geen toegang tot je agenda's. Tik om het toe te staan.",
+  "todayExternalEventLabel": "Agenda-afspraak",
+  "todayExternalEventBusy": "Bezet"
 }

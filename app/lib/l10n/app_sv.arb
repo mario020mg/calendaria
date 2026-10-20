@@ -559,5 +559,7 @@
   "introGoalNoFit": "Så här får det inte plats. När du sparar kan du skjuta upp deadline eller sänka målet.",
   "aiRecommended": "Rekommenderas",
   "settingsCalendarPick": "Kalendrar att kontrollera",
-  "settingsCalendarNoAccess": "Ingen åtkomst till dina kalendrar. Tryck för att tillåta."
+  "settingsCalendarNoAccess": "Ingen åtkomst till dina kalendrar. Tryck för att tillåta.",
+  "todayExternalEventLabel": "Kalenderhändelse",
+  "todayExternalEventBusy": "Upptagen"
 }

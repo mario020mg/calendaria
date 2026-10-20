@@ -559,5 +559,7 @@
   "introGoalNoFit": "Tak się nie zmieści. Przy zapisywaniu możesz przesunąć termin albo obniżyć cel.",
   "aiRecommended": "Polecana",
   "settingsCalendarPick": "Kalendarze do sprawdzenia",
-  "settingsCalendarNoAccess": "Brak dostępu do twoich kalendarzy. Dotknij, aby zezwolić."
+  "settingsCalendarNoAccess": "Brak dostępu do twoich kalendarzy. Dotknij, aby zezwolić.",
+  "todayExternalEventLabel": "Wydarzenie z kalendarza",
+  "todayExternalEventBusy": "Zajęty"
 }

@@ -559,5 +559,7 @@
   "introGoalNoFit": "Így nem fér bele. Mentéskor kitolhatod a határidőt vagy csökkentheted a célt.",
   "aiRecommended": "Ajánlott",
   "settingsCalendarPick": "Ellenőrizendő naptárak",
-  "settingsCalendarNoAccess": "Nincs hozzáférés a naptáraidhoz. Koppints az engedélyezéshez."
+  "settingsCalendarNoAccess": "Nincs hozzáférés a naptáraidhoz. Koppints az engedélyezéshez.",
+  "todayExternalEventLabel": "Naptáresemény",
+  "todayExternalEventBusy": "Foglalt"
 }

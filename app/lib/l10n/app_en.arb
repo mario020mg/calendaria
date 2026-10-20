@@ -865,6 +865,8 @@
   "settingsCalendarWriteHint": "Your other calendars are never changed.",
   "settingsCalendarPick": "Calendars to check",
   "settingsCalendarNoAccess": "No access to your calendars. Tap to allow it.",
+  "todayExternalEventLabel": "Calendar event",
+  "todayExternalEventBusy": "Busy",
   "signInTitle":"Sign in or create account",
   "signInAccountIntro": "Creating an account and signing in are the same step: the first time, your account is created. Your plans stay on this phone.",
   "signInWithGoogle": "Continue with Google",

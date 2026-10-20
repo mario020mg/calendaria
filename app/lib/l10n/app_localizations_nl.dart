@@ -2037,4 +2037,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       "Geen toegang tot je agenda's. Tik om het toe te staan.";
+
+  @override
+  String get todayExternalEventLabel => 'Agenda-afspraak';
+
+  @override
+  String get todayExternalEventBusy => 'Bezet';
 }

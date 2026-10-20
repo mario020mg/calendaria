@@ -2025,4 +2025,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'No access to your calendars. Tap to allow it.';
+
+  @override
+  String get todayExternalEventLabel => 'Calendar event';
+
+  @override
+  String get todayExternalEventBusy => 'Busy';
 }

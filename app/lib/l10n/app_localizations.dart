@@ -2525,6 +2525,18 @@ abstract class AppLocalizations {
   /// **'No access to your calendars. Tap to allow it.'**
   String get settingsCalendarNoAccess;
 
+  /// No description provided for @todayExternalEventLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar event'**
+  String get todayExternalEventLabel;
+
+  /// No description provided for @todayExternalEventBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy'**
+  String get todayExternalEventBusy;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:

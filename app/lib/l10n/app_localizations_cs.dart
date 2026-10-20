@@ -2030,4 +2030,10 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Žádný přístup ke kalendářům. Klepni a povol ho.';
+
+  @override
+  String get todayExternalEventLabel => 'Událost z kalendáře';
+
+  @override
+  String get todayExternalEventBusy => 'Obsazeno';
 }

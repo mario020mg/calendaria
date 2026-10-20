@@ -2036,4 +2036,10 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       "M'hemmx aċċess għall-kalendarji tiegħek. Agħfas biex tippermettih.";
+
+  @override
+  String get todayExternalEventLabel => 'Avveniment tal-kalendarju';
+
+  @override
+  String get todayExternalEventBusy => 'Okkupat';
 }

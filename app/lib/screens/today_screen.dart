@@ -21,6 +21,7 @@ import '../services/calendar_sync_settings.dart';
 import '../services/setup_guide.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
+import '../widgets/external_event_block.dart';
 import '../widgets/plan_breakdown_card.dart';
 import '../widgets/timeline_block.dart';
 import 'upcoming_months_screen.dart';
@@ -63,6 +64,9 @@ class _TodayScreenState extends State<TodayScreen> {
   WeekTemplate? _activeTemplate;
   String? _originalPrompt;
   Set<int> _doneBlocks = {}; // indices of completed blocks
+  // Meetings from the user's own calendars on _selectedDate, shown read-only
+  // in the timeline. Empty while read sync is off.
+  List<ExternalBusyBlock> _busy = const [];
 
   // ── DAOs & services ────────────────────────────────────────────────────────
   late final DayPlanDao _dayPlanDao;
@@ -146,6 +150,22 @@ class _TodayScreenState extends State<TodayScreen> {
         _showError(context.l10n.planLoadError);
       }
     }
+    _loadBusy(date);
+  }
+
+  /// Loads [date]'s meetings for the timeline. busyBlocksFor makes no
+  /// calendar calls (and returns nothing) while read sync is off.
+  Future<void> _loadBusy(DateTime date) async {
+    List<ExternalBusyBlock> busy;
+    try {
+      await CalendarSyncSettings.instance.load();
+      busy = await CalendarSyncService.instance.busyBlocksFor(date);
+    } catch (e) {
+      debugPrint('TodayScreen._loadBusy failed: $e');
+      busy = const [];
+    }
+    if (!DateUtils.isSameDay(date, _selectedDate) || !mounted) return;
+    setState(() => _busy = busy);
   }
 
   /// Switches the viewed day (never before today) and reloads its plan.
@@ -159,6 +179,7 @@ class _TodayScreenState extends State<TodayScreen> {
       _plan = null;
       _loading = true;
       _doneBlocks = {};
+      _busy = const [];
       _warningsDismissed = false;
       _reasoningExpanded = false;
     });
@@ -509,6 +530,7 @@ class _TodayScreenState extends State<TodayScreen> {
           _originalPrompt = savedPrompt;
           _generating = false;
           _doneBlocks = stillDone;
+          _busy = busyBlocks;
           _reasoningExpanded = false;
         });
         _promptCtrl.clear();
@@ -692,8 +714,6 @@ class _TodayScreenState extends State<TodayScreen> {
 
   double _nowScrollOffset() {
     if (_plan == null || _plan!.blocks.isEmpty) return 0;
-    final first = _plan!.blocks.first;
-    final firstMin = first.start.hour * 60 + first.start.minute;
     final nowMin = _now.hour * 60 + _now.minute;
     // Scroll to the start of the block in progress rather than to the "now"
     // line itself -- landing on the now line left the top of the current
@@ -710,7 +730,8 @@ class _TodayScreenState extends State<TodayScreen> {
     final layout = _timelineLayout;
     if (layout == null) return 0;
     // The timeline is the first thing in the list.
-    return layout.y(targetMin.clamp(firstMin, 24 * 60));
+    // A meeting before the first block makes the timeline start earlier.
+    return layout.y(targetMin.clamp(layout.firstMinute, 24 * 60));
   }
 
   Widget _sheetLabel(String text) => Text(text,
@@ -1144,27 +1165,100 @@ class _TodayScreenState extends State<TodayScreen> {
   // runs post-frame, after the timeline has been laid out).
   _TimelineLayout? _timelineLayout;
 
+  /// The timeline's tiles in time order: the plan's blocks (keeping their
+  /// plan index, for the done state) and the day's calendar meetings. A
+  /// free block is shown only around the meetings it overlaps, so a meeting
+  /// takes that time in the timeline instead of stacking below it.
+  List<_TimelineItem> _timelineItems() {
+    final busy = _busy;
+    final items = <_TimelineItem>[];
+    final blocks = _plan!.blocks;
+    for (var i = 0; i < blocks.length; i++) {
+      final b = blocks[i];
+      final start = _minuteOf(b.start);
+      final end = _minuteOf(b.end);
+      final hits = b.isFree
+          ? busy.where((e) => e.startMinute < end && e.endMinute > start)
+          : const <ExternalBusyBlock>[];
+      if (hits.isEmpty) {
+        items.add(_TimelineItem.plan(i, b, start, end));
+        continue;
+      }
+      var cursor = start;
+      for (final e in hits) {
+        if (e.startMinute > cursor) {
+          items.add(_TimelineItem.plan(
+              i, _freePiece(b, cursor, e.startMinute), cursor, e.startMinute));
+        }
+        if (e.endMinute > cursor) cursor = e.endMinute;
+      }
+      if (end > cursor) {
+        items.add(_TimelineItem.plan(i, _freePiece(b, cursor, end), cursor, end));
+      }
+    }
+    for (final e in busy) {
+      if (e.endMinute > e.startMinute) {
+        items.add(_TimelineItem.meeting(e));
+      }
+    }
+    // Stable by start, so plan blocks keep their order and a meeting that
+    // starts with a block comes after it.
+    final ordered = items.asMap().entries.toList()
+      ..sort((a, b) {
+        final c = a.value.start.compareTo(b.value.start);
+        return c != 0 ? c : a.key.compareTo(b.key);
+      });
+    return [for (final e in ordered) e.value];
+  }
+
+  static int _minuteOf(TimeOfDay t) => t.hour * 60 + t.minute;
+
+  static TimeOfDay _timeOf(int minute) =>
+      TimeOfDay(hour: minute ~/ 60, minute: minute % 60);
+
+  static DayBlock _freePiece(DayBlock b, int start, int end) => DayBlock(
+        id: b.id,
+        planId: b.planId,
+        start: _timeOf(start),
+        end: _timeOf(end),
+        action: b.action,
+        description: b.description,
+        priority: b.priority,
+        origin: b.origin,
+        isFree: b.isFree,
+        isDone: b.isDone,
+        metricId: b.metricId,
+        reps: b.reps,
+      );
+
   Widget _buildTimeline() {
     if (_plan == null || _plan!.blocks.isEmpty) return const SizedBox();
-    final blocks = _plan!.blocks;
-    final firstMin = blocks.first.start.hour * 60 + blocks.first.start.minute;
-    final lastMin = blocks.last.end.hour * 60 + blocks.last.end.minute;
+    final items = _timelineItems();
+    final firstMin = items.map((i) => i.start).reduce((a, b) => a < b ? a : b);
+    final lastMin = items.map((i) => i.end).reduce((a, b) => a > b ? a : b);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(0, 16, 16, 0),
       child: LayoutBuilder(builder: (context, constraints) {
         // Each tile is as tall as its duration, or taller when its full
-        // title needs more room -- see TimelineBlock.heightFor.
+        // title needs more room -- see TimelineBlock.heightFor and
+        // ExternalEventBlock.heightFor.
         final tileWidth = constraints.maxWidth - _kAxisWidth;
-        final layout = _TimelineLayout(blocks, [
-          for (final b in blocks)
-            TimelineBlock.heightFor(
-              context,
-              b,
-              width: tileWidth,
-              durationHeight: _minutesBetween(b.start, b.end) *
-                  _TimelineLayout.minuteHeight,
-            ),
+        final layout = _TimelineLayout(items, [
+          for (final item in items)
+            item.block != null
+                ? TimelineBlock.heightFor(
+                    context,
+                    item.block!,
+                    width: tileWidth,
+                    durationHeight: (item.end - item.start) *
+                        _TimelineLayout.minuteHeight,
+                  )
+                : ExternalEventBlock.heightFor(
+                    context,
+                    durationHeight: (item.end - item.start) *
+                        _TimelineLayout.minuteHeight,
+                  ),
         ]);
         _timelineLayout = layout;
         final totalHeight = layout.totalHeight;
@@ -1186,15 +1280,29 @@ class _TodayScreenState extends State<TodayScreen> {
               // ── Hour labels + grid lines ────────────────────────────
               ..._buildHourGrid(firstMin, lastMin, layout),
 
-              // ── Block tiles ─────────────────────────────────────────
-              ...blocks.asMap().entries.map((entry) {
-                final idx = entry.key;
-                final block = entry.value;
-                final height = layout.heights[idx];
+              // ── Block tiles and calendar meetings ───────────────────
+              ...items.asMap().entries.map((entry) {
+                final item = entry.value;
+                final height = layout.heights[entry.key];
+                final top = layout.tops[entry.key];
+                final meeting = item.meeting;
+                if (meeting != null) {
+                  return Positioned(
+                    left: _kAxisWidth,
+                    top: top,
+                    right: 0,
+                    height: height,
+                    child: ExternalEventBlock(event: meeting, height: height),
+                  );
+                }
+                // A free block cut around a meeting shows just that piece;
+                // every other block is the plan's own.
+                final idx = item.index!;
+                final block = item.block!;
 
                 return Positioned(
                   left: _kAxisWidth,
-                  top: layout.tops[idx],
+                  top: top,
                   right: 0,
                   height: height,
                   child: TimelineBlock(
@@ -1240,9 +1348,6 @@ class _TodayScreenState extends State<TodayScreen> {
       }),
     );
   }
-
-  static int _minutesBetween(TimeOfDay start, TimeOfDay end) =>
-      (end.hour * 60 + end.minute) - (start.hour * 60 + start.minute);
 
   List<Widget> _buildHourGrid(
       int firstMin, int lastMin, _TimelineLayout layout) {
@@ -1476,10 +1581,32 @@ class _TodayScreenState extends State<TodayScreen> {
 // TIMELINE LAYOUT
 // ═══════════════════════════════════════════════════════════════════════════════
 
+/// One tile of the Today timeline: a plan block ([index] into the plan's
+/// blocks, [block] the part shown) or a read-only calendar meeting
+/// ([meeting]). [start]/[end] are minutes from midnight (end up to 1440).
+class _TimelineItem {
+  final int? index;
+  final DayBlock? block;
+  final ExternalBusyBlock? meeting;
+  final int start;
+  final int end;
+
+  const _TimelineItem.plan(int this.index, DayBlock this.block, this.start,
+      this.end)
+      : meeting = null;
+
+  _TimelineItem.meeting(ExternalBusyBlock event)
+      : meeting = event,
+        index = null,
+        block = null,
+        start = event.startMinute,
+        end = event.endMinute;
+}
+
 /// Where each block of the Today timeline goes, and where any minute of the
 /// day falls on it.
 ///
-/// Blocks are stacked top to bottom with the heights TodayScreen measured for
+/// Blocks (plan blocks and calendar meetings, sorted by start) are stacked top to bottom with the heights TodayScreen measured for
 /// them (their duration at [minuteHeight] px per minute, or more when their
 /// full title needs it); gaps between blocks keep the plain per-minute scale.
 /// Blocks, hour lines, the now line and the auto-scroll all go through this,
@@ -1493,15 +1620,15 @@ class _TimelineLayout {
   // them.
   final List<(int, double)> _anchors = [];
   late final double totalHeight;
+  late final int firstMinute;
 
-  _TimelineLayout(List<DayBlock> blocks, this.heights) {
-    final firstMin = blocks.first.start.hour * 60 + blocks.first.start.minute;
-    var minute = firstMin;
+  _TimelineLayout(List<_TimelineItem> items, this.heights) {
+    firstMinute = items.first.start;
+    var minute = firstMinute;
     var y = 0.0;
-    for (var i = 0; i < blocks.length; i++) {
-      final b = blocks[i];
-      final start = b.start.hour * 60 + b.start.minute;
-      final end = b.end.hour * 60 + b.end.minute;
+    for (var i = 0; i < items.length; i++) {
+      final start = items[i].start;
+      final end = items[i].end;
       // Out-of-order/overlapping blocks just stack after the previous one.
       if (start > minute) {
         y += (start - minute) * minuteHeight;

@@ -2048,4 +2048,10 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Δεν υπάρχει πρόσβαση στα ημερολόγιά σου. Πάτησε για να την επιτρέψεις.';
+
+  @override
+  String get todayExternalEventLabel => 'Συμβάν ημερολογίου';
+
+  @override
+  String get todayExternalEventBusy => 'Απασχολημένος';
 }

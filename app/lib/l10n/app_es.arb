@@ -559,5 +559,7 @@
   "introGoalNoFit": "Así no cabe. Al guardarlo puedes retrasar la fecha límite o bajar la meta.",
   "aiRecommended": "Recomendada",
   "settingsCalendarPick": "Calendarios que revisar",
-  "settingsCalendarNoAccess": "Sin acceso a tus calendarios. Toca para permitirlo."
+  "settingsCalendarNoAccess": "Sin acceso a tus calendarios. Toca para permitirlo.",
+  "todayExternalEventLabel": "Evento del calendario",
+  "todayExternalEventBusy": "Ocupado"
 }

@@ -2026,4 +2026,10 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Ingen adgang til dine kalendere. Tryk for at tillade det.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalenderbegivenhed';
+
+  @override
+  String get todayExternalEventBusy => 'Optaget';
 }

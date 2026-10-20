@@ -2035,4 +2035,10 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Ei pääsyä kalentereihisi. Napauta salliaksesi.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalenteritapahtuma';
+
+  @override
+  String get todayExternalEventBusy => 'Varattu';
 }

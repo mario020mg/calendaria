@@ -2033,4 +2033,10 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Nincs hozzáférés a naptáraidhoz. Koppints az engedélyezéshez.';
+
+  @override
+  String get todayExternalEventLabel => 'Naptáresemény';
+
+  @override
+  String get todayExternalEventBusy => 'Foglalt';
 }

@@ -559,5 +559,7 @@
   "introGoalNoFit": "Takto se nevejde. Při ukládání můžeš posunout termín nebo snížit cíl.",
   "aiRecommended": "Doporučeno",
   "settingsCalendarPick": "Kalendáře ke kontrole",
-  "settingsCalendarNoAccess": "Žádný přístup ke kalendářům. Klepni a povol ho."
+  "settingsCalendarNoAccess": "Žádný přístup ke kalendářům. Klepni a povol ho.",
+  "todayExternalEventLabel": "Událost z kalendáře",
+  "todayExternalEventBusy": "Obsazeno"
 }

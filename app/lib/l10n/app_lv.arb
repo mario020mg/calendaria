@@ -559,5 +559,7 @@
   "introGoalNoFit": "Tā neietilpst. Saglabājot vari pārcelt termiņu vai samazināt mērķi.",
   "aiRecommended": "Ieteicams",
   "settingsCalendarPick": "Pārbaudāmie kalendāri",
-  "settingsCalendarNoAccess": "Nav piekļuves taviem kalendāriem. Pieskaries, lai atļautu."
+  "settingsCalendarNoAccess": "Nav piekļuves taviem kalendāriem. Pieskaries, lai atļautu.",
+  "todayExternalEventLabel": "Kalendāra notikums",
+  "todayExternalEventBusy": "Aizņemts"
 }

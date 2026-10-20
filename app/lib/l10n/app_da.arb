@@ -559,5 +559,7 @@
   "introGoalNoFit": "Sådan passer det ikke. Når du gemmer det, kan du rykke fristen eller sænke målet.",
   "aiRecommended": "Anbefalet",
   "settingsCalendarPick": "Kalendere der skal tjekkes",
-  "settingsCalendarNoAccess": "Ingen adgang til dine kalendere. Tryk for at tillade det."
+  "settingsCalendarNoAccess": "Ingen adgang til dine kalendere. Tryk for at tillade det.",
+  "todayExternalEventLabel": "Kalenderbegivenhed",
+  "todayExternalEventBusy": "Optaget"
 }

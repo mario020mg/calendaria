@@ -559,5 +559,7 @@
   "introGoalNoFit": "Nii see ei mahu. Salvestades saad tähtaega edasi lükata või sihti vähendada.",
   "aiRecommended": "Soovitatud",
   "settingsCalendarPick": "Kontrollitavad kalendrid",
-  "settingsCalendarNoAccess": "Puudub ligipääs sinu kalendritele. Puuduta, et lubada."
+  "settingsCalendarNoAccess": "Puudub ligipääs sinu kalendritele. Puuduta, et lubada.",
+  "todayExternalEventLabel": "Kalendrisündmus",
+  "todayExternalEventBusy": "Hõivatud"
 }

@@ -2028,4 +2028,10 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Няма достъп до календарите ти. Докосни, за да го разрешиш.';
+
+  @override
+  String get todayExternalEventLabel => 'Събитие от календара';
+
+  @override
+  String get todayExternalEventBusy => 'Зает';
 }

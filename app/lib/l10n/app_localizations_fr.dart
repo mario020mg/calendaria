@@ -2051,4 +2051,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Accès aux calendriers refusé. Touche pour autoriser.';
+
+  @override
+  String get todayExternalEventLabel => 'Événement du calendrier';
+
+  @override
+  String get todayExternalEventBusy => 'Occupé';
 }

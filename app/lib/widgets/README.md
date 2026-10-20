@@ -32,6 +32,12 @@ via constructor parameters.
   render `DayBlock`/`TemplateBlock` entries in lists).
 - `activation_chips.dart` — `ActivationChips`, the `ActivationLevel`
   picker/display chip row.
+- `external_event_block.dart` — `ExternalEventBlock`, the read-only tile for
+  a meeting from the user's own calendars (`ExternalBusyBlock`) in the Today
+  timeline: slate-grey left edge, calendar icon, italic title (or
+  `todayExternalEventBusy` when untitled), a lock, and a second line with the
+  source calendar name + `todayExternalEventLabel`. No done toggle, no menu.
+  `heightFor` keeps both lines visible for short meetings.
 - `timeline_block.dart` — `TimelineBlock` (a single block row in
   `today_screen.dart`'s scrollable day timeline: compact-vs-full layout,
   done-toggle, and a long-press menu to mark done / nudge the AI to move or

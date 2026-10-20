@@ -559,5 +559,7 @@
   "introGoalNoFit": "Così non ci sta. Quando lo salvi puoi spostare la scadenza o abbassare il traguardo.",
   "aiRecommended": "Consigliata",
   "settingsCalendarPick": "Calendari da controllare",
-  "settingsCalendarNoAccess": "Nessun accesso ai tuoi calendari. Tocca per consentirlo."
+  "settingsCalendarNoAccess": "Nessun accesso ai tuoi calendari. Tocca per consentirlo.",
+  "todayExternalEventLabel": "Evento del calendario",
+  "todayExternalEventBusy": "Occupato"
 }

@@ -559,5 +559,7 @@
   "introGoalNoFit": "Näin se ei mahdu. Tallentaessasi voit siirtää määräaikaa tai laskea tavoitetta.",
   "aiRecommended": "Suositeltu",
   "settingsCalendarPick": "Tarkistettavat kalenterit",
-  "settingsCalendarNoAccess": "Ei pääsyä kalentereihisi. Napauta salliaksesi."
+  "settingsCalendarNoAccess": "Ei pääsyä kalentereihisi. Napauta salliaksesi.",
+  "todayExternalEventLabel": "Kalenteritapahtuma",
+  "todayExternalEventBusy": "Varattu"
 }

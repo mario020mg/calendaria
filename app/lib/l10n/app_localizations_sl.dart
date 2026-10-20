@@ -2046,4 +2046,10 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Ni dostopa do tvojih koledarjev. Tapni, da ga dovoliš.';
+
+  @override
+  String get todayExternalEventLabel => 'Dogodek v koledarju';
+
+  @override
+  String get todayExternalEventBusy => 'Zasedeno';
 }

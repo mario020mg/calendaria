@@ -2027,4 +2027,10 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Puudub ligipääs sinu kalendritele. Puuduta, et lubada.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalendrisündmus';
+
+  @override
+  String get todayExternalEventBusy => 'Hõivatud';
 }

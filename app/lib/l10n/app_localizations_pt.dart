@@ -2036,4 +2036,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Sem acesso aos teus calendários. Toca para permitir.';
+
+  @override
+  String get todayExternalEventLabel => 'Evento do calendário';
+
+  @override
+  String get todayExternalEventBusy => 'Ocupado';
 }

@@ -559,5 +559,7 @@
   "introGoalNoFit": "Așa nu încape. Când îl salvezi poți amâna termenul sau scădea ținta.",
   "aiRecommended": "Recomandată",
   "settingsCalendarPick": "Calendare de verificat",
-  "settingsCalendarNoAccess": "Nu există acces la calendarele tale. Atinge pentru a-l permite."
+  "settingsCalendarNoAccess": "Nu există acces la calendarele tale. Atinge pentru a-l permite.",
+  "todayExternalEventLabel": "Eveniment din calendar",
+  "todayExternalEventBusy": "Ocupat"
 }

@@ -2026,4 +2026,10 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Nav piekļuves taviem kalendāriem. Pieskaries, lai atļautu.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalendāra notikums';
+
+  @override
+  String get todayExternalEventBusy => 'Aizņemts';
 }

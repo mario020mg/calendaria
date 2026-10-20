@@ -559,5 +559,7 @@
   "introGoalNoFit": "Tako ne gre noter. Ob shranjevanju lahko prestaviš rok ali znižaš cilj.",
   "aiRecommended": "Priporočeno",
   "settingsCalendarPick": "Koledarji za preverjanje",
-  "settingsCalendarNoAccess": "Ni dostopa do tvojih koledarjev. Tapni, da ga dovoliš."
+  "settingsCalendarNoAccess": "Ni dostopa do tvojih koledarjev. Tapni, da ga dovoliš.",
+  "todayExternalEventLabel": "Dogodek v koledarju",
+  "todayExternalEventBusy": "Zasedeno"
 }

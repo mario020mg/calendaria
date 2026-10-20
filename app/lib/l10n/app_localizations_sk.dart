@@ -2039,4 +2039,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Žiadny prístup ku kalendárom. Ťukni a povoľ ho.';
+
+  @override
+  String get todayExternalEventLabel => 'Udalosť z kalendára';
+
+  @override
+  String get todayExternalEventBusy => 'Obsadené';
 }

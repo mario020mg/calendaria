@@ -2026,4 +2026,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Ingen åtkomst till dina kalendrar. Tryck för att tillåta.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalenderhändelse';
+
+  @override
+  String get todayExternalEventBusy => 'Upptagen';
 }

@@ -2035,4 +2035,10 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Nėra prieigos prie tavo kalendorių. Bakstelėk, kad leistum.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalendoriaus įvykis';
+
+  @override
+  String get todayExternalEventBusy => 'Užimta';
 }

@@ -559,5 +559,7 @@
   "introGoalNoFit": "Така не се побира. При запазване можеш да отложиш срока или да намалиш целта.",
   "aiRecommended": "Препоръчано",
   "settingsCalendarPick": "Календари за проверка",
-  "settingsCalendarNoAccess": "Няма достъп до календарите ти. Докосни, за да го разрешиш."
+  "settingsCalendarNoAccess": "Няма достъп до календарите ти. Докосни, за да го разрешиш.",
+  "todayExternalEventLabel": "Събитие от календара",
+  "todayExternalEventBusy": "Зает"
 }

@@ -2047,4 +2047,10 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Nu există acces la calendarele tale. Atinge pentru a-l permite.';
+
+  @override
+  String get todayExternalEventLabel => 'Eveniment din calendar';
+
+  @override
+  String get todayExternalEventBusy => 'Ocupat';
 }

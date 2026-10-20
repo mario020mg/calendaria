@@ -15,6 +15,12 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   constructor-injectable-DAO pattern as the other four top-level screens
   below. Its per-block timeline rendering lives in
   `../widgets/timeline_block.dart` (`TimelineBlock`/`NowIndicator`).
+  Calendar meetings: `_load` also runs `_loadBusy(date)` (sync settings +
+  `CalendarSyncService.busyBlocksFor`, nothing while read sync is off) into
+  `_busy`; `_timelineItems()` merges them with the plan's blocks as
+  `_TimelineItem`s sorted by start, cutting free blocks around meetings (for
+  display only -- the plan and its block indices are unchanged), and each
+  meeting renders as a read-only `ExternalEventBlock`.
   `_doneBlocks` (the `Set<int>` of block indices driving the progress
   header and each `TimelineBlock`'s checkmark) is now persisted (cycle
   #25) instead of pure ephemeral UI state: `_load()` seeds it from each

@@ -2054,4 +2054,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsCalendarNoAccess =>
       'Kein Zugriff auf deine Kalender. Tippe, um ihn zu erlauben.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalendertermin';
+
+  @override
+  String get todayExternalEventBusy => 'Belegt';
 }
