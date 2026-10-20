@@ -654,8 +654,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: Text(l.settingsCalendarWrite),
               subtitle: Text(l.settingsCalendarWriteHint),
               value: on,
-              onChanged: (v) =>
-                  CalendarSyncSettings.instance.setWriteEnabled(v),
+              onChanged: (v) async {
+                await CalendarSyncSettings.instance.setWriteEnabled(v);
+                if (v) await CalendarSyncService.instance.requestWriteAccess();
+              },
             ),
           ),
         ])),

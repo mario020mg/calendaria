@@ -94,6 +94,18 @@
   adjust), goes through `_parseResponse` → `_enforceIndicatorSessions`, so
   an AI block on a meeting is moved (reps re-placed in a free gap) or
   removed before the plan is saved.
+  Write-back: `DayPlanDao.savePlan` (every save: Generar, Ajustar, editing)
+  calls `writePlan(plan)`, which runs saves one at a time and never throws.
+  It does nothing, with no plugin call, while `writeEnabled` is off or
+  calendar access isn't granted. Otherwise it finds the writable calendar
+  named 'DuaStella' (or creates it, local account 'DuaStella'), deletes that
+  day's events stored in `calendar_sync_events` (`CalendarSyncEventDao`,
+  only those in the DuaStella calendar) and any other DuaStella event
+  starting that day, then writes one event per non-free block (title = the
+  block's description, else the reminder's default title) and stores their
+  IDs for the date. No other calendar is ever written to.
+  `requestWriteAccess()` asks for calendar access when the Settings
+  "write" switch is turned on.
 - `plan_notifications.dart` — `PlanNotifications` (singleton), plan
   reminders with `flutter_local_notifications`: `DayPlanDao.savePlan` calls
   `schedulePlan`, which replaces that day's reminders with one per block

@@ -1,5 +1,6 @@
 import 'app_database.dart';
 import 'daos/annual_event_dao.dart';
+import 'daos/calendar_sync_event_dao.dart';
 import 'daos/day_plan_dao.dart';
 import 'daos/objective_dao.dart';
 import 'daos/user_config_dao.dart';
@@ -16,7 +17,8 @@ class Repository {
         weekTemplate = WeekTemplateDao(AppDatabase.instance),
         annualEvent = AnnualEventDao(AppDatabase.instance),
         objective = ObjectiveDao(AppDatabase.instance),
-        dayPlan = DayPlanDao(AppDatabase.instance);
+        dayPlan = DayPlanDao(AppDatabase.instance),
+        calendarSyncEvents = CalendarSyncEventDao(AppDatabase.instance);
 
   static final Repository instance = Repository._();
 
@@ -25,4 +27,5 @@ class Repository {
   final AnnualEventDao annualEvent;
   final ObjectiveDao objective;
   final DayPlanDao dayPlan;
+  final CalendarSyncEventDao calendarSyncEvents;
 }

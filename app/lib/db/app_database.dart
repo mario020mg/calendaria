@@ -16,7 +16,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 8,
+      version: 9,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -62,7 +62,21 @@ class AppDatabase {
       await db.execute('ALTER TABLE user_config ADD COLUMN wake_time TEXT');
       await db.execute('ALTER TABLE user_config ADD COLUMN bed_time TEXT');
     }
+    if (oldVersion < 9) {
+      // v9: device-calendar events written for each plan day (see
+      // CalendarSyncEventDao), so saving the day again replaces them.
+      await _createCalendarSyncEvents(db);
+    }
   }
+
+  Future<void> _createCalendarSyncEvents(Database db) => db.execute('''
+      CREATE TABLE calendar_sync_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        target_date TEXT NOT NULL,
+        calendar_id TEXT NOT NULL,
+        event_id TEXT NOT NULL
+      )
+    ''');
 
   Future<void> _onCreate(Database db, int version) async {
     await db.execute('''
@@ -201,5 +215,7 @@ class AppDatabase {
         FOREIGN KEY (Objective_id) REFERENCES Objectives(id) ON DELETE CASCADE
       )
     ''');
+
+    await _createCalendarSyncEvents(db);
   }
 }

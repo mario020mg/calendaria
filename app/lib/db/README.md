@@ -92,6 +92,11 @@ entity.
 - **v5** adds `annual_events.slot` (TEXT, nullable): the `EventSlot` name
   (`morning`/`afternoon`/`evening`/`allDay`) of the part of the day the
   event takes, or null for none.
+- **v9** adds the `calendar_sync_events` table (`target_date`,
+  `calendar_id`, `event_id`): the 'DuaStella' calendar events written for
+  each plan day (`daos/calendar_sync_event_dao.dart`,
+  `Repository.instance.calendarSyncEvents`). Keyed by date because
+  `savePlan` re-inserts blocks under new ids.
 - **v6** adds `annual_events.year` (INTEGER, nullable): the year of a
   one-off event (e.g. 2026-11-15), or null for an event that repeats every
   year.

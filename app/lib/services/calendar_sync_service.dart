@@ -1,7 +1,12 @@
+import 'dart:ui' show Color;
+
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/timezone.dart' as tz;
 
+import '../db/repository.dart';
+import '../l10n/l10n.dart';
 import '../models/models.dart';
 import 'calendar_sync_settings.dart';
 
@@ -140,6 +145,108 @@ class CalendarSyncService {
     }
     out.sort((a, b) => a.start.compareTo(b.start));
     return out;
+  }
+
+  // ---- Write-back: the day's plan into the 'DuaStella' calendar ----
+
+  bool get _writeOn => _settings.writeEnabled.value;
+
+  /// Asks the OS for calendar access so the plan can be written; false
+  /// with no plugin call while write-back is off.
+  Future<bool> requestWriteAccess() async {
+    if (!_writeOn) return false;
+    try {
+      final has = await _plugin.hasPermissions();
+      if (has.isSuccess && (has.data ?? false)) return true;
+      final r = await _plugin.requestPermissions();
+      return r.isSuccess && (r.data ?? false);
+    } catch (e) {
+      debugPrint('CalendarSyncService.requestWriteAccess failed: $e');
+      return false;
+    }
+  }
+
+  /// Saves of the same day run one after another, so two quick saves
+  /// can't both see the old events and both add new ones.
+  Future<void> _writeQueue = Future.value();
+
+  /// Writes [plan] to the 'DuaStella' calendar (created if missing): one
+  /// event per non-free block. That day's events from an earlier save are
+  /// deleted first, so regenerating or editing replaces them. Only the
+  /// 'DuaStella' calendar is ever changed. Called by `DayPlanDao.savePlan`;
+  /// does nothing (no plugin call) while write-back is off or calendar
+  /// access isn't granted, and never throws.
+  Future<void> writePlan(DayPlan plan) {
+    final next = _writeQueue.then((_) => _writePlan(plan));
+    _writeQueue = next.catchError((Object e) {
+      debugPrint('CalendarSyncService.writePlan failed: $e');
+    });
+    return _writeQueue;
+  }
+
+  Future<void> _writePlan(DayPlan plan) async {
+    await _settings.load();
+    if (!_writeOn) return;
+    final access = await _plugin.hasPermissions();
+    if (!access.isSuccess || !(access.data ?? false)) return;
+
+    final calendarId = await _duaStellaCalendarId();
+    if (calendarId == null) return;
+
+    final date = plan.targetDate;
+    final dayStart = DateTime(date.year, date.month, date.day);
+    final dayEnd = DateTime(date.year, date.month, date.day + 1);
+    final store = Repository.instance.calendarSyncEvents;
+
+    // The events written by the last save of this day...
+    for (final old in await store.eventsFor(dayStart)) {
+      if (old.calendarId != calendarId) continue;
+      await _plugin.deleteEvent(calendarId, old.eventId);
+    }
+    // ...plus any whose ID was lost (e.g. the app closed mid-write).
+    final left = await _plugin.retrieveEvents(calendarId,
+        RetrieveEventsParams(startDate: dayStart, endDate: dayEnd));
+    for (final e in left.data ?? const <Event>[]) {
+      final start = e.start;
+      if (e.eventId == null || start == null) continue;
+      final s = DateTime.fromMillisecondsSinceEpoch(start.millisecondsSinceEpoch);
+      if (s.isBefore(dayStart) || !s.isBefore(dayEnd)) continue;
+      await _plugin.deleteEvent(calendarId, e.eventId);
+    }
+
+    final l = deviceL10n();
+    final written = <String>[];
+    for (final b in plan.blocks) {
+      if (b.isFree) continue;
+      final s = DateTime(
+          date.year, date.month, date.day, b.start.hour, b.start.minute);
+      var t = DateTime(date.year, date.month, date.day, b.end.hour, b.end.minute);
+      // A block ending at 00:00 ends at the next midnight.
+      if (!t.isAfter(s)) t = t.add(const Duration(days: 1));
+      final r = await _plugin.createOrUpdateEvent(Event(
+        calendarId,
+        title: b.description.isEmpty ? l.notifDefaultTitle : b.description,
+        start: tz.TZDateTime.from(s, tz.local),
+        end: tz.TZDateTime.from(t, tz.local),
+      ));
+      final id = r?.data;
+      if (r != null && r.isSuccess && id != null) written.add(id);
+    }
+    await store.replaceFor(dayStart, calendarId, written);
+  }
+
+  /// The ID of the writable 'DuaStella' calendar, created when missing.
+  Future<String?> _duaStellaCalendarId() async {
+    final r = await _plugin.retrieveCalendars();
+    for (final c in r.data ?? const <Calendar>[]) {
+      if (c.name == duaStellaName && c.id != null && c.isReadOnly != true) {
+        return c.id;
+      }
+    }
+    final created = await _plugin.createCalendar(duaStellaName,
+        calendarColor: const Color(0xFF5B4BB7),
+        localAccountName: duaStellaName);
+    return created.isSuccess ? created.data : null;
   }
 
   bool _selectionLoaded = false;

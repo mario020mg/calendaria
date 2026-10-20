@@ -1,4 +1,5 @@
 import '../../models/models.dart';
+import '../../services/calendar_sync_service.dart';
 import '../../services/plan_notifications.dart';
 import '../app_database.dart';
 
@@ -100,6 +101,9 @@ class DayPlanDao {
     );
     // A reminder when each block starts (no-op until the plugin is set up).
     PlanNotifications.instance.schedulePlan(saved);
+    // Replaces the day's events in the 'DuaStella' calendar (no-op while
+    // write-back is off).
+    CalendarSyncService.instance.writePlan(saved);
     return saved;
   }
 
