@@ -12,4 +12,5 @@ None of these should be constructed directly outside `lib/db/repository.dart`
 - `objective_dao.dart` — `ObjectiveDao`
 - `day_plan_dao.dart` — `DayPlanDao`
 - `calendar_sync_event_dao.dart` — `CalendarSyncEventDao` (`eventsFor`,
-  `replaceFor`: the 'DuaStella' event IDs written per plan day)
+  `replaceFor`: the 'DuaStella' event IDs written per plan day; `all` and
+  `clear` for when the 'DuaStella' calendar is deleted)

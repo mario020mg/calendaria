@@ -1430,6 +1430,17 @@ class AppLocalizationsMt extends AppLocalizations {
   String get settingsCalendarWrite => 'Ikteb il-pjan f\'kalendarju DuaStella';
 
   @override
+  String get settingsCalendarCleanupTitle =>
+      'Tħassar il-kalendarju DuaStella?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Il-pjan m\'għadux jinkiteb fih. Tħassar il-kalendarju DuaStella u l-avvenimenti tiegħu minn dan it-telefon? Il-kalendarji l-oħra tiegħek ma jinbidlux.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Żommu';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Il-kalendarji l-oħra tiegħek qatt ma jinbidlu.';
 

@@ -1421,6 +1421,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get settingsCalendarWrite => 'Rakstīt plānu DuaStella kalendārā';
 
   @override
+  String get settingsCalendarCleanupTitle => 'Dzēst DuaStella kalendāru?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Plāns tajā vairs netiek rakstīts. Dzēst DuaStella kalendāru un tā notikumus no šī tālruņa? Tavi pārējie kalendāri netiek mainīti.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Paturēt';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Tavi pārējie kalendāri nekad netiek mainīti.';
 

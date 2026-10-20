@@ -1422,6 +1422,16 @@ class AppLocalizationsEt extends AppLocalizations {
   String get settingsCalendarWrite => 'Kirjuta plaan DuaStella kalendrisse';
 
   @override
+  String get settingsCalendarCleanupTitle => 'Kas kustutada DuaStella kalender?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Plaani sinna enam ei kirjutata. Kas kustutada DuaStella kalender ja selle sündmused sellest telefonist? Sinu teisi kalendreid ei muudeta.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Jäta alles';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Sinu teisi kalendreid ei muudeta kunagi.';
 

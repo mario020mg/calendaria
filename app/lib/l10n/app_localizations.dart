@@ -2513,6 +2513,24 @@ abstract class AppLocalizations {
   /// **'Your other calendars are never changed.'**
   String get settingsCalendarWriteHint;
 
+  /// No description provided for @settingsCalendarCleanupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the DuaStella calendar?'**
+  String get settingsCalendarCleanupTitle;
+
+  /// No description provided for @settingsCalendarCleanupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan is no longer written to it. Delete the DuaStella calendar and its events from this phone? Your other calendars are not changed.'**
+  String get settingsCalendarCleanupBody;
+
+  /// No description provided for @settingsCalendarCleanupKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get settingsCalendarCleanupKeep;
+
   /// No description provided for @settingsCalendarPick.
   ///
   /// In en, this message translates to:

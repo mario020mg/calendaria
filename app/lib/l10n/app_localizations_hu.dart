@@ -1424,6 +1424,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsCalendarWrite => 'A terv írása egy DuaStella naptárba';
 
   @override
+  String get settingsCalendarCleanupTitle => 'Törlöd a DuaStella naptárt?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'A terv már nem kerül bele. Törlöd a DuaStella naptárt és az eseményeit erről a telefonról? A többi naptárad nem változik.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Megtartom';
+
+  @override
   String get settingsCalendarWriteHint =>
       'A többi naptáradat soha nem módosítja.';
 

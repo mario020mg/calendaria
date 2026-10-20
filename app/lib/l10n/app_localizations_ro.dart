@@ -1438,6 +1438,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsCalendarWrite => 'Scrie planul într-un calendar DuaStella';
 
   @override
+  String get settingsCalendarCleanupTitle => 'Ștergi calendarul DuaStella?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Planul nu mai este scris în el. Ștergi calendarul DuaStella și evenimentele lui de pe acest telefon? Celelalte calendare ale tale nu se modifică.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Păstrează-l';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Celelalte calendare ale tale nu sunt modificate niciodată.';
 

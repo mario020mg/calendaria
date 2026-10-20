@@ -1435,6 +1435,17 @@ class AppLocalizationsEl extends AppLocalizations {
       'Εγγραφή του πλάνου σε ημερολόγιο DuaStella';
 
   @override
+  String get settingsCalendarCleanupTitle =>
+      'Διαγραφή του ημερολογίου DuaStella;';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Το πλάνο δεν γράφεται πλέον σε αυτό. Να διαγραφεί το ημερολόγιο DuaStella και τα συμβάντα του από αυτό το κινητό; Τα άλλα ημερολόγιά σου δεν αλλάζουν.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Διατήρηση';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Τα άλλα ημερολόγιά σου δεν αλλάζουν ποτέ.';
 

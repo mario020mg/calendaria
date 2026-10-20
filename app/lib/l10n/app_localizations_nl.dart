@@ -1427,6 +1427,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsCalendarWrite => 'Het plan in een DuaStella-agenda zetten';
 
   @override
+  String get settingsCalendarCleanupTitle => 'De DuaStella-agenda verwijderen?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Het plan wordt er niet meer in geschreven. De DuaStella-agenda en de afspraken erin van deze telefoon verwijderen? Je andere agenda\'s worden niet gewijzigd.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Behouden';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Je andere agenda\'s worden nooit gewijzigd.';
 

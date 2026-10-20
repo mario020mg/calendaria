@@ -1430,6 +1430,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Escribir el plan en un calendario DuaStella';
 
   @override
+  String get settingsCalendarCleanupTitle => '¿Borrar el calendario DuaStella?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'El plan ya no se escribe en él. ¿Borrar el calendario DuaStella y sus eventos de este móvil? Tus otros calendarios no se modifican.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Conservarlo';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Tus otros calendarios nunca se modifican.';
 

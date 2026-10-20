@@ -132,6 +132,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  /// After write-back is turned off: offers to delete the 'DuaStella'
+  /// calendar and its plan events. Keeping it leaves it untouched.
+  Future<void> _offerCalendarCleanup(AppLocalizations l) async {
+    if (!mounted) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l.settingsCalendarCleanupTitle),
+        content: Text(l.settingsCalendarCleanupBody),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l.settingsCalendarCleanupKeep)),
+          TextButton(
+              style: TextButton.styleFrom(foregroundColor: AppColors.error),
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(l.delete)),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await CalendarSyncService.instance.removeDuaStellaCalendar();
+  }
+
   /// The device's calendars as checkboxes; the checked ones are saved.
   Widget _calendarPicker(AppLocalizations l) {
     if (!_calendarAccess) {
@@ -656,7 +680,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               value: on,
               onChanged: (v) async {
                 await CalendarSyncSettings.instance.setWriteEnabled(v);
-                if (v) await CalendarSyncService.instance.requestWriteAccess();
+                if (v) {
+                  await CalendarSyncService.instance.requestWriteAccess();
+                } else {
+                  await _offerCalendarCleanup(l);
+                }
               },
             ),
           ),

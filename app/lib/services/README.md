@@ -106,6 +106,15 @@
   IDs for the date. No other calendar is ever written to.
   `requestWriteAccess()` asks for calendar access when the Settings
   "write" switch is turned on.
+  Turning sync off: when the "write" switch is turned off, Settings asks
+  whether to delete the 'DuaStella' calendar. "Delete" calls
+  `removeDuaStellaCalendar()`, which runs after any pending `writePlan`, does
+  nothing while `writeEnabled` is back on, deletes every writable calendar
+  named 'DuaStella' (if one can't be deleted, it deletes the stored events
+  in it instead) and clears `calendar_sync_events`. "Keep it" leaves the
+  calendar as it is; it just stops being updated. With `readEnabled` off,
+  `hasPermission`, `requestPermission`, `listCalendars` and `busyBlocksFor`
+  return at once with no plugin call, so plans are built with no busy time.
 - `plan_notifications.dart` — `PlanNotifications` (singleton), plan
   reminders with `flutter_local_notifications`: `DayPlanDao.savePlan` calls
   `schedulePlan`, which replaces that day's reminders with one per block

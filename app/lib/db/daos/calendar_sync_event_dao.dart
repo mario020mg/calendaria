@@ -29,6 +29,22 @@ class CalendarSyncEventDao {
     ];
   }
 
+  /// Every stored event, for all days.
+  Future<List<SyncedCalendarEvent>> all() async {
+    final d = await _appDb.db;
+    final rows = await d.query('calendar_sync_events');
+    return [
+      for (final r in rows)
+        SyncedCalendarEvent(r['calendar_id'] as String, r['event_id'] as String),
+    ];
+  }
+
+  /// Forgets every stored event, once the 'DuaStella' calendar is deleted.
+  Future<void> clear() async {
+    final d = await _appDb.db;
+    await d.delete('calendar_sync_events');
+  }
+
   /// Replaces [date]'s stored events with [eventIds] in [calendarId].
   Future<void> replaceFor(
       DateTime date, String calendarId, List<String> eventIds) async {

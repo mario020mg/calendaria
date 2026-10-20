@@ -1426,6 +1426,16 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kirjoita suunnitelma DuaStella-kalenteriin';
 
   @override
+  String get settingsCalendarCleanupTitle => 'Poistetaanko DuaStella-kalenteri?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Suunnitelmaa ei enää kirjoiteta siihen. Poistetaanko DuaStella-kalenteri ja sen tapahtumat tästä puhelimesta? Muita kalentereitasi ei muuteta.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Säilytä';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Muita kalentereitasi ei koskaan muuteta.';
 

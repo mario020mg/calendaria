@@ -1438,6 +1438,16 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settingsCalendarWrite => 'Zapisuj načrt v koledar DuaStella';
 
   @override
+  String get settingsCalendarCleanupTitle => 'Izbrišem koledar DuaStella?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Načrt se vanj ne zapisuje več. Izbrišem koledar DuaStella in njegove dogodke s tega telefona? Drugi koledarji se ne spremenijo.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Obdrži ga';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Drugi koledarji se nikoli ne spremenijo.';
 

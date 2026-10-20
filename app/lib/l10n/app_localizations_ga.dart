@@ -1436,6 +1436,16 @@ class AppLocalizationsGa extends AppLocalizations {
       'Scríobh an plean chuig féilire DuaStella';
 
   @override
+  String get settingsCalendarCleanupTitle => 'An féilire DuaStella a scriosadh?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Ní scríobhtar an plean ann a thuilleadh. An féilire DuaStella agus a imeachtaí a scriosadh ón bhfón seo? Ní athraítear do chuid féilirí eile.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Coinnigh é';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Ní athraítear do chuid féilirí eile riamh.';
 

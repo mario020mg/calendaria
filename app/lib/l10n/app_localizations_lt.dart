@@ -1431,6 +1431,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get settingsCalendarWrite => 'Rašyti planą į DuaStella kalendorių';
 
   @override
+  String get settingsCalendarCleanupTitle => 'Ištrinti DuaStella kalendorių?';
+
+  @override
+  String get settingsCalendarCleanupBody =>
+      'Planas į jį nebėra rašomas. Ištrinti DuaStella kalendorių ir jo įvykius iš šio telefono? Kiti tavo kalendoriai nekeičiami.';
+
+  @override
+  String get settingsCalendarCleanupKeep => 'Palikti';
+
+  @override
   String get settingsCalendarWriteHint =>
       'Kiti tavo kalendoriai niekada nekeičiami.';
 

@@ -235,6 +235,46 @@ class CalendarSyncService {
     await store.replaceFor(dayStart, calendarId, written);
   }
 
+  /// Deletes the 'DuaStella' calendar (with all the plan events in it) and
+  /// forgets the stored event IDs. Offered by Settings when write-back is
+  /// turned off, so it does nothing while write-back is still on. Runs after
+  /// any pending [writePlan]. Only writable calendars named 'DuaStella' are
+  /// deleted. True when nothing of DuaStella is left on the device.
+  Future<bool> removeDuaStellaCalendar() {
+    final next = _writeQueue.then((_) => _removeDuaStellaCalendar());
+    _writeQueue = next.then((_) {}, onError: (Object e) {
+      debugPrint('CalendarSyncService.removeDuaStellaCalendar failed: $e');
+    });
+    return next.catchError((Object _) => false);
+  }
+
+  Future<bool> _removeDuaStellaCalendar() async {
+    if (_writeOn) return false;
+    final store = Repository.instance.calendarSyncEvents;
+    final access = await _plugin.hasPermissions();
+    if (!access.isSuccess || !(access.data ?? false)) {
+      // Without access nothing can be deleted; ask for it once.
+      final asked = await _plugin.requestPermissions();
+      if (!asked.isSuccess || !(asked.data ?? false)) return false;
+    }
+    final r = await _plugin.retrieveCalendars();
+    var ok = r.isSuccess;
+    for (final c in r.data ?? const <Calendar>[]) {
+      if (c.name != duaStellaName || c.id == null || c.isReadOnly == true) {
+        continue;
+      }
+      final deleted = await _plugin.deleteCalendar(c.id!);
+      if (deleted.isSuccess && (deleted.data ?? false)) continue;
+      // The calendar can't be removed: delete the plan events in it instead.
+      ok = false;
+      for (final e in await store.all()) {
+        if (e.calendarId == c.id) await _plugin.deleteEvent(c.id, e.eventId);
+      }
+    }
+    await store.clear();
+    return ok;
+  }
+
   /// The ID of the writable 'DuaStella' calendar, created when missing.
   Future<String?> _duaStellaCalendarId() async {
     final r = await _plugin.retrieveCalendars();
