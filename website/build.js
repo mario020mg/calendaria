@@ -170,7 +170,13 @@ function jsonLd(lang, tr) {
       featureList: FEATURES.map((f) => tr.t(`features.${f}.title`)),
       publisher: { '@id': `${SITE}/#organization` },
       offers: [
-        { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'EUR' },
+        {
+          '@type': 'Offer',
+          name: 'Free',
+          price: '0',
+          priceCurrency: 'EUR',
+          description: tr.t('plan.free_commitment'),
+        },
         ...PLANS.map((p) => ({
           '@type': 'Offer',
           name: `Premium — ${tr.t(p.key)}`,
@@ -311,6 +317,8 @@ Three plans: Free, Monthly and Yearly. Choosing one on the website asks you to s
 ${plans}
 
 Premium (Monthly or Yearly) includes everything in Free, plus: ${['ai', 'suggestions', 'events', 'devices'].map((f) => tr.t(`plan.feature_${f}`)).join('; ')}.
+
+${tr.t('plan.free_commitment')}
 
 Payments are handled by Stripe. Subscriptions can be cancelled anytime.
 

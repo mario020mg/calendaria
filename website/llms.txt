@@ -24,6 +24,8 @@ Three plans: Free, Monthly and Yearly. Choosing one on the website asks you to s
 
 Premium (Monthly or Yearly) includes everything in Free, plus: Unlimited AI daily plans; Suggestions when a goal falls behind; Real event suggestions for your goals; Premium on every device you sign in to.
 
+All planning and reminder features are free and will stay free forever: goals, routines, yearly dates, the automatic daily plan and reminders. Premium only pays for hosted AI.
+
 Payments are handled by Stripe. Subscriptions can be cancelled anytime.
 
 ## FAQ
