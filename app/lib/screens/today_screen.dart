@@ -648,6 +648,54 @@ class _TodayScreenState extends State<TodayScreen> {
     }
   }
 
+  // ── Move to later ──────────────────────────────────────────────────────────
+
+  /// Moves the block at [index] later and replans the rest of the day with
+  /// the app's rules ([AiService.moveLater]): no AI call, no API key.
+  /// Saving reschedules the plan's notifications.
+  Future<void> _moveLater(int index) async {
+    final plan = _plan;
+    if (_generating || plan == null || index >= plan.blocks.length) return;
+    setState(() {
+      _generating = true;
+      _warningsDismissed = false;
+    });
+    final locale = Localizations.localeOf(context);
+    try {
+      final cfg = await _userConfigDao.getConfig();
+      // On another day "now" is its start: nothing there is over yet.
+      final now = DateUtils.isSameDay(plan.targetDate, DateTime.now())
+          ? TimeOfDay.now()
+          : const TimeOfDay(hour: 0, minute: 0);
+      var moved = AiService.moveLater(
+        plan: plan,
+        blockIndex: index,
+        now: now,
+        cfg: cfg,
+        doneIndices: _doneBlocks,
+        locale: locale,
+      );
+      // savePlan() stores every block as not done, so persist that again.
+      final stillDone = _doneIndicesOf(moved);
+      moved = await _dayPlanDao.savePlan(moved);
+      for (final i in stillDone) {
+        final id = moved.blocks[i].id;
+        if (id != null) await _dayPlanDao.setBlockDone(id, true);
+      }
+      if (mounted && DateUtils.isSameDay(moved.targetDate, _selectedDate)) {
+        setState(() {
+          _plan = moved;
+          _doneBlocks = stillDone;
+        });
+      }
+    } catch (e) {
+      debugPrint('TodayScreen._moveLater failed: $e');
+      if (mounted) _showError(context.l10n.blockStateSaveError);
+    } finally {
+      if (mounted) setState(() => _generating = false);
+    }
+  }
+
   // ── Helpers ────────────────────────────────────────────────────────────────
 
   void _showError(String msg) {
@@ -1240,6 +1288,7 @@ class _TodayScreenState extends State<TodayScreen> {
                       _adjustCtrl.text = request;
                       _adjust();
                     },
+                    onMoveLater: () => _moveLater(idx),
                   ),
                 );
               }),
