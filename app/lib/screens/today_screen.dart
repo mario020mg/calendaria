@@ -15,6 +15,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 
 import '../services/ai_service.dart';
+import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
@@ -47,7 +48,8 @@ class TodayScreen extends StatefulWidget {
   State<TodayScreen> createState() => _TodayScreenState();
 }
 
-class _TodayScreenState extends State<TodayScreen> {
+class _TodayScreenState extends State<TodayScreen>
+    with WidgetsBindingObserver {
   // ── State ──────────────────────────────────────────────────────────────────
   DayPlan? _plan;
   bool _loading = true;
@@ -104,6 +106,10 @@ class _TodayScreenState extends State<TodayScreen> {
     _aiService = widget.aiService ?? AiService();
     _load();
     SetupGuide.instance.generateFirstPlan.addListener(_generateFirstPlan);
+    WidgetsBinding.instance.addObserver(this);
+    PlanNotifications.instance.coachRequest.addListener(_onCoachRequest);
+    // A notification that opened the app may have asked already.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onCoachRequest());
     // Tick every 30 seconds to keep "now" metric and date fresh.
     _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (mounted) setState(() => _now = DateTime.now());
@@ -113,6 +119,8 @@ class _TodayScreenState extends State<TodayScreen> {
   @override
   void dispose() {
     SetupGuide.instance.generateFirstPlan.removeListener(_generateFirstPlan);
+    WidgetsBinding.instance.removeObserver(this);
+    PlanNotifications.instance.coachRequest.removeListener(_onCoachRequest);
     _clockTimer.cancel();
     _promptCtrl.dispose();
     _adjustCtrl.dispose();
@@ -694,6 +702,38 @@ class _TodayScreenState extends State<TodayScreen> {
     } finally {
       if (mounted) setState(() => _generating = false);
     }
+  }
+
+  // ── Coach notifications ────────────────────────────────────────────────────
+
+  /// A "Done" pressed on a coach notification in the background changed the
+  /// database: show it when the app comes back.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !_generating) _load();
+  }
+
+  /// A coach notification's "Move to later" (or a tap on "still on it?")
+  /// shows that day and moves the block later with the app's rules; its
+  /// "Done" just shows the block done.
+  Future<void> _onCoachRequest() async {
+    final req = PlanNotifications.instance.coachRequest.value;
+    if (!mounted || req == null || req.handled) return;
+    req.handled = true;
+    if (!DateUtils.isSameDay(req.day, _selectedDate)) _selectDate(req.day);
+    // Past days can't be shown; a block there has nothing left to move.
+    if (!DateUtils.isSameDay(req.day, _selectedDate)) return;
+    // Wait for a plan change already running (it saves the plan).
+    while (_generating && mounted) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    await _load();
+    if (!mounted || req.action != CoachAction.moveLater) return;
+    final plan = _plan;
+    if (plan == null || !DateUtils.isSameDay(plan.targetDate, req.day)) return;
+    final index = plan.blocks.indexWhere((b) => b.id == req.blockId);
+    if (index < 0 || _doneBlocks.contains(index)) return;
+    await _moveLater(index);
   }
 
   // ── Helpers ────────────────────────────────────────────────────────────────

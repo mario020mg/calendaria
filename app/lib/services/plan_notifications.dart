@@ -1,3 +1,5 @@
+import 'dart:ui' show DartPluginRegistrant;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -19,7 +21,10 @@ import '../models/models.dart';
 /// has them switched off ([setEnabled]). With gentle coach mode on
 /// ([setCoachMode]) each block also gets a heads-up [headsUpLead] before it
 /// starts ([headsUpId]) and a "still on it?" check-in with "Done" / "Move to
-/// later" buttons when it should end ([stillOnItId]).
+/// later" buttons when it should end ([stillOnItId]). "Done" marks the
+/// block done in the database (also from the background,
+/// [coachBackgroundResponse]); "Move to later" or a tap on the check-in
+/// reaches the app through [coachRequest].
 class PlanNotifications {
   static final PlanNotifications instance = PlanNotifications();
 
@@ -66,6 +71,8 @@ class PlanNotifications {
       tz.setLocalLocation(tz.getLocation(local.identifier));
       final l = deviceL10n();
       await _plugin.initialize(
+        onDidReceiveNotificationResponse: _onResponse,
+        onDidReceiveBackgroundNotificationResponse: coachBackgroundResponse,
         settings: InitializationSettings(
           android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
           iOS: DarwinInitializationSettings(
@@ -92,8 +99,75 @@ class PlanNotifications {
       enabled.value = prefs.getBool(_enabledKey) ?? true;
       coachMode.value = prefs.getBool(_coachKey) ?? false;
       _ready = true;
+      // The app was started by tapping a notification or one of its
+      // foreground buttons ("Move to later").
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      final response = launch?.notificationResponse;
+      if ((launch?.didNotificationLaunchApp ?? false) && response != null) {
+        await _onResponse(response);
+      }
     } catch (e) {
       debugPrint('PlanNotifications.init failed: $e');
+    }
+  }
+
+  /// The latest coach request from a notification, for the app to act on:
+  /// [HomeScreen] opens Hoy and [TodayScreen] shows that day and moves the
+  /// block later (or reloads it after "Done"). A new object each time.
+  final ValueNotifier<CoachRequest?> coachRequest = ValueNotifier(null);
+
+  /// A tap or button on a notification while the app runs (or that opened
+  /// it). Only the "still on it?" check-in acts: "Done" marks its block
+  /// done, "Move to later" or a tap on it asks the app to move it later.
+  Future<void> _onResponse(NotificationResponse response) async {
+    final target = _stillOnItTarget(response);
+    if (target == null) return;
+    final (blockId, day) = target;
+    if (response.actionId == actionDone) {
+      await _markDone(blockId, day);
+      coachRequest.value = CoachRequest(CoachAction.done, blockId, day);
+    } else if (response.actionId == null ||
+        response.actionId!.isEmpty ||
+        response.actionId == actionMoveLater) {
+      coachRequest.value = CoachRequest(CoachAction.moveLater, blockId, day);
+    }
+  }
+
+  /// The block id and day of a "still on it?" check-in, or null for any
+  /// other notification.
+  static (int, DateTime)? _stillOnItTarget(NotificationResponse response) {
+    final id = response.id;
+    final day = DateTime.tryParse(response.payload ?? '');
+    if (id == null || day == null || id < stillOnItId(0)) return null;
+    return (id - stillOnItId(0), day);
+  }
+
+  /// "Done" from the check-in: marks the block done in the database (which
+  /// cancels its notifications) and, for today, adds its reps to its
+  /// indicator's progress, as marking it done on Hoy does.
+  static Future<void> _markDone(int blockId, DateTime day) async {
+    try {
+      final repo = Repository.instance;
+      final plan = await repo.dayPlan.getPlanForDate(day);
+      DayBlock? block;
+      for (final b in plan?.blocks ?? const <DayBlock>[]) {
+        if (b.id == blockId) block = b;
+      }
+      if (block == null || block.isDone) {
+        await instance.cancelBlock(blockId);
+        return;
+      }
+      await repo.dayPlan.setBlockDone(blockId, true);
+      await instance.cancelBlock(blockId);
+      final metricId = block.metricId;
+      final reps = block.reps;
+      if (metricId != null &&
+          reps != null &&
+          DateUtils.isSameDay(day, DateTime.now())) {
+        await repo.objective.addIndicatorProgress(metricId, reps);
+      }
+    } catch (e) {
+      debugPrint('PlanNotifications._markDone failed: $e');
     }
   }
 
@@ -310,4 +384,33 @@ class PlanNotifications {
 
   static String _hm(TimeOfDay t) =>
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+}
+
+/// What a coach notification asked the app to do.
+enum CoachAction { done, moveLater }
+
+/// A coach request for block [blockId] of the plan of [day].
+class CoachRequest {
+  final CoachAction action;
+  final int blockId;
+  final DateTime day;
+
+  /// Set once [TodayScreen] acted on it, so it isn't repeated.
+  bool handled = false;
+
+  CoachRequest(this.action, this.blockId, this.day);
+}
+
+/// A notification button pressed without opening the app ("Done"), run in
+/// a background isolate: marks the block done straight in the database.
+@pragma('vm:entry-point')
+Future<void> coachBackgroundResponse(NotificationResponse response) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  final target = PlanNotifications._stillOnItTarget(response);
+  if (target == null || response.actionId != PlanNotifications.actionDone) {
+    return;
+  }
+  await PlanNotifications.instance.init();
+  await PlanNotifications._markDone(target.$1, target.$2);
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../services/ai_service.dart';
+import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
 import '../theme/app_theme.dart';
 import 'today_screen.dart';
@@ -57,10 +58,30 @@ class _HomeScreenState extends State<HomeScreen> {
     _guide.addListener(_onGuideChanged);
     _guide.generateFirstPlan.addListener(_onFirstPlan);
     _guide.load();
+    _coach.addListener(_onCoachRequest);
+    final pending = _coach.value;
+    if (pending != null &&
+        !pending.handled &&
+        pending.action == CoachAction.moveLater) {
+      _select(_today);
+    }
+  }
+
+  final _coach = PlanNotifications.instance.coachRequest;
+
+  /// A coach notification asked to move a block later: show Hoy, which
+  /// does it (see TodayScreen).
+  void _onCoachRequest() {
+    final req = _coach.value;
+    if (req == null || req.handled || req.action != CoachAction.moveLater) {
+      return;
+    }
+    setState(() => _select(_today));
   }
 
   @override
   void dispose() {
+    _coach.removeListener(_onCoachRequest);
     _guide.removeListener(_onGuideChanged);
     _guide.generateFirstPlan.removeListener(_onFirstPlan);
     _poll?.cancel();
