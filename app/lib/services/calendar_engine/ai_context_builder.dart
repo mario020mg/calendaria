@@ -117,6 +117,9 @@ class AiContextBuilder {
     // The app's active locale: the AI writes its reasoning, descriptions
     // and warnings in this language (English when null or not an EU one).
     Locale? locale,
+    // Meetings from the user's own calendars on [date] (see
+    // CalendarSyncService.busyBlocksFor): blocked time the plan never uses.
+    List<ExternalBusyBlock> busyBlocks = const [],
   }) {
     final currentMoment = now ?? DateTime.now();
     final forced = AnnualEventScheduler.computeForcedMin(events, date);
@@ -265,6 +268,24 @@ class AiContextBuilder {
           .toList(),
       'template_blocks_note':
           'Fixed recurring commitments. Never remove, shrink, or move them.',
+
+      // Meetings in the user's own calendars. start_minute/end_minute are
+      // minutes from midnight (end_minute may be 1440); AiService keeps
+      // every plan block off them.
+      'external_busy': [
+        for (final b in busyBlocks)
+          if (b.endMinute > b.startMinute)
+            {
+              'start': TimeUtils.fmt(b.start),
+              'end': b.endMinute >= 24 * 60 ? '24:00' : TimeUtils.fmt(b.end),
+              'start_minute': b.startMinute,
+              'end_minute': b.endMinute,
+              'title': b.title,
+              'calendar': b.calendarName,
+            },
+      ],
+      'external_busy_note': 'Meetings in the user\'s calendars. Never place '
+          'any block that overlaps them.',
 
       'today_events': todayEvents.map((e) {
         final slot = e.slot;

@@ -1471,8 +1471,11 @@ keep JSON keys in English.
     List<DayBlock> blocks,
     Map<String, dynamic> ctx,
   ) {
+    final busy = _busyRanges(ctx);
     final rawSessions = ctx['indicator_sessions'];
-    if (rawSessions is! List) return (blocks, const [], const []);
+    if (rawSessions is! List) {
+      return (_outsideBusy(blocks, busy), const [], const []);
+    }
 
     final sessions = [
       for (final r in rawSessions.cast<Map>())
@@ -1520,6 +1523,21 @@ keep JSON keys in English.
     }
 
     void keep(DayBlock b) => kept.add(b);
+
+    // Meetings from the user's calendars, held as blocked time while the
+    // plan is built (fits() and _gaps() keep everything off them), then
+    // taken out again before returning.
+    final meetings = [
+      for (final (start, end) in busy)
+        DayBlock(
+          start: _fromMinutes(start),
+          end: _fromMinutes(end),
+          action: ActionType.personal,
+          priority: 1,
+          origin: 'external',
+        ),
+    ];
+    kept.addAll(meetings);
 
     // The reps a block of [minutes] (at most [_maxBlockMinutes]) holds:
     // whole reps only, unless it holds everything that's [left] (the
@@ -1884,8 +1902,57 @@ keep JSON keys in English.
       if (fits(rest)) kept.add(rest);
     }
 
-    kept.sort(_compareByStart);
-    return (kept, warnings, unplaced);
+    kept.removeWhere((b) => meetings.any((m) => identical(m, b)));
+    // Fixed blocks and slot events were placed without fits(): cut them
+    // around the meetings too.
+    final result = _outsideBusy(kept, busy)..sort(_compareByStart);
+    return (result, warnings, unplaced);
+  }
+
+  /// The `ctx['external_busy']` meetings as `[start, end)` minute ranges
+  /// (0..1440), sorted by start.
+  static List<(int, int)> _busyRanges(Map<String, dynamic> ctx) {
+    final out = <(int, int)>[];
+    for (final m in (ctx['external_busy'] as List? ?? const []).cast<Map>()) {
+      final start = (m['start_minute'] as num?)?.toInt();
+      final end = (m['end_minute'] as num?)?.toInt();
+      if (start == null || end == null) continue;
+      final s = start.clamp(0, 24 * 60);
+      final e = end.clamp(0, 24 * 60);
+      if (e > s) out.add((s, e));
+    }
+    return out..sort((a, b) => a.$1.compareTo(b.$1));
+  }
+
+  /// [blocks] with no plan block on top of a [busy] meeting. Free and done
+  /// blocks stay as they are. An indicator block that overlaps one is
+  /// dropped (it holds whole reps, so it can't just be cut); any other block
+  /// keeps only its parts outside the meetings.
+  static List<DayBlock> _outsideBusy(
+      List<DayBlock> blocks, List<(int, int)> busy) {
+    if (busy.isEmpty) return blocks;
+    final out = <DayBlock>[];
+    for (final b in blocks) {
+      final start = _minutesOf(b.start);
+      final end = _minutesOf(b.end);
+      final hit = busy.where((r) => r.$1 < end && r.$2 > start).toList();
+      if (b.isFree || b.isDone || hit.isEmpty) {
+        out.add(b);
+        continue;
+      }
+      if (b.metricId != null || b.reps != null) continue;
+      var cursor = start;
+      for (final (s, e) in hit) {
+        if (s > cursor) {
+          out.add(_withTimes(b, _fromMinutes(cursor), _fromMinutes(s)));
+        }
+        if (e > cursor) cursor = e;
+      }
+      if (end > cursor) {
+        out.add(_withTimes(b, _fromMinutes(cursor), _fromMinutes(end)));
+      }
+    }
+    return out;
   }
 
   static const _exerciseWords = [

@@ -16,6 +16,8 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 
 import '../services/ai_service.dart';
+import '../services/calendar_sync_service.dart';
+import '../services/calendar_sync_settings.dart';
 import '../services/setup_guide.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
@@ -463,6 +465,10 @@ class _TodayScreenState extends State<TodayScreen> {
       final objectives = await _objectiveDao.getObjectives();
       final recentPlans = await _dayPlanDao.getRecentPlans(limit: 7);
       final savedPrompt = _promptCtrl.text.trim();
+      // Meetings in the user's calendars (none, with no calendar call,
+      // while "Read my calendars" is off).
+      await CalendarSyncSettings.instance.load();
+      final busyBlocks = await CalendarSyncService.instance.busyBlocksFor(date);
 
       final ctx = AiContextBuilder.buildContext(
         date: date,
@@ -475,6 +481,7 @@ class _TodayScreenState extends State<TodayScreen> {
         recentPlans: recentPlans,
         doneBlocks: _doneBlocksToday(),
         locale: locale,
+        busyBlocks: busyBlocks,
       );
 
       // The app builds the plan itself (no AI, no API key needed). Only

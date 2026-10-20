@@ -87,7 +87,10 @@ prompt context and to check the AI's output against reality.
   events, recent plans) into the `Map<String, dynamic>` JSON context sent
   to the AI provider. Also defines `PlanWarning`, a structured
   (code + params) warning so message text can be localized at the
-  presentation layer instead of hardcoded in the engine. Its
+  presentation layer instead of hardcoded in the engine. `busyBlocks:`
+  (the user's calendar meetings, `ExternalBusyBlock`) become
+  `external_busy` (`start_minute`/`end_minute` 0..1440); `AiService`
+  keeps every plan block off them. Its
   `template_blocks` entries carry a `'Fixed recurring commitments. Never
   remove, shrink, or move them.'` note for the AI — that's only a prompt
   instruction; `ai_service.dart`'s `_restoreFixedBlocks` (cycle #13,
