@@ -438,6 +438,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get premiumBenefit2 => 'Ieteikumi, kad mērķis atpaliek';
 
   @override
+  String get premiumFreePromise =>
+      'Visa plānošana un atgādinājumi paliek bez maksas uz visiem laikiem. Premium sedz tikai DuaStella mitināto MI.';
+
+  @override
   String get premiumActivated => 'Premium aktivizēts! Paldies.';
 
   @override
@@ -1799,7 +1803,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Bez DuaStella MI: plāni pēc noteikumiem vai ar jūsu atslēgu.';
+      'Mērķi, rutīnas, gada datumi, dienas plāni un atgādinājumi, bez maksas uz visiem laikiem. Plāni pēc noteikumiem vai ar jūsu atslēgu.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Jūsu konts';

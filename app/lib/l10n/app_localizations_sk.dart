@@ -443,6 +443,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get premiumBenefit2 => 'Návrhy, keď cieľ zaostáva';
 
   @override
+  String get premiumFreePromise =>
+      'Celé plánovanie a pripomienky zostanú navždy zadarmo. Premium pokrýva len hostovanú AI DuaStella.';
+
+  @override
   String get premiumActivated => 'Premium aktivované! Ďakujeme.';
 
   @override
@@ -1813,7 +1817,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Bez AI DuaStella: plány podľa pravidiel alebo s vaším vlastným kľúčom.';
+      'Ciele, rutiny, dátumy v roku, denné plány a pripomienky, navždy zadarmo. Plány podľa pravidiel alebo s vaším vlastným kľúčom.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Váš účet';

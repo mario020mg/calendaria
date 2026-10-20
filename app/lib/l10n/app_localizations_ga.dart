@@ -438,6 +438,10 @@ class AppLocalizationsGa extends AppLocalizations {
   String get premiumBenefit2 => 'Moltaí nuair a thiteann sprioc taobh thiar';
 
   @override
+  String get premiumFreePromise =>
+      'Fanfaidh gach pleanáil agus meabhrúchán saor in aisce go deo. Ní chlúdaíonn Premium ach IS óstáilte DuaStella.';
+
+  @override
   String get premiumActivated =>
       'Premium gníomhachtaithe! Go raibh maith agat.';
 
@@ -1819,7 +1823,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Gan IS DuaStella: pleananna de réir rialacha nó le d\'eochair féin.';
+      'Spriocanna, gnáthaimh, dátaí na bliana, pleananna laethúla agus meabhrúcháin, saor in aisce go deo. Pleananna de réir rialacha nó le d\'eochair féin.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Do chuntas';

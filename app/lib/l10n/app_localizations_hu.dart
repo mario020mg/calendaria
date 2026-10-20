@@ -437,6 +437,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get premiumBenefit2 => 'Javaslatok, ha egy cél lemarad';
 
   @override
+  String get premiumFreePromise =>
+      'Minden tervezési és emlékeztető funkció örökre ingyenes marad. A Prémium csak a DuaStella által futtatott MI-t fedezi.';
+
+  @override
   String get premiumActivated => 'Prémium aktiválva! Köszönjük.';
 
   @override
@@ -1806,7 +1810,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'DuaStella MI nélkül: szabályok szerinti tervek vagy a saját kulcsoddal.';
+      'Célok, rutinok, éves dátumok, napi tervek és emlékeztetők, örökre ingyen. Szabályok szerinti tervek vagy a saját kulcsoddal.';
 
   @override
   String get onboardingAccountRequiredTitle => 'A fiókod';

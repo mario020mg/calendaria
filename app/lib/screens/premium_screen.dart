@@ -378,6 +378,21 @@ class _PremiumScreenState extends State<PremiumScreen>
                 Expanded(child: Text(b)),
               ]),
             ),
+          const SizedBox(height: 12),
+          // The free promise, in both the Premium screen and the picker.
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              border: Border.all(color: AppColors.teal),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(children: [
+              const Icon(Icons.favorite_outline,
+                  color: AppColors.teal, size: 18),
+              const SizedBox(width: 8),
+              Expanded(child: Text(l.premiumFreePromise)),
+            ]),
+          ),
           if (!isPremium) ...[
             const SizedBox(height: 16),
             for (final plan in _plans) _planCard(plan),

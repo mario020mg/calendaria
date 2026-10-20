@@ -437,6 +437,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get premiumBenefit2 => 'Soovitused, kui eesmärk jääb maha';
 
   @override
+  String get premiumFreePromise =>
+      'Kogu planeerimine ja meeldetuletused jäävad igaveseks tasuta. Premium katab ainult DuaStella majutatud TI.';
+
+  @override
   String get premiumActivated => 'Premium aktiveeritud! Aitäh.';
 
   @override
@@ -1799,7 +1803,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Ilma DuaStella TI-ta: plaanid reeglite järgi või sinu oma võtmega.';
+      'Eesmärgid, rutiinid, aasta kuupäevad, päevaplaanid ja meeldetuletused, igaveseks tasuta. Plaanid reeglite järgi või sinu oma võtmega.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Sinu konto';

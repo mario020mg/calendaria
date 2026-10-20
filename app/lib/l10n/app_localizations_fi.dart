@@ -437,6 +437,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get premiumBenefit2 => 'Ehdotuksia, kun tavoite jää jälkeen';
 
   @override
+  String get premiumFreePromise =>
+      'Kaikki suunnittelu ja muistutukset pysyvät ilmaisina ikuisesti. Premium kattaa vain DuaStellan palvelimella toimivan tekoälyn.';
+
+  @override
   String get premiumActivated => 'Premium aktivoitu! Kiitos.';
 
   @override
@@ -1807,7 +1811,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Ilman DuaStellan tekoälyä: suunnitelmat sääntöjen mukaan tai omalla avaimellasi.';
+      'Tavoitteet, rutiinit, vuoden päivämäärät, päivän suunnitelmat ja muistutukset, ilmaiseksi ikuisesti. Suunnitelmat sääntöjen mukaan tai omalla avaimellasi.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Tilisi';

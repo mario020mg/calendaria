@@ -437,6 +437,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get premiumBenefit2 => 'Suggesties als een doel achterloopt';
 
   @override
+  String get premiumFreePromise =>
+      'Alle planning en herinneringen blijven voor altijd gratis. Premium dekt alleen de gehoste AI van DuaStella.';
+
+  @override
   String get premiumActivated => 'Premium geactiveerd! Bedankt.';
 
   @override
@@ -1811,7 +1815,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Zonder DuaStella-AI: plannen volgens regels of met je eigen sleutel.';
+      'Doelen, routines, jaardata, dagplannen en herinneringen, voor altijd gratis. Plannen volgens regels of met je eigen sleutel.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Je account';

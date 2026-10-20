@@ -797,6 +797,12 @@ abstract class AppLocalizations {
   /// **'Suggestions when a goal falls behind'**
   String get premiumBenefit2;
 
+  /// No description provided for @premiumFreePromise.
+  ///
+  /// In en, this message translates to:
+  /// **'All planning and reminders stay free forever. Premium only covers DuaStella\'s hosted AI.'**
+  String get premiumFreePromise;
+
   /// No description provided for @premiumActivated.
   ///
   /// In en, this message translates to:
@@ -3128,7 +3134,7 @@ abstract class AppLocalizations {
   /// No description provided for @planFreeDetail.
   ///
   /// In en, this message translates to:
-  /// **'No DuaStella AI: plans by rules or with your own key.'**
+  /// **'Goals, routines, yearly dates, daily plans and reminders, free forever. Plans by rules or with your own key.'**
   String get planFreeDetail;
 
   /// No description provided for @onboardingAccountRequiredTitle.

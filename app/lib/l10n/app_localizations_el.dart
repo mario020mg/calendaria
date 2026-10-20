@@ -437,6 +437,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get premiumBenefit2 => 'Προτάσεις όταν ένας στόχος μένει πίσω';
 
   @override
+  String get premiumFreePromise =>
+      'Όλος ο προγραμματισμός και οι υπενθυμίσεις παραμένουν δωρεάν για πάντα. Το Premium καλύπτει μόνο τη φιλοξενούμενη ΤΝ της DuaStella.';
+
+  @override
   String get premiumActivated => 'Το Premium ενεργοποιήθηκε! Ευχαριστούμε.';
 
   @override
@@ -1821,7 +1825,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Χωρίς την ΤΝ της DuaStella: πλάνα με κανόνες ή με το δικό σας κλειδί.';
+      'Στόχοι, ρουτίνες, ημερομηνίες του έτους, ημερήσια πλάνα και υπενθυμίσεις, δωρεάν για πάντα. Πλάνα με κανόνες ή με το δικό σας κλειδί.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Ο λογαριασμός σας';

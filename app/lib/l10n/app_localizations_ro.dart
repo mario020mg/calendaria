@@ -444,6 +444,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get premiumBenefit2 => 'Sugestii când un obiectiv rămâne în urmă';
 
   @override
+  String get premiumFreePromise =>
+      'Toată planificarea și mementourile rămân gratuite pentru totdeauna. Premium acoperă doar IA găzduită de DuaStella.';
+
+  @override
   String get premiumActivated => 'Premium activat! Mulțumim.';
 
   @override
@@ -1821,7 +1825,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Fără IA DuaStella: planuri după reguli sau cu propria ta cheie.';
+      'Obiective, rutine, date din an, planuri zilnice și mementouri, gratuit pentru totdeauna. Planuri după reguli sau cu propria ta cheie.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Contul tău';

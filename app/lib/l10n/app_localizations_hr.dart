@@ -439,6 +439,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get premiumBenefit2 => 'Prijedlozi kad cilj zaostaje';
 
   @override
+  String get premiumFreePromise =>
+      'Svo planiranje i podsjetnici ostaju zauvijek besplatni. Premium pokriva samo hostiranu UI DuaStella.';
+
+  @override
   String get premiumActivated => 'Premium aktiviran! Hvala.';
 
   @override
@@ -1805,7 +1809,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Bez UI DuaStella: planovi po pravilima ili s vašim vlastitim ključem.';
+      'Ciljevi, rutine, datumi u godini, dnevni planovi i podsjetnici, zauvijek besplatno. Planovi po pravilima ili s vašim vlastitim ključem.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Vaš račun';

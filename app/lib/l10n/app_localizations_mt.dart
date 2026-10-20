@@ -438,6 +438,10 @@ class AppLocalizationsMt extends AppLocalizations {
   String get premiumBenefit2 => 'Suġġerimenti meta għan jibqa\' lura';
 
   @override
+  String get premiumFreePromise =>
+      'L-ippjanar kollu u t-tfakkiriet jibqgħu b\'xejn għal dejjem. Premium ikopri biss l-IA ospitata ta\' DuaStella.';
+
+  @override
   String get premiumActivated => 'Premium attivat! Grazzi.';
 
   @override
@@ -1811,7 +1815,7 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Mingħajr l-IA ta\' DuaStella: pjanijiet b\'regoli jew biċ-ċavetta tiegħek.';
+      'Għanijiet, rutini, dati tas-sena, pjanijiet ta\' kuljum u tfakkiriet, b\'xejn għal dejjem. Pjanijiet b\'regoli jew biċ-ċavetta tiegħek.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Il-kont tiegħek';

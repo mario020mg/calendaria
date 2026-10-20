@@ -441,6 +441,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get premiumBenefit2 => 'Pasiūlymai, kai tikslas atsilieka';
 
   @override
+  String get premiumFreePromise =>
+      'Visas planavimas ir priminimai lieka nemokami visam laikui. Premium apima tik DuaStella talpinamą DI.';
+
+  @override
   String get premiumActivated => 'Premium aktyvuotas! Ačiū.';
 
   @override
@@ -1808,7 +1812,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Be DuaStella DI: planai pagal taisykles arba su jūsų raktu.';
+      'Tikslai, rutinos, metų datos, dienos planai ir priminimai, nemokamai visam laikui. Planai pagal taisykles arba su jūsų raktu.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Jūsų paskyra';

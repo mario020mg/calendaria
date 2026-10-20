@@ -437,6 +437,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get premiumBenefit2 => 'Предложения, когато цел изостава';
 
   @override
+  String get premiumFreePromise =>
+      'Цялото планиране и напомнянията остават безплатни завинаги. Premium покрива само хостнатия ИИ на DuaStella.';
+
+  @override
   String get premiumActivated => 'Premium е активиран! Благодарим.';
 
   @override
@@ -1803,7 +1807,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get planFreeDetail =>
-      'Без ИИ на DuaStella: планове по правила или с ваш собствен ключ.';
+      'Цели, рутини, дати от годината, дневни планове и напомняния, безплатно завинаги. Планове по правила или с ваш собствен ключ.';
 
   @override
   String get onboardingAccountRequiredTitle => 'Вашият акаунт';
