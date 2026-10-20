@@ -310,7 +310,7 @@ Three plans: Free, Monthly and Yearly. Choosing one on the website asks you to s
 - ${tr.t('plan.free')}: 0 EUR. ${['goals', 'routine', 'rules', 'reminders', 'private'].map((f) => tr.t(`plan.feature_${f}`)).join('; ')}.
 ${plans}
 
-Premium (Monthly or Yearly) includes everything in Free, plus: ${['ai', 'suggestions', 'unlimited', 'events', 'devices'].map((f) => tr.t(`plan.feature_${f}`)).join('; ')}.
+Premium (Monthly or Yearly) includes everything in Free, plus: ${['ai', 'suggestions', 'events', 'devices'].map((f) => tr.t(`plan.feature_${f}`)).join('; ')}.
 
 Payments are handled by Stripe. Subscriptions can be cancelled anytime.
 

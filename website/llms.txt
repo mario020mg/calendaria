@@ -22,7 +22,7 @@ Three plans: Free, Monthly and Yearly. Choosing one on the website asks you to s
 - Monthly: 4.99 EUR
 - Yearly: 39.99 EUR
 
-Premium (Monthly or Yearly) includes everything in Free, plus: Unlimited AI daily plans; Suggestions when a goal falls behind; Unlimited goals and yearly events; Real event suggestions for your goals; Premium on every device you sign in to.
+Premium (Monthly or Yearly) includes everything in Free, plus: Unlimited AI daily plans; Suggestions when a goal falls behind; Real event suggestions for your goals; Premium on every device you sign in to.
 
 Payments are handled by Stripe. Subscriptions can be cancelled anytime.
 
