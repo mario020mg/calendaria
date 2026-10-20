@@ -1416,15 +1416,6 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get notifStillOnItTitle => 'Ακόμα σε αυτό;';
-
-  @override
-  String get notifActionDone => 'Έγινε';
-
-  @override
-  String get notifActionMoveLater => 'Μετακίνηση αργότερα';
-
-  @override
   String notifHeadsUpTitle(Object task) {
     return 'Ξεκινά σε 5 λεπτά: $task';
   }

@@ -1406,15 +1406,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get notifStillOnItTitle => 'Még rajta vagy?';
-
-  @override
-  String get notifActionDone => 'Kész';
-
-  @override
-  String get notifActionMoveLater => 'Áthelyezés későbbre';
-
-  @override
   String notifHeadsUpTitle(Object task) {
     return '5 perc múlva kezdődik: $task';
   }

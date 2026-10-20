@@ -1416,15 +1416,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get notifStillOnItTitle => 'Toujours dessus ?';
-
-  @override
-  String get notifActionDone => 'Fait';
-
-  @override
-  String get notifActionMoveLater => 'Déplacer plus tard';
-
-  @override
   String notifHeadsUpTitle(Object task) {
     return 'Commence dans 5 min : $task';
   }

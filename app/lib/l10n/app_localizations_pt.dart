@@ -1410,15 +1410,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get notifStillOnItTitle => 'Ainda nisso?';
-
-  @override
-  String get notifActionDone => 'Feito';
-
-  @override
-  String get notifActionMoveLater => 'Mover para mais tarde';
-
-  @override
   String notifHeadsUpTitle(Object task) {
     return 'Começa em 5 min: $task';
   }

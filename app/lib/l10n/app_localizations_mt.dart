@@ -1413,15 +1413,6 @@ class AppLocalizationsMt extends AppLocalizations {
   }
 
   @override
-  String get notifStillOnItTitle => 'Għadek fuqha?';
-
-  @override
-  String get notifActionDone => 'Lest';
-
-  @override
-  String get notifActionMoveLater => 'Ċaqlaq aktar tard';
-
-  @override
   String notifHeadsUpTitle(Object task) {
     return 'Jibda fi 5 min: $task';
   }

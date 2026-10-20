@@ -1407,15 +1407,6 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get notifStillOnItTitle => 'Още ли си на това?';
-
-  @override
-  String get notifActionDone => 'Готово';
-
-  @override
-  String get notifActionMoveLater => 'Премести по-късно';
-
-  @override
   String notifHeadsUpTitle(Object task) {
     return 'Започва след 5 мин: $task';
   }

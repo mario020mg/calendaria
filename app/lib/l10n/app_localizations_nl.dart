@@ -1410,15 +1410,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get notifStillOnItTitle => 'Nog mee bezig?';
-
-  @override
-  String get notifActionDone => 'Klaar';
-
-  @override
-  String get notifActionMoveLater => 'Naar later verplaatsen';
-
-  @override
   String notifHeadsUpTitle(Object task) {
     return 'Begint over 5 min: $task';
   }

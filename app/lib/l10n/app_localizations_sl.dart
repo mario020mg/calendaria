@@ -1422,15 +1422,6 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
-  String get notifStillOnItTitle => 'Še vedno delaš na tem?';
-
-  @override
-  String get notifActionDone => 'Opravljeno';
-
-  @override
-  String get notifActionMoveLater => 'Premakni na pozneje';
-
-  @override
   String notifHeadsUpTitle(Object task) {
     return 'Začne se čez 5 min: $task';
   }
