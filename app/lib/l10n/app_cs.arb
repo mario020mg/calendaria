@@ -557,5 +557,7 @@
   "introGoalFits": "Vejde se, s rezervou.",
   "introGoalTight": "Vejde se, ale těsně: každý ztracený den bude znát.",
   "introGoalNoFit": "Takto se nevejde. Při ukládání můžeš posunout termín nebo snížit cíl.",
-  "aiRecommended": "Doporučeno"
+  "aiRecommended": "Doporučeno",
+  "settingsCalendarPick": "Kalendáře ke kontrole",
+  "settingsCalendarNoAccess": "Žádný přístup ke kalendářům. Klepni a povol ho."
 }

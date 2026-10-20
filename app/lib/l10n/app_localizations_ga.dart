@@ -2040,4 +2040,11 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Molta';
+
+  @override
+  String get settingsCalendarPick => 'Féilirí le seiceáil';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Níl rochtain ar do chuid féilirí. Tapáil chun é a cheadú.';
 }

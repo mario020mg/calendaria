@@ -2029,4 +2029,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Recomendada';
+
+  @override
+  String get settingsCalendarPick => 'Calendarios que revisar';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Sin acceso a tus calendarios. Toca para permitirlo.';
 }

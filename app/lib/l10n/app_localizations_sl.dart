@@ -2039,4 +2039,11 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Priporočeno';
+
+  @override
+  String get settingsCalendarPick => 'Koledarji za preverjanje';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Ni dostopa do tvojih koledarjev. Tapni, da ga dovoliš.';
 }

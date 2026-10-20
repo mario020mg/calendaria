@@ -2021,4 +2021,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Препоръчано';
+
+  @override
+  String get settingsCalendarPick => 'Календари за проверка';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Няма достъп до календарите ти. Докосни, за да го разрешиш.';
 }

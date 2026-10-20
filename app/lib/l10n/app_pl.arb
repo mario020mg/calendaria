@@ -557,5 +557,7 @@
   "introGoalFits": "Mieści się, z zapasem.",
   "introGoalTight": "Mieści się, ale ledwo: każdy stracony dzień będzie się liczył.",
   "introGoalNoFit": "Tak się nie zmieści. Przy zapisywaniu możesz przesunąć termin albo obniżyć cel.",
-  "aiRecommended": "Polecana"
+  "aiRecommended": "Polecana",
+  "settingsCalendarPick": "Kalendarze do sprawdzenia",
+  "settingsCalendarNoAccess": "Brak dostępu do twoich kalendarzy. Dotknij, aby zezwolić."
 }

@@ -557,5 +557,7 @@
   "introGoalFits": "Jidħol, b'marġni.",
   "introGoalTight": "Jidħol, imma bilkemm: kull jum mitluf jinħass.",
   "introGoalNoFit": "Hekk ma jidħolx. Meta tissejvjah tista' tipposponi l-iskadenza jew tnaqqas il-mira.",
-  "aiRecommended": "Rakkomandata"
+  "aiRecommended": "Rakkomandata",
+  "settingsCalendarPick": "Kalendarji biex jiġu ċċekkjati",
+  "settingsCalendarNoAccess": "M'hemmx aċċess għall-kalendarji tiegħek. Agħfas biex tippermettih."
 }

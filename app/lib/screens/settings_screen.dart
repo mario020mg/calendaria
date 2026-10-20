@@ -8,6 +8,7 @@ import '../models/models.dart';
 import '../services/ai_service.dart';
 import '../services/auth_service.dart';
 import '../services/billing_service.dart';
+import '../services/calendar_sync_service.dart';
 import '../services/calendar_sync_settings.dart';
 import '../services/event_suggestion_service.dart';
 import '../services/plan_notifications.dart';
@@ -86,6 +87,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // EventSuggestionService's keys, which every search request reads.
   final _cityCtrl = TextEditingController();
   bool _onlineOnly = false;
+  // Calendar sync picker: whether calendar access is granted, and the
+  // device's calendars (CalendarSyncService) shown as checkboxes.
+  bool _calendarAccess = false;
+  List<DeviceCalendarInfo> _deviceCalendars = const [];
   late final UserConfigDao _dao;
   late final AiService _aiService;
   late final BillingService _billing;
@@ -100,8 +105,62 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _auth = widget.auth ?? AuthService.instance;
     _billing.load();
     _auth.load();
-    CalendarSyncSettings.instance.load();
+    _loadCalendarSync();
     _load();
+  }
+
+  Future<void> _loadCalendarSync() async {
+    await CalendarSyncSettings.instance.load();
+    await CalendarSyncService.instance.loadSelection();
+    if (CalendarSyncSettings.instance.readEnabled.value) {
+      await _loadCalendars(request: false);
+    }
+  }
+
+  /// Lists the device's calendars for the picker, asking for calendar
+  /// access first when [request] is set.
+  Future<void> _loadCalendars({required bool request}) async {
+    final sync = CalendarSyncService.instance;
+    final access =
+        request ? await sync.requestPermission() : await sync.hasPermission();
+    final calendars = access ? await sync.listCalendars() : <DeviceCalendarInfo>[];
+    if (mounted) {
+      setState(() {
+        _calendarAccess = access;
+        _deviceCalendars = calendars;
+      });
+    }
+  }
+
+  /// The device's calendars as checkboxes; the checked ones are saved.
+  Widget _calendarPicker(AppLocalizations l) {
+    if (!_calendarAccess) {
+      return ListTile(
+        leading: const Icon(Icons.lock_outline),
+        title: Text(l.settingsCalendarNoAccess),
+        onTap: () => _loadCalendars(request: true),
+      );
+    }
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: CalendarSyncService.instance.selectedIds,
+      builder: (context, selected, _) => Column(children: [
+        ListTile(
+            dense: true,
+            title: Text(l.settingsCalendarPick,
+                style: const TextStyle(fontWeight: FontWeight.w600))),
+        for (final c in _deviceCalendars)
+          CheckboxListTile(
+            dense: true,
+            secondary: Icon(Icons.circle,
+                size: 14, color: c.color == null ? null : Color(c.color!)),
+            title: Text(c.name),
+            subtitle: c.accountName == null ? null : Text(c.accountName!),
+            value: selected.contains(c.id),
+            onChanged: (v) =>
+                CalendarSyncService.instance.setSelected(c.id, v ?? false),
+          ),
+      ]),
+    );
   }
 
   @override
@@ -578,8 +637,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: Text(l.settingsCalendarRead),
               subtitle: Text(l.settingsCalendarReadHint),
               value: on,
-              onChanged: (v) => CalendarSyncSettings.instance.setReadEnabled(v),
+              onChanged: (v) async {
+                await CalendarSyncSettings.instance.setReadEnabled(v);
+                if (v) await _loadCalendars(request: true);
+              },
             ),
+          ),
+          ValueListenableBuilder<bool>(
+            valueListenable: CalendarSyncSettings.instance.readEnabled,
+            builder: (context, on, _) =>
+                on ? _calendarPicker(l) : const SizedBox.shrink(),
           ),
           ValueListenableBuilder<bool>(
             valueListenable: CalendarSyncSettings.instance.writeEnabled,

@@ -2047,4 +2047,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Empfohlen';
+
+  @override
+  String get settingsCalendarPick => 'Zu prüfende Kalender';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Kein Zugriff auf deine Kalender. Tippe, um ihn zu erlauben.';
 }

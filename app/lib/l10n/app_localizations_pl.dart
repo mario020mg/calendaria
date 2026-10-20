@@ -2042,4 +2042,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Polecana';
+
+  @override
+  String get settingsCalendarPick => 'Kalendarze do sprawdzenia';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Brak dostępu do twoich kalendarzy. Dotknij, aby zezwolić.';
 }

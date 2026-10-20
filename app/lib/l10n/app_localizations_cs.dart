@@ -2023,4 +2023,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Doporučeno';
+
+  @override
+  String get settingsCalendarPick => 'Kalendáře ke kontrole';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Žádný přístup ke kalendářům. Klepni a povol ho.';
 }

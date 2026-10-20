@@ -49,5 +49,13 @@
 	<string>To read your timetable from a photo or screenshot.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>To take a photo of your timetable.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>To plan your day around your meetings and add your plan to a DuaStella calendar.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>To plan your day around your meetings and add your plan to a DuaStella calendar.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>To add your plan to a DuaStella calendar.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>To show who is invited to your calendar meetings.</string>
 </dict>
 </plist>

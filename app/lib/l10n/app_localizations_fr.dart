@@ -2044,4 +2044,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Recommandée';
+
+  @override
+  String get settingsCalendarPick => 'Calendriers à consulter';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Accès aux calendriers refusé. Touche pour autoriser.';
 }

@@ -557,5 +557,7 @@
   "introGoalFits": "Mahub, varuga.",
   "introGoalTight": "Mahub, aga napilt: iga kaotatud päev annab tunda.",
   "introGoalNoFit": "Nii see ei mahu. Salvestades saad tähtaega edasi lükata või sihti vähendada.",
-  "aiRecommended": "Soovitatud"
+  "aiRecommended": "Soovitatud",
+  "settingsCalendarPick": "Kontrollitavad kalendrid",
+  "settingsCalendarNoAccess": "Puudub ligipääs sinu kalendritele. Puuduta, et lubada."
 }

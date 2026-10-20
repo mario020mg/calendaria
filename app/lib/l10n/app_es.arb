@@ -557,5 +557,7 @@
   "introGoalFits": "Cabe, y te sobra margen.",
   "introGoalTight": "Cabe, pero muy justo: cada día perdido se notará.",
   "introGoalNoFit": "Así no cabe. Al guardarlo puedes retrasar la fecha límite o bajar la meta.",
-  "aiRecommended": "Recomendada"
+  "aiRecommended": "Recomendada",
+  "settingsCalendarPick": "Calendarios que revisar",
+  "settingsCalendarNoAccess": "Sin acceso a tus calendarios. Toca para permitirlo."
 }

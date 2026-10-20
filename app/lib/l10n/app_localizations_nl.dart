@@ -2030,4 +2030,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Aanbevolen';
+
+  @override
+  String get settingsCalendarPick => "Agenda's om te controleren";
+
+  @override
+  String get settingsCalendarNoAccess =>
+      "Geen toegang tot je agenda's. Tik om het toe te staan.";
 }

@@ -2513,6 +2513,18 @@ abstract class AppLocalizations {
   /// **'Your other calendars are never changed.'**
   String get settingsCalendarWriteHint;
 
+  /// No description provided for @settingsCalendarPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendars to check'**
+  String get settingsCalendarPick;
+
+  /// No description provided for @settingsCalendarNoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'No access to your calendars. Tap to allow it.'**
+  String get settingsCalendarNoAccess;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:

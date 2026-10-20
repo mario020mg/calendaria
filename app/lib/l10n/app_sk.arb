@@ -557,5 +557,7 @@
   "introGoalFits": "Zmestí sa, s rezervou.",
   "introGoalTight": "Zmestí sa, ale tesne: každý stratený deň sa prejaví.",
   "introGoalNoFit": "Takto sa nezmestí. Pri ukladaní môžeš posunúť termín alebo znížiť cieľ.",
-  "aiRecommended": "Odporúčané"
+  "aiRecommended": "Odporúčané",
+  "settingsCalendarPick": "Kalendáre na kontrolu",
+  "settingsCalendarNoAccess": "Žiadny prístup ku kalendárom. Ťukni a povoľ ho."
 }

@@ -557,5 +557,7 @@
   "introGoalFits": "Belefér, bőven.",
   "introGoalTight": "Belefér, de épphogy: minden elvesztett nap számít.",
   "introGoalNoFit": "Így nem fér bele. Mentéskor kitolhatod a határidőt vagy csökkentheted a célt.",
-  "aiRecommended": "Ajánlott"
+  "aiRecommended": "Ajánlott",
+  "settingsCalendarPick": "Ellenőrizendő naptárak",
+  "settingsCalendarNoAccess": "Nincs hozzáférés a naptáraidhoz. Koppints az engedélyezéshez."
 }

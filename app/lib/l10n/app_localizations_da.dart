@@ -2019,4 +2019,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Anbefalet';
+
+  @override
+  String get settingsCalendarPick => 'Kalendere der skal tjekkes';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Ingen adgang til dine kalendere. Tryk for at tillade det.';
 }

@@ -2028,4 +2028,11 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rekomenduojama';
+
+  @override
+  String get settingsCalendarPick => 'Tikrinami kalendoriai';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nėra prieigos prie tavo kalendorių. Bakstelėk, kad leistum.';
 }

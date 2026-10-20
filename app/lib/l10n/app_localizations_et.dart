@@ -2020,4 +2020,11 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Soovitatud';
+
+  @override
+  String get settingsCalendarPick => 'Kontrollitavad kalendrid';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Puudub ligipääs sinu kalendritele. Puuduta, et lubada.';
 }

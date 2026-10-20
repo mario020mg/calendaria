@@ -557,5 +557,7 @@
   "introGoalFits": "Det får plats, med marginal.",
   "introGoalTight": "Det får plats, men knappt: varje förlorad dag märks.",
   "introGoalNoFit": "Så här får det inte plats. När du sparar kan du skjuta upp deadline eller sänka målet.",
-  "aiRecommended": "Rekommenderas"
+  "aiRecommended": "Rekommenderas",
+  "settingsCalendarPick": "Kalendrar att kontrollera",
+  "settingsCalendarNoAccess": "Ingen åtkomst till dina kalendrar. Tryck för att tillåta."
 }

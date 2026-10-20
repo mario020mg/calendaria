@@ -2028,4 +2028,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Suositeltu';
+
+  @override
+  String get settingsCalendarPick => 'Tarkistettavat kalenterit';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Ei pääsyä kalentereihisi. Napauta salliaksesi.';
 }

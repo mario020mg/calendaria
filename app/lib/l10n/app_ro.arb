@@ -557,5 +557,7 @@
   "introGoalFits": "Încape, cu marjă.",
   "introGoalTight": "Încape, dar la limită: fiecare zi pierdută va conta.",
   "introGoalNoFit": "Așa nu încape. Când îl salvezi poți amâna termenul sau scădea ținta.",
-  "aiRecommended": "Recomandată"
+  "aiRecommended": "Recomandată",
+  "settingsCalendarPick": "Calendare de verificat",
+  "settingsCalendarNoAccess": "Nu există acces la calendarele tale. Atinge pentru a-l permite."
 }

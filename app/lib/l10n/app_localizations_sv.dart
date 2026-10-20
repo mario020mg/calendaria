@@ -2019,4 +2019,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rekommenderas';
+
+  @override
+  String get settingsCalendarPick => 'Kalendrar att kontrollera';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Ingen åtkomst till dina kalendrar. Tryck för att tillåta.';
 }

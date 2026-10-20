@@ -2018,4 +2018,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Recommended';
+
+  @override
+  String get settingsCalendarPick => 'Calendars to check';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'No access to your calendars. Tap to allow it.';
 }

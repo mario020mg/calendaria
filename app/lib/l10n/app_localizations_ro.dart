@@ -2040,4 +2040,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Recomandată';
+
+  @override
+  String get settingsCalendarPick => 'Calendare de verificat';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nu există acces la calendarele tale. Atinge pentru a-l permite.';
 }

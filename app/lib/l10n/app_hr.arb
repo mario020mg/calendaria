@@ -557,5 +557,7 @@
   "introGoalFits": "Stane, s rezervom.",
   "introGoalTight": "Stane, ali tijesno: svaki izgubljeni dan će se osjetiti.",
   "introGoalNoFit": "Ovako ne stane. Kod spremanja možeš pomaknuti rok ili smanjiti cilj.",
-  "aiRecommended": "Preporučeno"
+  "aiRecommended": "Preporučeno",
+  "settingsCalendarPick": "Kalendari za provjeru",
+  "settingsCalendarNoAccess": "Nema pristupa tvojim kalendarima. Dodirni da ga dopustiš."
 }

@@ -2029,4 +2029,11 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rakkomandata';
+
+  @override
+  String get settingsCalendarPick => 'Kalendarji biex jiġu ċċekkjati';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      "M'hemmx aċċess għall-kalendarji tiegħek. Agħfas biex tippermettih.";
 }

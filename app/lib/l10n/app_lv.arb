@@ -557,5 +557,7 @@
   "introGoalFits": "Ietilpst, ar rezervi.",
   "introGoalTight": "Ietilpst, bet knapi: katra zaudēta diena būs jūtama.",
   "introGoalNoFit": "Tā neietilpst. Saglabājot vari pārcelt termiņu vai samazināt mērķi.",
-  "aiRecommended": "Ieteicams"
+  "aiRecommended": "Ieteicams",
+  "settingsCalendarPick": "Pārbaudāmie kalendāri",
+  "settingsCalendarNoAccess": "Nav piekļuves taviem kalendāriem. Pieskaries, lai atļautu."
 }

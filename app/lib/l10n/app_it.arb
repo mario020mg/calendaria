@@ -557,5 +557,7 @@
   "introGoalFits": "Ci sta, con margine.",
   "introGoalTight": "Ci sta, ma di poco: ogni giorno perso si farà sentire.",
   "introGoalNoFit": "Così non ci sta. Quando lo salvi puoi spostare la scadenza o abbassare il traguardo.",
-  "aiRecommended": "Consigliata"
+  "aiRecommended": "Consigliata",
+  "settingsCalendarPick": "Calendari da controllare",
+  "settingsCalendarNoAccess": "Nessun accesso ai tuoi calendari. Tocca per consentirlo."
 }

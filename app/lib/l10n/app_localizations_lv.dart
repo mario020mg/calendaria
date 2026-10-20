@@ -2019,4 +2019,11 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Ieteicams';
+
+  @override
+  String get settingsCalendarPick => 'Pārbaudāmie kalendāri';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nav piekļuves taviem kalendāriem. Pieskaries, lai atļautu.';
 }

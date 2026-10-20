@@ -557,5 +557,7 @@
   "introGoalFits": "Ça tient, avec de la marge.",
   "introGoalTight": "Ça tient, mais de justesse : chaque jour perdu comptera.",
   "introGoalNoFit": "Tel quel, ça ne tient pas. En l'enregistrant, tu pourras repousser l'échéance ou baisser la cible.",
-  "aiRecommended": "Recommandée"
+  "aiRecommended": "Recommandée",
+  "settingsCalendarPick": "Calendriers à consulter",
+  "settingsCalendarNoAccess": "Accès aux calendriers refusé. Touche pour autoriser."
 }

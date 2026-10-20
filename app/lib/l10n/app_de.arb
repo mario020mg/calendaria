@@ -557,5 +557,7 @@
   "introGoalFits": "Es passt, mit Luft nach oben.",
   "introGoalTight": "Es passt, aber knapp: jeder verlorene Tag zählt.",
   "introGoalNoFit": "So passt es nicht. Beim Speichern kannst du die Frist verschieben oder das Ziel senken.",
-  "aiRecommended": "Empfohlen"
+  "aiRecommended": "Empfohlen",
+  "settingsCalendarPick": "Zu prüfende Kalender",
+  "settingsCalendarNoAccess": "Kein Zugriff auf deine Kalender. Tippe, um ihn zu erlauben."
 }

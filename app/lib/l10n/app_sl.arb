@@ -557,5 +557,7 @@
   "introGoalFits": "Gre noter, z rezervo.",
   "introGoalTight": "Gre noter, a tesno: vsak izgubljen dan se bo poznal.",
   "introGoalNoFit": "Tako ne gre noter. Ob shranjevanju lahko prestaviš rok ali znižaš cilj.",
-  "aiRecommended": "Priporočeno"
+  "aiRecommended": "Priporočeno",
+  "settingsCalendarPick": "Koledarji za preverjanje",
+  "settingsCalendarNoAccess": "Ni dostopa do tvojih koledarjev. Tapni, da ga dovoliš."
 }

@@ -557,5 +557,7 @@
   "introGoalFits": "Telpa, su atsarga.",
   "introGoalTight": "Telpa, bet vos vos: kiekviena prarasta diena jausis.",
   "introGoalNoFit": "Taip netelpa. Išsaugodamas gali atidėti terminą arba sumažinti tikslą.",
-  "aiRecommended": "Rekomenduojama"
+  "aiRecommended": "Rekomenduojama",
+  "settingsCalendarPick": "Tikrinami kalendoriai",
+  "settingsCalendarNoAccess": "Nėra prieigos prie tavo kalendorių. Bakstelėk, kad leistum."
 }

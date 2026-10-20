@@ -557,5 +557,7 @@
   "introGoalFits": "Het past, met ruimte over.",
   "introGoalTight": "Het past, maar net: elke verloren dag telt.",
   "introGoalNoFit": "Zo past het niet. Bij het opslaan kun je de deadline opschuiven of het doel verlagen.",
-  "aiRecommended": "Aanbevolen"
+  "aiRecommended": "Aanbevolen",
+  "settingsCalendarPick": "Agenda's om te controleren",
+  "settingsCalendarNoAccess": "Geen toegang tot je agenda's. Tik om het toe te staan."
 }

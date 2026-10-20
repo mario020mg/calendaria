@@ -66,6 +66,15 @@
   shared_preferences (`calendar_sync_read_enabled`,
   `calendar_sync_write_enabled`); `load()` runs when Settings opens, the
   setters save right away. Shown in Settings' "Calendar sync" card.
+- `calendar_sync_service.dart` — `CalendarSyncService` (singleton), the
+  device-calendar side of sync via the `device_calendar` plugin
+  (READ/WRITE_CALENDAR on Android, calendar usage strings in iOS
+  Info.plist). `requestPermission()` / `hasPermission()`, `listCalendars()`
+  (`DeviceCalendarInfo`, without the 'DuaStella' calendar), and
+  `selectedIds` — the calendars to check, saved in shared_preferences under
+  `calendar_sync_selected_ids` by `setSelected()`. Every call returns
+  false/empty with no plugin call while `readEnabled` is off. Settings shows
+  the calendars as checkboxes under the "Read my calendars" switch.
 - `plan_notifications.dart` — `PlanNotifications` (singleton), plan
   reminders with `flutter_local_notifications`: `DayPlanDao.savePlan` calls
   `schedulePlan`, which replaces that day's reminders with one per block

@@ -2026,4 +2026,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Ajánlott';
+
+  @override
+  String get settingsCalendarPick => 'Ellenőrizendő naptárak';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nincs hozzáférés a naptáraidhoz. Koppints az engedélyezéshez.';
 }

@@ -557,5 +557,7 @@
   "introGoalFits": "Luíonn sé isteach, le spás breise.",
   "introGoalTight": "Luíonn sé isteach, ach ar éigean: áireofar gach lá a chailltear.",
   "introGoalNoFit": "Ní luíonn sé isteach mar atá. Nuair a shábhálann tú é is féidir an spriocdháta a chur siar nó an sprioc a laghdú.",
-  "aiRecommended": "Molta"
+  "aiRecommended": "Molta",
+  "settingsCalendarPick": "Féilirí le seiceáil",
+  "settingsCalendarNoAccess": "Níl rochtain ar do chuid féilirí. Tapáil chun é a cheadú."
 }

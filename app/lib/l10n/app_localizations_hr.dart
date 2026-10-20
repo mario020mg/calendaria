@@ -2024,4 +2024,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Preporučeno';
+
+  @override
+  String get settingsCalendarPick => 'Kalendari za provjeru';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nema pristupa tvojim kalendarima. Dodirni da ga dopustiš.';
 }
