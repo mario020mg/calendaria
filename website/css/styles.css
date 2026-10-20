@@ -242,6 +242,16 @@ section { padding: 72px 0; }
 /* Pricing */
 .pricing { background: var(--surface); border-top: 1px solid var(--outline); border-bottom: 1px solid var(--outline); }
 
+.free-promise {
+  max-width: 720px;
+  margin: -24px auto 40px;
+  padding: 16px 20px;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius);
+}
+
 .plans {
   display: grid;
   gap: 20px;
