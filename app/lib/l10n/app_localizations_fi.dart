@@ -464,6 +464,21 @@ class AppLocalizationsFi extends AppLocalizations {
       'Maksun viimeistely epäonnistui. Yritä uudelleen.';
 
   @override
+  String get premiumPending =>
+      'Google Play odottaa maksua. Premium otetaan käyttöön heti, kun maksu on valmis.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Tämä osto kuuluu toiselle DuaStella-tilille. Kirjaudu sillä tilillä käyttääksesi sitä.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play ei ole käytettävissä tällä laitteella.';
+
+  @override
+  String get premiumManage => 'Hallinnoi';
+
+  @override
   String get premiumActive => 'Premium käytössä';
 
   @override
@@ -533,12 +548,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Käytettävät tunnit';
-
-  @override
-  String get settingsDayStart => 'Päivän alku';
-
-  @override
-  String get settingsDayEnd => 'Päivän loppu';
 
   @override
   String get settingsDefaultActivation => 'Oletusaktivointi';
@@ -815,6 +824,18 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get noDuration => 'Ei kestoa';
+
+  @override
+  String get eventDurationCustom => 'Muu…';
+
+  @override
+  String get durationHoursLabel => 'Tunnit';
+
+  @override
+  String get durationMinutesLabel => 'Minuutit';
+
+  @override
+  String get eventDurationInvalid => 'Anna kesto väliltä 1 min – 24 h';
 
   @override
   String get eventPrepDaysLabel => 'Valmistelupäivät';
@@ -1177,7 +1198,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Anna sähköpostiosoitteesi, niin lähetämme 6-numeroisen koodin. Salasanaa ei tarvita.';
+      'Kirjaudu sähköpostilla ja salasanalla. Uusi täällä? Valitse vähintään 8 merkin salasana ja luo tili.';
 
   @override
   String get signInEmail => 'Sähköposti';
@@ -1220,6 +1241,26 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Palvelimeen ei saatu yhteyttä. Tarkista yhteytesi.';
+
+  @override
+  String get signInPassword => 'Salasana';
+
+  @override
+  String get signInCreateAccount => 'Luo tili';
+
+  @override
+  String get signInUseCode => 'Lähetä minulle mieluummin koodi sähköpostiin';
+
+  @override
+  String get signInErrorPassword => 'Väärä sähköposti tai salasana.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'Salasanassa on oltava vähintään 8 merkkiä.';
+
+  @override
+  String get signInErrorExists =>
+      'Tällä sähköpostilla on jo tili. Kirjaudu sen salasanalla.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1305,18 +1346,19 @@ class AppLocalizationsFi extends AppLocalizations {
       'Napauta ylhäältä + ja kirjoita, mitä haluat saavuttaa ja mihin mennessä.';
 
   @override
-  String get guideWeekTitle => 'Lisää kiinteä viikkosi tähän';
-
-  @override
-  String get guideWeekText =>
-      'Napauta ylhäältä + ja lisää tavallinen viikkosi: työ, tunnit, sali…';
-
-  @override
   String get guideEventsTitle => 'Lisää vuoden tapahtumat tähän';
 
   @override
   String get guideEventsText =>
       'Napauta ylhäältä + ja lisää syntymäpäivät, kokeet tai uusimiset.';
+
+  @override
+  String get guideTodayStepTitle => 'Luo päiväsi';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Napauta ”$button”, niin sovellus tekee tämän päivän suunnitelman kaikesta, mitä olet asettanut.';
+  }
 
   @override
   String get guideTodayTitle => 'Kaikki valmista!';
@@ -1337,10 +1379,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get guideExit => 'Sulje opas';
-
-  @override
-  String get guideHoursText =>
-      'Aseta ylhäällä, milloin heräät ja menet nukkumaan ja mitkä tunnit voi suunnitella: suunnitelma käyttää vain niitä. Tallenna jatkaaksesi.';
 
   @override
   String get settingsWakeTime => 'Heräämisaika';
@@ -1675,68 +1713,297 @@ class AppLocalizationsFi extends AppLocalizations {
   String get eventsSearchSeePremium => 'Katso Premium';
 
   @override
-  String get aiChoiceTitle => "Mitä tekoälyä haluat käyttää?";
+  String get eventsPremiumTeaserTitle => 'Tapahtumia tavoitteillesi';
 
   @override
-  String get aiChoiceText => "Voit vaihtaa sen milloin tahansa kohdassa Asetukset → Tekoäly.";
+  String get eventsPremiumTeaserText =>
+      'Premiumilla saat tietää kaikista tavoitteisiisi liittyvistä oikeista tapahtumista (turnauksista, kielitandemeista, juoksutapahtumista…) läheltäsi tai verkosta, päivämäärineen ja linkkeineen, ja lisäät ne suunnitelmaasi yhdellä napautuksella.';
 
   @override
-  String get aiModeDuaStella => "DuaStellan tekoäly";
+  String get aiChoiceTitle => 'Mitä tekoälyä haluat käyttää?';
 
   @override
-  String get aiModeDuaStellaText => "Ei mitään määritettävää: tekoäly toimii palvelimellamme. Vaatii tilin ja Premiumin.";
+  String get aiChoiceText =>
+      'Voit vaihtaa sen milloin tahansa kohdassa Asetukset → Tekoäly.';
 
   @override
-  String get aiModeOwnKey => "Oma avain";
+  String get aiModeDuaStella => 'DuaStellan tekoäly';
 
   @override
-  String get aiModeOwnKeyText => "Liitä Anthropic- tai OpenAI-avaimesi. Maksat sen itse, ja se tallennetaan vain tähän puhelimeen.";
+  String get aiModeDuaStellaText =>
+      'Ei mitään määritettävää: tekoäly toimii palvelimellamme. Vaatii tilin ja Premiumin.';
 
   @override
-  String get aiModeLater => "Myöhemmin";
+  String get aiModeOwnKey => 'Oma avain';
 
   @override
-  String get aiModeLaterText => "Sovellus toimii ilman tekoälyä, sääntöjen mukaan tehdyillä suunnitelmilla. Voit vaihtaa sen kohdassa Asetukset → Tekoäly.";
+  String get aiModeOwnKeyText =>
+      'Liitä Anthropic- tai OpenAI-avaimesi. Maksat sen itse, ja se tallennetaan vain tähän puhelimeen.';
 
   @override
-  String get aiKeyCheck => "Tarkista ja tallenna";
+  String get aiModeLater => 'Myöhemmin';
 
   @override
-  String get aiKeyChecking => "Tarkistetaan…";
+  String get aiModeLaterText =>
+      'Sovellus toimii ilman tekoälyä, sääntöjen mukaan tehdyillä suunnitelmilla. Voit vaihtaa sen kohdassa Asetukset → Tekoäly.';
 
   @override
-  String get aiKeyValid => "Avain toimii ja on tallennettu";
+  String get aiKeyCheck => 'Tarkista ja tallenna';
 
   @override
-  String get aiKeyInvalid => "Avain ei toimi. Tarkista se ja yritä uudelleen.";
+  String get aiKeyChecking => 'Tarkistetaan…';
 
   @override
-  String get errorAiOff => "Tekoälyä ei ole valittu. Valitse se kohdassa Asetukset → Tekoäly.";
+  String get aiKeyValid => 'Avain toimii ja on tallennettu';
 
   @override
-  String get errorAiNeedsAccount => "DuaStellan tekoäly vaatii tilin. Kirjaudu sisään asetuksista.";
+  String get aiKeyInvalid => 'Avain ei toimi. Tarkista se ja yritä uudelleen.';
 
   @override
-  String get errorAiNeedsPremium => "DuaStellan tekoäly kuuluu Premiumiin. Hanki Premium tai käytä omaa avaintasi kohdassa Asetukset → Tekoäly.";
+  String get errorAiOff =>
+      'Tekoälyä ei ole valittu. Valitse se kohdassa Asetukset → Tekoäly.';
 
   @override
-  String get notNow => "Ei nyt";
+  String get errorAiNeedsAccount =>
+      'DuaStellan tekoäly vaatii tilin. Kirjaudu sisään asetuksista.';
 
   @override
-  String get planFree => "Ilmainen";
+  String get errorAiNeedsPremium =>
+      'DuaStellan tekoäly kuuluu Premiumiin. Hanki Premium tai käytä omaa avaintasi kohdassa Asetukset → Tekoäly.';
 
   @override
-  String get planFreeDetail => "Ilman DuaStellan tekoälyä: suunnitelmat sääntöjen mukaan tai omalla avaimellasi.";
+  String get notNow => 'Ei nyt';
 
   @override
-  String get onboardingAccountRequiredTitle => "Tilisi";
+  String get planFree => 'Ilmainen';
 
   @override
-  String get onboardingAccountRequiredText => "DuaStellan tekoäly toimii palvelimemme kautta, joten se vaatii tilin. Kirjaudu Googlella tai sähköpostillasi.";
+  String get planFreeDetail =>
+      'Ilman DuaStellan tekoälyä: suunnitelmat sääntöjen mukaan tai omalla avaimellasi.';
 
   @override
-  String get onboardingPlansTitle => "Valitse tilaus";
+  String get onboardingAccountRequiredTitle => 'Tilisi';
 
   @override
-  String get onboardingFreeNeedsPremium => "DuaStellan tekoäly vaatii Premiumin. Valitse toinen tekoälyvaihtoehto.";
+  String get onboardingAccountRequiredText =>
+      'DuaStellan tekoäly toimii palvelimemme kautta, joten se vaatii tilin. Kirjaudu Googlella tai sähköpostillasi.';
+
+  @override
+  String get onboardingPlansTitle => 'Valitse tilaus';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'DuaStellan tekoäly vaatii Premiumin. Valitse toinen tekoälyvaihtoehto.';
+
+  @override
+  String get onboardingSignInTitle => 'Luo tilisi';
+
+  @override
+  String get onboardingSignInText =>
+      'Kirjaudu sisään aloittaaksesi. Ensimmäinen tekoälyesimerkkisi on meidän piikkiimme.';
+
+  @override
+  String get demoTitle => 'Mikä on yksi tavoitteesi?';
+
+  @override
+  String get demoText =>
+      'Mitä tahansa: iso, pieni tai vähän hölmö. Kirjoita se ja katso, miten DuaStella toteuttaisi sen.';
+
+  @override
+  String get demoHint => 'esim. Puhun italiaa ennen kesää';
+
+  @override
+  String get demoButton => 'Näytä';
+
+  @override
+  String get demoLoading => 'Suunnitellaan tavoitettasi…';
+
+  @override
+  String demoBy(String date) {
+    return '$date mennessä';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Mitattavat teot';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · $minutes min kukin';
+  }
+
+  @override
+  String get demoStepsTitle => 'Vaiheet';
+
+  @override
+  String get demoSavedForLater =>
+      'Kun asetat tavoitteesi, tämä on valmiina tallennettavaksi.';
+
+  @override
+  String get demoUsed => 'Olet jo käyttänyt ilmaisen esimerkkisi.';
+
+  @override
+  String get demoError =>
+      'Esimerkkiä ei voitu luoda. Yritä uudelleen tai kirjoita tavoitteesi toisin.';
+
+  @override
+  String get demoSkip => 'Ohita';
+
+  @override
+  String get starterTitle => 'Aloita mallista';
+
+  @override
+  String get starterHint =>
+      'Yksi napautus täyttää kaiken. Muuta mitä haluat ja tallenna.';
+
+  @override
+  String get starterHoursApplied => 'Täytetty. Tarkista ajat ja tallenna.';
+
+  @override
+  String get starterStudent => 'Opiskelija';
+
+  @override
+  String get starterOffice => 'Toimisto 9–17';
+
+  @override
+  String get starterShift => 'Vuorotyö (6–14)';
+
+  @override
+  String get starterFreelancer => 'Freelancer';
+
+  @override
+  String get starterBlockClasses => 'Tunnit';
+
+  @override
+  String get starterBlockShift => 'Vuoro';
+
+  @override
+  String get starterObjLanguage => 'Opi kieli';
+
+  @override
+  String get starterObjRun => 'Juokse 10 km';
+
+  @override
+  String get starterObjExam => 'Läpäise koe';
+
+  @override
+  String get starterObjReading => 'Lue 6 kirjaa';
+
+  @override
+  String get starterMetricLessons => 'Kielitunnit';
+
+  @override
+  String get starterMetricRuns => 'Harjoituslenkit';
+
+  @override
+  String get starterMetricStudy => 'Opiskelukerrat';
+
+  @override
+  String get starterMetricReading => 'Lukukerrat';
+
+  @override
+  String get starterUnitLessons => 'tuntia';
+
+  @override
+  String get starterUnitRuns => 'lenkkiä';
+
+  @override
+  String get starterUnitSessions => 'kertaa';
+
+  @override
+  String get starterUnitBooks => 'kirjaa';
+
+  @override
+  String get guideFreeTimeTotal => 'viikossa tavoitteillesi';
+
+  @override
+  String get guideFitTitle => 'Mahtuvatko tavoitteesi?';
+
+  @override
+  String get guideFitFits =>
+      'Mahtuvat. Suunnitelmasi jakavat työn vapaa-ajallesi.';
+
+  @override
+  String get guideFitTight =>
+      'Tiukkaa. Onnistuu, mutta pienellä marginaalilla: jokainen menetetty päivä tuntuu.';
+
+  @override
+  String get guideFitNoFit =>
+      'Näin ne eivät mahdu. Siirrä määräaikaa, laske tavoitetta tai poista yksi tavoite.';
+
+  @override
+  String get guideFitReview => 'Tarkista tavoitteet';
+
+  @override
+  String get guideContinueAnyway => 'Jatka silti';
+
+  @override
+  String get demoUnavailable =>
+      'Tekoälyesimerkki ei ole nyt käytettävissä. Napauta Ohita jatkaaksesi: voit asettaa tavoitteesi myöhemmin.';
+
+  @override
+  String get demoBusy =>
+      'Tekoäly on nyt varattu. Yritä uudelleen minuutin päästä tai napauta Ohita.';
+
+  @override
+  String get demoLoadingProfile =>
+      'Kuvittelen jonkun, joka on jo saavuttanut sen…';
+
+  @override
+  String get demoLoadingActions =>
+      'Muutan sen toistettaviksi ja mitattaviksi teoiksi…';
+
+  @override
+  String get demoLoadingSteps => 'Laitan vaiheet järjestykseen…';
+
+  @override
+  String get introHoursTitle => 'Milloin päiväsi alkaa ja päättyy?';
+
+  @override
+  String get introHoursText =>
+      'Napauta ja aseta, milloin heräät ja milloin menet nukkumaan.';
+
+  @override
+  String get introHoursAwake => 'hereillä joka päivä';
+
+  @override
+  String get introHoursNote =>
+      'Suunnitelmasi alkavat 30 minuuttia heräämisen jälkeen ja päättyvät 30 minuuttia ennen nukkumaanmenoa. Voit hienosäätää sitä Asetuksissa.';
+
+  @override
+  String get introHoursTooShort =>
+      'Jätä heräämisen ja nukkumaanmenon väliin vähintään 2 tuntia.';
+
+  @override
+  String get introWeekTitle => 'Millainen on tavallinen viikkosi?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Valitse se, joka muistuttaa omaasi eniten. Voit muuttaa jokaista lohkoa myöhemmin kohdassa ”$tab”.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Sinulla on jo kiinteä viikko. Voit säätää sen lohkoja tässä tai myöhemmin.';
+
+  @override
+  String get introWeekAdjust => 'Säädä lohkoja';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '”$goal” vaatii noin $time viikossa.';
+  }
+
+  @override
+  String get introGoalFits => 'Mahtuu, väljästi.';
+
+  @override
+  String get introGoalTight =>
+      'Mahtuu, mutta niukasti: jokainen menetetty päivä tuntuu.';
+
+  @override
+  String get introGoalNoFit =>
+      'Näin se ei mahdu. Tallentaessasi voit siirtää määräaikaa tai laskea tavoitetta.';
+
+  @override
+  String get aiRecommended => 'Suositeltu';
 }

@@ -464,6 +464,20 @@ class AppLocalizationsLv extends AppLocalizations {
       'Neizdevās pabeigt maksājumu. Mēģini vēlreiz.';
 
   @override
+  String get premiumPending =>
+      'Google Play gaida maksājumu. Premium ieslēgsies, tiklīdz tas būs pabeigts.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Šis pirkums pieder citam DuaStella kontam. Piesakies ar šo kontu, lai to izmantotu.';
+
+  @override
+  String get premiumStoreUnavailable => 'Google Play šajā ierīcē nav pieejams.';
+
+  @override
+  String get premiumManage => 'Pārvaldīt';
+
+  @override
   String get premiumActive => 'Premium aktīvs';
 
   @override
@@ -533,12 +547,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Izmantojamās stundas';
-
-  @override
-  String get settingsDayStart => 'Dienas sākums';
-
-  @override
-  String get settingsDayEnd => 'Dienas beigas';
 
   @override
   String get settingsDefaultActivation => 'Noklusējuma aktivācija';
@@ -814,6 +822,18 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get noDuration => 'Bez ilguma';
+
+  @override
+  String get eventDurationCustom => 'Pielāgots…';
+
+  @override
+  String get durationHoursLabel => 'Stundas';
+
+  @override
+  String get durationMinutesLabel => 'Minūtes';
+
+  @override
+  String get eventDurationInvalid => 'Ievadiet ilgumu no 1 min līdz 24 h';
 
   @override
   String get eventPrepDaysLabel => 'Sagatavošanās dienas';
@@ -1175,7 +1195,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Ievadi savu e-pastu, un mēs nosūtīsim 6 ciparu kodu. Parole nav vajadzīga.';
+      'Piesakies ar e-pastu un paroli. Esi jauns? Izvēlies paroli ar vismaz 8 rakstzīmēm un izveido kontu.';
 
   @override
   String get signInEmail => 'E-pasts';
@@ -1217,6 +1237,26 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Neizdevās sazināties ar serveri. Pārbaudi savienojumu.';
+
+  @override
+  String get signInPassword => 'Parole';
+
+  @override
+  String get signInCreateAccount => 'Izveidot kontu';
+
+  @override
+  String get signInUseCode => 'Labāk atsūti man kodu e-pastā';
+
+  @override
+  String get signInErrorPassword => 'Nepareizs e-pasts vai parole.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'Parolei jābūt vismaz 8 rakstzīmes garai.';
+
+  @override
+  String get signInErrorExists =>
+      'Konts ar šo e-pastu jau pastāv. Piesakies ar tā paroli.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1302,18 +1342,19 @@ class AppLocalizationsLv extends AppLocalizations {
       'Pieskaries + augšā un uzraksti, ko vēlies sasniegt un līdz kuram laikam.';
 
   @override
-  String get guideWeekTitle => 'Ievadi šeit savu fiksēto nedēļu';
-
-  @override
-  String get guideWeekText =>
-      'Pieskaries + augšā un pievieno savu ierasto nedēļu: darbs, nodarbības, sporta zāle…';
-
-  @override
   String get guideEventsTitle => 'Pievieno šeit gada notikumus';
 
   @override
   String get guideEventsText =>
       'Pieskaries + augšā un pievieno dzimšanas dienas, eksāmenus vai atjaunošanas.';
+
+  @override
+  String get guideTodayStepTitle => 'Izveido savu dienu';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Pieskaries “$button”, un lietotne sastādīs šodienas plānu no visa, ko esi iestatījis.';
+  }
 
   @override
   String get guideTodayTitle => 'Viss gatavs!';
@@ -1334,10 +1375,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get guideExit => 'Aizvērt ceļvedi';
-
-  @override
-  String get guideHoursText =>
-      'Augšā norādi, kad tu celies un ej gulēt un kuras stundas var plānot: plāns izmantos tikai tās. Saglabā, lai turpinātu.';
 
   @override
   String get settingsWakeTime => 'Celšanās laiks';
@@ -1669,68 +1706,296 @@ class AppLocalizationsLv extends AppLocalizations {
   String get eventsSearchSeePremium => 'Skatīt Premium';
 
   @override
-  String get aiChoiceTitle => "Kuru MI vēlaties izmantot?";
+  String get eventsPremiumTeaserTitle => 'Pasākumi taviem mērķiem';
 
   @override
-  String get aiChoiceText => "To var mainīt jebkurā laikā: Iestatījumi → MI.";
+  String get eventsPremiumTeaserText =>
+      'Ar Premium tu uzzini par visiem īstajiem pasākumiem, kas saistīti ar taviem mērķiem (turnīriem, valodu apmaiņām, skrējieniem…), tuvumā vai tiešsaistē, ar datumu un saiti, un pievieno tos plānam ar vienu pieskārienu.';
 
   @override
-  String get aiModeDuaStella => "DuaStella MI";
+  String get aiChoiceTitle => 'Kuru MI vēlaties izmantot?';
 
   @override
-  String get aiModeDuaStellaText => "Nekas nav jāiestata: MI darbojas mūsu serverī. Nepieciešams konts un Premium.";
+  String get aiChoiceText => 'To var mainīt jebkurā laikā: Iestatījumi → MI.';
 
   @override
-  String get aiModeOwnKey => "Mana atslēga";
+  String get aiModeDuaStella => 'DuaStella MI';
 
   @override
-  String get aiModeOwnKeyText => "Ielīmējiet savu Anthropic vai OpenAI atslēgu. Par to maksājat jūs, un tā tiek glabāta tikai šajā tālrunī.";
+  String get aiModeDuaStellaText =>
+      'Nekas nav jāiestata: MI darbojas mūsu serverī. Nepieciešams konts un Premium.';
 
   @override
-  String get aiModeLater => "Vēlāk";
+  String get aiModeOwnKey => 'Mana atslēga';
 
   @override
-  String get aiModeLaterText => "Lietotne darbojas arī bez MI, ar plāniem pēc noteikumiem. To var mainīt: Iestatījumi → MI.";
+  String get aiModeOwnKeyText =>
+      'Ielīmējiet savu Anthropic vai OpenAI atslēgu. Par to maksājat jūs, un tā tiek glabāta tikai šajā tālrunī.';
 
   @override
-  String get aiKeyCheck => "Pārbaudīt un saglabāt";
+  String get aiModeLater => 'Vēlāk';
 
   @override
-  String get aiKeyChecking => "Pārbauda…";
+  String get aiModeLaterText =>
+      'Lietotne darbojas arī bez MI, ar plāniem pēc noteikumiem. To var mainīt: Iestatījumi → MI.';
 
   @override
-  String get aiKeyValid => "Atslēga darbojas un ir saglabāta";
+  String get aiKeyCheck => 'Pārbaudīt un saglabāt';
 
   @override
-  String get aiKeyInvalid => "Šī atslēga nedarbojas. Pārbaudiet to un mēģiniet vēlreiz.";
+  String get aiKeyChecking => 'Pārbauda…';
 
   @override
-  String get errorAiOff => "MI nav izvēlēts. Izvēlieties to: Iestatījumi → MI.";
+  String get aiKeyValid => 'Atslēga darbojas un ir saglabāta';
 
   @override
-  String get errorAiNeedsAccount => "DuaStella MI nepieciešams konts. Piesakieties iestatījumos.";
+  String get aiKeyInvalid =>
+      'Šī atslēga nedarbojas. Pārbaudiet to un mēģiniet vēlreiz.';
 
   @override
-  String get errorAiNeedsPremium => "DuaStella MI ir daļa no Premium. Iegādājieties Premium vai izmantojiet savu atslēgu: Iestatījumi → MI.";
+  String get errorAiOff => 'MI nav izvēlēts. Izvēlieties to: Iestatījumi → MI.';
 
   @override
-  String get notNow => "Ne tagad";
+  String get errorAiNeedsAccount =>
+      'DuaStella MI nepieciešams konts. Piesakieties iestatījumos.';
 
   @override
-  String get planFree => "Bez maksas";
+  String get errorAiNeedsPremium =>
+      'DuaStella MI ir daļa no Premium. Iegādājieties Premium vai izmantojiet savu atslēgu: Iestatījumi → MI.';
 
   @override
-  String get planFreeDetail => "Bez DuaStella MI: plāni pēc noteikumiem vai ar jūsu atslēgu.";
+  String get notNow => 'Ne tagad';
 
   @override
-  String get onboardingAccountRequiredTitle => "Jūsu konts";
+  String get planFree => 'Bez maksas';
 
   @override
-  String get onboardingAccountRequiredText => "DuaStella MI darbojas caur mūsu serveri, tāpēc vajag kontu. Pierakstieties ar Google vai e-pastu.";
+  String get planFreeDetail =>
+      'Bez DuaStella MI: plāni pēc noteikumiem vai ar jūsu atslēgu.';
 
   @override
-  String get onboardingPlansTitle => "Izvēlieties plānu";
+  String get onboardingAccountRequiredTitle => 'Jūsu konts';
 
   @override
-  String get onboardingFreeNeedsPremium => "DuaStella MI vajag Premium. Izvēlieties citu MI iespēju.";
+  String get onboardingAccountRequiredText =>
+      'DuaStella MI darbojas caur mūsu serveri, tāpēc vajag kontu. Pierakstieties ar Google vai e-pastu.';
+
+  @override
+  String get onboardingPlansTitle => 'Izvēlieties plānu';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'DuaStella MI vajag Premium. Izvēlieties citu MI iespēju.';
+
+  @override
+  String get onboardingSignInTitle => 'Izveidojiet kontu';
+
+  @override
+  String get onboardingSignInText =>
+      'Pierakstieties, lai sāktu. Pirmais MI piemērs ir no mums.';
+
+  @override
+  String get demoTitle => 'Kāds ir jūsu mērķis?';
+
+  @override
+  String get demoText =>
+      'Jebkas: liels, mazs vai mazliet traks. Uzrakstiet to un redziet, kā DuaStella to īstenotu.';
+
+  @override
+  String get demoHint => 'piem. Līdz vasarai runāt itāliski';
+
+  @override
+  String get demoButton => 'Parādiet';
+
+  @override
+  String get demoLoading => 'Plānoju jūsu mērķi…';
+
+  @override
+  String demoBy(String date) {
+    return 'Līdz $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Izmērāmas darbības';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · katra $minutes min';
+  }
+
+  @override
+  String get demoStepsTitle => 'Posmi';
+
+  @override
+  String get demoSavedForLater =>
+      'Kad iestatīsiet mērķus, šis būs gatavs saglabāšanai.';
+
+  @override
+  String get demoUsed => 'Jūs jau izmantojāt bezmaksas piemēru.';
+
+  @override
+  String get demoError =>
+      'Neizdevās izveidot piemēru. Mēģiniet vēlreiz vai uzrakstiet mērķi citādi.';
+
+  @override
+  String get demoSkip => 'Izlaist';
+
+  @override
+  String get starterTitle => 'Sākt ar veidni';
+
+  @override
+  String get starterHint =>
+      'Viens pieskāriens, un viss aizpildīts. Mainiet, ko vēlaties, un saglabājiet.';
+
+  @override
+  String get starterHoursApplied =>
+      'Aizpildīts. Pārbaudiet laikus un saglabājiet.';
+
+  @override
+  String get starterStudent => 'Students';
+
+  @override
+  String get starterOffice => 'Birojs 9–17';
+
+  @override
+  String get starterShift => 'Maiņu darbs (6–14)';
+
+  @override
+  String get starterFreelancer => 'Ārštata darbinieks';
+
+  @override
+  String get starterBlockClasses => 'Nodarbības';
+
+  @override
+  String get starterBlockShift => 'Maiņa';
+
+  @override
+  String get starterObjLanguage => 'Iemācīties valodu';
+
+  @override
+  String get starterObjRun => 'Noskriet 10 km';
+
+  @override
+  String get starterObjExam => 'Nokārtot eksāmenu';
+
+  @override
+  String get starterObjReading => 'Izlasīt 6 grāmatas';
+
+  @override
+  String get starterMetricLessons => 'Valodas nodarbības';
+
+  @override
+  String get starterMetricRuns => 'Treniņskrējieni';
+
+  @override
+  String get starterMetricStudy => 'Mācību sesijas';
+
+  @override
+  String get starterMetricReading => 'Lasīšanas sesijas';
+
+  @override
+  String get starterUnitLessons => 'nodarbības';
+
+  @override
+  String get starterUnitRuns => 'skrējieni';
+
+  @override
+  String get starterUnitSessions => 'sesijas';
+
+  @override
+  String get starterUnitBooks => 'grāmatas';
+
+  @override
+  String get guideFreeTimeTotal => 'nedēļā taviem mērķiem';
+
+  @override
+  String get guideFitTitle => 'Vai tavi mērķi ietilpst?';
+
+  @override
+  String get guideFitFits =>
+      'Ietilpst. Plāni sadalīs darbu tavā brīvajā laikā.';
+
+  @override
+  String get guideFitTight =>
+      'Ir šauri. Var izdoties, bet ar mazu rezervi: katra zaudēta diena būs jūtama.';
+
+  @override
+  String get guideFitNoFit =>
+      'Tā tie neietilpst. Pārcel termiņu, samazini mērķi vai noņem vienu mērķi.';
+
+  @override
+  String get guideFitReview => 'Pārskatīt mērķus';
+
+  @override
+  String get guideContinueAnyway => 'Tomēr turpināt';
+
+  @override
+  String get demoUnavailable =>
+      'MI piemērs pašlaik nav pieejams. Pieskaries Izlaist, lai turpinātu: mērķus vari iestatīt vēlāk.';
+
+  @override
+  String get demoBusy =>
+      'MI pašlaik ir aizņemts. Mēģini vēlreiz pēc minūtes vai pieskaries Izlaist.';
+
+  @override
+  String get demoLoadingProfile => 'Iztēlojos kādu, kas to jau ir sasniedzis…';
+
+  @override
+  String get demoLoadingActions =>
+      'Pārvēršu to darbībās, ko vari atkārtot un mērīt…';
+
+  @override
+  String get demoLoadingSteps => 'Sakārtoju soļus…';
+
+  @override
+  String get introHoursTitle => 'Kad tava diena sākas un beidzas?';
+
+  @override
+  String get introHoursText =>
+      'Pieskaries, lai iestatītu, kad celies un kad ej gulēt.';
+
+  @override
+  String get introHoursAwake => 'nomodā katru dienu';
+
+  @override
+  String get introHoursNote =>
+      'Tavi plāni sākas 30 minūtes pēc celšanās un beidzas 30 minūtes pirms gulētiešanas. To vari precizēt Iestatījumos.';
+
+  @override
+  String get introHoursTooShort =>
+      'Atstāj vismaz 2 stundas starp celšanos un gulētiešanu.';
+
+  @override
+  String get introWeekTitle => 'Kāda ir tava parastā nedēļa?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Izvēlies to, kas visvairāk līdzinās tavai. Katru bloku vēlāk vari mainīt sadaļā “$tab”.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Tev jau ir fiksēta nedēļa. Tās blokus vari pielāgot šeit vai vēlāk.';
+
+  @override
+  String get introWeekAdjust => 'Pielāgot blokus';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '“$goal” prasa aptuveni $time nedēļā.';
+  }
+
+  @override
+  String get introGoalFits => 'Ietilpst, ar rezervi.';
+
+  @override
+  String get introGoalTight =>
+      'Ietilpst, bet knapi: katra zaudēta diena būs jūtama.';
+
+  @override
+  String get introGoalNoFit =>
+      'Tā neietilpst. Saglabājot vari pārcelt termiņu vai samazināt mērķi.';
+
+  @override
+  String get aiRecommended => 'Ieteicams';
 }

@@ -467,6 +467,21 @@ class AppLocalizationsLt extends AppLocalizations {
       'Nepavyko užbaigti mokėjimo. Bandyk dar kartą.';
 
   @override
+  String get premiumPending =>
+      'Google Play laukia mokėjimo. Premium įsijungs, kai tik jis bus atliktas.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Šis pirkinys priklauso kitai DuaStella paskyrai. Prisijunk su ta paskyra, kad juo naudotumeisi.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play šiame įrenginyje nepasiekiamas.';
+
+  @override
+  String get premiumManage => 'Tvarkyti';
+
+  @override
   String get premiumActive => 'Premium aktyvus';
 
   @override
@@ -537,12 +552,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Naudojamos valandos';
-
-  @override
-  String get settingsDayStart => 'Dienos pradžia';
-
-  @override
-  String get settingsDayEnd => 'Dienos pabaiga';
 
   @override
   String get settingsDefaultActivation => 'Numatytoji aktyvacija';
@@ -820,6 +829,18 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get noDuration => 'Be trukmės';
+
+  @override
+  String get eventDurationCustom => 'Kita…';
+
+  @override
+  String get durationHoursLabel => 'Valandos';
+
+  @override
+  String get durationMinutesLabel => 'Minutės';
+
+  @override
+  String get eventDurationInvalid => 'Įveskite trukmę nuo 1 min iki 24 val.';
 
   @override
   String get eventPrepDaysLabel => 'Pasiruošimo dienos';
@@ -1184,7 +1205,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Įvesk el. paštą ir atsiųsime 6 skaitmenų kodą. Slaptažodžio nereikia.';
+      'Prisijunk el. paštu ir slaptažodžiu. Esi naujas? Pasirink bent 8 simbolių slaptažodį ir susikurk paskyrą.';
 
   @override
   String get signInEmail => 'El. paštas';
@@ -1226,6 +1247,26 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Nepavyko pasiekti serverio. Patikrink ryšį.';
+
+  @override
+  String get signInPassword => 'Slaptažodis';
+
+  @override
+  String get signInCreateAccount => 'Sukurti paskyrą';
+
+  @override
+  String get signInUseCode => 'Verčiau atsiųsk kodą el. paštu';
+
+  @override
+  String get signInErrorPassword => 'Neteisingas el. paštas arba slaptažodis.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'Slaptažodį turi sudaryti bent 8 simboliai.';
+
+  @override
+  String get signInErrorExists =>
+      'Paskyra su šiuo el. paštu jau yra. Prisijunk jos slaptažodžiu.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1311,18 +1352,19 @@ class AppLocalizationsLt extends AppLocalizations {
       'Paliesk + viršuje ir užrašyk, ką nori pasiekti ir iki kada.';
 
   @override
-  String get guideWeekTitle => 'Čia įrašyk savo pastovią savaitę';
-
-  @override
-  String get guideWeekText =>
-      'Paliesk + viršuje ir pridėk įprastą savaitę: darbas, paskaitos, sporto salė…';
-
-  @override
   String get guideEventsTitle => 'Čia pridėk metų įvykius';
 
   @override
   String get guideEventsText =>
       'Paliesk + viršuje ir pridėk gimtadienius, egzaminus ar atnaujinimus.';
+
+  @override
+  String get guideTodayStepTitle => 'Susikurk savo dieną';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Bakstelėk „$button“, ir programėlė sudarys šiandienos planą iš visko, ką nustatei.';
+  }
 
   @override
   String get guideTodayTitle => 'Viskas paruošta!';
@@ -1343,10 +1385,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get guideExit => 'Uždaryti vedlį';
-
-  @override
-  String get guideHoursText =>
-      'Viršuje nurodykite, kada keliatės ir einate miegoti bei kurias valandas galima planuoti: planas naudos tik jas. Išsaugokite, kad tęstumėte.';
 
   @override
   String get settingsWakeTime => 'Kėlimosi laikas';
@@ -1677,68 +1715,296 @@ class AppLocalizationsLt extends AppLocalizations {
   String get eventsSearchSeePremium => 'Peržiūrėti Premium';
 
   @override
-  String get aiChoiceTitle => "Kurį DI norite naudoti?";
+  String get eventsPremiumTeaserTitle => 'Renginiai tavo tikslams';
 
   @override
-  String get aiChoiceText => "Bet kada galite pakeisti: Nustatymai → DI.";
+  String get eventsPremiumTeaserText =>
+      'Su Premium sužinai apie visus tikrus renginius, susijusius su tavo tikslais (turnyrus, kalbų mainus, bėgimus…), šalia tavęs ar internete, su data ir nuoroda, ir vienu bakstelėjimu pridedi juos prie plano.';
 
   @override
-  String get aiModeDuaStella => "DuaStella DI";
+  String get aiChoiceTitle => 'Kurį DI norite naudoti?';
 
   @override
-  String get aiModeDuaStellaText => "Nieko nereikia nustatyti: DI veikia mūsų serveryje. Reikia paskyros ir Premium.";
+  String get aiChoiceText => 'Bet kada galite pakeisti: Nustatymai → DI.';
 
   @override
-  String get aiModeOwnKey => "Mano raktas";
+  String get aiModeDuaStella => 'DuaStella DI';
 
   @override
-  String get aiModeOwnKeyText => "Įklijuokite savo Anthropic arba OpenAI raktą. Už jį mokate jūs, ir jis saugomas tik šiame telefone.";
+  String get aiModeDuaStellaText =>
+      'Nieko nereikia nustatyti: DI veikia mūsų serveryje. Reikia paskyros ir Premium.';
 
   @override
-  String get aiModeLater => "Vėliau";
+  String get aiModeOwnKey => 'Mano raktas';
 
   @override
-  String get aiModeLaterText => "Programėlė veikia ir be DI, su taisyklėmis paremtais planais. Galite pakeisti: Nustatymai → DI.";
+  String get aiModeOwnKeyText =>
+      'Įklijuokite savo Anthropic arba OpenAI raktą. Už jį mokate jūs, ir jis saugomas tik šiame telefone.';
 
   @override
-  String get aiKeyCheck => "Patikrinti ir išsaugoti";
+  String get aiModeLater => 'Vėliau';
 
   @override
-  String get aiKeyChecking => "Tikrinama…";
+  String get aiModeLaterText =>
+      'Programėlė veikia ir be DI, su taisyklėmis paremtais planais. Galite pakeisti: Nustatymai → DI.';
 
   @override
-  String get aiKeyValid => "Raktas veikia ir išsaugotas";
+  String get aiKeyCheck => 'Patikrinti ir išsaugoti';
 
   @override
-  String get aiKeyInvalid => "Šis raktas neveikia. Patikrinkite jį ir bandykite dar kartą.";
+  String get aiKeyChecking => 'Tikrinama…';
 
   @override
-  String get errorAiOff => "DI nepasirinktas. Pasirinkite jį: Nustatymai → DI.";
+  String get aiKeyValid => 'Raktas veikia ir išsaugotas';
 
   @override
-  String get errorAiNeedsAccount => "DuaStella DI reikia paskyros. Prisijunkite nustatymuose.";
+  String get aiKeyInvalid =>
+      'Šis raktas neveikia. Patikrinkite jį ir bandykite dar kartą.';
 
   @override
-  String get errorAiNeedsPremium => "DuaStella DI yra Premium dalis. Įsigykite Premium arba naudokite savo raktą: Nustatymai → DI.";
+  String get errorAiOff => 'DI nepasirinktas. Pasirinkite jį: Nustatymai → DI.';
 
   @override
-  String get notNow => "Ne dabar";
+  String get errorAiNeedsAccount =>
+      'DuaStella DI reikia paskyros. Prisijunkite nustatymuose.';
 
   @override
-  String get planFree => "Nemokamai";
+  String get errorAiNeedsPremium =>
+      'DuaStella DI yra Premium dalis. Įsigykite Premium arba naudokite savo raktą: Nustatymai → DI.';
 
   @override
-  String get planFreeDetail => "Be DuaStella DI: planai pagal taisykles arba su jūsų raktu.";
+  String get notNow => 'Ne dabar';
 
   @override
-  String get onboardingAccountRequiredTitle => "Jūsų paskyra";
+  String get planFree => 'Nemokamai';
 
   @override
-  String get onboardingAccountRequiredText => "DuaStella DI veikia per mūsų serverį, todėl reikia paskyros. Prisijunkite su Google arba el. paštu.";
+  String get planFreeDetail =>
+      'Be DuaStella DI: planai pagal taisykles arba su jūsų raktu.';
 
   @override
-  String get onboardingPlansTitle => "Pasirinkite planą";
+  String get onboardingAccountRequiredTitle => 'Jūsų paskyra';
 
   @override
-  String get onboardingFreeNeedsPremium => "DuaStella DI reikia Premium. Pasirinkite kitą DI parinktį.";
+  String get onboardingAccountRequiredText =>
+      'DuaStella DI veikia per mūsų serverį, todėl reikia paskyros. Prisijunkite su Google arba el. paštu.';
+
+  @override
+  String get onboardingPlansTitle => 'Pasirinkite planą';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'DuaStella DI reikia Premium. Pasirinkite kitą DI parinktį.';
+
+  @override
+  String get onboardingSignInTitle => 'Susikurkite paskyrą';
+
+  @override
+  String get onboardingSignInText =>
+      'Prisijunkite, kad pradėtumėte. Pirmasis DI pavyzdys – mūsų dovana.';
+
+  @override
+  String get demoTitle => 'Koks jūsų tikslas?';
+
+  @override
+  String get demoText =>
+      'Bet koks: didelis, mažas ar šiek tiek kvailas. Parašykite jį ir pažiūrėkite, kaip DuaStella jį įgyvendintų.';
+
+  @override
+  String get demoHint => 'pvz. Iki vasaros kalbėti itališkai';
+
+  @override
+  String get demoButton => 'Parodykite';
+
+  @override
+  String get demoLoading => 'Planuoju jūsų tikslą…';
+
+  @override
+  String demoBy(String date) {
+    return 'Iki $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Išmatuojami veiksmai';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · po $minutes min';
+  }
+
+  @override
+  String get demoStepsTitle => 'Etapai';
+
+  @override
+  String get demoSavedForLater =>
+      'Kai nustatysite tikslus, šis bus paruoštas išsaugoti.';
+
+  @override
+  String get demoUsed => 'Nemokamą pavyzdį jau panaudojote.';
+
+  @override
+  String get demoError =>
+      'Nepavyko sukurti pavyzdžio. Bandykite dar kartą arba aprašykite tikslą kitaip.';
+
+  @override
+  String get demoSkip => 'Praleisti';
+
+  @override
+  String get starterTitle => 'Pradėti nuo šablono';
+
+  @override
+  String get starterHint =>
+      'Vienas palietimas ir viskas užpildyta. Pakeiskite, ką norite, ir išsaugokite.';
+
+  @override
+  String get starterHoursApplied =>
+      'Užpildyta. Patikrinkite laikus ir išsaugokite.';
+
+  @override
+  String get starterStudent => 'Studentas';
+
+  @override
+  String get starterOffice => 'Biuras 9–17';
+
+  @override
+  String get starterShift => 'Pamaininis darbas (6–14)';
+
+  @override
+  String get starterFreelancer => 'Laisvai samdomas';
+
+  @override
+  String get starterBlockClasses => 'Pamokos';
+
+  @override
+  String get starterBlockShift => 'Pamaina';
+
+  @override
+  String get starterObjLanguage => 'Išmokti kalbą';
+
+  @override
+  String get starterObjRun => 'Nubėgti 10 km';
+
+  @override
+  String get starterObjExam => 'Išlaikyti egzaminą';
+
+  @override
+  String get starterObjReading => 'Perskaityti 6 knygas';
+
+  @override
+  String get starterMetricLessons => 'Kalbos pamokos';
+
+  @override
+  String get starterMetricRuns => 'Treniruočių bėgimai';
+
+  @override
+  String get starterMetricStudy => 'Mokymosi sesijos';
+
+  @override
+  String get starterMetricReading => 'Skaitymo sesijos';
+
+  @override
+  String get starterUnitLessons => 'pamokos';
+
+  @override
+  String get starterUnitRuns => 'bėgimai';
+
+  @override
+  String get starterUnitSessions => 'sesijos';
+
+  @override
+  String get starterUnitBooks => 'knygos';
+
+  @override
+  String get guideFreeTimeTotal => 'per savaitę tavo tikslams';
+
+  @override
+  String get guideFitTitle => 'Ar tavo tikslai telpa?';
+
+  @override
+  String get guideFitFits =>
+      'Telpa. Planai paskirstys darbą tavo laisvam laikui.';
+
+  @override
+  String get guideFitTight =>
+      'Ankšta. Įmanoma, bet su maža atsarga: kiekviena prarasta diena jausis.';
+
+  @override
+  String get guideFitNoFit =>
+      'Taip netelpa. Atidėk terminą, sumažink tikslą arba pašalink vieną tikslą.';
+
+  @override
+  String get guideFitReview => 'Peržiūrėti tikslus';
+
+  @override
+  String get guideContinueAnyway => 'Vis tiek tęsti';
+
+  @override
+  String get demoUnavailable =>
+      'DI pavyzdys šiuo metu nepasiekiamas. Bakstelėk Praleisti ir tęsk: tikslus galėsi nustatyti vėliau.';
+
+  @override
+  String get demoBusy =>
+      'DI šiuo metu užimtas. Bandyk dar kartą po minutės arba bakstelėk Praleisti.';
+
+  @override
+  String get demoLoadingProfile => 'Įsivaizduoju žmogų, kuris jau to pasiekė…';
+
+  @override
+  String get demoLoadingActions =>
+      'Paverčiu tai veiksmais, kuriuos gali kartoti ir matuoti…';
+
+  @override
+  String get demoLoadingSteps => 'Sudėlioju žingsnius iš eilės…';
+
+  @override
+  String get introHoursTitle => 'Kada tavo diena prasideda ir baigiasi?';
+
+  @override
+  String get introHoursText =>
+      'Bakstelėk ir nustatyk, kada keliesi ir kada eini miegoti.';
+
+  @override
+  String get introHoursAwake => 'budrus kasdien';
+
+  @override
+  String get introHoursNote =>
+      'Tavo planai prasideda praėjus 30 minučių po kėlimosi ir baigiasi likus 30 minučių iki miego. Tai gali patikslinti Nustatymuose.';
+
+  @override
+  String get introHoursTooShort =>
+      'Palik bent 2 valandas tarp kėlimosi ir ėjimo miegoti.';
+
+  @override
+  String get introWeekTitle => 'Kokia tavo įprasta savaitė?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Pasirink tą, kuri labiausiai panaši į tavo. Kiekvieną bloką vėliau galėsi pakeisti skiltyje „$tab“.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Jau turi pastovią savaitę. Jos blokus gali pritaikyti čia arba vėliau.';
+
+  @override
+  String get introWeekAdjust => 'Pritaikyti blokus';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '„$goal“ reikia maždaug $time per savaitę.';
+  }
+
+  @override
+  String get introGoalFits => 'Telpa, su atsarga.';
+
+  @override
+  String get introGoalTight =>
+      'Telpa, bet vos vos: kiekviena prarasta diena jausis.';
+
+  @override
+  String get introGoalNoFit =>
+      'Taip netelpa. Išsaugodamas gali atidėti terminą arba sumažinti tikslą.';
+
+  @override
+  String get aiRecommended => 'Rekomenduojama';
 }

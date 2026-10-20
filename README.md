@@ -10,7 +10,7 @@ ship it: the app, the backend server and the marketing website.
 | Folder                     | What it is                                                                 |
 | -------------------------- | -------------------------------------------------------------------------- |
 | [`app/`](app/README.md)         | The Flutter app (Android, iOS, web, desktop), translated into the 24 official EU languages. |
-| [`server/`](server/README.md)   | Node.js + Express backend: serves the website, exposes the `/api`, and sells Premium (Monthly, Yearly, Lifetime) through Stripe. |
+| [`server/`](server/README.md)   | Node.js + Express backend: serves the website, exposes the `/api`, and sells Premium (Monthly, Yearly) through Google Play (app) and Stripe (website). |
 | [`website/`](website/README.md) | Static marketing site (HTML/CSS/JS; `build.js` writes one page per language) with pricing and checkout, translated into the 24 EU languages. |
 | [`deploy/`](deploy/GUIA.md)     | Production on a VPS: Docker image, Caddy (automatic HTTPS for duastella.com), daily database backup, and a step-by-step guide in Spanish. |
 
@@ -20,12 +20,17 @@ How they fit together:
   see `WEBSITE_DIR`) and the API under `/api` on the same origin.
 - The website's pricing buttons call `POST /api/checkout` and redirect to
   Stripe; the Stripe webhook records the subscription on the server.
-- The **app**'s Premium screen starts a checkout for its install ID with
-  `POST /api/checkout`, opens the Stripe page in the browser, and asks the
-  server (`GET /api/subscription/:userId`) whether Premium is active.
+- The **Android app** sells Premium through Google Play Billing: Google
+  Play takes the payment, and the server checks each purchase token with
+  the Play Developer API (`POST /api/billing/google/verify`) before
+  recording Premium for the signed-in account. Off Android, the Premium
+  screen opens a Stripe checkout (`POST /api/checkout`) in the browser.
+  Either way the app asks the server (`GET /api/auth/me`) whether Premium
+  is active.
 - The plans and prices are defined in `server/src/plans.js` and mirrored in
-  `app/lib/screens/premium_screen.dart` and `website/src/index.html` — keep them in
-  sync.
+  `app/lib/screens/premium_screen.dart` (texts: `planMonthlyPrice`,
+  `planYearlyPrice`), `website/src/index.html` and the Play Console
+  subscriptions `premium_monthly` / `premium_yearly` — keep them in sync.
 
 ## Running each part
 
@@ -58,8 +63,9 @@ flutter pub get
 flutter run --dart-define=CALENDARIA_SERVER_URL=http://<host>:3000
 ```
 
-`CALENDARIA_SERVER_URL` is optional; it defaults to `http://10.0.2.2:3000`,
-the host machine as seen from the Android emulator. AI-generated content needs
+`CALENDARIA_SERVER_URL` is optional; it defaults to the production server,
+`https://duastella.com` (a local server is `http://10.0.2.2:3000` from the
+Android emulator). AI-generated content needs
 an Anthropic or OpenAI API key, added from the app's settings. See
 [`app/README.md`](app/README.md) for the app's architecture.
 

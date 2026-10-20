@@ -1,11 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The steps of the first-run setup guide, in order: the user sets their
-/// usable hours, then their fixed week, then their objectives and their
-/// events of the year. Finishing the last step opens Today and generates
-/// the day's first plan (see [SetupGuide.generateFirstPlan]).
-enum GuideStep { usableHours, week, objectives, events }
+/// The steps of the first-run setup guide, in order: the user writes their
+/// objectives and their events of the year (the hours and the fixed week
+/// are set in the introduction, `intro_pages.dart`). The last step opens
+/// Today, still empty, and waits for the user to create today's plan with
+/// its button.
+enum GuideStep { objectives, events, today }
 
 /// Where the setup guide is. `HomeScreen` shows its banner and opens the
 /// matching tab; the introduction starts it. Saved in `shared_preferences`,
@@ -13,7 +14,10 @@ enum GuideStep { usableHours, week, objectives, events }
 class SetupGuide extends ChangeNotifier {
   static final SetupGuide instance = SetupGuide();
 
-  static const _key = 'setup_guide_step';
+  static const _key = 'setup_guide_step_v2';
+  // Before the hours and the week moved to the introduction: 0 hours,
+  // 1 week, 2 objectives, 3 events, 4 today.
+  static const _oldKey = 'setup_guide_step';
   static const _completedKey = 'setup_guide_completed';
   static const _hoursSavedKey = 'usable_hours_saved';
 
@@ -24,13 +28,16 @@ class SetupGuide extends ChangeNotifier {
   /// compulsory: no exit, and only the events step can be skipped.
   bool firstRun = true;
 
-  /// Set when the last step is finished. `HomeScreen` then opens Today, and
-  /// `TodayScreen` generates today's plan and clears it.
-  final generateFirstPlan = ValueNotifier<bool>(false);
-
   Future<void> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      final old = prefs.getInt(_oldKey);
+      if (old != null) {
+        // A guide left halfway on the hours or the week goes on at the
+        // objectives.
+        await prefs.setInt(_key, old <= 2 ? 0 : old - 2);
+        await prefs.remove(_oldKey);
+      }
       final i = prefs.getInt(_key);
       step = i == null || i < 0 || i >= GuideStep.values.length
           ? null
@@ -54,8 +61,6 @@ class SetupGuide extends ChangeNotifier {
       } catch (e) {
         debugPrint('SetupGuide.next failed: $e');
       }
-      // Before finish(), so HomeScreen's listener already sees it.
-      if (s != null) generateFirstPlan.value = true;
       return finish();
     }
     return _set(GuideStep.values[s.index + 1]);

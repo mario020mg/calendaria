@@ -231,6 +231,10 @@ class AiContextBuilder {
       'activation_level': effective.name,
       'activation_label': effective.label,
 
+      // When the user wakes up and goes to bed (context only: blocks still
+      // go inside usable_start–usable_end).
+      'wake_time': TimeUtils.fmt(cfg.wakeTime),
+      'bed_time': TimeUtils.fmt(cfg.bedTime),
       'usable_start': TimeUtils.fmt(cfg.usableStart),
       'usable_end': TimeUtils.fmt(cfg.usableEnd),
       'usable_total_minutes': TimeUtils.usableMinutes(cfg),

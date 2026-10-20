@@ -7,6 +7,7 @@ import 'package:ai_calendar/utils/rep_split.dart';
 import 'package:ai_calendar/utils/step_deadlines.dart';
 import 'package:ai_calendar/utils/unsaved_changes.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
@@ -98,12 +99,17 @@ class ObjectiveFormScreen extends StatefulWidget {
   final ObjectiveDao? objectiveDao;
   final UserConfigDao? userConfigDao;
 
+  /// A new objective prefilled from a starter (`services/starters.dart`) or
+  /// the introduction's demo; saved as new. Ignored when [objective] is set.
+  final Objective? starter;
+
   const ObjectiveFormScreen({
     super.key,
     this.objective,
     required this.aiService,
     this.objectiveDao,
     this.userConfigDao,
+    this.starter,
   });
 
   @override
@@ -146,7 +152,7 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
     _dao = widget.objectiveDao ?? Repository.instance.objective;
     _userConfigDao = widget.userConfigDao ?? Repository.instance.userConfig;
     _showDetails = _isEdit;
-    final m = widget.objective;
+    final m = widget.objective ?? widget.starter;
     if (m != null) {
       _nameCtrl.text = m.name;
       _unitCtrl.text = m.unit;
@@ -158,7 +164,10 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
         _metrics.add(_IndicatorDraft.fromIndicator(ind));
       }
     }
-    _initialSnapshot = _snapshot();
+    // A starter isn't saved yet, so going back asks first.
+    _initialSnapshot = widget.objective == null && widget.starter != null
+        ? const []
+        : _snapshot();
   }
 
   // ── Unsaved changes (cycle #45) ───────────────────────────────────────────
@@ -381,6 +390,7 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
             child: Text(l.cancel),
           ),
           FilledButton(
+            style: compactFilledButton,
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l.replace),
           ),
@@ -1059,12 +1069,12 @@ class _IndicatorDraftTileState extends State<_IndicatorDraftTile> {
             contentPadding: EdgeInsets.zero,
             dense: true,
             title: Text(l.oncePerDay, style: const TextStyle(fontSize: 13)),
-            subtitle: Text(l.oncePerDayHint,
-                style: const TextStyle(fontSize: 12)),
+            subtitle:
+                Text(l.oncePerDayHint, style: const TextStyle(fontSize: 12)),
             value: d.maxRepsPerDay != null,
             onChanged: widget.enabled
-                ? (on) => setState(
-                    () => d.maxRepsPerDay = on ? d.oneRepPerDay : null)
+                ? (on) =>
+                    setState(() => d.maxRepsPerDay = on ? d.oneRepPerDay : null)
                 : null,
           ),
           if (d.showAdvanced)

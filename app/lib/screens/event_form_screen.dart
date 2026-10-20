@@ -3,6 +3,7 @@ import 'package:ai_calendar/utils/duration_format.dart';
 import 'package:ai_calendar/utils/number_input.dart';
 import 'package:ai_calendar/utils/unsaved_changes.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../db/daos/annual_event_dao.dart';
@@ -36,6 +37,13 @@ class _EventFormScreenState extends State<EventFormScreen> {
   /// user finds the time.
   int? _durationMinutes;
   static const _durationPresets = [15, 30, 45, 60, 90, 120, 180, 240, 360, 480];
+
+  /// Dropdown value of the "Custom…" entry, which asks for hours + minutes.
+  static const _customDuration = -1;
+
+  /// Bumped after the custom dialog so the dropdown drops a cancelled
+  /// "Custom…" selection and shows [_durationMinutes] again.
+  int _durationFieldRev = 0;
 
   /// Whole part of the day the event takes; when set it replaces
   /// [_durationMinutes].
@@ -146,6 +154,20 @@ class _EventFormScreenState extends State<EventFormScreen> {
     }
   }
 
+  /// Asks for an exact duration in hours and minutes. Cancelling keeps the
+  /// previous one.
+  Future<void> _pickCustomDuration() async {
+    final picked = await showDialog<int>(
+      context: context,
+      builder: (_) => _CustomDurationDialog(initialMinutes: _durationMinutes),
+    );
+    if (!mounted) return;
+    setState(() {
+      if (picked != null) _durationMinutes = picked;
+      _durationFieldRev++;
+    });
+  }
+
   /// Switches between an annual event (no year) and a one-off one. A new
   /// one-off event gets the next year in which its month/day hasn't passed
   /// yet (and, for Feb 29, that has a Feb 29).
@@ -235,7 +257,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<ActionType>(
-                    value: type,
+                    initialValue: type,
                     decoration: InputDecoration(labelText: l.eventActionType),
                     items: ActionType.values
                         .map((a) => DropdownMenuItem(
@@ -254,6 +276,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
                 child: Text(l.cancel),
               ),
               FilledButton(
+                style: compactFilledButton,
                 onPressed: descCtrl.text.trim().isEmpty || hours == null
                     ? null
                     : () => Navigator.pop(ctx, true),
@@ -304,6 +327,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
+                minimumSize: compactButtonSize,
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
@@ -463,7 +487,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
             // ── Slot ──────────────────────────────────────────────────────
             DropdownButtonFormField<EventSlot?>(
               key: const Key('eventSlotField'),
-              value: _slot,
+              initialValue: _slot,
               decoration: InputDecoration(
                 labelText: l.eventSlot,
                 helperText: l.eventSlotHelper,
@@ -480,7 +504,8 @@ class _EventFormScreenState extends State<EventFormScreen> {
             // ── Duration (only without a slot) ────────────────────────────
             if (_slot == null) ...[
               DropdownButtonFormField<int?>(
-                value: _durationMinutes,
+                key: ValueKey('eventDurationField_$_durationFieldRev'),
+                initialValue: _durationMinutes,
                 decoration: InputDecoration(
                   labelText: l.duration,
                   helperText: l.eventDurationHelper,
@@ -494,10 +519,16 @@ class _EventFormScreenState extends State<EventFormScreen> {
                   }.toList()
                     ..sort())
                     DropdownMenuItem(value: m, child: Text(formatMinutes(m))),
+                  DropdownMenuItem(
+                    value: _customDuration,
+                    child: Text(l.eventDurationCustom),
+                  ),
                 ],
                 onChanged: _isSaving
                     ? null
-                    : (v) => setState(() => _durationMinutes = v),
+                    : (v) => v == _customDuration
+                        ? _pickCustomDuration()
+                        : setState(() => _durationMinutes = v),
               ),
               const SizedBox(height: 16),
             ],
@@ -533,7 +564,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
             ] else ...[
               // ── Min activation ──────────────────────────────────────────
               DropdownButtonFormField<ActivationLevel?>(
-                value: _minActivation,
+                initialValue: _minActivation,
                 decoration: InputDecoration(
                   labelText: l.eventMinActivation,
                 ),
@@ -610,6 +641,112 @@ class _EventFormScreenState extends State<EventFormScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Hours + minutes fields for an exact event duration. Pops the total in
+/// minutes (1 min to 24 h), or null on cancel.
+class _CustomDurationDialog extends StatefulWidget {
+  final int? initialMinutes;
+  const _CustomDurationDialog({this.initialMinutes});
+
+  @override
+  State<_CustomDurationDialog> createState() => _CustomDurationDialogState();
+}
+
+class _CustomDurationDialogState extends State<_CustomDurationDialog> {
+  static const _maxMinutes = 24 * 60;
+
+  late final TextEditingController _hoursCtrl;
+  late final TextEditingController _minutesCtrl;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final initial = widget.initialMinutes;
+    _hoursCtrl = TextEditingController(
+      text: initial == null ? '' : '${initial ~/ 60}',
+    );
+    _minutesCtrl = TextEditingController(
+      text: initial == null ? '' : '${initial % 60}',
+    );
+  }
+
+  @override
+  void dispose() {
+    _hoursCtrl.dispose();
+    _minutesCtrl.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final hours = int.tryParse(_hoursCtrl.text) ?? 0;
+    final minutes = int.tryParse(_minutesCtrl.text) ?? 0;
+    final total = hours * 60 + minutes;
+    if (total < 1 || total > _maxMinutes) {
+      setState(() => _error = context.l10n.eventDurationInvalid);
+      return;
+    }
+    Navigator.pop(context, total);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AlertDialog(
+      title: Text(l.duration),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  key: const Key('customDurationHours'),
+                  controller: _hoursCtrl,
+                  autofocus: true,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: l.durationHoursLabel,
+                    hintText: '0',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: TextField(
+                  key: const Key('customDurationMinutes'),
+                  controller: _minutesCtrl,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: l.durationMinutesLabel,
+                    hintText: '0',
+                  ),
+                  onSubmitted: (_) => _submit(),
+                ),
+              ),
+            ],
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              _error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l.cancel),
+        ),
+        FilledButton(onPressed: _submit, child: Text(l.save)),
+      ],
     );
   }
 }

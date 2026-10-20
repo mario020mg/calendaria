@@ -29,6 +29,13 @@ class AppColors {
   static const outline = Color(0xFF2E3258); // borders / dividers
 }
 
+/// Minimum size for a filled button next to other widgets (a Row, a dialog's
+/// actions). The theme's default is full width (`Size.fromHeight`), which
+/// can't be laid out there: the button gets no size and doesn't show.
+const compactButtonSize = Size(64, 44);
+final compactFilledButton =
+    FilledButton.styleFrom(minimumSize: compactButtonSize);
+
 // ── Theme ─────────────────────────────────────────────────────────────────────
 
 ThemeData aiCalendarTheme() {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../db/daos/annual_event_dao.dart';
 import '../db/daos/objective_dao.dart';
@@ -103,6 +104,7 @@ class _EventsScreenState extends State<EventsScreen> {
           TextButton(
               onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
           FilledButton(
+            style: compactFilledButton,
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l.eventsSearchSeePremium),
           ),
@@ -110,10 +112,13 @@ class _EventsScreenState extends State<EventsScreen> {
       ),
     );
     if (open != true || !mounted) return;
+    await _openPremium();
+  }
+
+  Future<void> _openPremium() async {
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => PremiumScreen(
         billing: _billing,
-        onPurchase: (plan) => _billing.startCheckout(plan.id),
       ),
     ));
   }
@@ -339,15 +344,18 @@ class _EventsScreenState extends State<EventsScreen> {
               builder: (context, premium, _) {
                 final upcoming =
                     premium ? _upcomingSuggested : const <SuggestedEvent>[];
-                final header = upcoming.isEmpty
-                    ? null
-                    : _SuggestedSection(
-                        suggestions: upcoming,
-                        isAdded: _isAdded,
-                        isAdding: _adding.contains,
-                        onAdd: _addSuggestion,
-                        onOpenLink: _openLink,
-                      );
+                // Without Premium, say what it adds here.
+                final Widget? header = !premium
+                    ? _PremiumEventsTeaser(onSeePremium: _openPremium)
+                    : upcoming.isEmpty
+                        ? null
+                        : _SuggestedSection(
+                            suggestions: upcoming,
+                            isAdded: _isAdded,
+                            isAdding: _adding.contains,
+                            onAdd: _addSuggestion,
+                            onOpenLink: _openLink,
+                          );
                 if (_events.isEmpty) {
                   if (header == null) {
                     return _EmptyState(onAdd: () => _openForm());
@@ -377,6 +385,54 @@ class _EventsScreenState extends State<EventsScreen> {
 }
 
 // ── Suggested events ──────────────────────────────────────────────────────────
+
+/// Shown without Premium: Premium finds real events related to the user's
+/// objectives, and a button opens the Premium screen.
+class _PremiumEventsTeaser extends StatelessWidget {
+  const _PremiumEventsTeaser({required this.onSeePremium});
+
+  final VoidCallback onSeePremium;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final colorScheme = Theme.of(context).colorScheme;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: colorScheme.primary.withValues(alpha: 0.5)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(Icons.travel_explore, color: colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(l.eventsPremiumTeaserTitle,
+                    style: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.bold)),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            Text(l.eventsPremiumTeaserText,
+                style: TextStyle(color: colorScheme.onSurfaceVariant)),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: onSeePremium,
+                child: Text(l.eventsSearchSeePremium),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class _SuggestedSection extends StatelessWidget {
   const _SuggestedSection({
@@ -497,6 +553,9 @@ class _SuggestedCard extends StatelessWidget {
                 added
                     ? Icon(Icons.check_circle, color: colorScheme.primary)
                     : FilledButton.tonalIcon(
+                        // Not the theme's full width: it sits in a Row.
+                        style: FilledButton.styleFrom(
+                            minimumSize: const Size(0, 40)),
                         onPressed: adding ? null : onAdd,
                         icon: adding
                             ? const SizedBox(

@@ -466,6 +466,21 @@ class AppLocalizationsGa extends AppLocalizations {
       'Níorbh fhéidir an íocaíocht a chríochnú. Bain triail eile as.';
 
   @override
+  String get premiumPending =>
+      'Tá Google Play ag fanacht leis an íocaíocht. Casfar Premium air a luaithe is a bheidh sí déanta.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Baineann an ceannach seo le cuntas DuaStella eile. Sínigh isteach leis an gcuntas sin chun é a úsáid.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Níl Google Play ar fáil ar an ngléas seo.';
+
+  @override
+  String get premiumManage => 'Bainistigh';
+
+  @override
   String get premiumActive => 'Premium gníomhach';
 
   @override
@@ -537,12 +552,6 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Uaireanta inúsáidte';
-
-  @override
-  String get settingsDayStart => 'Tús an lae';
-
-  @override
-  String get settingsDayEnd => 'Deireadh an lae';
 
   @override
   String get settingsDefaultActivation => 'Gníomhachtú réamhshocraithe';
@@ -823,6 +832,18 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get noDuration => 'Gan fad';
+
+  @override
+  String get eventDurationCustom => 'Saincheaptha…';
+
+  @override
+  String get durationHoursLabel => 'Uaireanta';
+
+  @override
+  String get durationMinutesLabel => 'Nóiméid';
+
+  @override
+  String get eventDurationInvalid => 'Cuir isteach fad idir 1 nóim agus 24 u';
 
   @override
   String get eventPrepDaysLabel => 'Laethanta ullmhúcháin';
@@ -1187,7 +1208,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Cuir isteach do ríomhphost agus seolfaimid cód 6 dhigit chugat. Níl pasfhocal ag teastáil.';
+      'Sínigh isteach le do ríomhphost agus do phasfhocal. Nua anseo? Roghnaigh pasfhocal 8 gcarachtar ar a laghad agus cruthaigh do chuntas.';
 
   @override
   String get signInEmail => 'Ríomhphost';
@@ -1229,6 +1250,26 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí. Seiceáil do cheangal.';
+
+  @override
+  String get signInPassword => 'Pasfhocal';
+
+  @override
+  String get signInCreateAccount => 'Cruthaigh cuntas';
+
+  @override
+  String get signInUseCode => 'Seol cód chugam ar ríomhphost ina ionad';
+
+  @override
+  String get signInErrorPassword => 'Ríomhphost nó pasfhocal mícheart.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'Caithfidh 8 gcarachtar ar a laghad a bheith sa phasfhocal.';
+
+  @override
+  String get signInErrorExists =>
+      'Tá cuntas ann cheana leis an ríomhphost seo. Sínigh isteach lena phasfhocal.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1314,18 +1355,19 @@ class AppLocalizationsGa extends AppLocalizations {
       'Tapáil + ag an mbarr agus scríobh cad ba mhaith leat a bhaint amach agus faoi cén uair.';
 
   @override
-  String get guideWeekTitle => 'Cuir isteach do sheachtain sheasta anseo';
-
-  @override
-  String get guideWeekText =>
-      'Tapáil + ag an mbarr agus cuir do ghnáthsheachtain leis: obair, ranganna, giomnáisiam…';
-
-  @override
   String get guideEventsTitle => 'Cuir imeachtaí na bliana anseo';
 
   @override
   String get guideEventsText =>
       'Tapáil + ag an mbarr agus cuir breithlaethanta, scrúduithe nó athnuachan leis.';
+
+  @override
+  String get guideTodayStepTitle => 'Cruthaigh do lá';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Tapáil “$button” agus déanfaidh an aip plean an lae inniu as gach a bhfuil socraithe agat.';
+  }
 
   @override
   String get guideTodayTitle => 'Gach rud réidh!';
@@ -1347,10 +1389,6 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get guideExit => 'Dún an treoir';
-
-  @override
-  String get guideHoursText =>
-      'Socraigh thuas cathain a dhúisíonn tú agus a théann tú a chodladh, agus cé na huaireanta is féidir a phleanáil: ní úsáidfidh an plean ach iad sin. Sábháil chun leanúint ar aghaidh.';
 
   @override
   String get settingsWakeTime => 'Am múscailte';
@@ -1686,68 +1724,298 @@ class AppLocalizationsGa extends AppLocalizations {
   String get eventsSearchSeePremium => 'Féach ar Premium';
 
   @override
-  String get aiChoiceTitle => "Cén IS ba mhaith leat a úsáid?";
+  String get eventsPremiumTeaserTitle => 'Imeachtaí do do spriocanna';
 
   @override
-  String get aiChoiceText => "Is féidir leat é a athrú am ar bith i Socruithe → IS.";
+  String get eventsPremiumTeaserText =>
+      'Le Premium, faigheann tú eolas ar na himeachtaí fíora go léir a bhaineann le do spriocanna (comórtais, malartuithe teanga, rásaí…) in aice leat nó ar líne, lena ndáta agus a nasc, agus cuireann tú le do phlean iad le tapáil amháin.';
 
   @override
-  String get aiModeDuaStella => "IS DuaStella";
+  String get aiChoiceTitle => 'Cén IS ba mhaith leat a úsáid?';
 
   @override
-  String get aiModeDuaStellaText => "Níl aon rud le socrú: ritheann an IS ar ár bhfreastalaí. Teastaíonn cuntas agus Premium.";
+  String get aiChoiceText =>
+      'Is féidir leat é a athrú am ar bith i Socruithe → IS.';
 
   @override
-  String get aiModeOwnKey => "Mo eochair féin";
+  String get aiModeDuaStella => 'IS DuaStella';
 
   @override
-  String get aiModeOwnKeyText => "Greamaigh d'eochair Anthropic nó OpenAI. Íocann tusa as, agus ní stóráiltear í ach ar an bhfón seo.";
+  String get aiModeDuaStellaText =>
+      'Níl aon rud le socrú: ritheann an IS ar ár bhfreastalaí. Teastaíonn cuntas agus Premium.';
 
   @override
-  String get aiModeLater => "Níos déanaí";
+  String get aiModeOwnKey => 'Mo eochair féin';
 
   @override
-  String get aiModeLaterText => "Oibríonn an aip gan IS, le pleananna déanta de réir rialacha. Is féidir é a athrú i Socruithe → IS.";
+  String get aiModeOwnKeyText =>
+      'Greamaigh d\'eochair Anthropic nó OpenAI. Íocann tusa as, agus ní stóráiltear í ach ar an bhfón seo.';
 
   @override
-  String get aiKeyCheck => "Seiceáil agus sábháil";
+  String get aiModeLater => 'Níos déanaí';
 
   @override
-  String get aiKeyChecking => "Á sheiceáil…";
+  String get aiModeLaterText =>
+      'Oibríonn an aip gan IS, le pleananna déanta de réir rialacha. Is féidir é a athrú i Socruithe → IS.';
 
   @override
-  String get aiKeyValid => "Oibríonn an eochair agus tá sí sábháilte";
+  String get aiKeyCheck => 'Seiceáil agus sábháil';
 
   @override
-  String get aiKeyInvalid => "Ní oibríonn an eochair sin. Seiceáil í agus bain triail eile as.";
+  String get aiKeyChecking => 'Á sheiceáil…';
 
   @override
-  String get errorAiOff => "Níl aon IS roghnaithe. Roghnaigh ceann i Socruithe → IS chun é seo a úsáid.";
+  String get aiKeyValid => 'Oibríonn an eochair agus tá sí sábháilte';
 
   @override
-  String get errorAiNeedsAccount => "Teastaíonn cuntas ó IS DuaStella. Sínigh isteach ó Socruithe.";
+  String get aiKeyInvalid =>
+      'Ní oibríonn an eochair sin. Seiceáil í agus bain triail eile as.';
 
   @override
-  String get errorAiNeedsPremium => "Is cuid de Premium é IS DuaStella. Faigh Premium nó úsáid d'eochair féin i Socruithe → IS.";
+  String get errorAiOff =>
+      'Níl aon IS roghnaithe. Roghnaigh ceann i Socruithe → IS chun é seo a úsáid.';
 
   @override
-  String get notNow => "Ní anois";
+  String get errorAiNeedsAccount =>
+      'Teastaíonn cuntas ó IS DuaStella. Sínigh isteach ó Socruithe.';
 
   @override
-  String get planFree => "Saor in aisce";
+  String get errorAiNeedsPremium =>
+      'Is cuid de Premium é IS DuaStella. Faigh Premium nó úsáid d\'eochair féin i Socruithe → IS.';
 
   @override
-  String get planFreeDetail => "Gan IS DuaStella: pleananna de réir rialacha nó le d'eochair féin.";
+  String get notNow => 'Ní anois';
 
   @override
-  String get onboardingAccountRequiredTitle => "Do chuntas";
+  String get planFree => 'Saor in aisce';
 
   @override
-  String get onboardingAccountRequiredText => "Ritheann IS DuaStella ar ár bhfreastalaí, mar sin teastaíonn cuntas. Sínigh isteach le Google nó le do ríomhphost.";
+  String get planFreeDetail =>
+      'Gan IS DuaStella: pleananna de réir rialacha nó le d\'eochair féin.';
 
   @override
-  String get onboardingPlansTitle => "Roghnaigh do phlean";
+  String get onboardingAccountRequiredTitle => 'Do chuntas';
 
   @override
-  String get onboardingFreeNeedsPremium => "Teastaíonn Premium ó IS DuaStella. Roghnaigh rogha IS eile.";
+  String get onboardingAccountRequiredText =>
+      'Ritheann IS DuaStella ar ár bhfreastalaí, mar sin teastaíonn cuntas. Sínigh isteach le Google nó le do ríomhphost.';
+
+  @override
+  String get onboardingPlansTitle => 'Roghnaigh do phlean';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'Teastaíonn Premium ó IS DuaStella. Roghnaigh rogha IS eile.';
+
+  @override
+  String get onboardingSignInTitle => 'Cruthaigh do chuntas';
+
+  @override
+  String get onboardingSignInText =>
+      'Sínigh isteach chun tosú. Is orainne an chéad sampla IS.';
+
+  @override
+  String get demoTitle => 'Cén sprioc atá agat?';
+
+  @override
+  String get demoText =>
+      'Rud ar bith: mór, beag nó beagán amaideach. Scríobh é agus féach conas a chuirfeadh DuaStella i gcrích é.';
+
+  @override
+  String get demoHint => 'm.sh. Iodáilis a labhairt roimh an samhradh';
+
+  @override
+  String get demoButton => 'Taispeáin dom';
+
+  @override
+  String get demoLoading => 'Do sprioc á pleanáil…';
+
+  @override
+  String demoBy(String date) {
+    return 'Faoi $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Méadrachtaí inghníomhaithe';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · $minutes nóim. an ceann';
+  }
+
+  @override
+  String get demoStepsTitle => 'Céimeanna';
+
+  @override
+  String get demoSavedForLater =>
+      'Nuair a shocraíonn tú do spriocanna, beidh an ceann seo réidh le sábháil.';
+
+  @override
+  String get demoUsed => 'D\'úsáid tú do shampla saor in aisce cheana.';
+
+  @override
+  String get demoError =>
+      'Níorbh fhéidir do shampla a chruthú. Bain triail eile as, nó scríobh do sprioc ar bhealach eile.';
+
+  @override
+  String get demoSkip => 'Scipeáil';
+
+  @override
+  String get starterTitle => 'Tosaigh ó theimpléad';
+
+  @override
+  String get starterHint =>
+      'Líonann tapáil amháin é. Athraigh aon rud, ansin sábháil.';
+
+  @override
+  String get starterHoursApplied => 'Líonta. Seiceáil na hamanna agus sábháil.';
+
+  @override
+  String get starterStudent => 'Mac léinn';
+
+  @override
+  String get starterOffice => 'Oifig 9–17';
+
+  @override
+  String get starterShift => 'Obair seala (6–14)';
+
+  @override
+  String get starterFreelancer => 'Saoroibrí';
+
+  @override
+  String get starterBlockClasses => 'Ranganna';
+
+  @override
+  String get starterBlockShift => 'Seal';
+
+  @override
+  String get starterObjLanguage => 'Teanga a fhoghlaim';
+
+  @override
+  String get starterObjRun => '10 km a rith';
+
+  @override
+  String get starterObjExam => 'Scrúdú a phasáil';
+
+  @override
+  String get starterObjReading => '6 leabhar a léamh';
+
+  @override
+  String get starterMetricLessons => 'Ceachtanna teanga';
+
+  @override
+  String get starterMetricRuns => 'Ritheanna traenála';
+
+  @override
+  String get starterMetricStudy => 'Seisiúin staidéir';
+
+  @override
+  String get starterMetricReading => 'Seisiúin léitheoireachta';
+
+  @override
+  String get starterUnitLessons => 'ceachtanna';
+
+  @override
+  String get starterUnitRuns => 'ritheanna';
+
+  @override
+  String get starterUnitSessions => 'seisiúin';
+
+  @override
+  String get starterUnitBooks => 'leabhair';
+
+  @override
+  String get guideFreeTimeTotal => 'sa tseachtain do do sprioc';
+
+  @override
+  String get guideFitTitle => 'An luíonn do sprioc isteach?';
+
+  @override
+  String get guideFitFits =>
+      'Luíonn. Scaipfidh do phleananna an obair ar do chuid ama saor.';
+
+  @override
+  String get guideFitTight =>
+      'Tá sé teann. Is féidir é, ach le corrlach beag: áireofar gach lá a chailltear.';
+
+  @override
+  String get guideFitNoFit =>
+      'Ní luíonn siad mar atá. Cuir spriocdháta siar, laghdaigh sprioc nó bain cuspóir.';
+
+  @override
+  String get guideFitReview => 'Athbhreithnigh na cuspóirí';
+
+  @override
+  String get guideContinueAnyway => 'Lean ar aghaidh mar sin féin';
+
+  @override
+  String get demoUnavailable =>
+      'Níl an sampla IS ar fáil faoi láthair. Tapáil Scipeáil chun leanúint ar aghaidh: is féidir do chuspóirí a shocrú níos déanaí.';
+
+  @override
+  String get demoBusy =>
+      'Tá an IS gnóthach faoi láthair. Bain triail eile as i gceann nóiméid, nó tapáil Scipeáil.';
+
+  @override
+  String get demoLoadingProfile => 'Ag samhlú duine a bhain amach é cheana…';
+
+  @override
+  String get demoLoadingActions =>
+      'Á iompú ina ghníomhartha is féidir leat a athdhéanamh agus a thomhas…';
+
+  @override
+  String get demoLoadingSteps => 'Ag cur na gcéimeanna in ord…';
+
+  @override
+  String get introHoursTitle =>
+      'Cathain a thosaíonn agus a chríochnaíonn do lá?';
+
+  @override
+  String get introHoursText =>
+      'Tapáil chun a shocrú cathain a éiríonn tú agus cathain a théann tú a luí.';
+
+  @override
+  String get introHoursAwake => 'i do dhúiseacht gach lá';
+
+  @override
+  String get introHoursNote =>
+      'Tosaíonn do phleananna 30 nóiméad tar éis duit éirí agus críochnaíonn siad 30 nóiméad roimh am luí. Is féidir é a mhionathrú sna Socruithe.';
+
+  @override
+  String get introHoursTooShort =>
+      'Fág 2 uair an chloig ar a laghad idir éirí agus dul a luí.';
+
+  @override
+  String get introWeekTitle => 'Cén chuma atá ar do ghnáthsheachtain?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Roghnaigh an ceann is cosúla le do cheann féin. Is féidir gach bloc a athrú níos déanaí in “$tab”.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Tá seachtain sheasta agat cheana. Is féidir a bloic a choigeartú anseo nó níos déanaí.';
+
+  @override
+  String get introWeekAdjust => 'Coigeartaigh na bloic';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return 'Teastaíonn thart ar $time sa tseachtain ó “$goal”.';
+  }
+
+  @override
+  String get introGoalFits => 'Luíonn sé isteach, le spás breise.';
+
+  @override
+  String get introGoalTight =>
+      'Luíonn sé isteach, ach ar éigean: áireofar gach lá a chailltear.';
+
+  @override
+  String get introGoalNoFit =>
+      'Ní luíonn sé isteach mar atá. Nuair a shábhálann tú é is féidir an spriocdháta a chur siar nó an sprioc a laghdú.';
+
+  @override
+  String get aiRecommended => 'Molta';
 }

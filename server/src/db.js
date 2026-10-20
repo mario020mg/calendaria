@@ -1,8 +1,11 @@
 // SQLite persistence for Stripe customers and each user's subscription.
-// One `subscriptions` row per user holds their current plan and status.
+// One `subscriptions` row per user holds their current plan and status,
+// bought through Stripe (`stripe_subscription_id`) or Google Play
+// (`google_purchase_token`, see googlePlay.js).
 // `event_searches` has one row per event-suggestion search, for the quota.
 // `accounts`, `login_codes` and `sessions` back sign-in (see auth.js); a
-// user's id is their account id (`acc_<uuid>`).
+// user's id is their account id (`acc_<uuid>`). `demo_uses` holds a hash of
+// each email that used its free demo call (ai.js); it outlives the account.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -62,12 +65,23 @@ function openDatabase(databasePath) {
       last_used_at INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS sessions_account ON sessions (account_id);
+    CREATE TABLE IF NOT EXISTS demo_uses (
+      email_hash TEXT PRIMARY KEY,
+      created_at INTEGER NOT NULL
+    );
   `);
   // Email + password sign-in (website): added to databases created before it.
   const accountColumns = db.prepare('PRAGMA table_info(accounts)').all().map((c) => c.name);
   if (!accountColumns.includes('password_hash')) {
     db.exec('ALTER TABLE accounts ADD COLUMN password_hash TEXT');
   }
+  // Google Play Billing (googlePlay.js): added to databases created before it.
+  const subscriptionColumns = db.prepare('PRAGMA table_info(subscriptions)').all().map((c) => c.name);
+  if (!subscriptionColumns.includes('google_purchase_token')) {
+    db.exec('ALTER TABLE subscriptions ADD COLUMN google_purchase_token TEXT');
+  }
+  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS subscriptions_google_token
+    ON subscriptions (google_purchase_token)`);
 
   const stmts = {
     getCustomer: db.prepare('SELECT * FROM customers WHERE user_id = ?'),
@@ -82,16 +96,26 @@ function openDatabase(databasePath) {
     getBySubscriptionId: db.prepare(
       'SELECT * FROM subscriptions WHERE stripe_subscription_id = ?'
     ),
+    getByGoogleToken: db.prepare(
+      'SELECT * FROM subscriptions WHERE google_purchase_token = ?'
+    ),
+    googleTokensEndingBefore: db.prepare(`
+      SELECT google_purchase_token FROM subscriptions
+      WHERE google_purchase_token IS NOT NULL
+        AND status NOT IN ('canceled', 'incomplete')
+        AND (current_period_end IS NULL OR current_period_end < ?)
+    `),
     upsertSubscription: db.prepare(`
       INSERT INTO subscriptions (user_id, plan_id, status, stripe_customer_id,
-        stripe_subscription_id, current_period_end, updated_at)
+        stripe_subscription_id, google_purchase_token, current_period_end, updated_at)
       VALUES (@userId, @planId, @status, @stripeCustomerId,
-        @stripeSubscriptionId, @currentPeriodEnd, @now)
+        @stripeSubscriptionId, @googlePurchaseToken, @currentPeriodEnd, @now)
       ON CONFLICT(user_id) DO UPDATE SET
         plan_id = excluded.plan_id,
         status = excluded.status,
         stripe_customer_id = COALESCE(excluded.stripe_customer_id, subscriptions.stripe_customer_id),
         stripe_subscription_id = excluded.stripe_subscription_id,
+        google_purchase_token = excluded.google_purchase_token,
         current_period_end = excluded.current_period_end,
         updated_at = excluded.updated_at
     `),
@@ -143,7 +167,16 @@ function openDatabase(databasePath) {
     deleteSubscriptionOf: db.prepare('DELETE FROM subscriptions WHERE user_id = ?'),
     deleteCustomerOf: db.prepare('DELETE FROM customers WHERE user_id = ?'),
     deleteSearchesOf: db.prepare('DELETE FROM event_searches WHERE user_id = ?'),
+
+    insertDemoUse: db.prepare(
+      'INSERT OR IGNORE INTO demo_uses (email_hash, created_at) VALUES (?, ?)'
+    ),
+    deleteDemoUse: db.prepare('DELETE FROM demo_uses WHERE email_hash = ?'),
   };
+
+  // The free demo is tracked by a hash of the email, not the account id, so
+  // deleting the account and signing up again doesn't give a second one.
+  const demoKey = (email) => crypto.createHash('sha256').update(email).digest('hex');
 
   // Moves what an anonymous install bought before signing in (from before
   // accounts existed) to the account, unless the account already has a plan.
@@ -204,26 +237,40 @@ function openDatabase(databasePath) {
       return row ? row.user_id : null;
     },
 
+    findUserIdByGoogleToken(purchaseToken) {
+      const row = stmts.getByGoogleToken.get(purchaseToken);
+      return row ? row.user_id : null;
+    },
+
+    // Google Play tokens to check again: not over yet, and their period
+    // ends before [epochSeconds] (or is unknown).
+    googleTokensEndingBefore(epochSeconds) {
+      return stmts.googleTokensEndingBefore.all(epochSeconds).map((r) => r.google_purchase_token);
+    },
+
     // Saves the user's current plan. A paid lifetime plan is never replaced
     // by a recurring subscription's later updates (e.g. its cancellation),
-    // and an older subscription ending doesn't overwrite a newer active one.
+    // and an older subscription ending (Stripe or Google Play) doesn't
+    // overwrite a newer active one.
     saveSubscription({
       userId,
       planId,
       status,
       stripeCustomerId = null,
       stripeSubscriptionId = null,
+      googlePurchaseToken = null,
       currentPeriodEnd = null,
     }) {
       const existing = stmts.getSubscription.get(userId);
       if (existing && existing.plan_id === 'lifetime' && isPremiumRow(existing) && planId !== 'lifetime') {
         return false;
       }
+      const existingKey = existing && (existing.stripe_subscription_id || existing.google_purchase_token);
+      const newKey = stripeSubscriptionId || googlePurchaseToken;
       if (
-        existing
-        && existing.stripe_subscription_id
-        && stripeSubscriptionId
-        && existing.stripe_subscription_id !== stripeSubscriptionId
+        existingKey
+        && newKey
+        && existingKey !== newKey
         && isPremiumRow(existing)
         && !PREMIUM_STATUSES.has(status)
       ) {
@@ -235,20 +282,26 @@ function openDatabase(databasePath) {
         status,
         stripeCustomerId,
         stripeSubscriptionId,
+        googlePurchaseToken,
         currentPeriodEnd,
         now: new Date().toISOString(),
       });
       return true;
     },
 
-    // `{ userId, premium, plan, status, currentPeriodEnd }` for the status API.
+    // `{ userId, premium, plan, status, store, currentPeriodEnd }` for the
+    // status API; `store` is where it was bought (`google`, `stripe`, null).
     getSubscriptionStatus(userId) {
       const row = stmts.getSubscription.get(userId);
+      let store = null;
+      if (row && row.google_purchase_token) store = 'google';
+      else if (row && row.stripe_customer_id) store = 'stripe';
       return {
         userId,
         premium: isPremiumRow(row),
         plan: row ? row.plan_id : null,
         status: row ? row.status : null,
+        store,
         currentPeriodEnd: row && row.current_period_end
           ? new Date(row.current_period_end * 1000).toISOString()
           : null,
@@ -264,6 +317,17 @@ function openDatabase(databasePath) {
     // Gives a search back when it failed on our side (e.g. the AI call errored).
     refundEventSearch(searchId) {
       stmts.deleteSearch.run(searchId);
+    },
+
+    // The one free DuaStella AI call each email gets (`POST /api/ai/demo`).
+    // Returns false when it was already taken.
+    takeDemo(email) {
+      return stmts.insertDemoUse.run(demoKey(email), Date.now()).changes === 1;
+    },
+
+    // Gives the free call back when it failed on our side.
+    refundDemo(email) {
+      stmts.deleteDemoUse.run(demoKey(email));
     },
 
     // --- Accounts (sign-in by emailed code; see auth.js) -------------------

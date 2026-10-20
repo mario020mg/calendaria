@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 import '../l10n/l10n.dart';
 
@@ -25,6 +26,7 @@ Future<bool> confirmDiscardChanges(BuildContext context) async {
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(l.cancel)),
         FilledButton(
+          style: compactFilledButton,
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l.discard)),
       ],

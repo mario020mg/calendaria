@@ -314,47 +314,49 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
           AiModeTile(
               mode: mode,
               selected: _mode == mode,
+              recommended: mode == AiMode.duastella,
               onTap: () => setState(() => _mode = mode)),
         const SizedBox(height: 8),
         if (_mode == AiMode.ownKey)
-        Card(
-            child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SegmentedButton<AIProvider>(
-                        segments: const [
-                          ButtonSegment(
-                              value: AIProvider.anthropic,
-                              label: Text('Claude')),
-                          ButtonSegment(
-                              value: AIProvider.openai, label: Text('GPT')),
-                        ],
-                        selected: {_cfg!.aiProvider},
-                        onSelectionChanged: _onProviderChanged,
-                      ),
-                      const SizedBox(height: 12),
-                      TextField(
-                        controller: _keyCtrl,
-                        obscureText: true,
-                        // Rebuild so "Guardar" reflects the edit.
-                        onChanged: (_) => setState(() {}),
-                        decoration: InputDecoration(
-                          labelText: l.aiApiKeyLabel(
-                              _cfg!.aiProvider == AIProvider.anthropic
-                                  ? 'Anthropic'
-                                  : 'OpenAI'),
+          Card(
+              child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SegmentedButton<AIProvider>(
+                          segments: const [
+                            ButtonSegment(
+                                value: AIProvider.anthropic,
+                                label: Text('Claude')),
+                            ButtonSegment(
+                                value: AIProvider.openai, label: Text('GPT')),
+                          ],
+                          selected: {_cfg!.aiProvider},
+                          onSelectionChanged: _onProviderChanged,
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      TextField(
-                        decoration: InputDecoration(labelText: l.aiModelLabel),
-                        controller: _modelCtrl,
-                        onChanged: (v) =>
-                            setState(() => _cfg = _cfg!.copyWith(aiModel: v)),
-                      ),
-                    ]))),
+                        const SizedBox(height: 12),
+                        TextField(
+                          controller: _keyCtrl,
+                          obscureText: true,
+                          // Rebuild so "Guardar" reflects the edit.
+                          onChanged: (_) => setState(() {}),
+                          decoration: InputDecoration(
+                            labelText: l.aiApiKeyLabel(
+                                _cfg!.aiProvider == AIProvider.anthropic
+                                    ? 'Anthropic'
+                                    : 'OpenAI'),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        TextField(
+                          decoration:
+                              InputDecoration(labelText: l.aiModelLabel),
+                          controller: _modelCtrl,
+                          onChanged: (v) =>
+                              setState(() => _cfg = _cfg!.copyWith(aiModel: v)),
+                        ),
+                      ]))),
         const SizedBox(height: 32),
       ]),
     );

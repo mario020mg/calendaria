@@ -8,8 +8,11 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
 import '../services/calendar_engine/objective_difficulty.dart';
+import '../services/objective_demo.dart';
+import '../services/starters.dart';
 import '../widgets/difficulty_card.dart';
 import '../widgets/objective_card.dart';
+import '../widgets/starter_chips.dart';
 import 'objective_builder_screen.dart';
 import 'objective_detail_screen.dart';
 import 'objective_form_screen.dart';
@@ -43,6 +46,9 @@ class ObjectivesScreen extends StatefulWidget {
 class _ObjectivesScreenState extends State<ObjectivesScreen> {
   List<Objective> _objectives = [];
   DifficultyReport? _difficulty;
+  // The goal written in the introduction's demo, offered as the first
+  // starter while there are no objectives.
+  ObjectiveDemo? _demo;
   late final ObjectiveDao _dao;
   late final UserConfigDao _userConfigDao;
   late final WeekTemplateDao _weekTemplateDao;
@@ -72,7 +78,13 @@ class _ObjectivesScreenState extends State<ObjectivesScreen> {
       // shorter reps first (see ObjectiveDao.splitLongReps).
       await _dao.splitLongReps();
       final m = await _dao.getObjectives();
-      if (mounted) setState(() => _objectives = m);
+      final demo = await ObjectiveDemoService.instance.saved();
+      if (mounted) {
+        setState(() {
+          _objectives = m;
+          _demo = demo;
+        });
+      }
     } catch (e) {
       debugPrint('ObjectivesScreen._load failed: $e');
       if (mounted) {
@@ -102,13 +114,14 @@ class _ObjectivesScreenState extends State<ObjectivesScreen> {
     }
   }
 
-  Future<void> _openCreate() async {
+  Future<void> _openCreate([Objective? starter]) async {
     await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => ObjectiveFormScreen(
           aiService: widget.aiService,
           objectiveDao: _dao,
+          starter: starter,
         ),
       ),
     );
@@ -159,33 +172,49 @@ class _ObjectivesScreenState extends State<ObjectivesScreen> {
       // create button, like the events screen's.
       body: _objectives.isEmpty
           ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text('📈', style: TextStyle(fontSize: 48)),
-                    const SizedBox(height: 12),
-                    Text(l.objectivesEmpty,
-                        style: const TextStyle(color: Color(0xFF9090A8))),
-                    const SizedBox(height: 8),
-                    Text(l.objectivesEmptyHint,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            fontSize: 13, color: Color(0xFF5A5A72))),
-                    const SizedBox(height: 24),
-                    FilledButton.icon(
-                      onPressed: _openCreate,
-                      icon: const Icon(Icons.flag_outlined),
-                      label: Text(l.objectivesNew),
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton.icon(
-                      onPressed: _openBuilder,
-                      icon: const Icon(Icons.auto_awesome),
-                      label: Text(l.objectivesWriteSeveralWithAi),
-                    ),
-                  ],
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('📈', style: TextStyle(fontSize: 48)),
+                      const SizedBox(height: 12),
+                      Text(l.objectivesEmpty,
+                          style: const TextStyle(color: Color(0xFF9090A8))),
+                      const SizedBox(height: 8),
+                      Text(l.objectivesEmptyHint,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              fontSize: 13, color: Color(0xFF5A5A72))),
+                      const SizedBox(height: 24),
+                      FilledButton.icon(
+                        onPressed: _openCreate,
+                        icon: const Icon(Icons.flag_outlined),
+                        label: Text(l.objectivesNew),
+                      ),
+                      const SizedBox(height: 8),
+                      TextButton.icon(
+                        onPressed: _openBuilder,
+                        icon: const Icon(Icons.auto_awesome),
+                        label: Text(l.objectivesWriteSeveralWithAi),
+                      ),
+                      const SizedBox(height: 24),
+                      // A starter opens the form filled in, ready to save.
+                      StarterChips(items: [
+                        if (_demo case final demo?)
+                          (
+                            '✨ ${demo.name}',
+                            () => _openCreate(demo.toObjective())
+                          ),
+                        for (final s in ObjectiveStarter.values)
+                          (
+                            s.label(l),
+                            () => _openCreate(starterObjective(s, l))
+                          ),
+                      ]),
+                    ],
+                  ),
                 ),
               ),
             )

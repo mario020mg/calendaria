@@ -463,6 +463,21 @@ class AppLocalizationsNl extends AppLocalizations {
       'Kon de betaling niet afronden. Probeer het opnieuw.';
 
   @override
+  String get premiumPending =>
+      'Google Play wacht op de betaling. Premium wordt actief zodra die rond is.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Deze aankoop hoort bij een ander DuaStella-account. Log in met dat account om hem te gebruiken.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play is niet beschikbaar op dit apparaat.';
+
+  @override
+  String get premiumManage => 'Beheren';
+
+  @override
   String get premiumActive => 'Premium actief';
 
   @override
@@ -533,12 +548,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Bruikbare uren';
-
-  @override
-  String get settingsDayStart => 'Begin van de dag';
-
-  @override
-  String get settingsDayEnd => 'Einde van de dag';
 
   @override
   String get settingsDefaultActivation => 'Standaardactivatie';
@@ -817,6 +826,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noDuration => 'Geen duur';
+
+  @override
+  String get eventDurationCustom => 'Aangepast…';
+
+  @override
+  String get durationHoursLabel => 'Uren';
+
+  @override
+  String get durationMinutesLabel => 'Minuten';
+
+  @override
+  String get eventDurationInvalid => 'Voer een duur in tussen 1 min en 24 u';
 
   @override
   String get eventPrepDaysLabel => 'Voorbereidingsdagen';
@@ -1179,7 +1200,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Vul je e-mail in en we sturen je een code van 6 cijfers. Geen wachtwoord nodig.';
+      'Log in met je e-mail en wachtwoord. Nieuw hier? Kies een wachtwoord van minstens 8 tekens en maak je account aan.';
 
   @override
   String get signInEmail => 'E-mail';
@@ -1222,6 +1243,26 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Kan de server niet bereiken. Controleer je verbinding.';
+
+  @override
+  String get signInPassword => 'Wachtwoord';
+
+  @override
+  String get signInCreateAccount => 'Account aanmaken';
+
+  @override
+  String get signInUseCode => 'Stuur me liever een code per e-mail';
+
+  @override
+  String get signInErrorPassword => 'Verkeerd e-mailadres of wachtwoord.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'Het wachtwoord moet minstens 8 tekens hebben.';
+
+  @override
+  String get signInErrorExists =>
+      'Er is al een account met dit e-mailadres. Log in met het wachtwoord ervan.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1307,18 +1348,19 @@ class AppLocalizationsNl extends AppLocalizations {
       'Tik bovenaan op + en schrijf op wat je wilt bereiken en wanneer.';
 
   @override
-  String get guideWeekTitle => 'Vul hier je vaste week in';
-
-  @override
-  String get guideWeekText =>
-      'Tik bovenaan op + en voeg je gewone week toe: werk, lessen, sport…';
-
-  @override
   String get guideEventsTitle => 'Voeg hier je gebeurtenissen van het jaar toe';
 
   @override
   String get guideEventsText =>
       'Tik bovenaan op + en voeg verjaardagen, examens of verlengingen toe.';
+
+  @override
+  String get guideTodayStepTitle => 'Maak je dag';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Tik op ‘$button’ en de app maakt het plan van vandaag met alles wat je hebt ingesteld.';
+  }
 
   @override
   String get guideTodayTitle => 'Alles klaar!';
@@ -1339,10 +1381,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get guideExit => 'Gids sluiten';
-
-  @override
-  String get guideHoursText =>
-      'Stel bovenaan in wanneer je opstaat en naar bed gaat, en welke uren gepland kunnen worden: het plan gebruikt alleen die. Sla op om verder te gaan.';
 
   @override
   String get settingsWakeTime => 'Opstaan';
@@ -1678,68 +1716,297 @@ class AppLocalizationsNl extends AppLocalizations {
   String get eventsSearchSeePremium => 'Bekijk Premium';
 
   @override
-  String get aiChoiceTitle => "Welke AI wil je gebruiken?";
+  String get eventsPremiumTeaserTitle => 'Evenementen voor je doelen';
 
   @override
-  String get aiChoiceText => "Je kunt dit altijd wijzigen in Instellingen → AI.";
+  String get eventsPremiumTeaserText =>
+      'Met Premium ontdek je alle echte evenementen die bij je doelen passen (toernooien, taaluitwisselingen, hardloopwedstrijden…) bij jou in de buurt of online, met datum en link, en voeg je ze met één tik toe aan je plan.';
 
   @override
-  String get aiModeDuaStella => "DuaStella-AI";
+  String get aiChoiceTitle => 'Welke AI wil je gebruiken?';
 
   @override
-  String get aiModeDuaStellaText => "Niets in te stellen: de AI draait op onze server. Vereist een account en Premium.";
+  String get aiChoiceText =>
+      'Je kunt dit altijd wijzigen in Instellingen → AI.';
 
   @override
-  String get aiModeOwnKey => "Mijn eigen sleutel";
+  String get aiModeDuaStella => 'DuaStella-AI';
 
   @override
-  String get aiModeOwnKeyText => "Plak je Anthropic- of OpenAI-sleutel. Jij betaalt ervoor, en hij wordt alleen op deze telefoon bewaard.";
+  String get aiModeDuaStellaText =>
+      'Niets in te stellen: de AI draait op onze server. Vereist een account en Premium.';
 
   @override
-  String get aiModeLater => "Later";
+  String get aiModeOwnKey => 'Mijn eigen sleutel';
 
   @override
-  String get aiModeLaterText => "De app werkt zonder AI, met plannen volgens regels. Je kunt dit wijzigen in Instellingen → AI.";
+  String get aiModeOwnKeyText =>
+      'Plak je Anthropic- of OpenAI-sleutel. Jij betaalt ervoor, en hij wordt alleen op deze telefoon bewaard.';
 
   @override
-  String get aiKeyCheck => "Controleren en opslaan";
+  String get aiModeLater => 'Later';
 
   @override
-  String get aiKeyChecking => "Controleren…";
+  String get aiModeLaterText =>
+      'De app werkt zonder AI, met plannen volgens regels. Je kunt dit wijzigen in Instellingen → AI.';
 
   @override
-  String get aiKeyValid => "De sleutel werkt en is opgeslagen";
+  String get aiKeyCheck => 'Controleren en opslaan';
 
   @override
-  String get aiKeyInvalid => "Die sleutel werkt niet. Controleer hem en probeer het opnieuw.";
+  String get aiKeyChecking => 'Controleren…';
 
   @override
-  String get errorAiOff => "Geen AI gekozen. Kies er een in Instellingen → AI om dit te gebruiken.";
+  String get aiKeyValid => 'De sleutel werkt en is opgeslagen';
 
   @override
-  String get errorAiNeedsAccount => "De DuaStella-AI vereist een account. Log in via Instellingen.";
+  String get aiKeyInvalid =>
+      'Die sleutel werkt niet. Controleer hem en probeer het opnieuw.';
 
   @override
-  String get errorAiNeedsPremium => "De DuaStella-AI hoort bij Premium. Neem Premium of gebruik je eigen sleutel in Instellingen → AI.";
+  String get errorAiOff =>
+      'Geen AI gekozen. Kies er een in Instellingen → AI om dit te gebruiken.';
 
   @override
-  String get notNow => "Niet nu";
+  String get errorAiNeedsAccount =>
+      'De DuaStella-AI vereist een account. Log in via Instellingen.';
 
   @override
-  String get planFree => "Gratis";
+  String get errorAiNeedsPremium =>
+      'De DuaStella-AI hoort bij Premium. Neem Premium of gebruik je eigen sleutel in Instellingen → AI.';
 
   @override
-  String get planFreeDetail => "Zonder DuaStella-AI: plannen volgens regels of met je eigen sleutel.";
+  String get notNow => 'Niet nu';
 
   @override
-  String get onboardingAccountRequiredTitle => "Je account";
+  String get planFree => 'Gratis';
 
   @override
-  String get onboardingAccountRequiredText => "De DuaStella-AI draait op onze server, dus er is een account nodig. Log in met Google of met je e-mail.";
+  String get planFreeDetail =>
+      'Zonder DuaStella-AI: plannen volgens regels of met je eigen sleutel.';
 
   @override
-  String get onboardingPlansTitle => "Kies je abonnement";
+  String get onboardingAccountRequiredTitle => 'Je account';
 
   @override
-  String get onboardingFreeNeedsPremium => "De DuaStella-AI heeft Premium nodig. Kies een andere AI-optie.";
+  String get onboardingAccountRequiredText =>
+      'De DuaStella-AI draait op onze server, dus er is een account nodig. Log in met Google of met je e-mail.';
+
+  @override
+  String get onboardingPlansTitle => 'Kies je abonnement';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'De DuaStella-AI heeft Premium nodig. Kies een andere AI-optie.';
+
+  @override
+  String get onboardingSignInTitle => 'Maak je account aan';
+
+  @override
+  String get onboardingSignInText =>
+      'Log in om te beginnen. Je eerste AI-voorbeeld is van ons.';
+
+  @override
+  String get demoTitle => 'Wat is een doel dat je hebt?';
+
+  @override
+  String get demoText =>
+      'Alles mag: groot, klein of een beetje gek. Schrijf het op en zie hoe DuaStella het waar zou maken.';
+
+  @override
+  String get demoHint => 'bv. Italiaans spreken voor de zomer';
+
+  @override
+  String get demoButton => 'Laat zien';
+
+  @override
+  String get demoLoading => 'Je doel wordt gepland…';
+
+  @override
+  String demoBy(String date) {
+    return 'Uiterlijk $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Meetbare acties';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · $minutes min per keer';
+  }
+
+  @override
+  String get demoStepsTitle => 'Stappen';
+
+  @override
+  String get demoSavedForLater =>
+      'Als je je doelen instelt, staat dit doel klaar om op te slaan.';
+
+  @override
+  String get demoUsed => 'Je hebt je gratis voorbeeld al gebruikt.';
+
+  @override
+  String get demoError =>
+      'We konden je voorbeeld niet maken. Probeer het opnieuw of schrijf je doel anders op.';
+
+  @override
+  String get demoSkip => 'Overslaan';
+
+  @override
+  String get starterTitle => 'Begin met een sjabloon';
+
+  @override
+  String get starterHint =>
+      'Eén tik en het is ingevuld. Pas aan wat je wilt en sla op.';
+
+  @override
+  String get starterHoursApplied => 'Ingevuld. Controleer de tijden en sla op.';
+
+  @override
+  String get starterStudent => 'Student';
+
+  @override
+  String get starterOffice => 'Kantoor 9–17';
+
+  @override
+  String get starterShift => 'Ploegendienst (6–14)';
+
+  @override
+  String get starterFreelancer => 'Zzp\'er';
+
+  @override
+  String get starterBlockClasses => 'Lessen';
+
+  @override
+  String get starterBlockShift => 'Dienst';
+
+  @override
+  String get starterObjLanguage => 'Een taal leren';
+
+  @override
+  String get starterObjRun => '10 km hardlopen';
+
+  @override
+  String get starterObjExam => 'Voor een examen slagen';
+
+  @override
+  String get starterObjReading => '6 boeken lezen';
+
+  @override
+  String get starterMetricLessons => 'Taallessen';
+
+  @override
+  String get starterMetricRuns => 'Trainingslopen';
+
+  @override
+  String get starterMetricStudy => 'Studiesessies';
+
+  @override
+  String get starterMetricReading => 'Leessessies';
+
+  @override
+  String get starterUnitLessons => 'lessen';
+
+  @override
+  String get starterUnitRuns => 'loopjes';
+
+  @override
+  String get starterUnitSessions => 'sessies';
+
+  @override
+  String get starterUnitBooks => 'boeken';
+
+  @override
+  String get guideFreeTimeTotal => 'per week voor je doelen';
+
+  @override
+  String get guideFitTitle => 'Passen je doelen?';
+
+  @override
+  String get guideFitFits =>
+      'Ze passen. Je plannen verdelen het werk over je vrije tijd.';
+
+  @override
+  String get guideFitTight =>
+      'Het is krap. Het kan, maar met weinig marge: elke verloren dag telt.';
+
+  @override
+  String get guideFitNoFit =>
+      'Zo passen ze niet. Schuif een deadline op, verlaag een doel of verwijder een doel.';
+
+  @override
+  String get guideFitReview => 'Doelen bekijken';
+
+  @override
+  String get guideContinueAnyway => 'Toch doorgaan';
+
+  @override
+  String get demoUnavailable =>
+      'Het AI-voorbeeld is nu niet beschikbaar. Tik op Overslaan om verder te gaan: je doelen kun je later instellen.';
+
+  @override
+  String get demoBusy =>
+      'De AI is nu bezet. Probeer het over een minuut opnieuw of tik op Overslaan.';
+
+  @override
+  String get demoLoadingProfile =>
+      'Ik stel me iemand voor die het al bereikt heeft…';
+
+  @override
+  String get demoLoadingActions =>
+      'Ik maak er acties van die je kunt herhalen en meten…';
+
+  @override
+  String get demoLoadingSteps => 'Ik zet de stappen op volgorde…';
+
+  @override
+  String get introHoursTitle => 'Wanneer begint en eindigt je dag?';
+
+  @override
+  String get introHoursText =>
+      'Tik om in te stellen wanneer je opstaat en wanneer je gaat slapen.';
+
+  @override
+  String get introHoursAwake => 'wakker per dag';
+
+  @override
+  String get introHoursNote =>
+      'Je plannen beginnen 30 minuten na het opstaan en eindigen 30 minuten voor het slapengaan. Je kunt dit verfijnen in Instellingen.';
+
+  @override
+  String get introHoursTooShort =>
+      'Laat minstens 2 uur tussen opstaan en slapengaan.';
+
+  @override
+  String get introWeekTitle => 'Hoe ziet je gewone week eruit?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Kies de week die het meest op die van jou lijkt. Elk blok kun je later aanpassen in ‘$tab’.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Je hebt al een vaste week. Je kunt de blokken hier of later aanpassen.';
+
+  @override
+  String get introWeekAdjust => 'Blokken aanpassen';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '‘$goal’ vraagt ongeveer $time per week.';
+  }
+
+  @override
+  String get introGoalFits => 'Het past, met ruimte over.';
+
+  @override
+  String get introGoalTight => 'Het past, maar net: elke verloren dag telt.';
+
+  @override
+  String get introGoalNoFit =>
+      'Zo past het niet. Bij het opslaan kun je de deadline opschuiven of het doel verlagen.';
+
+  @override
+  String get aiRecommended => 'Aanbevolen';
 }

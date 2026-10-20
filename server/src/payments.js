@@ -61,8 +61,9 @@ function createPayments({ config, db, stripe, auth }) {
     }
 
     if (session.mode === 'payment') {
-      // Lifetime: one-off payment. Async methods (e.g. SEPA) complete later
-      // via `checkout.session.async_payment_succeeded`.
+      // Lifetime: one-off payment. No longer sold, but a checkout opened
+      // before that can still complete here; async methods (e.g. SEPA)
+      // complete later via `checkout.session.async_payment_succeeded`.
       if (session.payment_status !== 'paid') return;
       db.saveSubscription({
         userId,
@@ -128,7 +129,7 @@ function createPayments({ config, db, stripe, auth }) {
     const { planId, email } = req.body || {};
     const plan = getPlan(planId);
     if (!plan) {
-      return res.status(400).json({ error: 'Unknown planId (expected monthly, yearly or lifetime)' });
+      return res.status(400).json({ error: 'Unknown planId (expected monthly or yearly)' });
     }
     let account = auth.accountOf(req);
     if (!account) {

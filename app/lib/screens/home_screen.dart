@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../services/ai_service.dart';
 import '../services/setup_guide.dart';
 import '../theme/app_theme.dart';
+import '../widgets/guide_insight_sheets.dart';
 import 'today_screen.dart';
 import 'objective_screen.dart';
 import 'events_screen.dart';
@@ -20,12 +21,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Tab order of the bottom bar.
-  static const _today = 0,
-      _objectives = 1,
-      _events = 2,
-      _week = 3,
-      _settings = 4;
+  // Tab order of the bottom bar (then Semana = 3, Ajustes = 4).
+  static const _today = 0, _objectives = 1, _events = 2;
 
   int _idx = 0;
 
@@ -55,32 +52,24 @@ class _HomeScreenState extends State<HomeScreen> {
       SettingsScreen(aiService: _aiService),
     ];
     _guide.addListener(_onGuideChanged);
-    _guide.generateFirstPlan.addListener(_onFirstPlan);
     _guide.load();
   }
 
   @override
   void dispose() {
     _guide.removeListener(_onGuideChanged);
-    _guide.generateFirstPlan.removeListener(_onFirstPlan);
     _poll?.cancel();
     _objectivesOpened.dispose();
     super.dispose();
   }
 
   int? _tabFor(GuideStep? step) => switch (step) {
-        // Settings opens on its "Horas usables" card.
-        GuideStep.usableHours => _settings,
         GuideStep.objectives => _objectives,
-        GuideStep.week => _week,
         GuideStep.events => _events,
+        // Today, still empty: the user creates the day's plan with its button.
+        GuideStep.today => _today,
         null => null,
       };
-
-  /// The guide just ended: show Today, which generates the first plan.
-  void _onFirstPlan() {
-    if (_guide.generateFirstPlan.value) setState(() => _select(_today));
-  }
 
   /// A new guide step opens its tab and starts watching for its first entry.
   void _onGuideChanged() {
@@ -101,15 +90,14 @@ class _HomeScreenState extends State<HomeScreen> {
     bool done;
     try {
       done = switch (_guide.step) {
-        // A finished guide (seen again from Settings) already set them.
-        GuideStep.usableHours =>
-          !_guide.firstRun || await SetupGuide.usableHoursSaved(),
         // Every objective has a deadline (it is required); only count the
         // ones that also have a metric to work on.
         GuideStep.objectives => (await repo.objective.getObjectives())
             .any((o) => o.metrics.isNotEmpty),
-        GuideStep.week => (await repo.weekTemplate.getTemplates()).isNotEmpty,
         GuideStep.events => (await repo.annualEvent.getEvents()).isNotEmpty,
+        GuideStep.today => await repo.dayPlan
+                .getPlanForDate(DateUtils.dateOnly(DateTime.now())) !=
+            null,
         null => true,
       };
     } catch (e) {
@@ -124,24 +112,36 @@ class _HomeScreenState extends State<HomeScreen> {
     if (i == _objectives) _objectivesOpened.value++;
   }
 
+  /// "Siguiente": after the objectives, first whether they fit in the free
+  /// time; a "doesn't fit" the user wants to fix keeps them on the step.
+  Future<void> _next() async {
+    if (_guide.step == GuideStep.objectives && !await showFitSheet(context)) {
+      return;
+    }
+    await _guide.next();
+  }
+
   Widget? _guideBanner(BuildContext context) {
     final step = _guide.step;
     if (step == null) return null;
     final l = context.l10n;
     final (title, text) = switch (step) {
-      GuideStep.usableHours => (l.settingsUsableHours, l.guideHoursText),
       GuideStep.objectives => (l.guideObjectivesTitle, l.guideObjectivesText),
-      GuideStep.week => (l.guideWeekTitle, l.guideWeekText),
       GuideStep.events => (l.guideEventsTitle, l.guideEventsText),
+      GuideStep.today => (
+          l.guideTodayStepTitle,
+          l.guideTodayStepText(l.generatePlanToday)
+        ),
     };
-    // Finishing the last step opens Today and generates the first plan.
+    // The last step (Today) ends the guide with "Done".
     final last = step == GuideStep.values.last;
     // The first time, only events can be skipped and the guide can't be
     // closed; a replay lifts both restrictions.
     final firstRun = _guide.firstRun;
     final canSkip = !firstRun || step == GuideStep.events;
     final waiting = switch (step) {
-      GuideStep.usableHours => null, // the step's text already says it
+      // The step's text already says it.
+      GuideStep.today => null,
       GuideStep.objectives => l.guideObjectivesWaiting,
       _ => l.guideWaiting,
     };
@@ -197,7 +197,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Text(l.guideSkipStep),
                   ),
                 FilledButton(
-                  onPressed: _stepDone ? _guide.next : null,
+                  // The theme's full-width minimum can't be laid out in a
+                  // Row: the button would get no size and never show.
+                  style:
+                      FilledButton.styleFrom(minimumSize: const Size(96, 44)),
+                  onPressed: _stepDone ? _next : null,
                   child: Text(last ? l.guideDone : l.onboardingNext),
                 ),
               ]),

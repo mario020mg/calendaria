@@ -18,7 +18,12 @@ Node.js + Express backend for Calendaria Duastella. It:
   `app/lib/screens/premium_screen.dart`).
 - `src/auth.js` — accounts: sign-in by emailed code, sessions, account deletion.
 - `src/mailer.js` — sends the code email over SMTP (24 languages).
-- `src/payments.js` — checkout, Stripe webhook and subscription-status routes.
+- `src/payments.js` — checkout, Stripe webhook and subscription-status routes
+  (website purchases).
+- `src/googlePlay.js` — Google Play Billing (app purchases): checks each
+  purchase token with the Play Developer API, follows renewals and
+  cancellations (real-time notifications plus an hourly sweep), and stops
+  renewals when the account is deleted.
 - `src/events.js` — event suggestions: AI web search for real, dated events.
 - `src/ai.js` — DuaStella AI: the app's AI calls with the server's key (Premium).
 - `src/linkCheck.js` — checks that each suggested event's link answers.
@@ -53,7 +58,11 @@ automatically if it exists (it is git-ignored). See `.env.example`:
 | `WEBSITE_DIR`           | `../website`            | Static site folder (relative to `server/`).|
 | `STRIPE_SECRET_KEY`     | —                       | Stripe secret API key.                     |
 | `STRIPE_WEBHOOK_SECRET` | —                       | Stripe webhook signing secret.             |
-| `STRIPE_PRICE_MONTHLY` / `_YEARLY` / `_LIFETIME` | — | Optional Stripe Price IDs; inline prices otherwise. |
+| `STRIPE_PRICE_MONTHLY` / `_YEARLY` | — | Optional Stripe Price IDs; inline prices otherwise. |
+| `GOOGLE_PLAY_SERVICE_ACCOUNT` | — | Service-account JSON (or a path to it) with access to the app in Play Console; checks the app's Google Play purchases. |
+| `GOOGLE_PLAY_PACKAGE`   | `com.duastella.app`     | Android package name.                      |
+| `GOOGLE_PLAY_PRODUCT_MONTHLY` / `_YEARLY` | `premium_monthly` / `premium_yearly` | Play Console subscription product IDs. |
+| `GOOGLE_PLAY_RTDN_TOKEN` | —                      | Secret in the Pub/Sub push URL for real-time notifications (`/api/billing/google/rtdn?token=…`). |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | — / `587` | SMTP server for the sign-in code emails. |
 | `MAIL_FROM`             | `Calendaria Duastella <no-reply@duastella.com>` | Sender of those emails. |
 | `GOOGLE_CLIENT_IDS`     | —                       | OAuth client IDs (comma-separated) accepted for Sign in with Google. |
@@ -101,6 +110,7 @@ then answers `503`.
 | `POST` | `/api/webhook`               | Stripe webhook (signature-verified with `STRIPE_WEBHOOK_SECRET`). |
 | `GET`  | `/api/subscription/:userId`  | `{ userId, premium, plan, status, currentPeriodEnd }` (the website's success page). |
 | `POST` | `/api/events/suggest`        | Bearer token; body `{ objectives, city?, onlineOnly?, language? }` → `{ events, from, to, quota }`. Premium only. |
+| `POST` | `/api/ai/demo`               | The free demo. Bearer token; body `{ objective, language? }` → `{ demo: { objective, summary, metrics, steps, weeks, events } }`. One successful call per email: `409` after that. `401` signed out, `503` no AI key, `429`/`502` the AI call failed (not counted). |
 | `POST` | `/api/ai`                    | DuaStella AI. Bearer token; body `{ system, prompt, maxTokens?, images?: [{ mediaType, data }] }` (base64, up to 4, 12 MB body) → `{ text }`. `401` signed out, `403` not Premium, `503` no AI key, `429`/`502` the AI call failed. |
 
 ### Accounts
@@ -129,6 +139,23 @@ Google; the website with Google or email and password.
 `DELETE /api/auth/account` (the app stores require it) cancels a running
 Stripe subscription first, then deletes the account, its sessions,
 subscription, customer row and search history.
+
+### Free demo
+
+Right after signing up, the app's introduction asks for one objective and
+calls `POST /api/ai/demo`. The prompt lives on the server (`src/ai.js`), so
+the free call can't be used for anything else: the AI takes the objective
+seriously, whatever it is, and answers JSON with the objective made
+concrete (name, deadline 1–12 months away, unit, goal), 2–3 metrics (what
+one rep is, how many, minutes each), 3–4 steps with dates, the first 2
+weeks and 2–3 kinds of events worth looking for. `parseDemo` keeps only
+those fields, trimmed, with dates forced into range; an unusable answer is
+a `502`.
+
+Each email gets one successful call. The `demo_uses` table keeps a SHA-256
+of the email, taken before the call and given back if it fails, so a
+failed call isn't counted. It isn't deleted with the account, so signing up
+again with the same email doesn't give a second call.
 
 ### Event suggestions
 
@@ -185,10 +212,11 @@ Errors: `400` invalid body, `401` not signed in, `403` not Premium, `429` search
 | ---------- | ---------------- | -------------- |
 | `monthly`  | 4,99 € / month   | `subscription` |
 | `yearly`   | 39,99 € / year   | `subscription` |
-| `lifetime` | 99,99 € once     | `payment`      |
 
-The website only offers `monthly` and `yearly` (plus a free plan, which
-needs no checkout); `lifetime` is still sold in the app.
+Only these two are sold, in the app and on the website (which also shows a
+free plan that needs no checkout). The old `lifetime` plan (99,99 € once) is
+no longer sold and `POST /api/checkout` rejects it, but earlier lifetime
+purchases stay Premium.
 
 Premium belongs to an account (its id is the `userId` in the tables): the
 signed-in one when the app or the website (`/login`, same email code) sends
@@ -210,7 +238,8 @@ website no longer uses the `email` form, but it still works. Neither gives
    `GET /api/subscription/:userId` with the `userId` checkout answered.
    `premium` is `true` for an
    `active`/`trialing` subscription whose period hasn't ended, or a paid
-   lifetime plan (which later subscription events never overwrite).
+   lifetime plan bought before it stopped being sold (later subscription
+   events never overwrite it).
 
 ### Webhook setup
 

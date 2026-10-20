@@ -1,6 +1,7 @@
 import 'package:ai_calendar/db/repository.dart';
 import 'package:ai_calendar/utils/number_input.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../db/daos/objective_dao.dart';
 import '../l10n/l10n.dart';
@@ -204,6 +205,7 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
+                minimumSize: compactButtonSize,
                 backgroundColor: Theme.of(context).colorScheme.error),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l.remove),

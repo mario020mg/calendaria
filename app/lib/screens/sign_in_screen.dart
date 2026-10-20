@@ -3,9 +3,10 @@ import '../l10n/l10n.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 
-/// Optional sign-in, which also creates the account the first time:
-/// "Continue with Google", or by email in two steps (the server emails a
-/// 6-digit code, then the user types it). Pops `true` once signed in. Opened from Settings,
+/// Optional sign-in. By email and password ("Sign in", or "Create account"
+/// the first time), "Continue with Google" (only when the build has a Google
+/// client ID), or by email in two steps (the server emails a 6-digit code,
+/// then the user types it). Pops `true` once signed in. Opened from Settings,
 /// the introduction's last page, and the Premium screen before buying.
 class SignInScreen extends StatefulWidget {
   final AuthService? auth;
@@ -19,8 +20,10 @@ class _SignInScreenState extends State<SignInScreen> {
 
   final _emailCtrl = TextEditingController();
   final _codeCtrl = TextEditingController();
+  final _passwordCtrl = TextEditingController();
   late final AuthService _auth;
   bool _codeSent = false;
+  bool _showPassword = false;
   bool _busy = false;
   String? _error;
 
@@ -34,6 +37,7 @@ class _SignInScreenState extends State<SignInScreen> {
   void dispose() {
     _emailCtrl.dispose();
     _codeCtrl.dispose();
+    _passwordCtrl.dispose();
     super.dispose();
   }
 
@@ -47,7 +51,44 @@ class _SignInScreenState extends State<SignInScreen> {
       AuthError.unavailable => l.signInErrorUnavailable,
       AuthError.network || AuthError.server => l.signInErrorNetwork,
       AuthError.canceled => '',
+      AuthError.wrongPassword => l.signInErrorPassword,
+      AuthError.passwordTooShort => l.signInErrorPasswordLength,
+      AuthError.accountExists => l.signInErrorExists,
     };
+  }
+
+  Future<void> _password({required bool create}) async {
+    final l = context.l10n;
+    final email = _emailCtrl.text.trim();
+    final password = _passwordCtrl.text;
+    if (!_emailPattern.hasMatch(email)) {
+      setState(() => _error = l.signInErrorEmail);
+      return;
+    }
+    if (password.isEmpty ||
+        (create && password.length < AuthService.minPassword)) {
+      setState(() => _error =
+          create ? l.signInErrorPasswordLength : l.signInErrorPassword);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final account =
+          await _auth.signInWithPassword(email, password, create: create);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('✅ ${context.l10n.accountSignedInAs(account.email)}'),
+      ));
+      Navigator.of(context).pop(true);
+    } on AuthException catch (e) {
+      debugPrint('SignInScreen._password failed: $e');
+      if (mounted) setState(() => _error = _messageFor(e.error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _google() async {
@@ -134,31 +175,33 @@ class _SignInScreenState extends State<SignInScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(color: AppColors.onSurface, fontSize: 15)),
           const SizedBox(height: 24),
-          OutlinedButton.icon(
-            onPressed: _busy ? null : _google,
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              foregroundColor: AppColors.onBg,
-              side: const BorderSide(color: AppColors.outline),
+          if (AuthService.googleServerClientId.isNotEmpty) ...[
+            OutlinedButton.icon(
+              onPressed: _busy ? null : _google,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                foregroundColor: AppColors.onBg,
+                side: const BorderSide(color: AppColors.outline),
+              ),
+              icon: const Text('G',
+                  style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.violet)),
+              label: Text(l.signInWithGoogle),
             ),
-            icon: const Text('G',
-                style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.violet)),
-            label: Text(l.signInWithGoogle),
-          ),
-          const SizedBox(height: 20),
-          Row(children: [
-            const Expanded(child: Divider()),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(l.signInOr,
-                  style: const TextStyle(color: AppColors.onSurface)),
-            ),
-            const Expanded(child: Divider()),
-          ]),
-          const SizedBox(height: 20),
+            const SizedBox(height: 20),
+            Row(children: [
+              const Expanded(child: Divider()),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(l.signInOr,
+                    style: const TextStyle(color: AppColors.onSurface)),
+              ),
+              const Expanded(child: Divider()),
+            ]),
+            const SizedBox(height: 20),
+          ],
           Text(l.signInWithEmail,
               style: const TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
@@ -181,14 +224,47 @@ class _SignInScreenState extends State<SignInScreen> {
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
             autocorrect: false,
-            textInputAction: TextInputAction.send,
-            onSubmitted: (_) => _sendCode(),
+            textInputAction: TextInputAction.next,
             decoration: InputDecoration(labelText: l.signInEmail),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _passwordCtrl,
+            enabled: !_busy,
+            obscureText: !_showPassword,
+            autofillHints: const [AutofillHints.password],
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _password(create: false),
+            decoration: InputDecoration(
+              labelText: l.signInPassword,
+              suffixIcon: IconButton(
+                icon: Icon(_showPassword
+                    ? Icons.visibility_off_outlined
+                    : Icons.visibility_outlined),
+                onPressed: () => setState(() => _showPassword = !_showPassword),
+              ),
+            ),
           ),
           const SizedBox(height: 16),
           ElevatedButton(
+            onPressed: _busy ? null : () => _password(create: false),
+            child: Text(_busy ? l.processing : l.accountSignIn),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: _busy ? null : () => _password(create: true),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.onBg,
+              side: const BorderSide(color: AppColors.outline),
+            ),
+            child: Text(l.signInCreateAccount),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
             onPressed: _busy ? null : _sendCode,
-            child: Text(_busy ? l.processing : l.signInSendCode),
+            child: Text(l.signInUseCode),
           ),
         ] else ...[
           TextField(
@@ -201,7 +277,8 @@ class _SignInScreenState extends State<SignInScreen> {
             style: const TextStyle(fontSize: 24, letterSpacing: 8),
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _verify(),
-            decoration: InputDecoration(labelText: l.signInCode, counterText: ''),
+            decoration:
+                InputDecoration(labelText: l.signInCode, counterText: ''),
           ),
           const SizedBox(height: 16),
           ElevatedButton(

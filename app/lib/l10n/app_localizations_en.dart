@@ -462,6 +462,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t complete the payment. Please try again.';
 
   @override
+  String get premiumPending =>
+      'Google Play is waiting for the payment. Premium turns on as soon as it\'s done.';
+
+  @override
+  String get premiumOtherAccount =>
+      'This purchase belongs to another DuaStella account. Sign in with that account to use it.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play isn\'t available on this device.';
+
+  @override
+  String get premiumManage => 'Manage';
+
+  @override
   String get premiumActive => 'Premium active';
 
   @override
@@ -532,12 +547,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Usable hours';
-
-  @override
-  String get settingsDayStart => 'Start of day';
-
-  @override
-  String get settingsDayEnd => 'End of day';
 
   @override
   String get settingsDefaultActivation => 'Default activation';
@@ -813,6 +822,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDuration => 'No duration';
+
+  @override
+  String get eventDurationCustom => 'Custom…';
+
+  @override
+  String get durationHoursLabel => 'Hours';
+
+  @override
+  String get durationMinutesLabel => 'Minutes';
+
+  @override
+  String get eventDurationInvalid => 'Enter a duration between 1 min and 24 h';
 
   @override
   String get eventPrepDaysLabel => 'Preparation days';
@@ -1174,7 +1195,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Enter your email and we’ll send you a 6-digit code. No password needed.';
+      'Sign in with your email and password. New here? Choose a password of at least 8 characters and create your account.';
 
   @override
   String get signInEmail => 'Email';
@@ -1217,6 +1238,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Couldn’t reach the server. Check your connection.';
+
+  @override
+  String get signInPassword => 'Password';
+
+  @override
+  String get signInCreateAccount => 'Create account';
+
+  @override
+  String get signInUseCode => 'Email me a code instead';
+
+  @override
+  String get signInErrorPassword => 'Wrong email or password.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'The password needs at least 8 characters.';
+
+  @override
+  String get signInErrorExists =>
+      'There’s already an account with this email. Sign in with its password.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1301,18 +1342,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap + at the top and write what you want to achieve and by when.';
 
   @override
-  String get guideWeekTitle => 'Put your fixed week here';
-
-  @override
-  String get guideWeekText =>
-      'Tap + at the top and add your usual week: work, classes, gym…';
-
-  @override
   String get guideEventsTitle => 'Put your events of the year here';
 
   @override
   String get guideEventsText =>
       'Tap + at the top and add birthdays, exams or renewals.';
+
+  @override
+  String get guideTodayStepTitle => 'Create your day';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Tap “$button” and the app will build today’s plan from everything you’ve set up.';
+  }
 
   @override
   String get guideTodayTitle => 'All set!';
@@ -1333,10 +1375,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideExit => 'Close the guide';
-
-  @override
-  String get guideHoursText =>
-      'Set above when you wake up and go to bed, and which of those hours can be planned: the plan will only use those. Save to continue.';
 
   @override
   String get settingsWakeTime => 'Wake-up time';
@@ -1668,68 +1706,295 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsSearchSeePremium => 'See Premium';
 
   @override
-  String get aiChoiceTitle => "Which AI do you want to use?";
+  String get eventsPremiumTeaserTitle => 'Events for your goals';
 
   @override
-  String get aiChoiceText => "You can change it at any time in Settings → AI.";
+  String get eventsPremiumTeaserText =>
+      'With Premium you get to know all the real events related to your goals (tournaments, language exchanges, races…) near you or online, with their date and link, and add them to your plan in one tap.';
 
   @override
-  String get aiModeDuaStella => "DuaStella AI";
+  String get aiChoiceTitle => 'Which AI do you want to use?';
 
   @override
-  String get aiModeDuaStellaText => "Nothing to set up: the AI runs on our server. Needs an account and Premium.";
+  String get aiChoiceText => 'You can change it at any time in Settings → AI.';
 
   @override
-  String get aiModeOwnKey => "My own key";
+  String get aiModeDuaStella => 'DuaStella AI';
 
   @override
-  String get aiModeOwnKeyText => "Paste your Anthropic or OpenAI key. You pay for it, and it is only stored on this phone.";
+  String get aiModeDuaStellaText =>
+      'Nothing to set up: the AI runs on our server. Needs an account and Premium.';
 
   @override
-  String get aiModeLater => "Later";
+  String get aiModeOwnKey => 'My own key';
 
   @override
-  String get aiModeLaterText => "The app works without AI, with plans made by rules. You can change it in Settings → AI.";
+  String get aiModeOwnKeyText =>
+      'Paste your Anthropic or OpenAI key. You pay for it, and it is only stored on this phone.';
 
   @override
-  String get aiKeyCheck => "Check and save";
+  String get aiModeLater => 'Later';
 
   @override
-  String get aiKeyChecking => "Checking…";
+  String get aiModeLaterText =>
+      'The app works without AI, with plans made by rules. You can change it in Settings → AI.';
 
   @override
-  String get aiKeyValid => "Key works and is saved";
+  String get aiKeyCheck => 'Check and save';
 
   @override
-  String get aiKeyInvalid => "That key doesn't work. Check it and try again.";
+  String get aiKeyChecking => 'Checking…';
 
   @override
-  String get errorAiOff => "No AI chosen. Pick one in Settings → AI to use this.";
+  String get aiKeyValid => 'Key works and is saved';
 
   @override
-  String get errorAiNeedsAccount => "DuaStella AI needs an account. Sign in from Settings.";
+  String get aiKeyInvalid => 'That key doesn\'t work. Check it and try again.';
 
   @override
-  String get errorAiNeedsPremium => "DuaStella AI is part of Premium. Get Premium or use your own key in Settings → AI.";
+  String get errorAiOff =>
+      'No AI chosen. Pick one in Settings → AI to use this.';
 
   @override
-  String get notNow => "Not now";
+  String get errorAiNeedsAccount =>
+      'DuaStella AI needs an account. Sign in from Settings.';
 
   @override
-  String get planFree => "Free";
+  String get errorAiNeedsPremium =>
+      'DuaStella AI is part of Premium. Get Premium or use your own key in Settings → AI.';
 
   @override
-  String get planFreeDetail => "No DuaStella AI: plans by rules or with your own key.";
+  String get notNow => 'Not now';
 
   @override
-  String get onboardingAccountRequiredTitle => "Your account";
+  String get planFree => 'Free';
 
   @override
-  String get onboardingAccountRequiredText => "DuaStella AI runs on our server, so it needs an account. Sign in with Google or with your email.";
+  String get planFreeDetail =>
+      'No DuaStella AI: plans by rules or with your own key.';
 
   @override
-  String get onboardingPlansTitle => "Choose your plan";
+  String get onboardingAccountRequiredTitle => 'Your account';
 
   @override
-  String get onboardingFreeNeedsPremium => "DuaStella AI needs Premium. Choose another AI option.";
+  String get onboardingAccountRequiredText =>
+      'DuaStella AI runs on our server, so it needs an account. Sign in with Google or with your email.';
+
+  @override
+  String get onboardingPlansTitle => 'Choose your plan';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'DuaStella AI needs Premium. Choose another AI option.';
+
+  @override
+  String get onboardingSignInTitle => 'Create your account';
+
+  @override
+  String get onboardingSignInText =>
+      'Sign in to start. Your first AI example is on us.';
+
+  @override
+  String get demoTitle => 'What\'s one goal you have?';
+
+  @override
+  String get demoText =>
+      'Anything: big, small or a bit silly. Write it and see how DuaStella would make it happen.';
+
+  @override
+  String get demoHint => 'e.g. Speak Italian before summer';
+
+  @override
+  String get demoButton => 'Show me';
+
+  @override
+  String get demoLoading => 'Planning your goal…';
+
+  @override
+  String demoBy(String date) {
+    return 'By $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Metrics you can act on';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · $minutes min each';
+  }
+
+  @override
+  String get demoStepsTitle => 'Steps';
+
+  @override
+  String get demoSavedForLater =>
+      'When you set up your objectives, this one will be ready to save.';
+
+  @override
+  String get demoUsed => 'You\'ve already used your free example.';
+
+  @override
+  String get demoError =>
+      'We couldn\'t build your example. Try again, or write your goal another way.';
+
+  @override
+  String get demoSkip => 'Skip';
+
+  @override
+  String get starterTitle => 'Start from a template';
+
+  @override
+  String get starterHint => 'One tap fills it in. Change anything, then save.';
+
+  @override
+  String get starterHoursApplied => 'Filled in. Check the times and save.';
+
+  @override
+  String get starterStudent => 'Student';
+
+  @override
+  String get starterOffice => 'Office 9–17';
+
+  @override
+  String get starterShift => 'Shift worker (6–14)';
+
+  @override
+  String get starterFreelancer => 'Freelancer';
+
+  @override
+  String get starterBlockClasses => 'Classes';
+
+  @override
+  String get starterBlockShift => 'Shift';
+
+  @override
+  String get starterObjLanguage => 'Learn a language';
+
+  @override
+  String get starterObjRun => 'Run a 10K';
+
+  @override
+  String get starterObjExam => 'Pass an exam';
+
+  @override
+  String get starterObjReading => 'Read 6 books';
+
+  @override
+  String get starterMetricLessons => 'Language lessons';
+
+  @override
+  String get starterMetricRuns => 'Training runs';
+
+  @override
+  String get starterMetricStudy => 'Study sessions';
+
+  @override
+  String get starterMetricReading => 'Reading sessions';
+
+  @override
+  String get starterUnitLessons => 'lessons';
+
+  @override
+  String get starterUnitRuns => 'runs';
+
+  @override
+  String get starterUnitSessions => 'sessions';
+
+  @override
+  String get starterUnitBooks => 'books';
+
+  @override
+  String get guideFreeTimeTotal => 'a week to work on your objectives';
+
+  @override
+  String get guideFitTitle => 'Do your objectives fit?';
+
+  @override
+  String get guideFitFits =>
+      'They fit. Your plans will spread the work over your free time.';
+
+  @override
+  String get guideFitTight =>
+      'It\'s tight. It can work, but with little margin: any lost day will cost you.';
+
+  @override
+  String get guideFitNoFit =>
+      'They don\'t fit as they are. Move a deadline later, lower a target or remove an objective.';
+
+  @override
+  String get guideFitReview => 'Review objectives';
+
+  @override
+  String get guideContinueAnyway => 'Continue anyway';
+
+  @override
+  String get demoUnavailable =>
+      'The AI example isn\'t available right now. Tap Skip to continue: you can set up your objectives later.';
+
+  @override
+  String get demoBusy =>
+      'The AI is busy right now. Try again in a minute, or tap Skip.';
+
+  @override
+  String get demoLoadingProfile =>
+      'Picturing someone who has already reached it…';
+
+  @override
+  String get demoLoadingActions =>
+      'Turning it into actions you can repeat and measure…';
+
+  @override
+  String get demoLoadingSteps => 'Putting the steps in order…';
+
+  @override
+  String get introHoursTitle => 'When does your day start and end?';
+
+  @override
+  String get introHoursText =>
+      'Tap to set when you wake up and when you go to bed.';
+
+  @override
+  String get introHoursAwake => 'awake every day';
+
+  @override
+  String get introHoursNote =>
+      'Your plans start 30 minutes after you wake up and end 30 minutes before bed. You can fine-tune it in Settings.';
+
+  @override
+  String get introHoursTooShort =>
+      'Leave at least 2 hours between waking up and going to bed.';
+
+  @override
+  String get introWeekTitle => 'What does your usual week look like?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Pick the one closest to yours. You can change every block later in “$tab”.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'You already have a fixed week. You can adjust its blocks here or later.';
+
+  @override
+  String get introWeekAdjust => 'Adjust blocks';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '“$goal” needs about $time a week.';
+  }
+
+  @override
+  String get introGoalFits => 'It fits, with room to spare.';
+
+  @override
+  String get introGoalTight =>
+      'It fits, but only just: any lost day will cost you.';
+
+  @override
+  String get introGoalNoFit =>
+      'It doesn\'t fit as it is. When you save it you can move the deadline later or lower the target.';
+
+  @override
+  String get aiRecommended => 'Recommended';
 }

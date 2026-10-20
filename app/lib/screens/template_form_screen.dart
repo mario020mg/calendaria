@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:image_picker/image_picker.dart';
 import '../db/daos/user_config_dao.dart';
 import '../db/daos/week_template_dao.dart';
@@ -46,9 +47,14 @@ class TemplateFormScreen extends StatefulWidget {
   /// (image_picker). Injectable for tests.
   final Future<AiImage?> Function(ImageSource source)? imagePicker;
 
+  /// A new template prefilled from a starter (`services/starters.dart`);
+  /// saved as new, like an empty form. Ignored when [template] is set.
+  final WeekTemplate? starter;
+
   const TemplateFormScreen({
     super.key,
     this.template,
+    this.starter,
     this.weekTemplateDao,
     this.aiService,
     this.userConfigDao,
@@ -86,6 +92,11 @@ class _TemplateFormScreenState extends State<TemplateFormScreen> {
     if (widget.template != null) {
       _nameCtrl.text = widget.template!.name;
       _blocks = List.from(widget.template!.blocks);
+    } else if (widget.starter != null) {
+      _nameCtrl.text = widget.starter!.name;
+      _blocks = List.from(widget.starter!.blocks);
+      // Not saved yet: going back asks first.
+      _blocksChanged = true;
     }
   }
 
@@ -132,7 +143,9 @@ class _TemplateFormScreenState extends State<TemplateFormScreen> {
               onPressed: () => Navigator.pop(ctx, false),
               child: Text(l.cancel)),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true), child: Text(l.next)),
+              style: compactFilledButton,
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l.next)),
         ],
       ),
     );
@@ -198,7 +211,9 @@ class _TemplateFormScreenState extends State<TemplateFormScreen> {
                 onPressed: () => Navigator.pop(ctx, false),
                 child: Text(l.back)),
             FilledButton(
-                onPressed: () => Navigator.pop(ctx, true), child: Text(l.next)),
+                style: compactFilledButton,
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(l.next)),
           ],
         ),
       ),
@@ -356,6 +371,7 @@ class _TemplateFormScreenState extends State<TemplateFormScreen> {
                   onPressed: () => Navigator.pop(ctx, false),
                   child: Text(l.cancel)),
               FilledButton.icon(
+                style: compactFilledButton,
                 onPressed: canConfirm ? () => Navigator.pop(ctx, true) : null,
                 icon: const Icon(Icons.check_circle_outline),
                 label: Text(l.confirm),
@@ -497,6 +513,7 @@ class _TemplateFormScreenState extends State<TemplateFormScreen> {
               TextButton(
                   onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
               FilledButton.icon(
+                style: compactFilledButton,
                 onPressed: canCreate ? () => Navigator.pop(ctx, true) : null,
                 icon: const Icon(Icons.auto_awesome),
                 label: Text(l.templateAiCreate),
@@ -629,6 +646,7 @@ class _TemplateFormScreenState extends State<TemplateFormScreen> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
+                minimumSize: compactButtonSize,
                 backgroundColor: Theme.of(ctx).colorScheme.error),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l.delete),

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../db/daos/week_template_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../services/starters.dart';
+import '../widgets/starter_chips.dart';
 import 'template_form_screen.dart';
 
 class TemplatesScreen extends StatefulWidget {
@@ -42,12 +44,13 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
   // AppBar ("Eliminar semana tipo"), like objectives and events. The list
   // used to have a hidden swipe-to-delete.
 
-  Future<void> _openForm([WeekTemplate? template]) async {
+  Future<void> _openForm(
+      [WeekTemplate? template, WeekTemplate? starter]) async {
     await Navigator.push(
       context,
       MaterialPageRoute(
-          builder: (_) =>
-              TemplateFormScreen(template: template, weekTemplateDao: _dao)),
+          builder: (_) => TemplateFormScreen(
+              template: template, starter: starter, weekTemplateDao: _dao)),
     );
     _load();
   }
@@ -81,27 +84,38 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
       // and has a create button, like the events screen's.
       body: _templates.isEmpty
           ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text('📋', style: TextStyle(fontSize: 48)),
-                    const SizedBox(height: 12),
-                    Text(l.templatesEmpty,
-                        style: const TextStyle(color: Color(0xFF9090A8))),
-                    const SizedBox(height: 8),
-                    Text(l.templatesEmptyHint,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            fontSize: 13, color: Color(0xFF5A5A72))),
-                    const SizedBox(height: 24),
-                    FilledButton.icon(
-                      onPressed: _openForm,
-                      icon: const Icon(Icons.edit_calendar_outlined),
-                      label: Text(l.templatesNew),
-                    ),
-                  ],
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('📋', style: TextStyle(fontSize: 48)),
+                      const SizedBox(height: 12),
+                      Text(l.templatesEmpty,
+                          style: const TextStyle(color: Color(0xFF9090A8))),
+                      const SizedBox(height: 8),
+                      Text(l.templatesEmptyHint,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              fontSize: 13, color: Color(0xFF5A5A72))),
+                      const SizedBox(height: 24),
+                      FilledButton.icon(
+                        onPressed: _openForm,
+                        icon: const Icon(Icons.edit_calendar_outlined),
+                        label: Text(l.templatesNew),
+                      ),
+                      const SizedBox(height: 24),
+                      // A starter opens the form filled in, ready to save.
+                      StarterChips(items: [
+                        for (final p in Persona.values)
+                          (
+                            p.label(l),
+                            () => _openForm(null, starterWeek(p, l))
+                          ),
+                      ]),
+                    ],
+                  ),
                 ),
               ),
             )

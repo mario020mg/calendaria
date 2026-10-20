@@ -1,13 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import '../services/auth_service.dart';
 import '../services/billing_service.dart';
+import '../services/play_billing.dart';
 import '../theme/app_theme.dart';
 import 'sign_in_screen.dart';
 
-/// One paid option shown on [PremiumScreen]. Its texts come from the app's
-/// translations, by [id].
+/// One option shown on [PremiumScreen]. Its texts come from the app's
+/// translations, by [id]. `lifetime` is no longer sold, but earlier
+/// purchases still show its name.
 class PremiumPlan {
   final String id;
   const PremiumPlan({required this.id});
@@ -33,15 +37,15 @@ class PremiumPlan {
         _ => l.planLifetimeDetail,
       };
 
-  String? badge(AppLocalizations l) => id == 'yearly' ? l.planYearlyBadge : null;
+  String? badge(AppLocalizations l) =>
+      id == 'yearly' ? l.planYearlyBadge : null;
 }
 
-/// The three payment options (cycle #58, objective 5). `id` is the server's
-/// `planId` (`server/src/plans.js`).
+/// The payment options: Monthly and Yearly subscriptions. `id` is the
+/// server's `planId` (`server/src/plans.js`).
 const premiumPlans = <PremiumPlan>[
   PremiumPlan(id: 'monthly'),
   PremiumPlan(id: 'yearly'),
-  PremiumPlan(id: 'lifetime'),
 ];
 
 /// The introduction's plan picker ([PremiumScreen.picker]): Free, Monthly
@@ -52,14 +56,18 @@ const pickerPlans = <PremiumPlan>[
   PremiumPlan(id: 'yearly'),
 ];
 
-/// Monetization page (cycle #58, objective 5): what Premium adds, the three
+/// Monetization page (cycle #58, objective 5): what Premium adds, the two
 /// plans, and a single "Continuar" action. Pushed from `SettingsScreen`'s
 /// "⭐ Calendaria Duastella Premium" row. Premium needs an account: signed
-/// out, "Continuar" first opens [SignInScreen]. Then it calls [onPurchase] — by default
-/// [BillingService.startCheckout], which asks the server for a Stripe
-/// Checkout session and opens it in the browser. When the user comes back to
-/// the app (or taps "Ya he pagado"), the subscription status is re-fetched
-/// and the cached premium flag ([BillingService.premium]) updated.
+/// out, "Continuar" first opens [SignInScreen]. Then it calls [onPurchase].
+/// By default, on Android that is [PlayBilling.buy]: Google Play's payment
+/// sheet, whose outcome arrives on [PlayBilling.results] once the server
+/// has checked the purchase; "Ya he pagado" restores the account's Google
+/// Play purchases. Elsewhere it is [BillingService.startCheckout], which
+/// opens a Stripe Checkout in the browser; when the user comes back to the
+/// app (or taps "Ya he pagado"), the subscription status is re-fetched and
+/// the cached premium flag ([BillingService.premium]) updated. A Google Play
+/// subscription shows "Gestionar suscripción", which opens Google Play.
 ///
 /// With [picker] (the introduction, after signing in for DuaStella AI) it
 /// shows [pickerPlans] instead: "Continuar" on Free pops `false`, and it
@@ -70,7 +78,11 @@ class PremiumScreen extends StatefulWidget {
   final AuthService? auth;
   final bool picker;
   const PremiumScreen(
-      {super.key, this.onPurchase, this.billing, this.auth, this.picker = false});
+      {super.key,
+      this.onPurchase,
+      this.billing,
+      this.auth,
+      this.picker = false});
   @override
   State<PremiumScreen> createState() => _PremiumScreenState();
 }
@@ -86,8 +98,12 @@ class _PremiumScreenState extends State<PremiumScreen>
   late final BillingService _billing;
   late final AuthService _auth;
   bool _popped = false;
+  StreamSubscription<PlayPurchaseResult>? _playResults;
 
   List<PremiumPlan> get _plans => widget.picker ? pickerPlans : premiumPlans;
+
+  // Google Play, unless a test injected its own purchase.
+  bool get _usesPlay => widget.onPurchase == null && PlayBilling.supported;
 
   @override
   void initState() {
@@ -97,6 +113,9 @@ class _PremiumScreenState extends State<PremiumScreen>
     _auth.load();
     WidgetsBinding.instance.addObserver(this);
     if (widget.picker) _billing.premium.addListener(_onPremiumChanged);
+    if (_usesPlay) {
+      _playResults = PlayBilling.instance.results.listen(_onPlayResult);
+    }
     _billing.load().then((_) => _refresh(silent: true));
   }
 
@@ -104,7 +123,46 @@ class _PremiumScreenState extends State<PremiumScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _billing.premium.removeListener(_onPremiumChanged);
+    _playResults?.cancel();
     super.dispose();
+  }
+
+  void _onPlayResult(PlayPurchaseResult result) {
+    if (!mounted) return;
+    final l = context.l10n;
+    final message = switch (result) {
+      PlayPurchaseResult.activated => '✅ ${l.premiumActivated}',
+      PlayPurchaseResult.pending => l.premiumPending,
+      PlayPurchaseResult.canceled => null,
+      PlayPurchaseResult.otherAccount => l.premiumOtherAccount,
+      PlayPurchaseResult.failed => l.premiumPaymentFailed,
+    };
+    if (message != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    }
+  }
+
+  /// "Ya he pagado": with Google Play, asks it for the account's purchases
+  /// again (they are checked by the server); then re-reads the status.
+  Future<void> _alreadyPaid() async {
+    if (_usesPlay) {
+      try {
+        await PlayBilling.instance.restore();
+      } catch (e) {
+        debugPrint('PremiumScreen restore failed: $e');
+      }
+    }
+    await _refresh(silent: false);
+  }
+
+  Future<void> _manageSubscription() async {
+    try {
+      await _billing
+          .openExternalUrl(BillingService.playSubscriptionsUrl(_billing.plan));
+    } catch (e) {
+      debugPrint('PremiumScreen manage failed: $e');
+    }
   }
 
   /// The picker is done once Premium is active.
@@ -168,18 +226,29 @@ class _PremiumScreenState extends State<PremiumScreen>
       return;
     }
     final plan = _plans.firstWhere((p) => p.id == _selectedId);
-    final onPurchase =
-        widget.onPurchase ?? (PremiumPlan p) => _billing.startCheckout(p.id);
     if (!await _ensureSignedIn() || !mounted) return;
     // Signing in may have brought Premium along (bought on another device).
     if (_billing.premium.value) return;
     setState(() => _purchasing = true);
     try {
-      await onPurchase(plan);
-      _awaitingPayment = true;
+      if (_usesPlay) {
+        // Google Play's sheet; the outcome comes through _onPlayResult.
+        await PlayBilling.instance.buy(plan.id);
+      } else {
+        final onPurchase = widget.onPurchase ??
+            (PremiumPlan p) => _billing.startCheckout(p.id);
+        await onPurchase(plan);
+        _awaitingPayment = true;
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(context.l10n.premiumCompleteInBrowser),
+          ));
+        }
+      }
+    } on PlayUnavailableException {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(context.l10n.premiumCompleteInBrowser),
+          content: Text(context.l10n.premiumStoreUnavailable),
         ));
       }
     } on SignInRequiredException {
@@ -212,7 +281,9 @@ class _PremiumScreenState extends State<PremiumScreen>
 
   Widget _activeCard() {
     final l = context.l10n;
-    final plan = premiumPlans.where((p) => p.id == _billing.plan).firstOrNull;
+    // Any plan id, so a legacy `lifetime` purchase still shows its name.
+    final id = _billing.plan;
+    final plan = id == null ? null : PremiumPlan(id: id);
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -225,6 +296,14 @@ class _PremiumScreenState extends State<PremiumScreen>
         subtitle: Text(plan == null
             ? l.premiumThanks
             : l.premiumThanksPlan(plan.title(l))),
+        // Changing or cancelling a Google Play subscription happens in
+        // Google Play.
+        trailing: _billing.store == 'google' && PlayBilling.supported
+            ? TextButton(
+                onPressed: _manageSubscription,
+                child: Text(l.premiumManage),
+              )
+            : null,
       ),
     );
   }
@@ -326,7 +405,7 @@ class _PremiumScreenState extends State<PremiumScreen>
             ),
             const SizedBox(height: 8),
             TextButton(
-              onPressed: _checking ? null : () => _refresh(silent: false),
+              onPressed: _checking ? null : _alreadyPaid,
               child: Text(_checking ? l.checking : l.premiumAlreadyPaid),
             ),
           ],

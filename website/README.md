@@ -73,8 +73,8 @@ The website offers three plans. The paid ones are in `server/src/plans.js`:
 | `monthly` | 4,99 € / month |
 | `yearly`  | 39,99 € / year |
 
-The website doesn't offer the `lifetime` plan (99,99 € once). The app
-still sells it.
+The `lifetime` plan (99,99 € once) is no longer sold, here or in the app;
+earlier purchases still show its name.
 
 Each card on the home page lists its price and everything it includes, and
 its button links to `/login?plan=<plan>`, whichever plan it is. On

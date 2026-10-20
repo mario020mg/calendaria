@@ -7,17 +7,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import 'auth_service.dart';
+import 'play_billing.dart';
 
 /// What `GET /api/subscription/:userId` reports for this install.
 class SubscriptionStatus {
   final bool premium;
   final String? plan;
   final String? status;
+
+  /// Where Premium was bought: `google` (Google Play) or `stripe` (website).
+  final String? store;
   final DateTime? currentPeriodEnd;
   const SubscriptionStatus({
     required this.premium,
     this.plan,
     this.status,
+    this.store,
     this.currentPeriodEnd,
   });
 
@@ -27,8 +32,8 @@ class SubscriptionStatus {
     if (end is num) {
       // The server stores Stripe timestamps (seconds); accept ms too.
       final v = end.toInt();
-      periodEnd = DateTime.fromMillisecondsSinceEpoch(
-          v < 100000000000 ? v * 1000 : v);
+      periodEnd =
+          DateTime.fromMillisecondsSinceEpoch(v < 100000000000 ? v * 1000 : v);
     } else if (end is String) {
       periodEnd = DateTime.tryParse(end);
     }
@@ -36,14 +41,17 @@ class SubscriptionStatus {
       premium: json['premium'] == true,
       plan: json['plan'] as String?,
       status: json['status'] as String?,
+      store: json['store'] as String?,
       currentPeriodEnd: periodEnd,
     );
   }
 }
 
-/// Talks to the Calendaria Duastella server (`server/`) to sell Premium: starts a
-/// Stripe Checkout with `POST /api/checkout`, opens its URL in the browser,
-/// and reads the status from `GET /api/auth/me`. Premium belongs to the
+/// Talks to the Calendaria Duastella server (`server/`) to sell Premium. On
+/// Android the purchase goes through Google Play ([PlayBilling]) and its
+/// token is checked by the server ([verifyGooglePurchase]); elsewhere it
+/// starts a Stripe Checkout with `POST /api/checkout` and opens its URL in
+/// the browser. The status is read from `GET /api/auth/me`. Premium belongs to the
 /// signed-in account ([AuthService]): buying needs a session, and signed
 /// out there is no Premium. The anonymous install ID ([getUserId]) is only
 /// sent when signing in, so a purchase made before accounts existed moves
@@ -54,17 +62,18 @@ class SubscriptionStatus {
 class BillingService {
   /// Server base URL, overridable at build time with
   /// `--dart-define=CALENDARIA_SERVER_URL=https://…` and at runtime with
-  /// [setBaseUrl]. The default reaches a local `npm start` from the Android
-  /// emulator.
+  /// [setBaseUrl]. The default is the production server; a local `npm start`
+  /// is `http://10.0.2.2:3000` from the Android emulator.
   static const defaultBaseUrl = String.fromEnvironment(
     'CALENDARIA_SERVER_URL',
-    defaultValue: 'http://10.0.2.2:3000',
+    defaultValue: 'https://duastella.com',
   );
 
   static const _baseUrlKey = 'billing_base_url';
   static const _userIdKey = 'billing_user_id';
   static const _premiumKey = 'billing_premium';
   static const _planKey = 'billing_plan';
+  static const _storeKey = 'billing_store';
 
   /// Native side: `MainActivity.kt` / `AppDelegate.swift`.
   static const _browserChannel = MethodChannel('calendaria/browser');
@@ -83,8 +92,11 @@ class BillingService {
   /// Last known premium flag; `true` once the server confirms a purchase.
   final ValueNotifier<bool> premium = ValueNotifier(false);
 
-  /// Plan id (`monthly`, `yearly`, `lifetime`) of the active purchase.
+  /// Plan id (`monthly`, `yearly`, or a legacy `lifetime`) of the active purchase.
   String? plan;
+
+  /// Where the active purchase was made (see [SubscriptionStatus.store]).
+  String? store;
 
   bool _loaded = false;
 
@@ -94,13 +106,15 @@ class BillingService {
     final prefs = await SharedPreferences.getInstance();
     premium.value = prefs.getBool(_premiumKey) ?? false;
     plan = prefs.getString(_planKey);
+    store = prefs.getString(_storeKey);
     _loaded = true;
   }
 
   Future<String> getBaseUrl() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString(_baseUrlKey);
-    final url = (saved == null || saved.trim().isEmpty) ? defaultBaseUrl : saved;
+    final url =
+        (saved == null || saved.trim().isEmpty) ? defaultBaseUrl : saved;
     return url.trim().replaceAll(RegExp(r'/+$'), '');
   }
 
@@ -160,6 +174,42 @@ class BillingService {
     await openExternalUrl(url);
   }
 
+  /// Sends a Google Play purchase token to the server, which checks it with
+  /// Google and records Premium for the signed-in account ([PlayBilling]).
+  /// Throws [PurchaseOwnedElsewhereException] when it belongs to another
+  /// account, [SignInRequiredException] while signed out.
+  Future<SubscriptionStatus> verifyGooglePurchase(String purchaseToken) async {
+    final auth = await authHeaders();
+    if (auth.isEmpty) throw const SignInRequiredException();
+    final base = await getBaseUrl();
+    final res = await _client
+        .post(
+          Uri.parse('$base/api/billing/google/verify'),
+          headers: {'Content-Type': 'application/json', ...auth},
+          body: jsonEncode({'purchaseToken': purchaseToken}),
+        )
+        .timeout(const Duration(seconds: 30));
+    if (res.statusCode == 401) {
+      await _auth.clearLocal(); // the session expired
+      throw const SignInRequiredException();
+    }
+    if (res.statusCode == 409) throw const PurchaseOwnedElsewhereException();
+    if (res.statusCode != 200) throw BillingException(_errorFrom(res));
+    final body = jsonDecode(res.body) as Map<String, dynamic>;
+    final status = SubscriptionStatus.fromJson(
+        (body['subscription'] as Map<String, dynamic>?) ?? const {});
+    await _save(status);
+    return status;
+  }
+
+  /// Google Play's page to change or cancel the subscription.
+  static Uri playSubscriptionsUrl(String? planId) =>
+      Uri.https('play.google.com', '/store/account/subscriptions', {
+        'package': 'com.duastella.app',
+        if (PlayBilling.productIds[planId] != null)
+          'sku': PlayBilling.productIds[planId]!,
+      });
+
   /// Fetches the signed-in account's subscription and stores the premium
   /// flag. Signed out (or with an expired session) there is no Premium.
   Future<SubscriptionStatus> refreshStatus() async {
@@ -188,7 +238,8 @@ class BillingService {
   }
 
   /// Drops the cached premium flag (on sign-out).
-  Future<void> clearPremium() => _save(const SubscriptionStatus(premium: false));
+  Future<void> clearPremium() =>
+      _save(const SubscriptionStatus(premium: false));
 
   Future<void> _save(SubscriptionStatus status) async {
     final prefs = await SharedPreferences.getInstance();
@@ -198,7 +249,13 @@ class BillingService {
     } else {
       await prefs.remove(_planKey);
     }
+    if (status.premium && status.store != null) {
+      await prefs.setString(_storeKey, status.store!);
+    } else {
+      await prefs.remove(_storeKey);
+    }
     plan = status.premium ? status.plan : null;
+    store = status.premium ? status.store : null;
     premium.value = status.premium;
     _loaded = true;
   }
@@ -208,8 +265,8 @@ class BillingService {
   Future<void> openExternalUrl(Uri url) async {
     bool opened = false;
     try {
-      opened = await _browserChannel.invokeMethod<bool>(
-              'openUrl', {'url': url.toString()}) ??
+      opened = await _browserChannel
+              .invokeMethod<bool>('openUrl', {'url': url.toString()}) ??
           false;
     } on MissingPluginException {
       opened = false;

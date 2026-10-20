@@ -100,7 +100,12 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   (`ObjectivesScreen`). Tap opens the detail screen, "+" ("Nuevo objetivo")
   creates one. Since cycle #46 there's no long-press sheet: edit and delete
   live only in the detail screen's AppBar (objective 5, one entry point per
-  action), and the list reloads when that screen closes.
+  action), and the list reloads when that screen closes. The empty state
+  also shows starters (`StarterChips`): the demo's goal first ("✨ name",
+  `ObjectiveDemo.toObjective`), then "Aprender un idioma", "Correr 10 km",
+  "Aprobar un examen" and "Leer 6 libros" (`starterObjective`). A tap opens
+  `ObjectiveFormScreen(starter: …)` filled in; saving it is what turns the
+  guide's "Siguiente" on.
 - `events_screen.dart` ("Eventos") — lists `AnnualEvent`s grouped by
   month. Takes an optional `annualEventDao` constructor param (cycle #10),
   defaulting to `Repository.instance.annualEvent`.
@@ -117,6 +122,9 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   on its own. It also checks again when `BillingService.premium` changes.
   This screen is in `HomeScreen`'s `IndexedStack`, so the check runs at app
   start. An automatic search only shows a snackbar when it found something.
+  Without Premium, the same spot shows `_PremiumEventsTeaser` instead: "Events
+  for your goals", saying Premium finds all the real events related to the
+  user's objectives, with a "Ver Premium" button (`_openPremium`).
   "Sugeridos" (cycle #110): for Premium users only (a
   `ValueListenableBuilder` on `BillingService.premium` around the body),
   upcoming `_suggested` entries (today onwards, soonest first) are listed
@@ -135,7 +143,10 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   `Repository.instance.weekTemplate`. Its "+" has the "Nueva semana tipo"
   tooltip (cycle #46), like the other two list screens. Since cycle #52
   there is no swipe-to-delete: tapping a card opens the form, whose AppBar
-  "Eliminar semana tipo" is the only way to delete.
+  "Eliminar semana tipo" is the only way to delete. The empty state shows
+  starters (`StarterChips`: Estudiante, Oficina 9–17, Trabajo a turnos,
+  Autónomo; `starterWeek`), each opening `TemplateFormScreen(starter: …)`
+  with its Monday–Friday blocks, unsaved.
 - `settings_screen.dart` ("Ajustes") — `UserConfig` editing: usable-day
   hours, context-switch/transition-buffer tuning, energy peak/valley
   windows, and default activation level. Takes optional `userConfigDao`/
@@ -170,7 +181,10 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   then the plannable window ("Planificar desde/hasta"). The validator,
   `validateUsableWindow(start, end, wake, bed)`, also rejects a window that
   starts before waking or ends after bedtime; a bedtime at or before the
-  wake-up time means after midnight.
+  wake-up time means after midnight. Under the four times, `StarterChips`
+  (`Persona`: Estudiante, Oficina 9–17, Trabajo a turnos, Autónomo) fill
+  them in one tap (`_applyHoursStarter`, `starterHoursApplied` snackbar);
+  "Guardar" still saves them.
   Since cycle #27, this screen no longer owns AI-provider/API-key/model
   setup directly — that was a second, unrelated concern bundled onto the
   same screen (usable-hours/energy/pacing config vs. AI integration setup),
@@ -308,13 +322,22 @@ Pushed on top of a tab:
 
 - `premium_screen.dart` (cycle #58, objective 5) — the monetization page,
   reached only from `settings_screen.dart`'s "⭐ Calendaria Duastella Premium" row.
-  It shows three benefits, the three plans in `premiumPlans` (Mensual 4,99
-  €/mes, Anual 39,99 €/año with the yearly plan preselected and marked "Ahorra 33 %", De
-  por vida 99,99 € one-off) as single-select cards, and one "Continuar"
-  button. `SettingsScreen` passes `onPurchase: BillingService.startCheckout`
-  (it is also the default when `onPurchase` is null): the server creates a
-  Stripe Checkout and the app opens it in the browser. After that, returning
-  to the app or tapping "Ya he pagado: comprobar suscripción" re-fetches the
+  It shows three benefits, the two plans in `premiumPlans` (Mensual 4,99
+  €/mes, Anual 39,99 €/año with the yearly plan preselected and marked
+  "Ahorra 33 %") as single-select cards, and one "Continuar"
+  button. On Android (`PlayBilling.supported`) "Continuar" opens Google
+  Play's payment sheet (`PlayBilling.buy`); its outcome arrives on
+  `PlayBilling.results` as a message (activated, pending payment —
+  `premiumPending`, bought from another account — `premiumOtherAccount`,
+  failed; nothing when closed), and "Google Play no está disponible"
+  (`premiumStoreUnavailable`) when there is no Play Store. "Ya he pagado"
+  restores the Google Play purchases before re-reading the status. A Google
+  Play subscription's "Premium activo" card has "Gestionar"
+  (`premiumManage`), which opens Google Play's subscriptions page.
+  Elsewhere, or when a test passes `onPurchase`, it calls `onPurchase`
+  (default `BillingService.startCheckout`): the server creates a Stripe
+  Checkout and the app opens it in the browser. After that, returning to
+  the app or tapping "Ya he pagado: comprobar suscripción" re-fetches the
   status; when `BillingService.premium` is true the plans are replaced by a
   "Premium activo" card (Settings' row also shows "Activo"). If no browser
   opens, the checkout link is copied to the clipboard. A throwing
@@ -329,28 +352,37 @@ Pushed on top of a tab:
   active.
 
 - `sign_in_screen.dart` — "Iniciar sesión o crear cuenta" (`AuthService`):
-  the first sign-in creates the account, which the screen says. "Continuar
-  con Google", or "Continuar con email" in two steps: email → "Enviar
-  código", then the 6-digit code → "Iniciar sesión" (plus "Enviar un código
-  nuevo" and "Usar otro email"). Each `AuthError`
+  "Continuar con email" with email and password → "Iniciar sesión", or
+  "Crear cuenta" the first time (at least 8 characters). "Continuar con
+  Google" shows only when `AuthService.googleServerClientId` is set (it
+  defaults to the production Web client). "Prefiero
+  recibir un código por email" switches to the code: "Enviar código", then
+  the 6-digit code → "Iniciar sesión" (plus "Enviar un código nuevo" and
+  "Usar otro email"). Each `AuthError`
   has its own message. Pops `true` once signed in. Opened from Settings'
-  "Cuenta" card, the introduction's last page and `PremiumScreen`.
+  "Cuenta" card, the introduction's first page and `PremiumScreen`.
 
-- `onboarding_screen.dart` — the introduction: one welcome page
-  (`onboardingWelcomeText`: the app plans your day from your objectives,
-  dates, routine and energy, and uses AI), then the AI choice (`AiChoice`:
-  "IA de DuaStella" (account + Premium), "Mi propia key" (Anthropic/OpenAI
+- `onboarding_screen.dart` — the introduction. It starts with the welcome
+  page (`onboardingWelcomeText`: the app plans your day from your
+  objectives, dates, routine and energy, and uses AI), then the account
+  (`onboardingSignInTitle`): signing in is required, with no "Ahora no",
+  because the free demo needs it; the page and swiping past it stay blocked
+  while signed out. Then the free demo (`objective_demo_page.dart`), which
+  "Saltar" (`demoSkip`) can skip; otherwise "Siguiente" waits for its
+  answer. Then `intro_pages.dart`'s two setup pages: wake-up time and
+  bedtime (`IntroHoursPage`) and the fixed week (`IntroWeekPage`, blocked
+  until a week is saved). Then the AI choice (`AiChoice`: "IA de
+  DuaStella", marked "Recomendada" (account + Premium; tapping it without
+  Premium opens the plans at once), "Mi propia key" (Anthropic/OpenAI
   selector and key field; "Comprobar y guardar" checks the key with
   `AiService.checkApiKey` before saving it on the device) or "Luego" (rules
   only). The choice is saved as `ai_mode`, and "Siguiente" stays off, and
   swiping past is blocked, until it is saved. A saved choice shows as
-  chosen when the introduction is seen again. Then the account page, which
-  depends on the choice: with "Mi propia key" or "Luego" it offers sign-in
-  and "Ahora no"; with DuaStella AI there is no "Ahora no", signing in
-  leads to `PremiumScreen(picker: true)` (Gratis, Mensual, Anual), and
-  Gratis shows `onboardingFreeNeedsPremium`, clears `ai_mode` and goes
-  back to the AI page. With DuaStella AI the account page can't be passed
-  (button or swipe) until the account has Premium. After it comes "Permitir
+  chosen when the introduction is seen again. With DuaStella AI and no
+  Premium, the AI page's button is "Elige tu plan", which opens
+  `PremiumScreen(picker: true)` (Gratis, Mensual, Anual); Gratis shows
+  `onboardingFreeNeedsPremium` and clears `ai_mode`, and the AI page can't
+  be passed (button or swipe) until the account has Premium. After it comes "Permitir
   notificaciones" (`PlanNotifications.requestPermission`; the app warns
   when each plan block starts, and a refusal shows `howtoNotifLater`, "you
   can turn them on later in Settings"). There are no per-tab pages: the
@@ -362,20 +394,49 @@ Pushed on top of a tab:
   what's saved and never deletes anything: the AI page shows the saved
   mode (or "Mi propia key" for an older install with a key but no mode,
   as `AiService.getAiMode` does), so "Siguiente" is on at once; the account
-  page reads the live sign-in and Premium state; notifications already
+  page reads the live sign-in and Premium state; the demo shows its saved
+  answer; notifications already
   allowed (`PlanNotifications.isAllowed`, no system prompt) show as
   allowed with "Empezar a configurar"; and "Gratis" puts back the mode
   saved before the introduction instead of clearing it. The guide then
   restarts at step 1 over the existing data.
 
+- `intro_pages.dart` — the introduction's setup pages, after the demo.
+  `IntroHoursPage`: wake-up time and bedtime, saved on every change, with
+  the hours awake they leave each day; the plannable window becomes
+  wake-up + 30 min to bedtime − 30 min (23:30 for a bedtime after
+  midnight), which Settings can fine-tune. `IntroWeekPage`: the four
+  ready-made weeks (`starterWeek`: student, office, shifts, freelancer),
+  saved on tap (tapping another replaces it), so it needs no AI yet;
+  "Ajustar bloques" opens `TemplateFormScreen`. Then the free time it leaves
+  each week (`FreeTimeBars`) and whether the demo's objective fits in it
+  (`ObjectiveDemo.minutesPerWeek`: fits within 70 % of the free time, tight
+  up to 100 %, else it doesn't fit). Seen again with a week already saved,
+  it shows that week instead of the ready-made ones.
+
+- `objective_demo_page.dart` — `ObjectiveDemoPage`, the introduction's
+  free demo, before anything is explained: "¿Qué objetivo tienes?", one
+  text field and "Enséñamelo". `ObjectiveDemoService.run` makes the one
+  free DuaStella AI call (`POST /api/ai/demo`) in the app's language, and
+  `GoalLoading` plays while it works. The answer shows only the goal (name,
+  deadline), "Métricas accionables" (what one rep is, how many, minutes
+  each) and "Pasos" (with dates). The server builds the metrics from the
+  attributes of someone who already reached the goal (`METRIC_METHOD` in
+  `server/src/ai.js`, the same method as `AiService._metricMethod`). It ends with `demoSavedForLater`: the goal
+  waits as the first starter on Objetivos. `onReady(true)` once there is
+  an answer, or when the server says the free call was used (`409`,
+  `demoUsed`). Errors: network, signed out, or `demoError`, and the user
+  can try again (a failed call isn't counted).
+
 - `home_screen.dart` — the bottom bar, plus the setup guide's banner above
   it while `SetupGuide.step` is set: step 1 opens Ajustes on "Horas
-  usables", step 2 Semana, step 3 Objetivos, step 4 Eventos. Finishing
-  Eventos ("Siguiente" or "Saltar") sets `SetupGuide.generateFirstPlan`:
-  the shell switches to Hoy, and `TodayScreen._generateFirstPlan` shows
-  today and calls `_generate` with `UserConfig.defaultActivation` and the
-  day's template, with no tap (the rules planner, as for "Generar"). An
-  existing plan for today, after a replay, is shown instead of replaced.
+  usables", step 2 Semana, step 3 Objetivos, step 4 Eventos, step 5 Hoy
+  ("Crea tu día"). Step 5 shows today with no plan (`TodayScreen._onGuideStep`
+  only switches to today and reloads; nothing is generated) and asks the
+  user to tap "Generar plan de hoy"; "Hecho" turns on once today has a plan
+  and ends the guide. An existing plan for today, after a replay, counts
+  at once. The guide's "Siguiente"/"Hecho" button has its own minimum
+  size: the theme's full-width one can't be laid out in the banner's Row.
   "Siguiente" stays disabled until the step has
   something saved (polled every 2 s): the hours saved once from Ajustes
   (`SetupGuide.usableHoursSaved`, or any time after the guide was finished
@@ -593,6 +654,9 @@ Pushed on top of a tab:
   `annualEventDao` at its single push site (`_openForm`, used by both the
   "+" button and tap-to-edit), so a fake dao given to `EventsScreen` in
   tests is also the one used once a user opens the create/edit form.
+  The "Duración" dropdown has presets plus a "Personalizada…" entry that
+  opens `_CustomDurationDialog` (hours + minutes, 1 min–24 h). Cancelling
+  bumps `_durationFieldRev` so the dropdown shows the previous value again.
   Until cycle #19, `_postActions` was threaded through load/save but
   `build()` had no widget to add, view, or remove one — a "+ Añadir acción
   posterior" button now opens a dialog (description, deadline hours, action

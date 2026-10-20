@@ -465,6 +465,21 @@ class AppLocalizationsMt extends AppLocalizations {
       'Il-ħlas ma setax jitlesta. Erġa\' pprova.';
 
   @override
+  String get premiumPending =>
+      'Google Play qed jistenna l-ħlas. Premium jinxtegħel hekk kif jitlesta.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Dan ix-xiri jappartjeni għal kont ieħor ta’ DuaStella. Idħol b’dak il-kont biex tużah.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play mhuwiex disponibbli fuq dan l-apparat.';
+
+  @override
+  String get premiumManage => 'Immaniġġja';
+
+  @override
   String get premiumActive => 'Premium attiv';
 
   @override
@@ -537,12 +552,6 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Sigħat użabbli';
-
-  @override
-  String get settingsDayStart => 'Bidu tal-jum';
-
-  @override
-  String get settingsDayEnd => 'Tmiem il-jum';
 
   @override
   String get settingsDefaultActivation => 'Attivazzjoni awtomatika';
@@ -821,6 +830,18 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get noDuration => 'Mingħajr tul';
+
+  @override
+  String get eventDurationCustom => 'Personalizzat…';
+
+  @override
+  String get durationHoursLabel => 'Siegħat';
+
+  @override
+  String get durationMinutesLabel => 'Minuti';
+
+  @override
+  String get eventDurationInvalid => 'Daħħal tul bejn minuta u 24 siegħa';
 
   @override
   String get eventPrepDaysLabel => 'Ijiem ta\' preparazzjoni';
@@ -1182,7 +1203,7 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Daħħal l-email tiegħek u nibagħtulek kodiċi ta’ 6 ċifri. M’hemmx bżonn password.';
+      'Idħol bl-email u l-password tiegħek. Ġdid hawn? Agħżel password ta’ mill-inqas 8 karattri u oħloq il-kont tiegħek.';
 
   @override
   String get signInEmail => 'Email';
@@ -1225,6 +1246,26 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Ma stajniex nilħqu s-server. Iċċekkja l-konnessjoni tiegħek.';
+
+  @override
+  String get signInPassword => 'Password';
+
+  @override
+  String get signInCreateAccount => 'Oħloq kont';
+
+  @override
+  String get signInUseCode => 'Ibgħatli kodiċi bl-email minflok';
+
+  @override
+  String get signInErrorPassword => 'Email jew password ħżiena.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'Il-password trid ikollha mill-inqas 8 karattri.';
+
+  @override
+  String get signInErrorExists =>
+      'Diġà hemm kont b’din l-email. Idħol bil-password tiegħu.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1310,18 +1351,19 @@ class AppLocalizationsMt extends AppLocalizations {
       'Agħfas + fuq nett u ikteb x’trid tikseb u sa meta.';
 
   @override
-  String get guideWeekTitle => 'Daħħal il-ġimgħa fissa tiegħek hawn';
-
-  @override
-  String get guideWeekText =>
-      'Agħfas + fuq nett u żid il-ġimgħa tas-soltu: xogħol, lezzjonijiet, ġinnasju…';
-
-  @override
   String get guideEventsTitle => 'Żid l-avvenimenti tas-sena hawn';
 
   @override
   String get guideEventsText =>
       'Agħfas + fuq nett u żid għeluq snin, eżamijiet jew tiġdid.';
+
+  @override
+  String get guideTodayStepTitle => 'Oħloq il-ġurnata tiegħek';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Agħfas “$button” u l-app tagħmel il-pjan tal-lum minn dak kollu li ssettjajt.';
+  }
 
   @override
   String get guideTodayTitle => 'Kollox lest!';
@@ -1342,10 +1384,6 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get guideExit => 'Agħlaq il-gwida';
-
-  @override
-  String get guideHoursText =>
-      'Issettja hawn fuq meta tqum u meta tmur torqod, u liema sigħat jistgħu jiġu ppjanati: il-pjan juża biss dawk. Issejvja biex tkompli.';
 
   @override
   String get settingsWakeTime => 'Ħin tal-qawmien';
@@ -1679,68 +1717,295 @@ class AppLocalizationsMt extends AppLocalizations {
   String get eventsSearchSeePremium => 'Ara Premium';
 
   @override
-  String get aiChoiceTitle => "Liema IA trid tuża?";
+  String get eventsPremiumTeaserTitle => 'Avvenimenti għall-għanijiet tiegħek';
 
   @override
-  String get aiChoiceText => "Tista' tibdilha meta trid f'Settings → IA.";
+  String get eventsPremiumTeaserText =>
+      'Bi Premium issir taf bl-avvenimenti reali kollha relatati mal-għanijiet tiegħek (tournaments, skambji tal-lingwi, tiġrijiet…) qrib tiegħek jew online, bid-data u l-link, u żżidhom mal-pjan tiegħek b’mess wieħed.';
 
   @override
-  String get aiModeDuaStella => "IA ta' DuaStella";
+  String get aiChoiceTitle => 'Liema IA trid tuża?';
 
   @override
-  String get aiModeDuaStellaText => "M'hemm xejn x'tissettja: l-IA taħdem fuq is-server tagħna. Teħtieġ kont u Premium.";
+  String get aiChoiceText => 'Tista\' tibdilha meta trid f\'Settings → IA.';
 
   @override
-  String get aiModeOwnKey => "Iċ-ċavetta tiegħi";
+  String get aiModeDuaStella => 'IA ta\' DuaStella';
 
   @override
-  String get aiModeOwnKeyText => "Waħħal iċ-ċavetta tiegħek ta' Anthropic jew OpenAI. Int tħallas għaliha, u tinħażen biss fuq dan il-mowbajl.";
+  String get aiModeDuaStellaText =>
+      'M\'hemm xejn x\'tissettja: l-IA taħdem fuq is-server tagħna. Teħtieġ kont u Premium.';
 
   @override
-  String get aiModeLater => "Aktar tard";
+  String get aiModeOwnKey => 'Iċ-ċavetta tiegħi';
 
   @override
-  String get aiModeLaterText => "L-app taħdem mingħajr IA, bi pjanijiet magħmula minn regoli. Tista' tibdilha f'Settings → IA.";
+  String get aiModeOwnKeyText =>
+      'Waħħal iċ-ċavetta tiegħek ta\' Anthropic jew OpenAI. Int tħallas għaliha, u tinħażen biss fuq dan il-mowbajl.';
 
   @override
-  String get aiKeyCheck => "Iċċekkja u ssejvja";
+  String get aiModeLater => 'Aktar tard';
 
   @override
-  String get aiKeyChecking => "Qed jiċċekkja…";
+  String get aiModeLaterText =>
+      'L-app taħdem mingħajr IA, bi pjanijiet magħmula minn regoli. Tista\' tibdilha f\'Settings → IA.';
 
   @override
-  String get aiKeyValid => "Iċ-ċavetta taħdem u ġiet issejvjata";
+  String get aiKeyCheck => 'Iċċekkja u ssejvja';
 
   @override
-  String get aiKeyInvalid => "Dik iċ-ċavetta ma taħdimx. Iċċekkjaha u erġa' pprova.";
+  String get aiKeyChecking => 'Qed jiċċekkja…';
 
   @override
-  String get errorAiOff => "L-ebda IA magħżula. Agħżel waħda f'Settings → IA biex tuża dan.";
+  String get aiKeyValid => 'Iċ-ċavetta taħdem u ġiet issejvjata';
 
   @override
-  String get errorAiNeedsAccount => "L-IA ta' DuaStella teħtieġ kont. Idħol minn Settings.";
+  String get aiKeyInvalid =>
+      'Dik iċ-ċavetta ma taħdimx. Iċċekkjaha u erġa\' pprova.';
 
   @override
-  String get errorAiNeedsPremium => "L-IA ta' DuaStella hija parti minn Premium. Ħu Premium jew uża ċ-ċavetta tiegħek f'Settings → IA.";
+  String get errorAiOff =>
+      'L-ebda IA magħżula. Agħżel waħda f\'Settings → IA biex tuża dan.';
 
   @override
-  String get notNow => "Mhux issa";
+  String get errorAiNeedsAccount =>
+      'L-IA ta\' DuaStella teħtieġ kont. Idħol minn Settings.';
 
   @override
-  String get planFree => "B'xejn";
+  String get errorAiNeedsPremium =>
+      'L-IA ta\' DuaStella hija parti minn Premium. Ħu Premium jew uża ċ-ċavetta tiegħek f\'Settings → IA.';
 
   @override
-  String get planFreeDetail => "Mingħajr l-IA ta' DuaStella: pjanijiet b'regoli jew biċ-ċavetta tiegħek.";
+  String get notNow => 'Mhux issa';
 
   @override
-  String get onboardingAccountRequiredTitle => "Il-kont tiegħek";
+  String get planFree => 'B\'xejn';
 
   @override
-  String get onboardingAccountRequiredText => "L-IA ta' DuaStella taħdem fuq is-server tagħna, għalhekk teħtieġ kont. Idħol b'Google jew bl-email tiegħek.";
+  String get planFreeDetail =>
+      'Mingħajr l-IA ta\' DuaStella: pjanijiet b\'regoli jew biċ-ċavetta tiegħek.';
 
   @override
-  String get onboardingPlansTitle => "Agħżel il-pjan tiegħek";
+  String get onboardingAccountRequiredTitle => 'Il-kont tiegħek';
 
   @override
-  String get onboardingFreeNeedsPremium => "L-IA ta' DuaStella teħtieġ Premium. Agħżel għażla oħra ta' IA.";
+  String get onboardingAccountRequiredText =>
+      'L-IA ta\' DuaStella taħdem fuq is-server tagħna, għalhekk teħtieġ kont. Idħol b\'Google jew bl-email tiegħek.';
+
+  @override
+  String get onboardingPlansTitle => 'Agħżel il-pjan tiegħek';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'L-IA ta\' DuaStella teħtieġ Premium. Agħżel għażla oħra ta\' IA.';
+
+  @override
+  String get onboardingSignInTitle => 'Oħloq il-kont tiegħek';
+
+  @override
+  String get onboardingSignInText =>
+      'Idħol biex tibda. L-ewwel eżempju tiegħek bl-IA huwa fuqna.';
+
+  @override
+  String get demoTitle => 'X\'inhu għan wieħed li għandek?';
+
+  @override
+  String get demoText =>
+      'Kwalunkwe ħaġa: kbira, żgħira jew ftit ċajta. Iktbu u ara kif DuaStella kienet twettqu.';
+
+  @override
+  String get demoHint => 'eż. Nitkellem bit-Taljan qabel is-sajf';
+
+  @override
+  String get demoButton => 'Urini';
+
+  @override
+  String get demoLoading => 'Qed nippjana l-għan tiegħek…';
+
+  @override
+  String demoBy(String date) {
+    return 'Sa $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Metriċi li tista\' taġixxi fuqhom';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · $minutes min kull waħda';
+  }
+
+  @override
+  String get demoStepsTitle => 'Passi';
+
+  @override
+  String get demoSavedForLater =>
+      'Meta tissettja l-għanijiet tiegħek, dan ikun lest biex jinħażen.';
+
+  @override
+  String get demoUsed => 'Diġà użajt l-eżempju b\'xejn tiegħek.';
+
+  @override
+  String get demoError =>
+      'Ma stajniex noħolqu l-eżempju tiegħek. Erġa\' pprova, jew ikteb l-għan b\'mod ieħor.';
+
+  @override
+  String get demoSkip => 'Aqbeż';
+
+  @override
+  String get starterTitle => 'Ibda minn mudell';
+
+  @override
+  String get starterHint =>
+      'Tmiss waħda u jimtela. Ibdel li trid, imbagħad issejvja.';
+
+  @override
+  String get starterHoursApplied => 'Mimli. Iċċekkja l-ħinijiet u ssejvja.';
+
+  @override
+  String get starterStudent => 'Student';
+
+  @override
+  String get starterOffice => 'Uffiċċju 9–17';
+
+  @override
+  String get starterShift => 'Xogħol bix-xift (6–14)';
+
+  @override
+  String get starterFreelancer => 'Freelancer';
+
+  @override
+  String get starterBlockClasses => 'Lezzjonijiet';
+
+  @override
+  String get starterBlockShift => 'Xift';
+
+  @override
+  String get starterObjLanguage => 'Nitgħallem lingwa';
+
+  @override
+  String get starterObjRun => 'Niġri 10 km';
+
+  @override
+  String get starterObjExam => 'Ngħaddi eżami';
+
+  @override
+  String get starterObjReading => 'Naqra 6 kotba';
+
+  @override
+  String get starterMetricLessons => 'Lezzjonijiet tal-lingwa';
+
+  @override
+  String get starterMetricRuns => 'Ġirjiet ta\' taħriġ';
+
+  @override
+  String get starterMetricStudy => 'Sessjonijiet ta\' studju';
+
+  @override
+  String get starterMetricReading => 'Sessjonijiet ta\' qari';
+
+  @override
+  String get starterUnitLessons => 'lezzjonijiet';
+
+  @override
+  String get starterUnitRuns => 'ġirjiet';
+
+  @override
+  String get starterUnitSessions => 'sessjonijiet';
+
+  @override
+  String get starterUnitBooks => 'kotba';
+
+  @override
+  String get guideFreeTimeTotal => 'fil-ġimgħa għall-għanijiet tiegħek';
+
+  @override
+  String get guideFitTitle => 'L-għanijiet tiegħek jidħlu?';
+
+  @override
+  String get guideFitFits =>
+      'Jidħlu. Il-pjanijiet tiegħek jaqsmu x-xogħol fil-ħin liberu tiegħek.';
+
+  @override
+  String get guideFitTight =>
+      'Hu strett. Jista\' jsir, imma b\'ftit marġni: kull jum mitluf jinħass.';
+
+  @override
+  String get guideFitNoFit =>
+      'Hekk ma jidħlux. Ipposponi skadenza, naqqas mira jew neħħi għan.';
+
+  @override
+  String get guideFitReview => 'Irrevedi l-għanijiet';
+
+  @override
+  String get guideContinueAnyway => 'Kompli xorta';
+
+  @override
+  String get demoUnavailable =>
+      'L-eżempju bl-IA mhux disponibbli bħalissa. Agħfas Aqbeż biex tkompli: tista\' tissettja l-għanijiet tiegħek wara.';
+
+  @override
+  String get demoBusy =>
+      'L-IA hija okkupata bħalissa. Erġa\' pprova f\'minuta jew agħfas Aqbeż.';
+
+  @override
+  String get demoLoadingProfile => 'Qed nimmaġina lil xi ħadd li diġà laħqu…';
+
+  @override
+  String get demoLoadingActions =>
+      'Qed nibdlu f\'azzjonijiet li tista\' tirrepeti u tkejjel…';
+
+  @override
+  String get demoLoadingSteps => 'Qed inqiegħed il-passi f\'ordni…';
+
+  @override
+  String get introHoursTitle => 'Meta jibda u jispiċċa jumek?';
+
+  @override
+  String get introHoursText =>
+      'Agħfas biex tissettja meta tqum u meta tmur torqod.';
+
+  @override
+  String get introHoursAwake => 'imqajjem kuljum';
+
+  @override
+  String get introHoursNote =>
+      'Il-pjanijiet tiegħek jibdew 30 minuta wara li tqum u jispiċċaw 30 minuta qabel torqod. Tista\' tirfinahom fis-Settings.';
+
+  @override
+  String get introHoursTooShort =>
+      'Ħalli mill-inqas sagħtejn bejn meta tqum u meta tmur torqod.';
+
+  @override
+  String get introWeekTitle => 'Kif inhi l-ġimgħa normali tiegħek?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Agħżel dik l-aktar simili għal tiegħek. Kull blokk tista\' tibdlu wara f\'“$tab”.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Diġà għandek ġimgħa fissa. Tista\' taġġusta l-blokki tagħha hawn jew wara.';
+
+  @override
+  String get introWeekAdjust => 'Aġġusta l-blokki';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '“$goal” jeħtieġ madwar $time fil-ġimgħa.';
+  }
+
+  @override
+  String get introGoalFits => 'Jidħol, b\'marġni.';
+
+  @override
+  String get introGoalTight => 'Jidħol, imma bilkemm: kull jum mitluf jinħass.';
+
+  @override
+  String get introGoalNoFit =>
+      'Hekk ma jidħolx. Meta tissejvjah tista\' tipposponi l-iskadenza jew tnaqqas il-mira.';
+
+  @override
+  String get aiRecommended => 'Rakkomandata';
 }

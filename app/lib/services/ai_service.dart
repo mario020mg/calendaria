@@ -164,6 +164,9 @@ final class AnthropicProvider implements AiProvider {
 
 final class OpenAIProvider implements AiProvider {
   static const _endpoint = 'https://api.openai.com/v1/chat/completions';
+  static const _reasoningHeadroom = 4000;
+  static bool _isReasoningModel(String model) =>
+      RegExp(r'^(gpt-5|o\d)').hasMatch(model);
 
   final http.Client _client;
   const OpenAIProvider(this._client);
@@ -177,6 +180,7 @@ final class OpenAIProvider implements AiProvider {
     int maxTokens = 2048,
     List<AiImage> images = const [],
   }) async {
+    final reasoning = _isReasoningModel(model);
     final response = await _client.post(
       Uri.parse(_endpoint),
       headers: {
@@ -185,7 +189,12 @@ final class OpenAIProvider implements AiProvider {
       },
       body: jsonEncode({
         'model': model,
-        'max_tokens': maxTokens,
+        // Newer models reject `max_tokens`. Reasoning models count their
+        // hidden reasoning in this budget, so they get low effort and room
+        // on top or they can answer nothing (mirrors server/src/ai.js).
+        'max_completion_tokens':
+            reasoning ? maxTokens + _reasoningHeadroom : maxTokens,
+        if (reasoning) 'reasoning_effort': 'low',
         'messages': [
           {'role': 'system', 'content': systemPrompt},
           {
@@ -283,8 +292,8 @@ final class DuaStellaProvider implements AiProvider {
     final decoded = jsonDecode(response.body);
     final text = decoded is Map ? decoded['text'] : null;
     if (text is! String) {
-      throw const AiApiException(AIProvider.anthropic, 0,
-          'Malformed response: missing "text" field');
+      throw const AiApiException(
+          AIProvider.anthropic, 0, 'Malformed response: missing "text" field');
     }
     return text;
   }
@@ -566,24 +575,44 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
 
   // ── Indicator generation ───────────────────────────────────────────────────
 
+  /// How metrics are made, shared by [_metricSystemPrompt] and
+  /// [_objectivesSystemPrompt] (and, worded the same, the free demo's prompt
+  /// in `server/src/ai.js`): first who has already reached the goal, then
+  /// the repeatable action that builds each of their attributes. Metrics
+  /// decide whether the user reaches the goal or loses their time.
+  static const _metricMethod = '''
+Build the metrics in two steps:
+1. Picture someone who has ALREADY reached this goal. List their attributes:
+   the skills, habits, capacity and results that make them different from
+   the user today. Write them in "profile".
+2. For each key attribute, give the repeatable action that builds it. Each
+   metric must be:
+   - one concrete action, the same every time, that the user can start
+     without thinking ("Run 5 km at an easy pace", not "Improve endurance";
+     "Learn 20 new words with flashcards", not "Study vocabulary");
+   - countable: one repetition is one unit, and the target says how many
+     until the deadline;
+   - realistic in time per repetition and in total for the deadline;
+   - directly causal: doing every repetition makes the goal very likely. No
+     vague, decorative or "track your progress" metrics.
+''';
+
   static const _metricSystemPrompt = '''
-You are a life-coach assistant. Given a life goal, suggest 2–5 concrete, 
-actionable metrics that make achieving that goal inevitable if completed.
+You are a life-coach assistant. Given a life goal, suggest 2–5 metrics that
+make achieving that goal inevitable if completed.
 
-Each metric must be:
-- Specific and measurable (a number you can count)
-- Directly causally linked to the goal
-- Completable by the goal deadline
-
+$_metricMethod
 If the metrics can only be done in order (each one needs the previous one
 finished first, e.g. learn to float → kick → swim laps), set "sequential" to
 true and list them in that order. Otherwise set it to false.
 
 Return ONLY valid JSON, no markdown:
 {
+  "profile": ["Attribute of someone who already reached it", "..."],
   "sequential": false,
   "metrics": [
     {
+      "builds": "Which profile attribute it builds",
       "name": "Short name for the metric",
       "unit": "problems|books|sessions|hours|km…",
       "target": 10000,
@@ -722,8 +751,9 @@ Suggest metrics that make this goal inevitable.
 ${aiLanguageInstruction(aiLanguage(locale))}
 ''';
 
-    final raw =
-        await _callWithRetry(cfg, prompt, systemPrompt: _metricSystemPrompt);
+    // Room for the profile written before the metrics.
+    final raw = await _callWithRetry(cfg, prompt,
+        systemPrompt: _metricSystemPrompt, maxTokens: 3000);
     final clean = _stripMarkdownFences(raw);
     final Map<String, dynamic> data;
     try {
@@ -735,16 +765,12 @@ ${aiLanguageInstruction(aiLanguage(locale))}
       throw AiParseException('"metrics" missing or not a list', raw);
     }
     final sequential = data['sequential'] == true;
-    return (data['metrics'] as List)
-        .asMap()
-        .entries
-        .map((e) {
-          final m = _parseMetric(e.value, index: e.key, raw: raw);
-          return _splitLongRepMap(m
-            ..['sequential'] = sequential
-            ..['max_reps_per_day'] = m['once_per_day'] == true ? 1.0 : null);
-        })
-        .toList();
+    return (data['metrics'] as List).asMap().entries.map((e) {
+      final m = _parseMetric(e.value, index: e.key, raw: raw);
+      return _splitLongRepMap(m
+        ..['sequential'] = sequential
+        ..['max_reps_per_day'] = m['once_per_day'] == true ? 1.0 : null);
+    }).toList();
   }
 
   /// A suggested metric whose rep is over 2 hours, split into more, shorter
@@ -803,15 +829,16 @@ For each objective:
 - unit and goal: what is measured and the number to reach (e.g. "kg", 10).
 - deadline: "YYYY-MM-DD". Use the user's date if they gave one; otherwise
   pick a realistic one after today.
-- 2–5 metrics: concrete, countable actions that make the goal inevitable,
-  each completable by the deadline, with realistic targets.
+- 2–5 metrics that make the goal inevitable, made with the method below.
 - sequential: true only if the metrics can only be done in order (each needs
   the previous one finished first); then list them in that order.
 
+$_metricMethod
 Return ONLY valid JSON, no markdown:
 {
   "objectives": [
     {
+      "profile": ["Attribute of someone who already reached it", "..."],
       "name": "...",
       "description": "Why it matters, one sentence",
       "unit": "kg",
@@ -820,6 +847,7 @@ Return ONLY valid JSON, no markdown:
       "sequential": false,
       "metrics": [
         {
+          "builds": "Which profile attribute it builds",
           "name": "Short name for the metric",
           "unit": "sessions|pages|km…",
           "target": 60,

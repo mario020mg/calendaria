@@ -2,6 +2,7 @@
 // objectives, metrics, schedules) go through this server with its own key,
 // for Premium accounts. The app sends the system prompt, the user prompt and
 // any images; the reply is the model's text, as the provider gave it.
+// Also the free demo (`POST /api/ai/demo`), once per email, for any account.
 const express = require('express');
 
 const MAX_PROMPT = 100000;
@@ -51,12 +52,21 @@ async function askAnthropic({ config, fetchImpl, system, prompt, images, maxToke
   return content.filter((block) => block.type === 'text').map((block) => block.text).join('');
 }
 
+// OpenAI's reasoning models (gpt-5, o1, o3…) count their hidden reasoning in
+// `max_completion_tokens`: with the bare answer budget they can spend all of
+// it reasoning and answer nothing (seen with gpt-5 on the demo: 3000 of 3000
+// tokens reasoning, empty answer). They get low effort and room on top.
+const REASONING_HEADROOM = 4000;
+const isReasoningModel = (model) => /^(gpt-5|o\d)/.test(model || '');
+
 async function askOpenAI({ config, fetchImpl, system, prompt, images, maxTokens }) {
+  const reasoning = isReasoningModel(config.aiModel);
   const data = await postJson(fetchImpl, 'https://api.openai.com/v1/chat/completions', {
     authorization: `Bearer ${config.aiKey}`,
   }, {
     model: config.aiModel,
-    max_completion_tokens: maxTokens,
+    max_completion_tokens: reasoning ? maxTokens + REASONING_HEADROOM : maxTokens,
+    ...(reasoning ? { reasoning_effort: 'low' } : {}),
     messages: [
       { role: 'system', content: system },
       {
@@ -83,6 +93,95 @@ function parseImages(raw) {
       && /^image\/(png|jpeg|gif|webp)$/.test(i.mediaType))
     .slice(0, MAX_IMAGES)
     .map((i) => ({ mediaType: i.mediaType, data: i.data }));
+}
+
+// --- Free demo (`POST /api/ai/demo`) ---------------------------------------
+// Right after signing up, the user writes one objective and sees how
+// DuaStella would plan it: only its metrics and steps. One successful call
+// per email, free; the prompt lives here so the free call can't be used for
+// anything else.
+
+const MAX_OBJECTIVE = 300;
+const DAY_MS = 86400000;
+
+// How metrics are made: the same method as the app's own metric prompts
+// (`app/lib/services/ai_service.dart`, `_metricMethod`). Metrics decide
+// whether the user reaches the goal or loses their time.
+const METRIC_METHOD = `Build the metrics in two steps:
+1. Picture someone who has ALREADY reached this goal. List their attributes: the skills, habits, capacity and results that make them different from the user today.
+2. For each key attribute, give the repeatable action that builds it. Each metric must be:
+   - one concrete action, the same every time, that the user can start without thinking ("Run 5 km at an easy pace", not "Improve endurance"; "Learn 20 new words with flashcards", not "Study vocabulary");
+   - countable: one repetition is one unit, and the target says how many until the deadline;
+   - realistic in time per repetition and in total for the deadline;
+   - directly causal: doing every repetition makes the goal very likely. No vague, decorative or "track your progress" metrics.`;
+
+function demoSystemPrompt(language, today) {
+  return `You are the planning coach of DuaStella, an app that turns goals into daily plans.
+The user wrote one objective. Whatever it is (ambitious, ordinary, odd or silly) treat it as a real goal and take it completely seriously: no jokes about it and no judging.
+Today is ${today}. Write every text in the language with ISO 639-1 code "${language}".
+${METRIC_METHOD}
+Answer with one JSON object only, no markdown, with exactly these fields, in this order:
+{
+  "profile": 3 to 5 short strings: the attributes of someone who has already reached this goal (step 1),
+  "objective": { "name": short title (max 60 chars), "deadline": "YYYY-MM-DD" realistic, between 1 and 12 months from today, "unit": what the goal is measured in, "goal": number },
+  "metrics": 2 or 3 items { "builds": which profile attribute it builds, "name": short name, "action": exactly what one repetition is, specific enough to start right away, "unit": plural unit of one repetition, "target": total repetitions until the deadline (number), "minutesPerRep": minutes one repetition takes (5 to 120) },
+  "steps": 3 or 4 items in order { "title", "until": "YYYY-MM-DD", "detail": one sentence }
+}`;
+}
+
+const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const positive = (v, max) => {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? Math.min(n, max) : null;
+};
+
+// A date inside [from, to], or `fallback` when missing or out of range.
+function dateIn(v, from, to, fallback) {
+  const t = typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? Date.parse(`${v}T00:00:00Z`) : NaN;
+  const ok = Number.isFinite(t) && t >= from && t <= to;
+  return new Date(ok ? t : fallback).toISOString().slice(0, 10);
+}
+
+// Pulls the JSON object out of the model's answer and keeps only the fields
+// the app shows, trimmed and bounded. Null when it isn't usable.
+function parseDemo(text, now) {
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start < 0 || end <= start) return null;
+  let raw;
+  try {
+    raw = JSON.parse(text.slice(start, end + 1));
+  } catch {
+    return null;
+  }
+  const list = (v, max) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object').slice(0, max) : []);
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const latest = today + 366 * DAY_MS;
+  const o = raw.objective || {};
+  const deadline = dateIn(o.deadline, today + 7 * DAY_MS, latest, today + 90 * DAY_MS);
+  const deadlineMs = Date.parse(`${deadline}T00:00:00Z`);
+  const demo = {
+    objective: {
+      name: str(o.name, 60),
+      deadline,
+      unit: str(o.unit, 30),
+      goal: positive(o.goal, 1e9) || 1,
+    },
+    metrics: list(raw.metrics, 3).map((m) => ({
+      name: str(m.name, 60),
+      action: str(m.action, 160),
+      unit: str(m.unit, 30),
+      target: Math.round(positive(m.target, 10000) || 0),
+      minutesPerRep: Math.round(positive(m.minutesPerRep, 120) || 30),
+    })).filter((m) => m.name && m.target > 0),
+    steps: list(raw.steps, 4).map((s) => ({
+      title: str(s.title, 80),
+      until: dateIn(s.until, today, deadlineMs, deadlineMs),
+      detail: str(s.detail, 240),
+    })).filter((s) => s.title),
+  };
+  const usable = demo.objective.name && demo.metrics.length && demo.steps.length;
+  return usable ? demo : null;
 }
 
 function createAi({ config, db, auth, fetchImpl }) {
@@ -122,7 +221,48 @@ function createAi({ config, db, auth, fetchImpl }) {
     res.json({ text });
   }));
 
+  // The free demo: any signed-in account, once per email. `409` once used.
+  router.post('/ai/demo', express.json(), auth.requireAccount, asyncRoute(async (req, res) => {
+    const body = req.body || {};
+    const objective = str(body.objective, MAX_OBJECTIVE);
+    if (!objective) return res.status(400).json({ error: 'objective is required' });
+    const language = /^[a-z]{2}$/.test(body.language) ? body.language : 'en';
+    if (!config.aiKey) {
+      return res.status(503).json({ error: 'DuaStella AI is not configured on this server' });
+    }
+    const email = req.account.email;
+    if (!db.takeDemo(email)) {
+      return res.status(409).json({ error: 'The free demo was already used' });
+    }
+
+    const now = new Date();
+    let demo = null;
+    let status = 502;
+    try {
+      const ask = config.aiProvider === 'openai' ? askOpenAI : askAnthropic;
+      const text = await ask({
+        config,
+        fetchImpl: doFetch,
+        system: demoSystemPrompt(language, now.toISOString().slice(0, 10)),
+        prompt: objective,
+        images: [],
+        maxTokens: 3000,
+      });
+      demo = parseDemo(text || '', now);
+      if (!demo) console.error('[ai] Demo answer could not be used');
+    } catch (err) {
+      console.error('[ai] Demo call failed:', err.message);
+      if (err.providerStatus === 429) status = 429;
+    }
+    if (!demo) {
+      // Only a successful call uses up the free demo.
+      db.refundDemo(email);
+      return res.status(status).json({ error: status === 429 ? 'AI is busy, try again' : 'AI call failed' });
+    }
+    res.json({ demo });
+  }));
+
   return { router };
 }
 
-module.exports = { createAi };
+module.exports = { createAi, parseDemo, demoSystemPrompt };

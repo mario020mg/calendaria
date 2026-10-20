@@ -463,6 +463,21 @@ class AppLocalizationsHu extends AppLocalizations {
       'Nem sikerült befejezni a fizetést. Próbáld újra.';
 
   @override
+  String get premiumPending =>
+      'A Google Play a fizetésre vár. A Premium azonnal bekapcsol, amint befejeződik.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Ez a vásárlás egy másik DuaStella-fiókhoz tartozik. Jelentkezz be azzal a fiókkal a használatához.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'A Google Play nem érhető el ezen az eszközön.';
+
+  @override
+  String get premiumManage => 'Kezelés';
+
+  @override
   String get premiumActive => 'Prémium aktív';
 
   @override
@@ -532,12 +547,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Használható órák';
-
-  @override
-  String get settingsDayStart => 'Nap kezdete';
-
-  @override
-  String get settingsDayEnd => 'Nap vége';
 
   @override
   String get settingsDefaultActivation => 'Alapértelmezett aktiváltság';
@@ -814,6 +823,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get noDuration => 'Nincs időtartam';
+
+  @override
+  String get eventDurationCustom => 'Egyéni…';
+
+  @override
+  String get durationHoursLabel => 'Óra';
+
+  @override
+  String get durationMinutesLabel => 'Perc';
+
+  @override
+  String get eventDurationInvalid =>
+      'Adj meg 1 perc és 24 óra közötti időtartamot';
 
   @override
   String get eventPrepDaysLabel => 'Felkészülési napok';
@@ -1177,7 +1199,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Add meg az e-mail-címedet, és küldünk egy 6 jegyű kódot. Jelszó nem kell.';
+      'Jelentkezz be az e-mail-címeddel és a jelszavaddal. Új vagy? Válassz legalább 8 karakteres jelszót, és hozd létre a fiókodat.';
 
   @override
   String get signInEmail => 'E-mail';
@@ -1218,6 +1240,26 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Nem érhető el a szerver. Ellenőrizd a kapcsolatot.';
+
+  @override
+  String get signInPassword => 'Jelszó';
+
+  @override
+  String get signInCreateAccount => 'Fiók létrehozása';
+
+  @override
+  String get signInUseCode => 'Inkább kérek kódot e-mailben';
+
+  @override
+  String get signInErrorPassword => 'Hibás e-mail-cím vagy jelszó.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'A jelszónak legalább 8 karakterből kell állnia.';
+
+  @override
+  String get signInErrorExists =>
+      'Ezzel az e-mail-címmel már van fiók. Jelentkezz be a jelszavával.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1303,18 +1345,19 @@ class AppLocalizationsHu extends AppLocalizations {
       'Koppints fent a + gombra, és írd le, mit és mikorra szeretnél elérni.';
 
   @override
-  String get guideWeekTitle => 'Itt add meg a fix hetedet';
-
-  @override
-  String get guideWeekText =>
-      'Koppints fent a + gombra, és add hozzá a szokásos hetedet: munka, órák, edzés…';
-
-  @override
   String get guideEventsTitle => 'Itt vedd fel az év eseményeit';
 
   @override
   String get guideEventsText =>
       'Koppints fent a + gombra, és vedd fel a születésnapokat, vizsgákat vagy megújításokat.';
+
+  @override
+  String get guideTodayStepTitle => 'Hozd létre a napodat';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Koppints a(z) „$button” gombra, és az app mindabból, amit beállítottál, elkészíti a mai tervet.';
+  }
 
   @override
   String get guideTodayTitle => 'Minden kész!';
@@ -1335,10 +1378,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get guideExit => 'Útmutató bezárása';
-
-  @override
-  String get guideHoursText =>
-      'Fent add meg, mikor kelsz és fekszel le, és mely órák tervezhetők: a terv csak ezeket használja. A folytatáshoz ments.';
 
   @override
   String get settingsWakeTime => 'Ébredés';
@@ -1673,68 +1712,297 @@ class AppLocalizationsHu extends AppLocalizations {
   String get eventsSearchSeePremium => 'Premium megtekintése';
 
   @override
-  String get aiChoiceTitle => "Melyik MI-t szeretnéd használni?";
+  String get eventsPremiumTeaserTitle => 'Események a céljaidhoz';
 
   @override
-  String get aiChoiceText => "Bármikor módosíthatod: Beállítások → MI.";
+  String get eventsPremiumTeaserText =>
+      'A Premiummal megismered az összes valódi eseményt, ami a céljaidhoz kapcsolódik (versenyek, nyelvi tandemek, futóversenyek…) a közeledben vagy online, dátummal és linkkel, és egy koppintással hozzáadod őket a tervedhez.';
 
   @override
-  String get aiModeDuaStella => "DuaStella MI";
+  String get aiChoiceTitle => 'Melyik MI-t szeretnéd használni?';
 
   @override
-  String get aiModeDuaStellaText => "Nincs mit beállítani: az MI a szerverünkön fut. Fiók és Premium kell hozzá.";
+  String get aiChoiceText => 'Bármikor módosíthatod: Beállítások → MI.';
 
   @override
-  String get aiModeOwnKey => "Saját kulcs";
+  String get aiModeDuaStella => 'DuaStella MI';
 
   @override
-  String get aiModeOwnKeyText => "Illeszd be az Anthropic vagy OpenAI kulcsodat. Te fizetsz érte, és csak ezen a telefonon tároljuk.";
+  String get aiModeDuaStellaText =>
+      'Nincs mit beállítani: az MI a szerverünkön fut. Fiók és Premium kell hozzá.';
 
   @override
-  String get aiModeLater => "Később";
+  String get aiModeOwnKey => 'Saját kulcs';
 
   @override
-  String get aiModeLaterText => "Az app MI nélkül is működik, szabályok alapján készült tervekkel. Módosíthatod: Beállítások → MI.";
+  String get aiModeOwnKeyText =>
+      'Illeszd be az Anthropic vagy OpenAI kulcsodat. Te fizetsz érte, és csak ezen a telefonon tároljuk.';
 
   @override
-  String get aiKeyCheck => "Ellenőrzés és mentés";
+  String get aiModeLater => 'Később';
 
   @override
-  String get aiKeyChecking => "Ellenőrzés…";
+  String get aiModeLaterText =>
+      'Az app MI nélkül is működik, szabályok alapján készült tervekkel. Módosíthatod: Beállítások → MI.';
 
   @override
-  String get aiKeyValid => "A kulcs működik és mentve";
+  String get aiKeyCheck => 'Ellenőrzés és mentés';
 
   @override
-  String get aiKeyInvalid => "Ez a kulcs nem működik. Ellenőrizd, és próbáld újra.";
+  String get aiKeyChecking => 'Ellenőrzés…';
 
   @override
-  String get errorAiOff => "Nincs kiválasztott MI. Válassz egyet: Beállítások → MI.";
+  String get aiKeyValid => 'A kulcs működik és mentve';
 
   @override
-  String get errorAiNeedsAccount => "A DuaStella MI-hez fiók kell. Jelentkezz be a Beállításokban.";
+  String get aiKeyInvalid =>
+      'Ez a kulcs nem működik. Ellenőrizd, és próbáld újra.';
 
   @override
-  String get errorAiNeedsPremium => "A DuaStella MI a Premium része. Válts Premiumra, vagy használd a saját kulcsodat: Beállítások → MI.";
+  String get errorAiOff =>
+      'Nincs kiválasztott MI. Válassz egyet: Beállítások → MI.';
 
   @override
-  String get notNow => "Most nem";
+  String get errorAiNeedsAccount =>
+      'A DuaStella MI-hez fiók kell. Jelentkezz be a Beállításokban.';
 
   @override
-  String get planFree => "Ingyenes";
+  String get errorAiNeedsPremium =>
+      'A DuaStella MI a Premium része. Válts Premiumra, vagy használd a saját kulcsodat: Beállítások → MI.';
 
   @override
-  String get planFreeDetail => "DuaStella MI nélkül: szabályok szerinti tervek vagy a saját kulcsoddal.";
+  String get notNow => 'Most nem';
 
   @override
-  String get onboardingAccountRequiredTitle => "A fiókod";
+  String get planFree => 'Ingyenes';
 
   @override
-  String get onboardingAccountRequiredText => "A DuaStella MI a szerverünkön fut, ezért fiók kell hozzá. Jelentkezz be Google-lel vagy az e-mail-címeddel.";
+  String get planFreeDetail =>
+      'DuaStella MI nélkül: szabályok szerinti tervek vagy a saját kulcsoddal.';
 
   @override
-  String get onboardingPlansTitle => "Válassz csomagot";
+  String get onboardingAccountRequiredTitle => 'A fiókod';
 
   @override
-  String get onboardingFreeNeedsPremium => "A DuaStella MI-hez Premium kell. Válassz másik MI-lehetőséget.";
+  String get onboardingAccountRequiredText =>
+      'A DuaStella MI a szerverünkön fut, ezért fiók kell hozzá. Jelentkezz be Google-lel vagy az e-mail-címeddel.';
+
+  @override
+  String get onboardingPlansTitle => 'Válassz csomagot';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'A DuaStella MI-hez Premium kell. Válassz másik MI-lehetőséget.';
+
+  @override
+  String get onboardingSignInTitle => 'Hozd létre a fiókodat';
+
+  @override
+  String get onboardingSignInText =>
+      'A kezdéshez jelentkezz be. Az első MI-példád a mi vendégünk.';
+
+  @override
+  String get demoTitle => 'Mi az egyik célod?';
+
+  @override
+  String get demoText =>
+      'Bármi lehet: nagy, kicsi vagy kicsit bolondos. Írd le, és nézd meg, hogyan valósítaná meg a DuaStella.';
+
+  @override
+  String get demoHint => 'pl. Nyárig megtanulni olaszul beszélni';
+
+  @override
+  String get demoButton => 'Mutasd';
+
+  @override
+  String get demoLoading => 'Tervezem a célodat…';
+
+  @override
+  String demoBy(String date) {
+    return 'Határidő: $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Mérhető lépések';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · egyenként $minutes perc';
+  }
+
+  @override
+  String get demoStepsTitle => 'Szakaszok';
+
+  @override
+  String get demoSavedForLater =>
+      'Amikor beállítod a céljaidat, ez már mentésre készen vár.';
+
+  @override
+  String get demoUsed => 'Az ingyenes példádat már felhasználtad.';
+
+  @override
+  String get demoError =>
+      'Nem sikerült elkészíteni a példát. Próbáld újra, vagy fogalmazd meg másképp a célodat.';
+
+  @override
+  String get demoSkip => 'Kihagyás';
+
+  @override
+  String get starterTitle => 'Kezdés sablonnal';
+
+  @override
+  String get starterHint =>
+      'Egy koppintás, és minden ki van töltve. Módosíts, amit szeretnél, és ments.';
+
+  @override
+  String get starterHoursApplied =>
+      'Kitöltve. Ellenőrizd az időpontokat, és ments.';
+
+  @override
+  String get starterStudent => 'Diák';
+
+  @override
+  String get starterOffice => 'Iroda 9–17';
+
+  @override
+  String get starterShift => 'Műszakos munka (6–14)';
+
+  @override
+  String get starterFreelancer => 'Szabadúszó';
+
+  @override
+  String get starterBlockClasses => 'Órák';
+
+  @override
+  String get starterBlockShift => 'Műszak';
+
+  @override
+  String get starterObjLanguage => 'Megtanulni egy nyelvet';
+
+  @override
+  String get starterObjRun => 'Lefutni 10 km-t';
+
+  @override
+  String get starterObjExam => 'Letenni egy vizsgát';
+
+  @override
+  String get starterObjReading => 'Elolvasni 6 könyvet';
+
+  @override
+  String get starterMetricLessons => 'Nyelvórák';
+
+  @override
+  String get starterMetricRuns => 'Edzésfutások';
+
+  @override
+  String get starterMetricStudy => 'Tanulási alkalmak';
+
+  @override
+  String get starterMetricReading => 'Olvasási alkalmak';
+
+  @override
+  String get starterUnitLessons => 'óra';
+
+  @override
+  String get starterUnitRuns => 'futás';
+
+  @override
+  String get starterUnitSessions => 'alkalom';
+
+  @override
+  String get starterUnitBooks => 'könyv';
+
+  @override
+  String get guideFreeTimeTotal => 'hetente a céljaidra';
+
+  @override
+  String get guideFitTitle => 'Beférnek a céljaid?';
+
+  @override
+  String get guideFitFits =>
+      'Beférnek. A terveid elosztják a munkát a szabadidődben.';
+
+  @override
+  String get guideFitTight =>
+      'Szoros. Megoldható, de kevés a tartalék: minden elvesztett nap számít.';
+
+  @override
+  String get guideFitNoFit =>
+      'Így nem férnek be. Tolj ki egy határidőt, csökkents egy célértéket vagy törölj egy célt.';
+
+  @override
+  String get guideFitReview => 'Célok áttekintése';
+
+  @override
+  String get guideContinueAnyway => 'Folytatás mégis';
+
+  @override
+  String get demoUnavailable =>
+      'Az MI-s példa most nem érhető el. Koppints a Kihagyásra a folytatáshoz: a céljaidat később is beállíthatod.';
+
+  @override
+  String get demoBusy =>
+      'Az MI most foglalt. Próbáld újra egy perc múlva, vagy koppints a Kihagyásra.';
+
+  @override
+  String get demoLoadingProfile => 'Elképzelek valakit, aki már elérte…';
+
+  @override
+  String get demoLoadingActions =>
+      'Ismételhető, mérhető tevékenységekké alakítom…';
+
+  @override
+  String get demoLoadingSteps => 'Sorba rendezem a lépéseket…';
+
+  @override
+  String get introHoursTitle => 'Mikor kezdődik és mikor ér véget a napod?';
+
+  @override
+  String get introHoursText =>
+      'Koppints, és állítsd be, mikor kelsz és mikor fekszel le.';
+
+  @override
+  String get introHoursAwake => 'ébren naponta';
+
+  @override
+  String get introHoursNote =>
+      'A terveid 30 perccel ébredés után kezdődnek, és 30 perccel lefekvés előtt érnek véget. A Beállításokban finomhangolhatod.';
+
+  @override
+  String get introHoursTooShort =>
+      'Hagyj legalább 2 órát a kelés és a lefekvés között.';
+
+  @override
+  String get introWeekTitle => 'Milyen a szokásos heted?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Válaszd azt, amelyik a legjobban hasonlít a tiédre. Minden blokkot később módosíthatsz itt: „$tab”.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Már van fix heted. A blokkjait itt vagy később módosíthatod.';
+
+  @override
+  String get introWeekAdjust => 'Blokkok módosítása';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '„$goal” hetente kb. $time időt igényel.';
+  }
+
+  @override
+  String get introGoalFits => 'Belefér, bőven.';
+
+  @override
+  String get introGoalTight =>
+      'Belefér, de épphogy: minden elvesztett nap számít.';
+
+  @override
+  String get introGoalNoFit =>
+      'Így nem fér bele. Mentéskor kitolhatod a határidőt vagy csökkentheted a célt.';
+
+  @override
+  String get aiRecommended => 'Ajánlott';
 }

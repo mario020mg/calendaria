@@ -32,8 +32,8 @@
   JSON keys and `kind`/`action` values stay in English.
 - `billing_service.dart` — `BillingService` (singleton `instance`), the
   app's side of Premium. Talks to `server/` (base URL: `--dart-define=
-  CALENDARIA_SERVER_URL=…`, else `http://10.0.2.2:3000` for a local server
-  seen from the Android emulator; `setBaseUrl` overrides it at runtime).
+  CALENDARIA_SERVER_URL=…`, else the production server
+  `https://duastella.com`; `setBaseUrl` overrides it at runtime).
   Premium belongs to the signed-in account (`AuthService` below).
   `startCheckout(planId)` → `POST /api/checkout` with the session's Bearer
   token (`SignInRequiredException` while signed out or once the session
@@ -45,6 +45,20 @@
   in `shared_preferences` and publishes it on the `premium` `ValueNotifier`
   the UI listens to. `main.dart` loads and re-syncs it at startup.
   `getUserId()` is the anonymous install UUID, now only sent when signing in.
+  `verifyGooglePurchase(token)` → `POST /api/billing/google/verify` (409 →
+  `PurchaseOwnedElsewhereException`); the status also carries `store`
+  (`google`/`stripe`), cached like the plan. `playSubscriptionsUrl(plan)`
+  is Google Play's page to manage the subscription.
+- `play_billing.dart` — `PlayBilling` (singleton), Premium on Android via
+  `in_app_purchase` (Google Play Billing). `start()` (from `main.dart`)
+  listens to Google Play's purchase updates; each purchased or restored
+  purchase goes to `BillingService.verifyGooglePurchase` and is completed
+  (acknowledged) only after the server accepted it, so a failed check is
+  retried at the next start. `buy(planId)` opens Google Play's sheet for
+  `productIds[planId]` (`premium_monthly`/`premium_yearly`), tagged with the
+  account id; `restore()` asks Google Play for the account's purchases again.
+  Outcomes go out on `results` (`PlayPurchaseResult`). `supported` is true
+  on Android only.
 - `plan_notifications.dart` — `PlanNotifications` (singleton), plan
   reminders with `flutter_local_notifications`: `DayPlanDao.savePlan` calls
   `schedulePlan`, which replaces that day's reminders with one per block
@@ -55,20 +69,38 @@
   get no reminders. `requestPermission()` (the introduction) and
   `setEnabled()` (Settings' "Recordatorios" switch).
 - `setup_guide.dart` — `SetupGuide`, the first-run guide's current step
-  (usableHours → week → objectives → events, with `next()` and `back()`),
-  saved in `shared_preferences`. `next()` on the last step sets the
-  in-memory `generateFirstPlan` notifier before finishing, which opens Hoy
-  and generates the first plan. `firstRun` stays true until the
+  (usableHours → week → objectives → events → today, with `next()` and
+  `back()`), saved in `shared_preferences`. The last step opens Hoy without
+  a plan; the user creates it with "Generar plan de hoy" (nothing is
+  generated automatically). `firstRun` stays true until the
   guide is finished once (`setup_guide_completed`); `usableHoursSaved()` /
   `markUsableHoursSaved()` (Settings' `_save`) track whether the hours
   were ever saved, since the config row always exists with defaults.
+- `starters.dart` — the setup guide's starter templates, all built with
+  the app's translations and never saved by themselves. `Persona`
+  (student, office 9–17, shift worker 6–14, freelancer) gives
+  `starterHours` (wake, bed and plannable window, each valid for
+  `validateUsableWindow`) and `starterWeek` (a Monday–Friday
+  `WeekTemplate`). `ObjectiveStarter` gives `starterObjective`: one metric
+  with its weekly pace worked out (e.g. a language: 3 lessons a week for 26
+  weeks = 78 lessons of 30 min).
+- `objective_demo.dart` — `ObjectiveDemoService` (singleton `instance`),
+  the introduction's one free DuaStella AI call (`POST /api/ai/demo`, see
+  `server/src/ai.js`): the server holds the prompt and allows one
+  successful call per email. `run(objective, language)` returns an
+  `ObjectiveDemo` (goal, metrics, steps, first weeks, kinds of events),
+  kept in `shared_preferences` (`saved()`); `DemoException` says why it
+  failed (`used` on `409`, `signedOut`, `network`, `failed`).
+  `ObjectiveDemo.toObjective()` turns the answer into an unsaved
+  `Objective` for the Objetivos step.
 - `auth_service.dart` — `AuthService` (singleton `instance`), the optional
   sign-in against `server/src/auth.js`. `signInWithGoogle()` (package
   `google_sign_in`, client IDs from `--dart-define=GOOGLE_SERVER_CLIENT_ID`
   / `GOOGLE_IOS_CLIENT_ID`) sends Google's ID token to `/api/auth/google`;
-  or by email, with no password:
-  `requestCode(email, language:)` (the server emails a 6-digit code), then
-  `verify(email, code)` saves the session token, account id and email in
+  `signInWithPassword(email, password, create:)` uses `/api/auth/login`, or
+  `/api/auth/register` to create the account (no email is sent); or by
+  emailed code: `requestCode(email, language:)` (the server emails a 6-digit
+  code), then `verify(email, code)`. Each saves the session token, account id and email in
   `shared_preferences`, publishes the `Account` on the `account`
   `ValueNotifier` and refreshes Premium; it also sends the install ID, so
   Premium bought on this install before accounts existed moves to the

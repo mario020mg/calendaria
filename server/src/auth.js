@@ -334,9 +334,15 @@ function createAuth({ config, db, mailer, stripe, fetchImpl }) {
     res.status(204).end();
   });
 
-  // Required by the app stores for apps with accounts. A running Stripe
-  // subscription is cancelled first, so the person is never charged again.
+  // Other modules' clean-up before an account goes (Google Play: stop renewals).
+  const deleteHooks = [];
+  const onAccountDelete = (fn) => deleteHooks.push(fn);
+
+  // Required by the app stores for apps with accounts. A running Stripe or
+  // Google Play subscription is cancelled first, so the person is never
+  // charged again.
   router.delete('/auth/account', requireAccount, asyncRoute(async (req, res) => {
+    for (const hook of deleteHooks) await hook(req.account.id);
     const subscription = db.raw
       .prepare('SELECT stripe_subscription_id, status FROM subscriptions WHERE user_id = ?')
       .get(req.account.id);
@@ -355,7 +361,7 @@ function createAuth({ config, db, mailer, stripe, fetchImpl }) {
     res.status(204).end();
   }));
 
-  return { router, accountOf, requireAccount };
+  return { router, accountOf, requireAccount, onAccountDelete };
 }
 
 module.exports = { createAuth, normalizeEmail };

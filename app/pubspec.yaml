@@ -30,6 +30,10 @@ dependencies:
   flutter_local_notifications: ^20.1.0
   timezone: ^0.10.1
   flutter_timezone: ^5.1.1
+  # Google Play Billing (services/play_billing.dart). The Android side must
+  # use Play Billing Library 8+ (0.5.0+): Play rejects older ones.
+  in_app_purchase: ^3.3.1
+  in_app_purchase_android: ^0.5.4
 
 dev_dependencies:
   flutter_test:

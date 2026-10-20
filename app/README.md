@@ -55,8 +55,8 @@ flutter run
 The Premium screen talks to the server in [`../server`](../server/README.md).
 Point the app at it with
 `flutter run --dart-define=CALENDARIA_SERVER_URL=http://<host>:3000`
-(the default, `http://10.0.2.2:3000`, is the host machine as seen from the
-Android emulator).
+(the default is the production server, `https://duastella.com`; a local
+server is `http://10.0.2.2:3000` from the Android emulator).
 
 You'll need an Anthropic or OpenAI API key, added from the in-app Settings
 screen, for AI-generated plans — the rest of the app (objectives, events,

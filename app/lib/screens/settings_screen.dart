@@ -11,9 +11,11 @@ import '../services/billing_service.dart';
 import '../services/event_suggestion_service.dart';
 import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
+import '../services/starters.dart';
 import '../theme/app_theme.dart';
 import '../utils/unsaved_changes.dart';
 import '../widgets/activation_chips.dart';
+import '../widgets/starter_chips.dart';
 import 'ai_settings_screen.dart';
 import 'onboarding_screen.dart';
 import 'premium_screen.dart';
@@ -150,8 +152,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _save() async {
     if (_cfg == null) return;
-    final windowError = validateUsableWindow(_cfg!.usableStart,
-        _cfg!.usableEnd, _cfg!.wakeTime, _cfg!.bedTime, context.l10n);
+    final windowError = validateUsableWindow(_cfg!.usableStart, _cfg!.usableEnd,
+        _cfg!.wakeTime, _cfg!.bedTime, context.l10n);
     if (windowError != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(windowError)),
@@ -220,7 +222,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (_) => PremiumScreen(
         billing: _billing,
         auth: _auth,
-        onPurchase: (plan) => _billing.startCheckout(plan.id),
       ),
     ));
   }
@@ -341,6 +342,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
   }
 
+  /// Fills the four hours from a starter; they are saved with "Guardar".
+  void _applyHoursStarter(Persona p) {
+    if (_cfg == null) return;
+    final h = starterHours(p);
+    setState(() => _cfg = _cfg!.copyWith(
+        wakeTime: h.wake,
+        bedTime: h.bed,
+        usableStart: h.from,
+        usableEnd: h.until));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(context.l10n.starterHoursApplied)));
+  }
+
   Widget _timeTile(String label, String field, TimeOfDay time) => ListTile(
         title: Text(label),
         trailing: Text(
@@ -395,12 +410,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             // colour lives in the style so the disabled state greys it out.
             style:
                 TextButton.styleFrom(foregroundColor: const Color(0xFF7C6AF7)),
-            onPressed:
-                _saving ||
-                        (_hoursSaved &&
-                            !hasUnsavedChanges(_initialSnapshot, _snapshot()))
-                    ? null
-                    : _save,
+            onPressed: _saving ||
+                    (_hoursSaved &&
+                        !hasUnsavedChanges(_initialSnapshot, _snapshot()))
+                ? null
+                : _save,
             child: Text(_saving ? l.saving : l.save),
           ),
         ],
@@ -416,6 +430,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _timeTile(l.settingsBedTime, 'bedTime', _cfg!.bedTime),
           _timeTile(l.settingsPlanFrom, 'usableStart', _cfg!.usableStart),
           _timeTile(l.settingsPlanUntil, 'usableEnd', _cfg!.usableEnd),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+            child: StarterChips(items: [
+              for (final p in Persona.values)
+                (p.label(l), () => _applyHoursStarter(p)),
+            ]),
+          ),
         ])),
         const SizedBox(height: 12),
 

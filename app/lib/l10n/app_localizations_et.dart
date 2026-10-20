@@ -464,6 +464,21 @@ class AppLocalizationsEt extends AppLocalizations {
       'Makset ei õnnestunud lõpule viia. Proovi uuesti.';
 
   @override
+  String get premiumPending =>
+      'Google Play ootab makset. Premium lülitub sisse kohe, kui see on tehtud.';
+
+  @override
+  String get premiumOtherAccount =>
+      'See ost kuulub teisele DuaStella kontole. Logi selle kontoga sisse, et seda kasutada.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play pole selles seadmes saadaval.';
+
+  @override
+  String get premiumManage => 'Halda';
+
+  @override
   String get premiumActive => 'Premium aktiivne';
 
   @override
@@ -534,12 +549,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Kasutatavad tunnid';
-
-  @override
-  String get settingsDayStart => 'Päeva algus';
-
-  @override
-  String get settingsDayEnd => 'Päeva lõpp';
 
   @override
   String get settingsDefaultActivation => 'Vaikimisi aktiveeritus';
@@ -816,6 +825,18 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get noDuration => 'Kestuseta';
+
+  @override
+  String get eventDurationCustom => 'Kohandatud…';
+
+  @override
+  String get durationHoursLabel => 'Tunnid';
+
+  @override
+  String get durationMinutesLabel => 'Minutid';
+
+  @override
+  String get eventDurationInvalid => 'Sisesta kestus vahemikus 1 min kuni 24 h';
 
   @override
   String get eventPrepDaysLabel => 'Ettevalmistuspäevad';
@@ -1177,7 +1198,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Sisesta oma e-post ja saadame sulle 6-kohalise koodi. Parooli pole vaja.';
+      'Logi sisse oma e-posti ja parooliga. Oled uus? Vali vähemalt 8-märgiline parool ja loo konto.';
 
   @override
   String get signInEmail => 'E-post';
@@ -1218,6 +1239,25 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Serveriga ei saanud ühendust. Kontrolli ühendust.';
+
+  @override
+  String get signInPassword => 'Parool';
+
+  @override
+  String get signInCreateAccount => 'Loo konto';
+
+  @override
+  String get signInUseCode => 'Saada mulle hoopis kood e-postiga';
+
+  @override
+  String get signInErrorPassword => 'Vale e-post või parool.';
+
+  @override
+  String get signInErrorPasswordLength => 'Parool peab olema vähemalt 8 märki.';
+
+  @override
+  String get signInErrorExists =>
+      'Selle e-postiga konto on juba olemas. Logi sisse selle parooliga.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1303,18 +1343,19 @@ class AppLocalizationsEt extends AppLocalizations {
       'Puuduta üleval + ja kirjuta, mida tahad saavutada ja mis ajaks.';
 
   @override
-  String get guideWeekTitle => 'Lisa siia oma kindel nädal';
-
-  @override
-  String get guideWeekText =>
-      'Puuduta üleval + ja lisa oma tavaline nädal: töö, tunnid, jõusaal…';
-
-  @override
   String get guideEventsTitle => 'Lisa siia aasta sündmused';
 
   @override
   String get guideEventsText =>
       'Puuduta üleval + ja lisa sünnipäevad, eksamid või uuendused.';
+
+  @override
+  String get guideTodayStepTitle => 'Loo oma päev';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Puuduta „$button” ja rakendus koostab tänase plaani kõigest, mille oled seadistanud.';
+  }
 
   @override
   String get guideTodayTitle => 'Kõik valmis!';
@@ -1335,10 +1376,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get guideExit => 'Sulge juhend';
-
-  @override
-  String get guideHoursText =>
-      'Määra üleval, millal sa ärkad ja magama lähed ning milliseid tunde saab planeerida: plaan kasutab ainult neid. Jätkamiseks salvesta.';
 
   @override
   String get settingsWakeTime => 'Ärkamisaeg';
@@ -1670,68 +1707,296 @@ class AppLocalizationsEt extends AppLocalizations {
   String get eventsSearchSeePremium => 'Vaata Premiumit';
 
   @override
-  String get aiChoiceTitle => "Millist tehisintellekti soovid kasutada?";
+  String get eventsPremiumTeaserTitle => 'Sündmused sinu eesmärkidele';
 
   @override
-  String get aiChoiceText => "Saad seda igal ajal muuta: Seaded → TI.";
+  String get eventsPremiumTeaserText =>
+      'Premiumiga saad teada kõigist sinu eesmärkidega seotud päris sündmustest (turniirid, keelevahetused, rahvajooksud…) sinu lähedal või veebis, koos kuupäeva ja lingiga, ja lisad need ühe puudutusega oma plaani.';
 
   @override
-  String get aiModeDuaStella => "DuaStella TI";
+  String get aiChoiceTitle => 'Millist tehisintellekti soovid kasutada?';
 
   @override
-  String get aiModeDuaStellaText => "Midagi pole vaja seadistada: TI töötab meie serveris. Vajab kontot ja Premiumit.";
+  String get aiChoiceText => 'Saad seda igal ajal muuta: Seaded → TI.';
 
   @override
-  String get aiModeOwnKey => "Minu oma võti";
+  String get aiModeDuaStella => 'DuaStella TI';
 
   @override
-  String get aiModeOwnKeyText => "Kleebi oma Anthropicu või OpenAI võti. Maksad selle eest ise ja see salvestatakse ainult selles telefonis.";
+  String get aiModeDuaStellaText =>
+      'Midagi pole vaja seadistada: TI töötab meie serveris. Vajab kontot ja Premiumit.';
 
   @override
-  String get aiModeLater => "Hiljem";
+  String get aiModeOwnKey => 'Minu oma võti';
 
   @override
-  String get aiModeLaterText => "Rakendus töötab ka ilma TI-ta, reeglite põhjal tehtud plaanidega. Saad seda muuta: Seaded → TI.";
+  String get aiModeOwnKeyText =>
+      'Kleebi oma Anthropicu või OpenAI võti. Maksad selle eest ise ja see salvestatakse ainult selles telefonis.';
 
   @override
-  String get aiKeyCheck => "Kontrolli ja salvesta";
+  String get aiModeLater => 'Hiljem';
 
   @override
-  String get aiKeyChecking => "Kontrollin…";
+  String get aiModeLaterText =>
+      'Rakendus töötab ka ilma TI-ta, reeglite põhjal tehtud plaanidega. Saad seda muuta: Seaded → TI.';
 
   @override
-  String get aiKeyValid => "Võti töötab ja on salvestatud";
+  String get aiKeyCheck => 'Kontrolli ja salvesta';
 
   @override
-  String get aiKeyInvalid => "See võti ei tööta. Kontrolli seda ja proovi uuesti.";
+  String get aiKeyChecking => 'Kontrollin…';
 
   @override
-  String get errorAiOff => "TI pole valitud. Vali see jaotises Seaded → TI.";
+  String get aiKeyValid => 'Võti töötab ja on salvestatud';
 
   @override
-  String get errorAiNeedsAccount => "DuaStella TI vajab kontot. Logi sisse seadetest.";
+  String get aiKeyInvalid =>
+      'See võti ei tööta. Kontrolli seda ja proovi uuesti.';
 
   @override
-  String get errorAiNeedsPremium => "DuaStella TI on osa Premiumist. Hangi Premium või kasuta oma võtit: Seaded → TI.";
+  String get errorAiOff => 'TI pole valitud. Vali see jaotises Seaded → TI.';
 
   @override
-  String get notNow => "Mitte praegu";
+  String get errorAiNeedsAccount =>
+      'DuaStella TI vajab kontot. Logi sisse seadetest.';
 
   @override
-  String get planFree => "Tasuta";
+  String get errorAiNeedsPremium =>
+      'DuaStella TI on osa Premiumist. Hangi Premium või kasuta oma võtit: Seaded → TI.';
 
   @override
-  String get planFreeDetail => "Ilma DuaStella TI-ta: plaanid reeglite järgi või sinu oma võtmega.";
+  String get notNow => 'Mitte praegu';
 
   @override
-  String get onboardingAccountRequiredTitle => "Sinu konto";
+  String get planFree => 'Tasuta';
 
   @override
-  String get onboardingAccountRequiredText => "DuaStella TI töötab meie serveri kaudu, seega on vaja kontot. Logi sisse Google'i või oma e-postiga.";
+  String get planFreeDetail =>
+      'Ilma DuaStella TI-ta: plaanid reeglite järgi või sinu oma võtmega.';
 
   @override
-  String get onboardingPlansTitle => "Vali oma pakett";
+  String get onboardingAccountRequiredTitle => 'Sinu konto';
 
   @override
-  String get onboardingFreeNeedsPremium => "DuaStella TI vajab Premiumit. Vali mõni muu TI valik.";
+  String get onboardingAccountRequiredText =>
+      'DuaStella TI töötab meie serveri kaudu, seega on vaja kontot. Logi sisse Google\'i või oma e-postiga.';
+
+  @override
+  String get onboardingPlansTitle => 'Vali oma pakett';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'DuaStella TI vajab Premiumit. Vali mõni muu TI valik.';
+
+  @override
+  String get onboardingSignInTitle => 'Loo oma konto';
+
+  @override
+  String get onboardingSignInText =>
+      'Alustamiseks logi sisse. Sinu esimene TI näide on meie kulul.';
+
+  @override
+  String get demoTitle => 'Mis on üks sinu eesmärk?';
+
+  @override
+  String get demoText =>
+      'Ükskõik mis: suur, väike või natuke naljakas. Kirjuta see ja vaata, kuidas DuaStella selle teoks teeks.';
+
+  @override
+  String get demoHint => 'nt Rääkida enne suve itaalia keelt';
+
+  @override
+  String get demoButton => 'Näita';
+
+  @override
+  String get demoLoading => 'Planeerin sinu eesmärki…';
+
+  @override
+  String demoBy(String date) {
+    return 'Hiljemalt $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Mõõdetavad tegevused';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · igaüks $minutes min';
+  }
+
+  @override
+  String get demoStepsTitle => 'Etapid';
+
+  @override
+  String get demoSavedForLater =>
+      'Kui seadistad oma eesmärke, on see salvestamiseks valmis.';
+
+  @override
+  String get demoUsed => 'Oled oma tasuta näite juba kasutanud.';
+
+  @override
+  String get demoError =>
+      'Me ei saanud sinu näidet luua. Proovi uuesti või kirjuta eesmärk teisiti.';
+
+  @override
+  String get demoSkip => 'Jäta vahele';
+
+  @override
+  String get starterTitle => 'Alusta mallist';
+
+  @override
+  String get starterHint =>
+      'Üks puudutus täidab kõik. Muuda, mida tahad, ja salvesta.';
+
+  @override
+  String get starterHoursApplied => 'Täidetud. Kontrolli aegu ja salvesta.';
+
+  @override
+  String get starterStudent => 'Õpilane';
+
+  @override
+  String get starterOffice => 'Kontor 9–17';
+
+  @override
+  String get starterShift => 'Vahetustega töö (6–14)';
+
+  @override
+  String get starterFreelancer => 'Vabakutseline';
+
+  @override
+  String get starterBlockClasses => 'Tunnid';
+
+  @override
+  String get starterBlockShift => 'Vahetus';
+
+  @override
+  String get starterObjLanguage => 'Õppida keelt';
+
+  @override
+  String get starterObjRun => 'Joosta 10 km';
+
+  @override
+  String get starterObjExam => 'Sooritada eksam';
+
+  @override
+  String get starterObjReading => 'Lugeda 6 raamatut';
+
+  @override
+  String get starterMetricLessons => 'Keeletunnid';
+
+  @override
+  String get starterMetricRuns => 'Treeningjooksud';
+
+  @override
+  String get starterMetricStudy => 'Õppimiskorrad';
+
+  @override
+  String get starterMetricReading => 'Lugemiskorrad';
+
+  @override
+  String get starterUnitLessons => 'tundi';
+
+  @override
+  String get starterUnitRuns => 'jooksu';
+
+  @override
+  String get starterUnitSessions => 'korda';
+
+  @override
+  String get starterUnitBooks => 'raamatut';
+
+  @override
+  String get guideFreeTimeTotal => 'nädalas sinu eesmärkide jaoks';
+
+  @override
+  String get guideFitTitle => 'Kas sinu eesmärgid mahuvad?';
+
+  @override
+  String get guideFitFits =>
+      'Mahuvad. Plaanid jaotavad töö sinu vaba aja peale.';
+
+  @override
+  String get guideFitTight =>
+      'On tihe. Saab, aga väikese varuga: iga kaotatud päev annab tunda.';
+
+  @override
+  String get guideFitNoFit =>
+      'Nii need ei mahu. Lükka tähtaeg edasi, vähenda sihti või eemalda üks eesmärk.';
+
+  @override
+  String get guideFitReview => 'Vaata eesmärgid üle';
+
+  @override
+  String get guideContinueAnyway => 'Jätka ikkagi';
+
+  @override
+  String get demoUnavailable =>
+      'Tehisaru näide pole praegu saadaval. Puuduta Jäta vahele, et jätkata: eesmärgid saad seada hiljem.';
+
+  @override
+  String get demoBusy =>
+      'Tehisaru on praegu hõivatud. Proovi minuti pärast uuesti või puuduta Jäta vahele.';
+
+  @override
+  String get demoLoadingProfile =>
+      'Kujutan ette kedagi, kes on selle juba saavutanud…';
+
+  @override
+  String get demoLoadingActions =>
+      'Teen sellest tegevused, mida saad korrata ja mõõta…';
+
+  @override
+  String get demoLoadingSteps => 'Sean sammud järjekorda…';
+
+  @override
+  String get introHoursTitle => 'Millal su päev algab ja lõpeb?';
+
+  @override
+  String get introHoursText =>
+      'Puuduta, et määrata, millal ärkad ja millal magama lähed.';
+
+  @override
+  String get introHoursAwake => 'ärkvel iga päev';
+
+  @override
+  String get introHoursNote =>
+      'Sinu plaanid algavad 30 minutit pärast ärkamist ja lõpevad 30 minutit enne magamaminekut. Seadetes saad seda täpsustada.';
+
+  @override
+  String get introHoursTooShort =>
+      'Jäta ärkamise ja magamamineku vahele vähemalt 2 tundi.';
+
+  @override
+  String get introWeekTitle => 'Milline on sinu tavaline nädal?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Vali see, mis on sinu omale kõige sarnasem. Iga plokki saad hiljem muuta jaotises „$tab”.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Sul on juba püsinädal. Selle plokke saad kohandada siin või hiljem.';
+
+  @override
+  String get introWeekAdjust => 'Kohanda plokke';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '„$goal” vajab umbes $time nädalas.';
+  }
+
+  @override
+  String get introGoalFits => 'Mahub, varuga.';
+
+  @override
+  String get introGoalTight =>
+      'Mahub, aga napilt: iga kaotatud päev annab tunda.';
+
+  @override
+  String get introGoalNoFit =>
+      'Nii see ei mahu. Salvestades saad tähtaega edasi lükata või sihti vähendada.';
+
+  @override
+  String get aiRecommended => 'Soovitatud';
 }

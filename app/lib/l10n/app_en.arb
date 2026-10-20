@@ -359,6 +359,10 @@
   "premiumCompleteInBrowser": "Complete the payment in the browser and come back to the app to activate it.",
   "premiumLinkCopied": "Couldn't open the browser. Payment link copied to the clipboard.",
   "premiumPaymentFailed": "Couldn't complete the payment. Please try again.",
+  "premiumPending": "Google Play is waiting for the payment. Premium turns on as soon as it's done.",
+  "premiumOtherAccount": "This purchase belongs to another DuaStella account. Sign in with that account to use it.",
+  "premiumStoreUnavailable": "Google Play isn't available on this device.",
+  "premiumManage": "Manage",
   "premiumActive": "Premium active",
   "premiumThanks": "Thank you for supporting Calendaria Duastella.",
   "premiumThanksPlan": "{plan} plan. Thank you for supporting Calendaria Duastella.",
@@ -395,8 +399,6 @@
   "aiModelLabel": "Model",
   "settingsWindowError": "The end of the day must be after its start.",
   "settingsUsableHours": "Usable hours",
-  "settingsDayStart": "Start of day",
-  "settingsDayEnd": "End of day",
   "settingsDefaultActivation": "Default activation",
   "settingsAdvanced": "Advanced options",
   "settingsContextSwitches": "Context switches",
@@ -533,6 +535,10 @@
   "duration": "Duration",
   "eventDurationHelper": "That time is reserved in the day's plan. No duration: you find the time.",
   "noDuration": "No duration",
+  "eventDurationCustom": "Custom…",
+  "durationHoursLabel": "Hours",
+  "durationMinutesLabel": "Minutes",
+  "eventDurationInvalid": "Enter a duration between 1 min and 24 h",
   "eventPrepDaysLabel": "Preparation days",
   "enterNumberAtLeastZero": "Enter a number ≥ 0",
   "moreOptions": "More options",
@@ -727,7 +733,7 @@
       }
     }
   },
-  "signInIntro": "Enter your email and we’ll send you a 6-digit code. No password needed.",
+  "signInIntro": "Sign in with your email and password. New here? Choose a password of at least 8 characters and create your account.",
   "signInEmail": "Email",
   "signInSendCode": "Send code",
   "signInCodeSent": "We sent a 6-digit code to {email}. Enter it below.",
@@ -747,6 +753,12 @@
   "signInErrorTooMany": "Too many attempts. Ask for a new code later.",
   "signInErrorUnavailable": "Sign-in isn’t available right now. Try again later.",
   "signInErrorNetwork": "Couldn’t reach the server. Check your connection.",
+  "signInPassword": "Password",
+  "signInCreateAccount": "Create account",
+  "signInUseCode": "Email me a code instead",
+  "signInErrorPassword": "Wrong email or password.",
+  "signInErrorPasswordLength": "The password needs at least 8 characters.",
+  "signInErrorExists": "There’s already an account with this email. Sign in with its password.",
   "premiumSignInNeeded": "Sign in to use Premium: it stays with your account on all your devices.",
   "onboardingWelcomeText": "DuaStella organizes your day from your objectives, your dates, your routine and your energy. It uses AI to build your plans.",
   "howtoWelcomeText": "Here’s how to use it in 3 quick steps: write your objectives, put your fixed week and add your events of the year. Then the app plans each day for you.",
@@ -810,10 +822,17 @@
   },
   "guideObjectivesTitle": "Write your objectives here",
   "guideObjectivesText": "Tap + at the top and write what you want to achieve and by when.",
-  "guideWeekTitle": "Put your fixed week here",
-  "guideWeekText": "Tap + at the top and add your usual week: work, classes, gym…",
   "guideEventsTitle": "Put your events of the year here",
   "guideEventsText": "Tap + at the top and add birthdays, exams or renewals.",
+  "guideTodayStepTitle": "Create your day",
+  "guideTodayStepText": "Tap “{button}” and the app will build today’s plan from everything you’ve set up.",
+  "@guideTodayStepText": {
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
   "guideTodayTitle": "All set!",
   "guideTodayText": "This is “{tab}”: tap “{button}” to get today’s plan. You’ll get a reminder when each thing starts.",
   "@guideTodayText": {
@@ -830,7 +849,6 @@
   "guideSkipStep": "Skip",
   "guideDone": "Done",
   "guideExit": "Close the guide",
-  "guideHoursText": "Set above when you wake up and go to bed, and which of those hours can be planned: the plan will only use those. Save to continue.",
   "settingsWakeTime": "Wake-up time",
   "settingsBedTime": "Bedtime",
   "settingsPlanFrom": "Plan from",
@@ -1100,6 +1118,8 @@
   "templateAiImageRemove": "Remove image",
   "eventsSearchPremiumOnly": "You need Premium to use this feature. Premium finds real events near you related to your goals.",
   "eventsSearchSeePremium": "See Premium",
+  "eventsPremiumTeaserTitle": "Events for your goals",
+  "eventsPremiumTeaserText": "With Premium you get to know all the real events related to your goals (tournaments, language exchanges, races…) near you or online, with their date and link, and add them to your plan in one tap.",
   "aiChoiceTitle": "Which AI do you want to use?",
   "aiChoiceText": "You can change it at any time in Settings → AI.",
   "aiModeDuaStella": "DuaStella AI",
@@ -1121,5 +1141,107 @@
   "onboardingAccountRequiredTitle": "Your account",
   "onboardingAccountRequiredText": "DuaStella AI runs on our server, so it needs an account. Sign in with Google or with your email.",
   "onboardingPlansTitle": "Choose your plan",
-  "onboardingFreeNeedsPremium": "DuaStella AI needs Premium. Choose another AI option."
+  "onboardingFreeNeedsPremium": "DuaStella AI needs Premium. Choose another AI option.",
+  "onboardingSignInTitle": "Create your account",
+  "onboardingSignInText": "Sign in to start. Your first AI example is on us.",
+  "demoTitle": "What's one goal you have?",
+  "demoText": "Anything: big, small or a bit silly. Write it and see how DuaStella would make it happen.",
+  "demoHint": "e.g. Speak Italian before summer",
+  "demoButton": "Show me",
+  "demoLoading": "Planning your goal…",
+  "demoBy": "By {date}",
+  "@demoBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "demoMetricsTitle": "Metrics you can act on",
+  "demoMetricLine": "{target} {unit} · {minutes} min each",
+  "@demoMetricLine": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "demoStepsTitle": "Steps",
+  "demoSavedForLater": "When you set up your objectives, this one will be ready to save.",
+  "demoUsed": "You've already used your free example.",
+  "demoError": "We couldn't build your example. Try again, or write your goal another way.",
+  "demoSkip": "Skip",
+  "starterTitle": "Start from a template",
+  "starterHint": "One tap fills it in. Change anything, then save.",
+  "starterHoursApplied": "Filled in. Check the times and save.",
+  "starterStudent": "Student",
+  "starterOffice": "Office 9–17",
+  "starterShift": "Shift worker (6–14)",
+  "starterFreelancer": "Freelancer",
+  "starterBlockClasses": "Classes",
+  "starterBlockShift": "Shift",
+  "starterObjLanguage": "Learn a language",
+  "starterObjRun": "Run a 10K",
+  "starterObjExam": "Pass an exam",
+  "starterObjReading": "Read 6 books",
+  "starterMetricLessons": "Language lessons",
+  "starterMetricRuns": "Training runs",
+  "starterMetricStudy": "Study sessions",
+  "starterMetricReading": "Reading sessions",
+  "starterUnitLessons": "lessons",
+  "starterUnitRuns": "runs",
+  "starterUnitSessions": "sessions",
+  "starterUnitBooks": "books",
+  "guideFreeTimeTotal": "a week to work on your objectives",
+  "guideFitTitle": "Do your objectives fit?",
+  "guideFitFits": "They fit. Your plans will spread the work over your free time.",
+  "guideFitTight": "It's tight. It can work, but with little margin: any lost day will cost you.",
+  "guideFitNoFit": "They don't fit as they are. Move a deadline later, lower a target or remove an objective.",
+  "guideFitReview": "Review objectives",
+  "guideContinueAnyway": "Continue anyway",
+  "@guideFreeTimeTotal": {
+    "description": "Shown under the weekly free time, e.g. '21h' + this."
+  },
+  "demoUnavailable": "The AI example isn't available right now. Tap Skip to continue: you can set up your objectives later.",
+  "demoBusy": "The AI is busy right now. Try again in a minute, or tap Skip.",
+  "demoLoadingProfile": "Picturing someone who has already reached it…",
+  "demoLoadingActions": "Turning it into actions you can repeat and measure…",
+  "demoLoadingSteps": "Putting the steps in order…",
+  "introHoursTitle": "When does your day start and end?",
+  "introHoursText": "Tap to set when you wake up and when you go to bed.",
+  "introHoursAwake": "awake every day",
+  "introHoursNote": "Your plans start 30 minutes after you wake up and end 30 minutes before bed. You can fine-tune it in Settings.",
+  "introHoursTooShort": "Leave at least 2 hours between waking up and going to bed.",
+  "introWeekTitle": "What does your usual week look like?",
+  "introWeekText": "Pick the one closest to yours. You can change every block later in “{tab}”.",
+  "introWeekExisting": "You already have a fixed week. You can adjust its blocks here or later.",
+  "introWeekAdjust": "Adjust blocks",
+  "introGoalNeeds": "“{goal}” needs about {time} a week.",
+  "introGoalFits": "It fits, with room to spare.",
+  "introGoalTight": "It fits, but only just: any lost day will cost you.",
+  "introGoalNoFit": "It doesn't fit as it is. When you save it you can move the deadline later or lower the target.",
+  "aiRecommended": "Recommended",
+  "@introWeekText": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "@introGoalNeeds": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

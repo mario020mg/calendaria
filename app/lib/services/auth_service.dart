@@ -28,6 +28,11 @@ enum AuthError {
   server,
   // The user closed the Google sign-in sheet: nothing to report.
   canceled,
+  wrongPassword,
+  // Creating an account with a password shorter than [AuthService.minPassword].
+  passwordTooShort,
+  // Creating an account for an email that already has one.
+  accountExists,
 }
 
 class AuthException implements Exception {
@@ -38,9 +43,9 @@ class AuthException implements Exception {
   String toString() => 'AuthException($error): $message';
 }
 
-/// Optional sign-in with the server (`server/src/auth.js`), with Google
-/// ([signInWithGoogle]) or by email: the user types an email, gets a 6-digit
-/// code by email and types it in. Either way the first sign-in creates the
+/// Optional sign-in with the server (`server/src/auth.js`): with email and
+/// password ([signInWithPassword]), with Google ([signInWithGoogle]) or by
+/// emailed 6-digit code ([requestCode], then [verify]). Each way the first sign-in creates the
 /// account, and the server answers a session token, kept in
 /// `shared_preferences`. Premium and event
 /// suggestions need it, so a purchase follows the person to any device;
@@ -102,7 +107,9 @@ class AuthService {
     throw switch (res.statusCode) {
       400 => AuthException(AuthError.invalidEmail, _errorFrom(res)),
       429 => AuthException(
-          _errorFrom(res).startsWith('Wait') ? AuthError.tooSoon : AuthError.tooMany,
+          _errorFrom(res).startsWith('Wait')
+              ? AuthError.tooSoon
+              : AuthError.tooMany,
           _errorFrom(res)),
       503 => AuthException(AuthError.unavailable, _errorFrom(res)),
       _ => AuthException(AuthError.server, _errorFrom(res)),
@@ -128,12 +135,45 @@ class AuthService {
     return _saveSession(res);
   }
 
+  /// Shortest password the server accepts (`MIN_PASSWORD` in auth.js).
+  static const minPassword = 8;
+
+  /// Signs in with [email] and [password], or with [create] makes a new
+  /// account with them first. Needs no email from the server. As with
+  /// [verify], Premium bought on this install moves to the account.
+  Future<Account> signInWithPassword(String email, String password,
+      {bool create = false}) async {
+    final res = await _post(create ? '/api/auth/register' : '/api/auth/login', {
+      'email': email.trim(),
+      'password': password,
+      'installId': await _billing.getUserId(),
+    });
+    if (res.statusCode != 200 && res.statusCode != 201) {
+      final message = _errorFrom(res);
+      throw switch (res.statusCode) {
+        400 => AuthException(
+            message.startsWith('Password')
+                ? AuthError.passwordTooShort
+                : AuthError.invalidEmail,
+            message),
+        401 => AuthException(AuthError.wrongPassword, message),
+        409 => AuthException(AuthError.accountExists, message),
+        429 => AuthException(AuthError.tooMany, message),
+        _ => AuthException(AuthError.server, message),
+      };
+    }
+    return _saveSession(res);
+  }
+
   /// Google's OAuth clients, set at build time
   /// (`--dart-define=GOOGLE_SERVER_CLIENT_ID=…`, the *Web* client the server
-  /// also accepts; on iOS also `GOOGLE_IOS_CLIENT_ID`). Without them the
-  /// Google button says sign-in isn't available.
-  static const googleServerClientId =
-      String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+  /// also accepts; on iOS also `GOOGLE_IOS_CLIENT_ID`). The default is the
+  /// production Web client (not a secret). Empty hides the Google button.
+  static const googleServerClientId = String.fromEnvironment(
+    'GOOGLE_SERVER_CLIENT_ID',
+    defaultValue:
+        '1061641443870-2mvi9cdcq20tb6ak09jsn0oqbgtb8mmr.apps.googleusercontent.com',
+  );
   static const googleIosClientId =
       String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
 
@@ -187,7 +227,8 @@ class AuthService {
       final json = jsonDecode(res.body) as Map<String, dynamic>;
       final acc = json['account'] as Map<String, dynamic>;
       token = json['token'] as String;
-      signedIn = Account(id: acc['id'] as String, email: acc['email'] as String);
+      signedIn =
+          Account(id: acc['id'] as String, email: acc['email'] as String);
     } catch (e) {
       throw AuthException(AuthError.server, 'Bad response: $e');
     }
@@ -244,7 +285,9 @@ class AuthService {
     } catch (e) {
       throw AuthException(AuthError.network, '$e');
     }
-    if (res.statusCode != 204 && res.statusCode != 200 && res.statusCode != 401) {
+    if (res.statusCode != 204 &&
+        res.statusCode != 200 &&
+        res.statusCode != 401) {
       throw AuthException(AuthError.server, _errorFrom(res));
     }
     await clearLocal();
@@ -287,7 +330,9 @@ class AuthService {
   static String _errorFrom(http.Response res) {
     try {
       final body = jsonDecode(res.body);
-      if (body is Map && body['error'] is String) return body['error'] as String;
+      if (body is Map && body['error'] is String) {
+        return body['error'] as String;
+      }
     } catch (_) {}
     return 'HTTP ${res.statusCode}';
   }

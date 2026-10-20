@@ -463,6 +463,21 @@ class AppLocalizationsBg extends AppLocalizations {
       'Плащането не можа да завърши. Опитай отново.';
 
   @override
+  String get premiumPending =>
+      'Google Play чака плащането. Premium ще се включи веднага щом приключи.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Тази покупка принадлежи на друг профил в DuaStella. Влез с този профил, за да я използваш.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play не е наличен на това устройство.';
+
+  @override
+  String get premiumManage => 'Управление';
+
+  @override
   String get premiumActive => 'Premium е активен';
 
   @override
@@ -533,12 +548,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Използваеми часове';
-
-  @override
-  String get settingsDayStart => 'Начало на деня';
-
-  @override
-  String get settingsDayEnd => 'Край на деня';
 
   @override
   String get settingsDefaultActivation => 'Активиране по подразбиране';
@@ -816,6 +825,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get noDuration => 'Без продължителност';
+
+  @override
+  String get eventDurationCustom => 'Друга…';
+
+  @override
+  String get durationHoursLabel => 'Часове';
+
+  @override
+  String get durationMinutesLabel => 'Минути';
+
+  @override
+  String get eventDurationInvalid =>
+      'Въведете продължителност от 1 мин до 24 ч';
 
   @override
   String get eventPrepDaysLabel => 'Дни за подготовка';
@@ -1177,7 +1199,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Въведи имейла си и ще ти изпратим 6-цифрен код. Не е нужна парола.';
+      'Влез с имейла и паролата си. Нов си? Избери парола от поне 8 знака и създай акаунта си.';
 
   @override
   String get signInEmail => 'Имейл';
@@ -1219,6 +1241,25 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Няма връзка със сървъра. Провери връзката си.';
+
+  @override
+  String get signInPassword => 'Парола';
+
+  @override
+  String get signInCreateAccount => 'Създай акаунт';
+
+  @override
+  String get signInUseCode => 'Изпрати ми код по имейл';
+
+  @override
+  String get signInErrorPassword => 'Грешен имейл или парола.';
+
+  @override
+  String get signInErrorPasswordLength => 'Паролата трябва да е поне 8 знака.';
+
+  @override
+  String get signInErrorExists =>
+      'Вече има акаунт с този имейл. Влез с паролата му.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1304,18 +1345,19 @@ class AppLocalizationsBg extends AppLocalizations {
       'Докосни + горе и запиши какво искаш да постигнеш и до кога.';
 
   @override
-  String get guideWeekTitle => 'Въведи тук фиксираната си седмица';
-
-  @override
-  String get guideWeekText =>
-      'Докосни + горе и добави обичайната си седмица: работа, лекции, фитнес…';
-
-  @override
   String get guideEventsTitle => 'Добави тук събитията в годината';
 
   @override
   String get guideEventsText =>
       'Докосни + горе и добави рождени дни, изпити или подновявания.';
+
+  @override
+  String get guideTodayStepTitle => 'Създай деня си';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Докосни „$button“ и приложението ще направи днешния план от всичко, което си настроил.';
+  }
 
   @override
   String get guideTodayTitle => 'Всичко е готово!';
@@ -1336,10 +1378,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get guideExit => 'Затвори ръководството';
-
-  @override
-  String get guideHoursText =>
-      'Задайте горе кога ставате и си лягате и кои часове могат да се планират: планът ще използва само тях. Запазете, за да продължите.';
 
   @override
   String get settingsWakeTime => 'Час на ставане';
@@ -1669,68 +1707,297 @@ class AppLocalizationsBg extends AppLocalizations {
   String get eventsSearchSeePremium => 'Виж Premium';
 
   @override
-  String get aiChoiceTitle => "Кой ИИ искате да използвате?";
+  String get eventsPremiumTeaserTitle => 'Събития за твоите цели';
 
   @override
-  String get aiChoiceText => "Можете да го смените по всяко време в Настройки → ИИ.";
+  String get eventsPremiumTeaserText =>
+      'С Premium научаваш за всички реални събития, свързани с целите ти (турнири, езикови обмени, бягания…), близо до теб или онлайн, с дата и връзка, и ги добавяш към плана си с едно докосване.';
 
   @override
-  String get aiModeDuaStella => "ИИ на DuaStella";
+  String get aiChoiceTitle => 'Кой ИИ искате да използвате?';
 
   @override
-  String get aiModeDuaStellaText => "Нищо за настройване: ИИ работи на нашия сървър. Нужни са акаунт и Premium.";
+  String get aiChoiceText =>
+      'Можете да го смените по всяко време в Настройки → ИИ.';
 
   @override
-  String get aiModeOwnKey => "Мой собствен ключ";
+  String get aiModeDuaStella => 'ИИ на DuaStella';
 
   @override
-  String get aiModeOwnKeyText => "Поставете своя ключ за Anthropic или OpenAI. Вие плащате за него и той се пази само на този телефон.";
+  String get aiModeDuaStellaText =>
+      'Нищо за настройване: ИИ работи на нашия сървър. Нужни са акаунт и Premium.';
 
   @override
-  String get aiModeLater => "По-късно";
+  String get aiModeOwnKey => 'Мой собствен ключ';
 
   @override
-  String get aiModeLaterText => "Приложението работи и без ИИ, с планове по правила. Можете да го смените в Настройки → ИИ.";
+  String get aiModeOwnKeyText =>
+      'Поставете своя ключ за Anthropic или OpenAI. Вие плащате за него и той се пази само на този телефон.';
 
   @override
-  String get aiKeyCheck => "Провери и запази";
+  String get aiModeLater => 'По-късно';
 
   @override
-  String get aiKeyChecking => "Проверка…";
+  String get aiModeLaterText =>
+      'Приложението работи и без ИИ, с планове по правила. Можете да го смените в Настройки → ИИ.';
 
   @override
-  String get aiKeyValid => "Ключът работи и е запазен";
+  String get aiKeyCheck => 'Провери и запази';
 
   @override
-  String get aiKeyInvalid => "Този ключ не работи. Проверете го и опитайте отново.";
+  String get aiKeyChecking => 'Проверка…';
 
   @override
-  String get errorAiOff => "Не е избран ИИ. Изберете в Настройки → ИИ, за да използвате това.";
+  String get aiKeyValid => 'Ключът работи и е запазен';
 
   @override
-  String get errorAiNeedsAccount => "ИИ на DuaStella изисква акаунт. Влезте от Настройки.";
+  String get aiKeyInvalid =>
+      'Този ключ не работи. Проверете го и опитайте отново.';
 
   @override
-  String get errorAiNeedsPremium => "ИИ на DuaStella е част от Premium. Вземете Premium или използвайте свой ключ в Настройки → ИИ.";
+  String get errorAiOff =>
+      'Не е избран ИИ. Изберете в Настройки → ИИ, за да използвате това.';
 
   @override
-  String get notNow => "Не сега";
+  String get errorAiNeedsAccount =>
+      'ИИ на DuaStella изисква акаунт. Влезте от Настройки.';
 
   @override
-  String get planFree => "Безплатно";
+  String get errorAiNeedsPremium =>
+      'ИИ на DuaStella е част от Premium. Вземете Premium или използвайте свой ключ в Настройки → ИИ.';
 
   @override
-  String get planFreeDetail => "Без ИИ на DuaStella: планове по правила или с ваш собствен ключ.";
+  String get notNow => 'Не сега';
 
   @override
-  String get onboardingAccountRequiredTitle => "Вашият акаунт";
+  String get planFree => 'Безплатно';
 
   @override
-  String get onboardingAccountRequiredText => "ИИ на DuaStella работи през нашия сървър, затова изисква акаунт. Влезте с Google или с имейла си.";
+  String get planFreeDetail =>
+      'Без ИИ на DuaStella: планове по правила или с ваш собствен ключ.';
 
   @override
-  String get onboardingPlansTitle => "Изберете план";
+  String get onboardingAccountRequiredTitle => 'Вашият акаунт';
 
   @override
-  String get onboardingFreeNeedsPremium => "ИИ на DuaStella изисква Premium. Изберете друга опция за ИИ.";
+  String get onboardingAccountRequiredText =>
+      'ИИ на DuaStella работи през нашия сървър, затова изисква акаунт. Влезте с Google или с имейла си.';
+
+  @override
+  String get onboardingPlansTitle => 'Изберете план';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'ИИ на DuaStella изисква Premium. Изберете друга опция за ИИ.';
+
+  @override
+  String get onboardingSignInTitle => 'Създайте акаунт';
+
+  @override
+  String get onboardingSignInText =>
+      'Влезте, за да започнете. Първият ви пример с ИИ е от нас.';
+
+  @override
+  String get demoTitle => 'Каква цел имате?';
+
+  @override
+  String get demoText =>
+      'Каквато и да е: голяма, малка или малко щура. Напишете я и вижте как DuaStella би я осъществила.';
+
+  @override
+  String get demoHint => 'напр. Да говоря италиански до лятото';
+
+  @override
+  String get demoButton => 'Покажете ми';
+
+  @override
+  String get demoLoading => 'Планирам целта ви…';
+
+  @override
+  String demoBy(String date) {
+    return 'До $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Измерими действия';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · по $minutes мин';
+  }
+
+  @override
+  String get demoStepsTitle => 'Етапи';
+
+  @override
+  String get demoSavedForLater =>
+      'Когато настройвате целите си, тази ще е готова за запазване.';
+
+  @override
+  String get demoUsed => 'Вече използвахте безплатния си пример.';
+
+  @override
+  String get demoError =>
+      'Не успяхме да създадем примера. Опитайте отново или напишете целта по друг начин.';
+
+  @override
+  String get demoSkip => 'Пропусни';
+
+  @override
+  String get starterTitle => 'Започнете с шаблон';
+
+  @override
+  String get starterHint =>
+      'Едно докосване и всичко е попълнено. Променете каквото искате и запазете.';
+
+  @override
+  String get starterHoursApplied => 'Попълнено. Проверете часовете и запазете.';
+
+  @override
+  String get starterStudent => 'Студент';
+
+  @override
+  String get starterOffice => 'Офис 9–17';
+
+  @override
+  String get starterShift => 'Работа на смени (6–14)';
+
+  @override
+  String get starterFreelancer => 'Свободна практика';
+
+  @override
+  String get starterBlockClasses => 'Занятия';
+
+  @override
+  String get starterBlockShift => 'Смяна';
+
+  @override
+  String get starterObjLanguage => 'Да науча език';
+
+  @override
+  String get starterObjRun => 'Да избягам 10 км';
+
+  @override
+  String get starterObjExam => 'Да взема изпит';
+
+  @override
+  String get starterObjReading => 'Да прочета 6 книги';
+
+  @override
+  String get starterMetricLessons => 'Уроци по език';
+
+  @override
+  String get starterMetricRuns => 'Тренировъчни бягания';
+
+  @override
+  String get starterMetricStudy => 'Учебни сесии';
+
+  @override
+  String get starterMetricReading => 'Сесии за четене';
+
+  @override
+  String get starterUnitLessons => 'урока';
+
+  @override
+  String get starterUnitRuns => 'бягания';
+
+  @override
+  String get starterUnitSessions => 'сесии';
+
+  @override
+  String get starterUnitBooks => 'книги';
+
+  @override
+  String get guideFreeTimeTotal => 'седмично за целите ти';
+
+  @override
+  String get guideFitTitle => 'Побират ли се целите ти?';
+
+  @override
+  String get guideFitFits =>
+      'Побират се. Плановете ще разпределят работата в свободното ти време.';
+
+  @override
+  String get guideFitTight =>
+      'Тясно е. Може, но с малко резерв: всеки изгубен ден ще се усети.';
+
+  @override
+  String get guideFitNoFit =>
+      'Така не се побират. Отложи краен срок, намали цел или премахни една цел.';
+
+  @override
+  String get guideFitReview => 'Прегледай целите';
+
+  @override
+  String get guideContinueAnyway => 'Продължи въпреки това';
+
+  @override
+  String get demoUnavailable =>
+      'Примерът с ИИ в момента не е наличен. Докосни Пропусни, за да продължиш: целите си можеш да зададеш по-късно.';
+
+  @override
+  String get demoBusy =>
+      'ИИ в момента е зает. Опитай отново след минута или докосни Пропусни.';
+
+  @override
+  String get demoLoadingProfile =>
+      'Представям си човек, който вече го е постигнал…';
+
+  @override
+  String get demoLoadingActions =>
+      'Превръщам го в действия, които можеш да повтаряш и измерваш…';
+
+  @override
+  String get demoLoadingSteps => 'Подреждам стъпките…';
+
+  @override
+  String get introHoursTitle => 'Кога започва и кога свършва денят ти?';
+
+  @override
+  String get introHoursText =>
+      'Докосни, за да зададеш кога ставаш и кога си лягаш.';
+
+  @override
+  String get introHoursAwake => 'буден всеки ден';
+
+  @override
+  String get introHoursNote =>
+      'Плановете ти започват 30 минути след ставане и свършват 30 минути преди лягане. Можеш да ги прецизираш в Настройки.';
+
+  @override
+  String get introHoursTooShort => 'Остави поне 2 часа между ставане и лягане.';
+
+  @override
+  String get introWeekTitle => 'Как изглежда обичайната ти седмица?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Избери най-близката до твоята. По-късно можеш да промениш всеки блок в „$tab“.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Вече имаш фиксирана седмица. Можеш да промениш блоковете ѝ тук или по-късно.';
+
+  @override
+  String get introWeekAdjust => 'Промени блоковете';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '„$goal“ иска около $time седмично.';
+  }
+
+  @override
+  String get introGoalFits => 'Побира се, с резерв.';
+
+  @override
+  String get introGoalTight =>
+      'Побира се, но на косъм: всеки изгубен ден ще се усети.';
+
+  @override
+  String get introGoalNoFit =>
+      'Така не се побира. При запазване можеш да отложиш срока или да намалиш целта.';
+
+  @override
+  String get aiRecommended => 'Препоръчано';
 }

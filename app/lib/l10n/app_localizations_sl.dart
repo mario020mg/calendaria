@@ -473,6 +473,21 @@ class AppLocalizationsSl extends AppLocalizations {
       'Plačila ni bilo mogoče dokončati. Poskusi znova.';
 
   @override
+  String get premiumPending =>
+      'Google Play čaka na plačilo. Premium se vklopi takoj, ko bo zaključeno.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Ta nakup pripada drugemu računu DuaStella. Prijavi se s tem računom, da ga boš lahko uporabljal.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play v tej napravi ni na voljo.';
+
+  @override
+  String get premiumManage => 'Upravljaj';
+
+  @override
   String get premiumActive => 'Premium aktiven';
 
   @override
@@ -543,12 +558,6 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Uporabne ure';
-
-  @override
-  String get settingsDayStart => 'Začetek dneva';
-
-  @override
-  String get settingsDayEnd => 'Konec dneva';
 
   @override
   String get settingsDefaultActivation => 'Privzeta aktivacija';
@@ -828,6 +837,18 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get noDuration => 'Brez trajanja';
+
+  @override
+  String get eventDurationCustom => 'Po meri…';
+
+  @override
+  String get durationHoursLabel => 'Ure';
+
+  @override
+  String get durationMinutesLabel => 'Minute';
+
+  @override
+  String get eventDurationInvalid => 'Vnesite trajanje med 1 min in 24 h';
 
   @override
   String get eventPrepDaysLabel => 'Dnevi priprav';
@@ -1193,7 +1214,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Vnesi svoj e-poštni naslov in poslali ti bomo 6-mestno kodo. Gesla ne potrebuješ.';
+      'Prijavi se z e-pošto in geslom. Si nov? Izberi geslo z vsaj 8 znaki in ustvari račun.';
 
   @override
   String get signInEmail => 'E-pošta';
@@ -1235,6 +1256,25 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Strežnika ni mogoče doseči. Preveri povezavo.';
+
+  @override
+  String get signInPassword => 'Geslo';
+
+  @override
+  String get signInCreateAccount => 'Ustvari račun';
+
+  @override
+  String get signInUseCode => 'Raje mi pošlji kodo po e-pošti';
+
+  @override
+  String get signInErrorPassword => 'Napačen e-poštni naslov ali geslo.';
+
+  @override
+  String get signInErrorPasswordLength => 'Geslo mora imeti vsaj 8 znakov.';
+
+  @override
+  String get signInErrorExists =>
+      'Račun s tem e-poštnim naslovom že obstaja. Prijavi se z njegovim geslom.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1319,18 +1359,19 @@ class AppLocalizationsSl extends AppLocalizations {
       'Tapni + zgoraj in zapiši, kaj želiš doseči in do kdaj.';
 
   @override
-  String get guideWeekTitle => 'Tukaj vnesi svoj stalni teden';
-
-  @override
-  String get guideWeekText =>
-      'Tapni + zgoraj in dodaj svoj običajni teden: služba, predavanja, telovadnica …';
-
-  @override
   String get guideEventsTitle => 'Tukaj dodaj dogodke v letu';
 
   @override
   String get guideEventsText =>
       'Tapni + zgoraj in dodaj rojstne dneve, izpite ali podaljšanja.';
+
+  @override
+  String get guideTodayStepTitle => 'Ustvari svoj dan';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Tapni »$button« in aplikacija bo iz vsega, kar si nastavil(-a), sestavila današnji načrt.';
+  }
 
   @override
   String get guideTodayTitle => 'Vse je pripravljeno!';
@@ -1351,10 +1392,6 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get guideExit => 'Zapri vodnik';
-
-  @override
-  String get guideHoursText =>
-      'Zgoraj nastavite, kdaj vstanete in greste spat ter katere ure se lahko načrtujejo: načrt bo uporabljal samo te. Za nadaljevanje shranite.';
 
   @override
   String get settingsWakeTime => 'Čas vstajanja';
@@ -1688,68 +1725,297 @@ class AppLocalizationsSl extends AppLocalizations {
   String get eventsSearchSeePremium => 'Poglej Premium';
 
   @override
-  String get aiChoiceTitle => "Katero UI želite uporabljati?";
+  String get eventsPremiumTeaserTitle => 'Dogodki za tvoje cilje';
 
   @override
-  String get aiChoiceText => "Kadar koli jo lahko spremenite v Nastavitve → UI.";
+  String get eventsPremiumTeaserText =>
+      'S Premium izveš za vse resnične dogodke, povezane s tvojimi cilji (turnirji, jezikovne izmenjave, tekaške prireditve…), v bližini ali na spletu, z datumom in povezavo, in jih z enim dotikom dodaš v načrt.';
 
   @override
-  String get aiModeDuaStella => "UI DuaStella";
+  String get aiChoiceTitle => 'Katero UI želite uporabljati?';
 
   @override
-  String get aiModeDuaStellaText => "Nič za nastavljanje: UI teče na našem strežniku. Potrebna sta račun in Premium.";
+  String get aiChoiceText =>
+      'Kadar koli jo lahko spremenite v Nastavitve → UI.';
 
   @override
-  String get aiModeOwnKey => "Moj ključ";
+  String get aiModeDuaStella => 'UI DuaStella';
 
   @override
-  String get aiModeOwnKeyText => "Prilepite svoj ključ Anthropic ali OpenAI. Plačate ga vi in shrani se samo v tem telefonu.";
+  String get aiModeDuaStellaText =>
+      'Nič za nastavljanje: UI teče na našem strežniku. Potrebna sta račun in Premium.';
 
   @override
-  String get aiModeLater => "Pozneje";
+  String get aiModeOwnKey => 'Moj ključ';
 
   @override
-  String get aiModeLaterText => "Aplikacija deluje tudi brez UI, z načrti po pravilih. To lahko spremenite v Nastavitve → UI.";
+  String get aiModeOwnKeyText =>
+      'Prilepite svoj ključ Anthropic ali OpenAI. Plačate ga vi in shrani se samo v tem telefonu.';
 
   @override
-  String get aiKeyCheck => "Preveri in shrani";
+  String get aiModeLater => 'Pozneje';
 
   @override
-  String get aiKeyChecking => "Preverjanje…";
+  String get aiModeLaterText =>
+      'Aplikacija deluje tudi brez UI, z načrti po pravilih. To lahko spremenite v Nastavitve → UI.';
 
   @override
-  String get aiKeyValid => "Ključ deluje in je shranjen";
+  String get aiKeyCheck => 'Preveri in shrani';
 
   @override
-  String get aiKeyInvalid => "Ta ključ ne deluje. Preverite ga in poskusite znova.";
+  String get aiKeyChecking => 'Preverjanje…';
 
   @override
-  String get errorAiOff => "UI ni izbrana. Izberite jo v Nastavitve → UI.";
+  String get aiKeyValid => 'Ključ deluje in je shranjen';
 
   @override
-  String get errorAiNeedsAccount => "UI DuaStella potrebuje račun. Prijavite se v Nastavitvah.";
+  String get aiKeyInvalid =>
+      'Ta ključ ne deluje. Preverite ga in poskusite znova.';
 
   @override
-  String get errorAiNeedsPremium => "UI DuaStella je del Premium. Pridobite Premium ali uporabite svoj ključ v Nastavitve → UI.";
+  String get errorAiOff => 'UI ni izbrana. Izberite jo v Nastavitve → UI.';
 
   @override
-  String get notNow => "Ne zdaj";
+  String get errorAiNeedsAccount =>
+      'UI DuaStella potrebuje račun. Prijavite se v Nastavitvah.';
 
   @override
-  String get planFree => "Brezplačno";
+  String get errorAiNeedsPremium =>
+      'UI DuaStella je del Premium. Pridobite Premium ali uporabite svoj ključ v Nastavitve → UI.';
 
   @override
-  String get planFreeDetail => "Brez UI DuaStella: načrti po pravilih ali z vašim lastnim ključem.";
+  String get notNow => 'Ne zdaj';
 
   @override
-  String get onboardingAccountRequiredTitle => "Vaš račun";
+  String get planFree => 'Brezplačno';
 
   @override
-  String get onboardingAccountRequiredText => "UI DuaStella deluje prek našega strežnika, zato potrebuje račun. Prijavite se z Googlom ali e-pošto.";
+  String get planFreeDetail =>
+      'Brez UI DuaStella: načrti po pravilih ali z vašim lastnim ključem.';
 
   @override
-  String get onboardingPlansTitle => "Izberite paket";
+  String get onboardingAccountRequiredTitle => 'Vaš račun';
 
   @override
-  String get onboardingFreeNeedsPremium => "UI DuaStella potrebuje Premium. Izberite drugo možnost UI.";
+  String get onboardingAccountRequiredText =>
+      'UI DuaStella deluje prek našega strežnika, zato potrebuje račun. Prijavite se z Googlom ali e-pošto.';
+
+  @override
+  String get onboardingPlansTitle => 'Izberite paket';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'UI DuaStella potrebuje Premium. Izberite drugo možnost UI.';
+
+  @override
+  String get onboardingSignInTitle => 'Ustvarite račun';
+
+  @override
+  String get onboardingSignInText =>
+      'Za začetek se prijavite. Prvi primer z UI je na naš račun.';
+
+  @override
+  String get demoTitle => 'Kateri cilj imate?';
+
+  @override
+  String get demoText =>
+      'Karkoli: velik, majhen ali malo nor. Zapišite ga in poglejte, kako bi ga DuaStella uresničila.';
+
+  @override
+  String get demoHint => 'npr. Govoriti italijansko do poletja';
+
+  @override
+  String get demoButton => 'Pokažite mi';
+
+  @override
+  String get demoLoading => 'Načrtujem vaš cilj…';
+
+  @override
+  String demoBy(String date) {
+    return 'Do $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Merljiva dejanja';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · po $minutes min';
+  }
+
+  @override
+  String get demoStepsTitle => 'Koraki';
+
+  @override
+  String get demoSavedForLater =>
+      'Ko boste nastavljali cilje, bo ta pripravljen za shranjevanje.';
+
+  @override
+  String get demoUsed => 'Brezplačni primer ste že porabili.';
+
+  @override
+  String get demoError =>
+      'Primera nismo mogli ustvariti. Poskusite znova ali cilj zapišite drugače.';
+
+  @override
+  String get demoSkip => 'Preskoči';
+
+  @override
+  String get starterTitle => 'Začni s predlogo';
+
+  @override
+  String get starterHint =>
+      'En dotik in vse je izpolnjeno. Spremenite, kar želite, in shranite.';
+
+  @override
+  String get starterHoursApplied => 'Izpolnjeno. Preverite ure in shranite.';
+
+  @override
+  String get starterStudent => 'Študent';
+
+  @override
+  String get starterOffice => 'Pisarna 9–17';
+
+  @override
+  String get starterShift => 'Izmensko delo (6–14)';
+
+  @override
+  String get starterFreelancer => 'Samozaposlen';
+
+  @override
+  String get starterBlockClasses => 'Pouk';
+
+  @override
+  String get starterBlockShift => 'Izmena';
+
+  @override
+  String get starterObjLanguage => 'Naučiti se jezika';
+
+  @override
+  String get starterObjRun => 'Preteči 10 km';
+
+  @override
+  String get starterObjExam => 'Opraviti izpit';
+
+  @override
+  String get starterObjReading => 'Prebrati 6 knjig';
+
+  @override
+  String get starterMetricLessons => 'Ure jezika';
+
+  @override
+  String get starterMetricRuns => 'Vadbeni teki';
+
+  @override
+  String get starterMetricStudy => 'Učni bloki';
+
+  @override
+  String get starterMetricReading => 'Branje';
+
+  @override
+  String get starterUnitLessons => 'ur';
+
+  @override
+  String get starterUnitRuns => 'tekov';
+
+  @override
+  String get starterUnitSessions => 'blokov';
+
+  @override
+  String get starterUnitBooks => 'knjig';
+
+  @override
+  String get guideFreeTimeTotal => 'na teden za tvoje cilje';
+
+  @override
+  String get guideFitTitle => 'Ali gredo tvoji cilji noter?';
+
+  @override
+  String get guideFitFits =>
+      'Gredo. Načrti bodo delo razporedili po tvojem prostem času.';
+
+  @override
+  String get guideFitTight =>
+      'Tesno je. Gre, a z malo rezerve: vsak izgubljen dan se bo poznal.';
+
+  @override
+  String get guideFitNoFit =>
+      'Tako ne gredo. Prestavi rok, znižaj cilj ali odstrani en cilj.';
+
+  @override
+  String get guideFitReview => 'Preglej cilje';
+
+  @override
+  String get guideContinueAnyway => 'Vseeno nadaljuj';
+
+  @override
+  String get demoUnavailable =>
+      'Primer z UI trenutno ni na voljo. Tapni Preskoči za nadaljevanje: cilje lahko nastaviš pozneje.';
+
+  @override
+  String get demoBusy =>
+      'UI je trenutno zasedena. Poskusi znova čez minuto ali tapni Preskoči.';
+
+  @override
+  String get demoLoadingProfile =>
+      'Predstavljam si nekoga, ki mu je že uspelo…';
+
+  @override
+  String get demoLoadingActions =>
+      'Spreminjam to v dejanja, ki jih lahko ponavljaš in meriš…';
+
+  @override
+  String get demoLoadingSteps => 'Razvrščam korake…';
+
+  @override
+  String get introHoursTitle => 'Kdaj se tvoj dan začne in konča?';
+
+  @override
+  String get introHoursText =>
+      'Tapni in nastavi, kdaj vstaneš in kdaj greš spat.';
+
+  @override
+  String get introHoursAwake => 'buden vsak dan';
+
+  @override
+  String get introHoursNote =>
+      'Tvoji načrti se začnejo 30 minut po vstajanju in končajo 30 minut pred spanjem. Natančneje to nastaviš v Nastavitvah.';
+
+  @override
+  String get introHoursTooShort =>
+      'Med vstajanjem in spanjem pusti vsaj 2 uri.';
+
+  @override
+  String get introWeekTitle => 'Kakšen je tvoj običajen teden?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Izberi tistega, ki je najbolj podoben tvojemu. Vsak blok lahko pozneje spremeniš v »$tab«.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Stalni teden že imaš. Njegove bloke lahko prilagodiš tukaj ali pozneje.';
+
+  @override
+  String get introWeekAdjust => 'Prilagodi bloke';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '»$goal« potrebuje približno $time na teden.';
+  }
+
+  @override
+  String get introGoalFits => 'Gre noter, z rezervo.';
+
+  @override
+  String get introGoalTight =>
+      'Gre noter, a tesno: vsak izgubljen dan se bo poznal.';
+
+  @override
+  String get introGoalNoFit =>
+      'Tako ne gre noter. Ob shranjevanju lahko prestaviš rok ali znižaš cilj.';
+
+  @override
+  String get aiRecommended => 'Priporočeno';
 }

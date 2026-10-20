@@ -4,6 +4,7 @@ import 'package:ai_calendar/services/calendar_engine/ai_context_builder.dart';
 import 'package:ai_calendar/services/calendar_engine/time_utils.dart';
 import 'package:ai_calendar/services/calendar_engine/objective_difficulty.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../db/daos/annual_event_dao.dart';
@@ -103,7 +104,7 @@ class _TodayScreenState extends State<TodayScreen> {
     _objectiveDao = widget.objectiveDao ?? Repository.instance.objective;
     _aiService = widget.aiService ?? AiService();
     _load();
-    SetupGuide.instance.generateFirstPlan.addListener(_generateFirstPlan);
+    SetupGuide.instance.addListener(_onGuideStep);
     // Tick every 30 seconds to keep "now" metric and date fresh.
     _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (mounted) setState(() => _now = DateTime.now());
@@ -112,7 +113,7 @@ class _TodayScreenState extends State<TodayScreen> {
 
   @override
   void dispose() {
-    SetupGuide.instance.generateFirstPlan.removeListener(_generateFirstPlan);
+    SetupGuide.instance.removeListener(_onGuideStep);
     _clockTimer.cancel();
     _promptCtrl.dispose();
     _adjustCtrl.dispose();
@@ -353,7 +354,7 @@ class _TodayScreenState extends State<TodayScreen> {
                         _sheetLabel(l.templatesTitle),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<WeekTemplate?>(
-                          value: template,
+                          initialValue: template,
                           decoration: InputDecoration(
                             filled: true,
                             fillColor: const Color(0xFF1E1E2A),
@@ -423,50 +424,17 @@ class _TodayScreenState extends State<TodayScreen> {
             ));
   }
 
-  /// The setup guide just ended: show today and generate its plan without a
-  /// tap, at the default level and with today's week template. A plan that
-  /// already exists for today (a replayed guide) is shown, not replaced.
-  Future<void> _generateFirstPlan() async {
-    final flag = SetupGuide.instance.generateFirstPlan;
-    if (!flag.value || _generating) return;
-    final today = DateUtils.dateOnly(DateTime.now());
-    setState(() {
-      _now = DateTime.now();
-      _selectedDate = today;
-      _loading = true;
-      _warningsDismissed = false;
-      _reasoningExpanded = false;
-    });
-    try {
-      final existing = await _dayPlanDao.getPlanForDate(today);
-      // Cleared after an await, so HomeScreen's listener has seen it too.
-      flag.value = false;
-      if (!mounted || !DateUtils.isSameDay(today, _selectedDate)) return;
-      if (existing != null) {
-        setState(() {
-          _plan = existing;
-          _loading = false;
-          _doneBlocks = _doneIndicesOf(existing);
-        });
-        return;
-      }
-      final cfg = await _userConfigDao.getConfig();
-      final templates = await _weekTemplateDao.getTemplates();
-      if (!mounted) return;
-      setState(() {
-        _plan = null;
-        _doneBlocks = {};
-        _loading = false;
-      });
-      await _generate(cfg.defaultActivation,
-          ObjectiveDifficulty.templateForDay(templates, today.weekday - 1));
-    } catch (e) {
-      debugPrint('TodayScreen._generateFirstPlan failed: $e');
-      flag.value = false;
-      if (mounted) {
-        setState(() => _loading = false);
-        _showError(context.l10n.dataLoadError);
-      }
+  /// The setup guide reached its last step: show today (with no plan yet,
+  /// on a first run), so the user creates it with "Generar plan de hoy".
+  /// Nothing is generated without that tap.
+  void _onGuideStep() {
+    if (SetupGuide.instance.step != GuideStep.today || !mounted) return;
+    setState(() => _now = DateTime.now());
+    final today = DateUtils.dateOnly(_now);
+    if (DateUtils.isSameDay(today, _selectedDate)) {
+      _load();
+    } else {
+      _selectDate(today);
     }
   }
 
@@ -684,6 +652,7 @@ class _TodayScreenState extends State<TodayScreen> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
+                minimumSize: compactButtonSize,
                 backgroundColor: const Color(0xFF7C6AF7)),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l.confirm),

@@ -839,6 +839,30 @@ abstract class AppLocalizations {
   /// **'Couldn\'t complete the payment. Please try again.'**
   String get premiumPaymentFailed;
 
+  /// No description provided for @premiumPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play is waiting for the payment. Premium turns on as soon as it\'s done.'**
+  String get premiumPending;
+
+  /// No description provided for @premiumOtherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase belongs to another DuaStella account. Sign in with that account to use it.'**
+  String get premiumOtherAccount;
+
+  /// No description provided for @premiumStoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play isn\'t available on this device.'**
+  String get premiumStoreUnavailable;
+
+  /// No description provided for @premiumManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get premiumManage;
+
   /// No description provided for @premiumActive.
   ///
   /// In en, this message translates to:
@@ -970,18 +994,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Usable hours'**
   String get settingsUsableHours;
-
-  /// No description provided for @settingsDayStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Start of day'**
-  String get settingsDayStart;
-
-  /// No description provided for @settingsDayEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'End of day'**
-  String get settingsDayEnd;
 
   /// No description provided for @settingsDefaultActivation.
   ///
@@ -1462,6 +1474,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No duration'**
   String get noDuration;
+
+  /// No description provided for @eventDurationCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom…'**
+  String get eventDurationCustom;
+
+  /// No description provided for @durationHoursLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get durationHoursLabel;
+
+  /// No description provided for @durationMinutesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get durationMinutesLabel;
+
+  /// No description provided for @eventDurationInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a duration between 1 min and 24 h'**
+  String get eventDurationInvalid;
 
   /// No description provided for @eventPrepDaysLabel.
   ///
@@ -2090,7 +2126,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInIntro.
   ///
   /// In en, this message translates to:
-  /// **'Enter your email and we’ll send you a 6-digit code. No password needed.'**
+  /// **'Sign in with your email and password. New here? Choose a password of at least 8 characters and create your account.'**
   String get signInIntro;
 
   /// No description provided for @signInEmail.
@@ -2164,6 +2200,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t reach the server. Check your connection.'**
   String get signInErrorNetwork;
+
+  /// No description provided for @signInPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get signInPassword;
+
+  /// No description provided for @signInCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signInCreateAccount;
+
+  /// No description provided for @signInUseCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me a code instead'**
+  String get signInUseCode;
+
+  /// No description provided for @signInErrorPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get signInErrorPassword;
+
+  /// No description provided for @signInErrorPasswordLength.
+  ///
+  /// In en, this message translates to:
+  /// **'The password needs at least 8 characters.'**
+  String get signInErrorPasswordLength;
+
+  /// No description provided for @signInErrorExists.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s already an account with this email. Sign in with its password.'**
+  String get signInErrorExists;
 
   /// No description provided for @premiumSignInNeeded.
   ///
@@ -2297,18 +2369,6 @@ abstract class AppLocalizations {
   /// **'Tap + at the top and write what you want to achieve and by when.'**
   String get guideObjectivesText;
 
-  /// No description provided for @guideWeekTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Put your fixed week here'**
-  String get guideWeekTitle;
-
-  /// No description provided for @guideWeekText.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap + at the top and add your usual week: work, classes, gym…'**
-  String get guideWeekText;
-
   /// No description provided for @guideEventsTitle.
   ///
   /// In en, this message translates to:
@@ -2320,6 +2380,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap + at the top and add birthdays, exams or renewals.'**
   String get guideEventsText;
+
+  /// No description provided for @guideTodayStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your day'**
+  String get guideTodayStepTitle;
+
+  /// No description provided for @guideTodayStepText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “{button}” and the app will build today’s plan from everything you’ve set up.'**
+  String guideTodayStepText(String button);
 
   /// No description provided for @guideTodayTitle.
   ///
@@ -2356,12 +2428,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close the guide'**
   String get guideExit;
-
-  /// No description provided for @guideHoursText.
-  ///
-  /// In en, this message translates to:
-  /// **'Set above when you wake up and go to bed, and which of those hours can be planned: the plan will only use those. Save to continue.'**
-  String get guideHoursText;
 
   /// No description provided for @settingsWakeTime.
   ///
@@ -2873,6 +2939,18 @@ abstract class AppLocalizations {
   /// **'See Premium'**
   String get eventsSearchSeePremium;
 
+  /// No description provided for @eventsPremiumTeaserTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Events for your goals'**
+  String get eventsPremiumTeaserTitle;
+
+  /// No description provided for @eventsPremiumTeaserText.
+  ///
+  /// In en, this message translates to:
+  /// **'With Premium you get to know all the real events related to your goals (tournaments, language exchanges, races…) near you or online, with their date and link, and add them to your plan in one tap.'**
+  String get eventsPremiumTeaserText;
+
   /// No description provided for @aiChoiceTitle.
   ///
   /// In en, this message translates to:
@@ -2942,7 +3020,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiKeyInvalid.
   ///
   /// In en, this message translates to:
-  /// **'That key doesn't work. Check it and try again.'**
+  /// **'That key doesn\'t work. Check it and try again.'**
   String get aiKeyInvalid;
 
   /// No description provided for @errorAiOff.
@@ -3004,6 +3082,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DuaStella AI needs Premium. Choose another AI option.'**
   String get onboardingFreeNeedsPremium;
+
+  /// No description provided for @onboardingSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get onboardingSignInTitle;
+
+  /// No description provided for @onboardingSignInText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to start. Your first AI example is on us.'**
+  String get onboardingSignInText;
+
+  /// No description provided for @demoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s one goal you have?'**
+  String get demoTitle;
+
+  /// No description provided for @demoText.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything: big, small or a bit silly. Write it and see how DuaStella would make it happen.'**
+  String get demoText;
+
+  /// No description provided for @demoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Speak Italian before summer'**
+  String get demoHint;
+
+  /// No description provided for @demoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get demoButton;
+
+  /// No description provided for @demoLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning your goal…'**
+  String get demoLoading;
+
+  /// No description provided for @demoBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {date}'**
+  String demoBy(String date);
+
+  /// No description provided for @demoMetricsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metrics you can act on'**
+  String get demoMetricsTitle;
+
+  /// No description provided for @demoMetricLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} {unit} · {minutes} min each'**
+  String demoMetricLine(int target, String unit, int minutes);
+
+  /// No description provided for @demoStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get demoStepsTitle;
+
+  /// No description provided for @demoSavedForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'When you set up your objectives, this one will be ready to save.'**
+  String get demoSavedForLater;
+
+  /// No description provided for @demoUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already used your free example.'**
+  String get demoUsed;
+
+  /// No description provided for @demoError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t build your example. Try again, or write your goal another way.'**
+  String get demoError;
+
+  /// No description provided for @demoSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get demoSkip;
+
+  /// No description provided for @starterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get starterTitle;
+
+  /// No description provided for @starterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap fills it in. Change anything, then save.'**
+  String get starterHint;
+
+  /// No description provided for @starterHoursApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in. Check the times and save.'**
+  String get starterHoursApplied;
+
+  /// No description provided for @starterStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get starterStudent;
+
+  /// No description provided for @starterOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Office 9–17'**
+  String get starterOffice;
+
+  /// No description provided for @starterShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift worker (6–14)'**
+  String get starterShift;
+
+  /// No description provided for @starterFreelancer.
+  ///
+  /// In en, this message translates to:
+  /// **'Freelancer'**
+  String get starterFreelancer;
+
+  /// No description provided for @starterBlockClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get starterBlockClasses;
+
+  /// No description provided for @starterBlockShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get starterBlockShift;
+
+  /// No description provided for @starterObjLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a language'**
+  String get starterObjLanguage;
+
+  /// No description provided for @starterObjRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a 10K'**
+  String get starterObjRun;
+
+  /// No description provided for @starterObjExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass an exam'**
+  String get starterObjExam;
+
+  /// No description provided for @starterObjReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Read 6 books'**
+  String get starterObjReading;
+
+  /// No description provided for @starterMetricLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Language lessons'**
+  String get starterMetricLessons;
+
+  /// No description provided for @starterMetricRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Training runs'**
+  String get starterMetricRuns;
+
+  /// No description provided for @starterMetricStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study sessions'**
+  String get starterMetricStudy;
+
+  /// No description provided for @starterMetricReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading sessions'**
+  String get starterMetricReading;
+
+  /// No description provided for @starterUnitLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'lessons'**
+  String get starterUnitLessons;
+
+  /// No description provided for @starterUnitRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'runs'**
+  String get starterUnitRuns;
+
+  /// No description provided for @starterUnitSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'sessions'**
+  String get starterUnitSessions;
+
+  /// No description provided for @starterUnitBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'books'**
+  String get starterUnitBooks;
+
+  /// Shown under the weekly free time, e.g. '21h' + this.
+  ///
+  /// In en, this message translates to:
+  /// **'a week to work on your objectives'**
+  String get guideFreeTimeTotal;
+
+  /// No description provided for @guideFitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do your objectives fit?'**
+  String get guideFitTitle;
+
+  /// No description provided for @guideFitFits.
+  ///
+  /// In en, this message translates to:
+  /// **'They fit. Your plans will spread the work over your free time.'**
+  String get guideFitFits;
+
+  /// No description provided for @guideFitTight.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s tight. It can work, but with little margin: any lost day will cost you.'**
+  String get guideFitTight;
+
+  /// No description provided for @guideFitNoFit.
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t fit as they are. Move a deadline later, lower a target or remove an objective.'**
+  String get guideFitNoFit;
+
+  /// No description provided for @guideFitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review objectives'**
+  String get guideFitReview;
+
+  /// No description provided for @guideContinueAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue anyway'**
+  String get guideContinueAnyway;
+
+  /// No description provided for @demoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI example isn\'t available right now. Tap Skip to continue: you can set up your objectives later.'**
+  String get demoUnavailable;
+
+  /// No description provided for @demoBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI is busy right now. Try again in a minute, or tap Skip.'**
+  String get demoBusy;
+
+  /// No description provided for @demoLoadingProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Picturing someone who has already reached it…'**
+  String get demoLoadingProfile;
+
+  /// No description provided for @demoLoadingActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning it into actions you can repeat and measure…'**
+  String get demoLoadingActions;
+
+  /// No description provided for @demoLoadingSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Putting the steps in order…'**
+  String get demoLoadingSteps;
+
+  /// No description provided for @introHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When does your day start and end?'**
+  String get introHoursTitle;
+
+  /// No description provided for @introHoursText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to set when you wake up and when you go to bed.'**
+  String get introHoursText;
+
+  /// No description provided for @introHoursAwake.
+  ///
+  /// In en, this message translates to:
+  /// **'awake every day'**
+  String get introHoursAwake;
+
+  /// No description provided for @introHoursNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plans start 30 minutes after you wake up and end 30 minutes before bed. You can fine-tune it in Settings.'**
+  String get introHoursNote;
+
+  /// No description provided for @introHoursTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave at least 2 hours between waking up and going to bed.'**
+  String get introHoursTooShort;
+
+  /// No description provided for @introWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What does your usual week look like?'**
+  String get introWeekTitle;
+
+  /// No description provided for @introWeekText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the one closest to yours. You can change every block later in “{tab}”.'**
+  String introWeekText(String tab);
+
+  /// No description provided for @introWeekExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a fixed week. You can adjust its blocks here or later.'**
+  String get introWeekExisting;
+
+  /// No description provided for @introWeekAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust blocks'**
+  String get introWeekAdjust;
+
+  /// No description provided for @introGoalNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'“{goal}” needs about {time} a week.'**
+  String introGoalNeeds(String goal, String time);
+
+  /// No description provided for @introGoalFits.
+  ///
+  /// In en, this message translates to:
+  /// **'It fits, with room to spare.'**
+  String get introGoalFits;
+
+  /// No description provided for @introGoalTight.
+  ///
+  /// In en, this message translates to:
+  /// **'It fits, but only just: any lost day will cost you.'**
+  String get introGoalTight;
+
+  /// No description provided for @introGoalNoFit.
+  ///
+  /// In en, this message translates to:
+  /// **'It doesn\'t fit as it is. When you save it you can move the deadline later or lower the target.'**
+  String get introGoalNoFit;
+
+  /// No description provided for @aiRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get aiRecommended;
 }
 
 class _AppLocalizationsDelegate

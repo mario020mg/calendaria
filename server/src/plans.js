@@ -1,5 +1,7 @@
-// Premium plans sold through checkout. IDs, names and prices mirror
-// `premiumPlans` in `app/lib/screens/premium_screen.dart` — keep them in sync.
+// Premium plans sold through checkout: monthly and yearly subscriptions.
+// IDs, names and prices mirror `premiumPlans` in
+// `app/lib/screens/premium_screen.dart` — keep them in sync. The old one-off
+// `lifetime` plan is no longer sold; earlier purchases stay Premium (`db.js`).
 //
 // Amounts are in cents (EUR). If a `STRIPE_PRICE_<PLAN>` environment variable
 // is set, that Stripe Price is used; otherwise the price is created inline
@@ -22,15 +24,6 @@ const plans = {
     mode: 'subscription',
     interval: 'year',
     priceEnv: 'STRIPE_PRICE_YEARLY',
-  },
-  lifetime: {
-    id: 'lifetime',
-    name: 'Calendaria Duastella Premium — De por vida',
-    amount: 9999,
-    currency: 'eur',
-    mode: 'payment',
-    interval: null,
-    priceEnv: 'STRIPE_PRICE_LIFETIME',
   },
 };
 

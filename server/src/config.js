@@ -1,6 +1,7 @@
 // Loads configuration from environment variables (and `server/.env` if present).
 // Every variable is documented in `server/.env.example`.
 const path = require('path');
+const { readServiceAccount } = require('./googlePlay');
 
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
@@ -34,6 +35,15 @@ const config = {
   // Payment provider secrets (used by the payment routes).
   stripeSecretKey: process.env.STRIPE_SECRET_KEY || '',
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || '',
+  // Google Play Billing (googlePlay.js): the app's package, a service
+  // account with access to it in Play Console (JSON, or a path to it), the
+  // subscription product IDs, and the secret in the Pub/Sub push URL for
+  // real-time notifications. Without the service account the routes answer 503.
+  googlePlayPackage: (process.env.GOOGLE_PLAY_PACKAGE || 'com.duastella.app').trim(),
+  googlePlayServiceAccount: readServiceAccount(process.env.GOOGLE_PLAY_SERVICE_ACCOUNT),
+  googlePlayProductMonthly: (process.env.GOOGLE_PLAY_PRODUCT_MONTHLY || 'premium_monthly').trim(),
+  googlePlayProductYearly: (process.env.GOOGLE_PLAY_PRODUCT_YEARLY || 'premium_yearly').trim(),
+  googlePlayRtdnToken: (process.env.GOOGLE_PLAY_RTDN_TOKEN || '').trim(),
   // AI provider used for event suggestions (`anthropic` or `openai`), with its
   // server-side API key and model. Without a key the route answers 503.
   eventsAiProvider: eventsAiProvider,

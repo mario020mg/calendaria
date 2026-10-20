@@ -25,6 +25,9 @@ via constructor parameters.
 - `ai_mode_tile.dart` — `AiModeTile`, one of the three `AiMode` choices
   as a selectable card (name and what it means). Shared by the
   introduction's AI page and `ai_settings_screen.dart`.
+- `starter_chips.dart` — `StarterChips`, the "Empieza con una plantilla"
+  heading, its hint and a row of `ActionChip`s, one per starter. Used by
+  the usable-hours card, the Semana and Objetivos empty states.
 - `block_tile.dart` — `BlockTile`, a single schedule-block row (used to
   render `DayBlock`/`TemplateBlock` entries in lists).
 - `activation_chips.dart` — `ActivationChips`, the `ActivationLevel`
@@ -47,3 +50,15 @@ via constructor parameters.
   request to the AI. See `lib/screens/README.md`'s matching note on
   `today_screen.dart._adjust()`'s new re-entrancy guard, found during the
   same review pass.
+- `goal_loading.dart` — `GoalLoading`, the wait while the introduction's
+  demo builds the first objective: a bobbing, glowing star with three
+  orbiting dots, and messages taking turns below it.
+- `guide_insight_sheets.dart` — free time per weekday
+  (`freeMinutesByWeekday`: `ObjectiveDifficulty.freeMinutesOn` on a sample
+  Mon–Sun, without events) and its bars (`FreeTimeBars`), shown by the
+  introduction's week page (`screens/intro_pages.dart`). On the guide's
+  "Siguiente" after the objectives (`HomeScreen._next`), `showFitSheet`
+  gives a verdict from
+  `ObjectiveDifficulty.assess` (fits / tight / doesn't fit) with the
+  `DifficultyCard`. When the objectives don't fit, the user can go back to
+  them ("Revisar objetivos", the default) or "Seguir igualmente".

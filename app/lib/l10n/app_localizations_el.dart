@@ -463,6 +463,21 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δεν ήταν δυνατή η ολοκλήρωση της πληρωμής. Δοκίμασε ξανά.';
 
   @override
+  String get premiumPending =>
+      'Το Google Play περιμένει την πληρωμή. Το Premium ενεργοποιείται μόλις ολοκληρωθεί.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Αυτή η αγορά ανήκει σε άλλον λογαριασμό DuaStella. Συνδέσου με εκείνον τον λογαριασμό για να τη χρησιμοποιήσεις.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Το Google Play δεν είναι διαθέσιμο σε αυτή τη συσκευή.';
+
+  @override
+  String get premiumManage => 'Διαχείριση';
+
+  @override
   String get premiumActive => 'Premium ενεργό';
 
   @override
@@ -535,12 +550,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Αξιοποιήσιμες ώρες';
-
-  @override
-  String get settingsDayStart => 'Αρχή ημέρας';
-
-  @override
-  String get settingsDayEnd => 'Τέλος ημέρας';
 
   @override
   String get settingsDefaultActivation => 'Προεπιλεγμένη ενεργοποίηση';
@@ -821,6 +830,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get noDuration => 'Χωρίς διάρκεια';
+
+  @override
+  String get eventDurationCustom => 'Προσαρμογή…';
+
+  @override
+  String get durationHoursLabel => 'Ώρες';
+
+  @override
+  String get durationMinutesLabel => 'Λεπτά';
+
+  @override
+  String get eventDurationInvalid =>
+      'Εισαγάγετε διάρκεια από 1 λεπτό έως 24 ώρες';
 
   @override
   String get eventPrepDaysLabel => 'Ημέρες προετοιμασίας';
@@ -1185,7 +1207,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Γράψε το email σου και θα σου στείλουμε έναν 6ψήφιο κωδικό. Δεν χρειάζεται κωδικός πρόσβασης.';
+      'Συνδέσου με το email και τον κωδικό πρόσβασής σου. Νέος εδώ; Διάλεξε κωδικό με τουλάχιστον 8 χαρακτήρες και δημιούργησε λογαριασμό.';
 
   @override
   String get signInEmail => 'Email';
@@ -1228,6 +1250,26 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Έλεγξε τη σύνδεσή σου.';
+
+  @override
+  String get signInPassword => 'Κωδικός πρόσβασης';
+
+  @override
+  String get signInCreateAccount => 'Δημιουργία λογαριασμού';
+
+  @override
+  String get signInUseCode => 'Στείλε μου καλύτερα κωδικό με email';
+
+  @override
+  String get signInErrorPassword => 'Λάθος email ή κωδικός πρόσβασης.';
+
+  @override
+  String get signInErrorPasswordLength =>
+      'Ο κωδικός πρόσβασης χρειάζεται τουλάχιστον 8 χαρακτήρες.';
+
+  @override
+  String get signInErrorExists =>
+      'Υπάρχει ήδη λογαριασμός με αυτό το email. Συνδέσου με τον κωδικό του.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1313,18 +1355,19 @@ class AppLocalizationsEl extends AppLocalizations {
       'Πάτησε + επάνω και γράψε τι θέλεις να πετύχεις και μέχρι πότε.';
 
   @override
-  String get guideWeekTitle => 'Βάλε εδώ τη σταθερή εβδομάδα σου';
-
-  @override
-  String get guideWeekText =>
-      'Πάτησε + επάνω και πρόσθεσε τη συνηθισμένη εβδομάδα σου: δουλειά, μαθήματα, γυμναστήριο…';
-
-  @override
   String get guideEventsTitle => 'Βάλε εδώ τα γεγονότα της χρονιάς';
 
   @override
   String get guideEventsText =>
       'Πάτησε + επάνω και πρόσθεσε γενέθλια, εξετάσεις ή ανανεώσεις.';
+
+  @override
+  String get guideTodayStepTitle => 'Δημιούργησε τη μέρα σου';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Πάτησε «$button» και η εφαρμογή θα φτιάξει το σημερινό πλάνο από όλα όσα έχεις ρυθμίσει.';
+  }
 
   @override
   String get guideTodayTitle => 'Όλα έτοιμα!';
@@ -1345,10 +1388,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get guideExit => 'Κλείσιμο οδηγού';
-
-  @override
-  String get guideHoursText =>
-      'Όρισε επάνω πότε ξυπνάς και πότε κοιμάσαι, και ποιες ώρες μπορούν να προγραμματιστούν: το πλάνο θα χρησιμοποιεί μόνο αυτές. Αποθήκευσε για να συνεχίσεις.';
 
   @override
   String get settingsWakeTime => 'Ώρα αφύπνισης';
@@ -1685,68 +1724,299 @@ class AppLocalizationsEl extends AppLocalizations {
   String get eventsSearchSeePremium => 'Δες το Premium';
 
   @override
-  String get aiChoiceTitle => "Ποια ΤΝ θέλετε να χρησιμοποιείτε;";
+  String get eventsPremiumTeaserTitle => 'Εκδηλώσεις για τους στόχους σου';
 
   @override
-  String get aiChoiceText => "Μπορείτε να την αλλάξετε όποτε θέλετε στις Ρυθμίσεις → ΤΝ.";
+  String get eventsPremiumTeaserText =>
+      'Με το Premium μαθαίνεις όλες τις πραγματικές εκδηλώσεις που σχετίζονται με τους στόχους σου (τουρνουά, γλωσσικές ανταλλαγές, αγώνες δρόμου…) κοντά σου ή online, με ημερομηνία και σύνδεσμο, και τις προσθέτεις στο πλάνο σου με ένα πάτημα.';
 
   @override
-  String get aiModeDuaStella => "ΤΝ της DuaStella";
+  String get aiChoiceTitle => 'Ποια ΤΝ θέλετε να χρησιμοποιείτε;';
 
   @override
-  String get aiModeDuaStellaText => "Τίποτα για ρύθμιση: η ΤΝ τρέχει στον διακομιστή μας. Χρειάζεται λογαριασμό και Premium.";
+  String get aiChoiceText =>
+      'Μπορείτε να την αλλάξετε όποτε θέλετε στις Ρυθμίσεις → ΤΝ.';
 
   @override
-  String get aiModeOwnKey => "Δικό μου κλειδί";
+  String get aiModeDuaStella => 'ΤΝ της DuaStella';
 
   @override
-  String get aiModeOwnKeyText => "Επικολλήστε το κλειδί σας Anthropic ή OpenAI. Το πληρώνετε εσείς και αποθηκεύεται μόνο σε αυτό το κινητό.";
+  String get aiModeDuaStellaText =>
+      'Τίποτα για ρύθμιση: η ΤΝ τρέχει στον διακομιστή μας. Χρειάζεται λογαριασμό και Premium.';
 
   @override
-  String get aiModeLater => "Αργότερα";
+  String get aiModeOwnKey => 'Δικό μου κλειδί';
 
   @override
-  String get aiModeLaterText => "Η εφαρμογή λειτουργεί χωρίς ΤΝ, με πλάνα βάσει κανόνων. Μπορείτε να το αλλάξετε στις Ρυθμίσεις → ΤΝ.";
+  String get aiModeOwnKeyText =>
+      'Επικολλήστε το κλειδί σας Anthropic ή OpenAI. Το πληρώνετε εσείς και αποθηκεύεται μόνο σε αυτό το κινητό.';
 
   @override
-  String get aiKeyCheck => "Έλεγχος και αποθήκευση";
+  String get aiModeLater => 'Αργότερα';
 
   @override
-  String get aiKeyChecking => "Έλεγχος…";
+  String get aiModeLaterText =>
+      'Η εφαρμογή λειτουργεί χωρίς ΤΝ, με πλάνα βάσει κανόνων. Μπορείτε να το αλλάξετε στις Ρυθμίσεις → ΤΝ.';
 
   @override
-  String get aiKeyValid => "Το κλειδί λειτουργεί και αποθηκεύτηκε";
+  String get aiKeyCheck => 'Έλεγχος και αποθήκευση';
 
   @override
-  String get aiKeyInvalid => "Αυτό το κλειδί δεν λειτουργεί. Ελέγξτε το και δοκιμάστε ξανά.";
+  String get aiKeyChecking => 'Έλεγχος…';
 
   @override
-  String get errorAiOff => "Δεν έχει επιλεγεί ΤΝ. Επιλέξτε μία στις Ρυθμίσεις → ΤΝ για να το χρησιμοποιήσετε.";
+  String get aiKeyValid => 'Το κλειδί λειτουργεί και αποθηκεύτηκε';
 
   @override
-  String get errorAiNeedsAccount => "Η ΤΝ της DuaStella χρειάζεται λογαριασμό. Συνδεθείτε από τις Ρυθμίσεις.";
+  String get aiKeyInvalid =>
+      'Αυτό το κλειδί δεν λειτουργεί. Ελέγξτε το και δοκιμάστε ξανά.';
 
   @override
-  String get errorAiNeedsPremium => "Η ΤΝ της DuaStella είναι μέρος του Premium. Αποκτήστε Premium ή χρησιμοποιήστε δικό σας κλειδί στις Ρυθμίσεις → ΤΝ.";
+  String get errorAiOff =>
+      'Δεν έχει επιλεγεί ΤΝ. Επιλέξτε μία στις Ρυθμίσεις → ΤΝ για να το χρησιμοποιήσετε.';
 
   @override
-  String get notNow => "Όχι τώρα";
+  String get errorAiNeedsAccount =>
+      'Η ΤΝ της DuaStella χρειάζεται λογαριασμό. Συνδεθείτε από τις Ρυθμίσεις.';
 
   @override
-  String get planFree => "Δωρεάν";
+  String get errorAiNeedsPremium =>
+      'Η ΤΝ της DuaStella είναι μέρος του Premium. Αποκτήστε Premium ή χρησιμοποιήστε δικό σας κλειδί στις Ρυθμίσεις → ΤΝ.';
 
   @override
-  String get planFreeDetail => "Χωρίς την ΤΝ της DuaStella: πλάνα με κανόνες ή με το δικό σας κλειδί.";
+  String get notNow => 'Όχι τώρα';
 
   @override
-  String get onboardingAccountRequiredTitle => "Ο λογαριασμός σας";
+  String get planFree => 'Δωρεάν';
 
   @override
-  String get onboardingAccountRequiredText => "Η ΤΝ της DuaStella λειτουργεί μέσω του διακομιστή μας, γι' αυτό χρειάζεται λογαριασμό. Συνδεθείτε με Google ή με το email σας.";
+  String get planFreeDetail =>
+      'Χωρίς την ΤΝ της DuaStella: πλάνα με κανόνες ή με το δικό σας κλειδί.';
 
   @override
-  String get onboardingPlansTitle => "Επιλέξτε πλάνο";
+  String get onboardingAccountRequiredTitle => 'Ο λογαριασμός σας';
 
   @override
-  String get onboardingFreeNeedsPremium => "Η ΤΝ της DuaStella χρειάζεται Premium. Επιλέξτε άλλη επιλογή ΤΝ.";
+  String get onboardingAccountRequiredText =>
+      'Η ΤΝ της DuaStella λειτουργεί μέσω του διακομιστή μας, γι\' αυτό χρειάζεται λογαριασμό. Συνδεθείτε με Google ή με το email σας.';
+
+  @override
+  String get onboardingPlansTitle => 'Επιλέξτε πλάνο';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'Η ΤΝ της DuaStella χρειάζεται Premium. Επιλέξτε άλλη επιλογή ΤΝ.';
+
+  @override
+  String get onboardingSignInTitle => 'Δημιουργήστε λογαριασμό';
+
+  @override
+  String get onboardingSignInText =>
+      'Συνδεθείτε για να ξεκινήσετε. Το πρώτο σας παράδειγμα με ΤΝ είναι δικό μας κέρασμα.';
+
+  @override
+  String get demoTitle => 'Ποιος είναι ένας στόχος σας;';
+
+  @override
+  String get demoText =>
+      'Οτιδήποτε: μεγάλο, μικρό ή λίγο τρελό. Γράψτε το και δείτε πώς η DuaStella θα το έκανε πραγματικότητα.';
+
+  @override
+  String get demoHint => 'π.χ. Να μιλάω ιταλικά πριν το καλοκαίρι';
+
+  @override
+  String get demoButton => 'Δείξτε μου';
+
+  @override
+  String get demoLoading => 'Σχεδιάζω τον στόχο σας…';
+
+  @override
+  String demoBy(String date) {
+    return 'Έως $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Μετρήσιμες ενέργειες';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · $minutes λεπ. η καθεμία';
+  }
+
+  @override
+  String get demoStepsTitle => 'Βήματα';
+
+  @override
+  String get demoSavedForLater =>
+      'Όταν ορίσετε τους στόχους σας, αυτός θα είναι έτοιμος για αποθήκευση.';
+
+  @override
+  String get demoUsed => 'Έχετε ήδη χρησιμοποιήσει το δωρεάν παράδειγμά σας.';
+
+  @override
+  String get demoError =>
+      'Δεν μπορέσαμε να δημιουργήσουμε το παράδειγμα. Δοκιμάστε ξανά ή γράψτε τον στόχο αλλιώς.';
+
+  @override
+  String get demoSkip => 'Παράλειψη';
+
+  @override
+  String get starterTitle => 'Ξεκινήστε από πρότυπο';
+
+  @override
+  String get starterHint =>
+      'Ένα πάτημα και συμπληρώνεται. Αλλάξτε ό,τι θέλετε και αποθηκεύστε.';
+
+  @override
+  String get starterHoursApplied =>
+      'Συμπληρώθηκε. Ελέγξτε τις ώρες και αποθηκεύστε.';
+
+  @override
+  String get starterStudent => 'Φοιτητής';
+
+  @override
+  String get starterOffice => 'Γραφείο 9–17';
+
+  @override
+  String get starterShift => 'Εργασία σε βάρδιες (6–14)';
+
+  @override
+  String get starterFreelancer => 'Ελεύθερος επαγγελματίας';
+
+  @override
+  String get starterBlockClasses => 'Μαθήματα';
+
+  @override
+  String get starterBlockShift => 'Βάρδια';
+
+  @override
+  String get starterObjLanguage => 'Να μάθω μια γλώσσα';
+
+  @override
+  String get starterObjRun => 'Να τρέξω 10 χλμ.';
+
+  @override
+  String get starterObjExam => 'Να περάσω μια εξέταση';
+
+  @override
+  String get starterObjReading => 'Να διαβάσω 6 βιβλία';
+
+  @override
+  String get starterMetricLessons => 'Μαθήματα γλώσσας';
+
+  @override
+  String get starterMetricRuns => 'Προπονητικά τρεξίματα';
+
+  @override
+  String get starterMetricStudy => 'Συνεδρίες μελέτης';
+
+  @override
+  String get starterMetricReading => 'Συνεδρίες ανάγνωσης';
+
+  @override
+  String get starterUnitLessons => 'μαθήματα';
+
+  @override
+  String get starterUnitRuns => 'τρεξίματα';
+
+  @override
+  String get starterUnitSessions => 'συνεδρίες';
+
+  @override
+  String get starterUnitBooks => 'βιβλία';
+
+  @override
+  String get guideFreeTimeTotal => 'την εβδομάδα για τους στόχους σου';
+
+  @override
+  String get guideFitTitle => 'Χωράνε οι στόχοι σου;';
+
+  @override
+  String get guideFitFits =>
+      'Χωράνε. Τα πλάνα σου θα μοιράσουν τη δουλειά στον ελεύθερο χρόνο σου.';
+
+  @override
+  String get guideFitTight =>
+      'Είναι οριακό. Γίνεται, αλλά με μικρό περιθώριο: κάθε χαμένη μέρα θα μετρήσει.';
+
+  @override
+  String get guideFitNoFit =>
+      'Έτσι δεν χωράνε. Μετάθεσε μια προθεσμία, μείωσε έναν στόχο ή αφαίρεσε έναν στόχο.';
+
+  @override
+  String get guideFitReview => 'Έλεγχος στόχων';
+
+  @override
+  String get guideContinueAnyway => 'Συνέχεια παρ\' όλα αυτά';
+
+  @override
+  String get demoUnavailable =>
+      'Το παράδειγμα με ΤΝ δεν είναι διαθέσιμο αυτή τη στιγμή. Πάτησε Παράλειψη για να συνεχίσεις: τους στόχους σου μπορείς να τους ορίσεις αργότερα.';
+
+  @override
+  String get demoBusy =>
+      'Η ΤΝ είναι απασχολημένη αυτή τη στιγμή. Δοκίμασε ξανά σε ένα λεπτό ή πάτησε Παράλειψη.';
+
+  @override
+  String get demoLoadingProfile =>
+      'Φαντάζομαι κάποιον που το έχει ήδη πετύχει…';
+
+  @override
+  String get demoLoadingActions =>
+      'Το κάνω ενέργειες που μπορείς να επαναλαμβάνεις και να μετράς…';
+
+  @override
+  String get demoLoadingSteps => 'Βάζω τα βήματα στη σειρά…';
+
+  @override
+  String get introHoursTitle => 'Πότε αρχίζει και πότε τελειώνει η μέρα σου;';
+
+  @override
+  String get introHoursText =>
+      'Πάτησε για να ορίσεις πότε ξυπνάς και πότε πας για ύπνο.';
+
+  @override
+  String get introHoursAwake => 'ξύπνιος κάθε μέρα';
+
+  @override
+  String get introHoursNote =>
+      'Τα πλάνα σου αρχίζουν 30 λεπτά αφού ξυπνήσεις και τελειώνουν 30 λεπτά πριν τον ύπνο. Μπορείς να τα ρυθμίσεις στις Ρυθμίσεις.';
+
+  @override
+  String get introHoursTooShort =>
+      'Άφησε τουλάχιστον 2 ώρες ανάμεσα στο ξύπνημα και τον ύπνο.';
+
+  @override
+  String get introWeekTitle => 'Πώς είναι η συνηθισμένη σου εβδομάδα;';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Διάλεξε αυτή που μοιάζει περισσότερο με τη δική σου. Κάθε μπλοκ αλλάζει αργότερα στο «$tab».';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Έχεις ήδη σταθερή εβδομάδα. Μπορείς να προσαρμόσεις τα μπλοκ της εδώ ή αργότερα.';
+
+  @override
+  String get introWeekAdjust => 'Προσαρμογή μπλοκ';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return 'Το «$goal» θέλει περίπου $time την εβδομάδα.';
+  }
+
+  @override
+  String get introGoalFits => 'Χωράει, με περιθώριο.';
+
+  @override
+  String get introGoalTight =>
+      'Χωράει, αλλά οριακά: κάθε χαμένη μέρα θα μετρήσει.';
+
+  @override
+  String get introGoalNoFit =>
+      'Έτσι δεν χωράει. Όταν το αποθηκεύσεις, μπορείς να μεταθέσεις την προθεσμία ή να μειώσεις τον στόχο.';
+
+  @override
+  String get aiRecommended => 'Προτεινόμενη';
 }

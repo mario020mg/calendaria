@@ -5,6 +5,7 @@ const express = require('express');
 const Stripe = require('stripe');
 const { openDatabase } = require('./db');
 const { createPayments } = require('./payments');
+const { createGooglePlay } = require('./googlePlay');
 const { createEvents } = require('./events');
 const { createAi } = require('./ai');
 const { createAuth } = require('./auth');
@@ -43,6 +44,12 @@ function createApp(config, deps = {}) {
   }
   const auth = createAuth({ config, db, mailer, stripe, fetchImpl: deps.fetch });
   const payments = createPayments({ config, db, stripe, auth });
+  const googlePlay = createGooglePlay({ config, db, auth, fetchImpl: deps.fetch });
+  if (!googlePlay.configured) {
+    console.warn('[server] GOOGLE_PLAY_SERVICE_ACCOUNT not set: Google Play purchases are disabled');
+  }
+  googlePlay.startSweep();
+  auth.onAccountDelete(googlePlay.cancelFor);
   if (!config.eventsAiKey) {
     console.warn('[server] No AI API key set: event suggestions are disabled');
   }
@@ -70,6 +77,7 @@ function createApp(config, deps = {}) {
 
   api.use(auth.router);
   api.use(payments.router);
+  api.use(googlePlay.router);
   api.use(events.router);
 
   // Unknown API routes return JSON instead of falling through to the website.

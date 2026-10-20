@@ -468,6 +468,21 @@ class AppLocalizationsCs extends AppLocalizations {
       'Platbu se nepodařilo dokončit. Zkus to znovu.';
 
   @override
+  String get premiumPending =>
+      'Google Play čeká na platbu. Premium se zapne, jakmile bude dokončena.';
+
+  @override
+  String get premiumOtherAccount =>
+      'Tento nákup patří jinému účtu DuaStella. Přihlas se tím účtem, abys ho mohl používat.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Google Play není na tomto zařízení dostupný.';
+
+  @override
+  String get premiumManage => 'Spravovat';
+
+  @override
   String get premiumActive => 'Premium aktivní';
 
   @override
@@ -537,12 +552,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settingsUsableHours => 'Využitelné hodiny';
-
-  @override
-  String get settingsDayStart => 'Začátek dne';
-
-  @override
-  String get settingsDayEnd => 'Konec dne';
 
   @override
   String get settingsDefaultActivation => 'Výchozí aktivace';
@@ -820,6 +829,18 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get noDuration => 'Bez délky';
+
+  @override
+  String get eventDurationCustom => 'Vlastní…';
+
+  @override
+  String get durationHoursLabel => 'Hodiny';
+
+  @override
+  String get durationMinutesLabel => 'Minuty';
+
+  @override
+  String get eventDurationInvalid => 'Zadejte délku od 1 min do 24 h';
 
   @override
   String get eventPrepDaysLabel => 'Dny přípravy';
@@ -1181,7 +1202,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Zadej svůj e-mail a pošleme ti šestimístný kód. Heslo není potřeba.';
+      'Přihlas se e-mailem a heslem. Jsi tu nový? Zvol heslo o alespoň 8 znacích a vytvoř si účet.';
 
   @override
   String get signInEmail => 'E-mail';
@@ -1223,6 +1244,25 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get signInErrorNetwork =>
       'Server není dostupný. Zkontroluj připojení.';
+
+  @override
+  String get signInPassword => 'Heslo';
+
+  @override
+  String get signInCreateAccount => 'Vytvořit účet';
+
+  @override
+  String get signInUseCode => 'Raději mi pošli kód e-mailem';
+
+  @override
+  String get signInErrorPassword => 'Špatný e-mail nebo heslo.';
+
+  @override
+  String get signInErrorPasswordLength => 'Heslo musí mít alespoň 8 znaků.';
+
+  @override
+  String get signInErrorExists =>
+      'Účet s tímto e-mailem už existuje. Přihlas se jeho heslem.';
 
   @override
   String get premiumSignInNeeded =>
@@ -1308,18 +1348,19 @@ class AppLocalizationsCs extends AppLocalizations {
       'Klepni nahoře na + a napiš, čeho chceš dosáhnout a do kdy.';
 
   @override
-  String get guideWeekTitle => 'Sem zadej svůj pevný týden';
-
-  @override
-  String get guideWeekText =>
-      'Klepni nahoře na + a přidej svůj běžný týden: práci, výuku, posilovnu…';
-
-  @override
   String get guideEventsTitle => 'Sem přidej události roku';
 
   @override
   String get guideEventsText =>
       'Klepni nahoře na + a přidej narozeniny, zkoušky nebo prodloužení.';
+
+  @override
+  String get guideTodayStepTitle => 'Vytvoř si den';
+
+  @override
+  String guideTodayStepText(String button) {
+    return 'Klepni na „$button“ a aplikace sestaví dnešní plán ze všeho, co jsi nastavil(a).';
+  }
 
   @override
   String get guideTodayTitle => 'Vše připraveno!';
@@ -1340,10 +1381,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get guideExit => 'Zavřít průvodce';
-
-  @override
-  String get guideHoursText =>
-      'Nahoře nastavte, kdy vstáváte a chodíte spát a které hodiny lze plánovat: plán použije jen ty. Pro pokračování uložte.';
 
   @override
   String get settingsWakeTime => 'Čas vstávání';
@@ -1675,68 +1712,295 @@ class AppLocalizationsCs extends AppLocalizations {
   String get eventsSearchSeePremium => 'Zobrazit Premium';
 
   @override
-  String get aiChoiceTitle => "Kterou AI chcete používat?";
+  String get eventsPremiumTeaserTitle => 'Akce pro tvé cíle';
 
   @override
-  String get aiChoiceText => "Kdykoli ji můžete změnit v Nastavení → AI.";
+  String get eventsPremiumTeaserText =>
+      'S Premium se dozvíš o všech skutečných akcích souvisejících s tvými cíli (turnaje, jazykové výměny, běžecké závody…) ve tvém okolí nebo online, s datem a odkazem, a jedním klepnutím si je přidáš do plánu.';
 
   @override
-  String get aiModeDuaStella => "AI DuaStella";
+  String get aiChoiceTitle => 'Kterou AI chcete používat?';
 
   @override
-  String get aiModeDuaStellaText => "Nic nenastavujete: AI běží na našem serveru. Vyžaduje účet a Premium.";
+  String get aiChoiceText => 'Kdykoli ji můžete změnit v Nastavení → AI.';
 
   @override
-  String get aiModeOwnKey => "Vlastní klíč";
+  String get aiModeDuaStella => 'AI DuaStella';
 
   @override
-  String get aiModeOwnKeyText => "Vložte svůj klíč Anthropic nebo OpenAI. Platíte ho vy a uloží se jen v tomto telefonu.";
+  String get aiModeDuaStellaText =>
+      'Nic nenastavujete: AI běží na našem serveru. Vyžaduje účet a Premium.';
 
   @override
-  String get aiModeLater => "Později";
+  String get aiModeOwnKey => 'Vlastní klíč';
 
   @override
-  String get aiModeLaterText => "Aplikace funguje i bez AI, s plány podle pravidel. Změníte to v Nastavení → AI.";
+  String get aiModeOwnKeyText =>
+      'Vložte svůj klíč Anthropic nebo OpenAI. Platíte ho vy a uloží se jen v tomto telefonu.';
 
   @override
-  String get aiKeyCheck => "Ověřit a uložit";
+  String get aiModeLater => 'Později';
 
   @override
-  String get aiKeyChecking => "Ověřuji…";
+  String get aiModeLaterText =>
+      'Aplikace funguje i bez AI, s plány podle pravidel. Změníte to v Nastavení → AI.';
 
   @override
-  String get aiKeyValid => "Klíč funguje a je uložen";
+  String get aiKeyCheck => 'Ověřit a uložit';
 
   @override
-  String get aiKeyInvalid => "Tento klíč nefunguje. Zkontrolujte ho a zkuste to znovu.";
+  String get aiKeyChecking => 'Ověřuji…';
 
   @override
-  String get errorAiOff => "Není vybrána žádná AI. Vyberte ji v Nastavení → AI.";
+  String get aiKeyValid => 'Klíč funguje a je uložen';
 
   @override
-  String get errorAiNeedsAccount => "AI DuaStella vyžaduje účet. Přihlaste se v Nastavení.";
+  String get aiKeyInvalid =>
+      'Tento klíč nefunguje. Zkontrolujte ho a zkuste to znovu.';
 
   @override
-  String get errorAiNeedsPremium => "AI DuaStella je součástí Premium. Pořiďte si Premium nebo použijte vlastní klíč v Nastavení → AI.";
+  String get errorAiOff =>
+      'Není vybrána žádná AI. Vyberte ji v Nastavení → AI.';
 
   @override
-  String get notNow => "Teď ne";
+  String get errorAiNeedsAccount =>
+      'AI DuaStella vyžaduje účet. Přihlaste se v Nastavení.';
 
   @override
-  String get planFree => "Zdarma";
+  String get errorAiNeedsPremium =>
+      'AI DuaStella je součástí Premium. Pořiďte si Premium nebo použijte vlastní klíč v Nastavení → AI.';
 
   @override
-  String get planFreeDetail => "Bez AI DuaStella: plány podle pravidel nebo s vaším vlastním klíčem.";
+  String get notNow => 'Teď ne';
 
   @override
-  String get onboardingAccountRequiredTitle => "Váš účet";
+  String get planFree => 'Zdarma';
 
   @override
-  String get onboardingAccountRequiredText => "AI DuaStella běží přes náš server, proto potřebuje účet. Přihlaste se přes Google nebo e-mailem.";
+  String get planFreeDetail =>
+      'Bez AI DuaStella: plány podle pravidel nebo s vaším vlastním klíčem.';
 
   @override
-  String get onboardingPlansTitle => "Vyberte si plán";
+  String get onboardingAccountRequiredTitle => 'Váš účet';
 
   @override
-  String get onboardingFreeNeedsPremium => "AI DuaStella vyžaduje Premium. Vyberte jinou možnost AI.";
+  String get onboardingAccountRequiredText =>
+      'AI DuaStella běží přes náš server, proto potřebuje účet. Přihlaste se přes Google nebo e-mailem.';
+
+  @override
+  String get onboardingPlansTitle => 'Vyberte si plán';
+
+  @override
+  String get onboardingFreeNeedsPremium =>
+      'AI DuaStella vyžaduje Premium. Vyberte jinou možnost AI.';
+
+  @override
+  String get onboardingSignInTitle => 'Vytvořte si účet';
+
+  @override
+  String get onboardingSignInText =>
+      'Pro začátek se přihlaste. První příklad s AI je na nás.';
+
+  @override
+  String get demoTitle => 'Jaký máte cíl?';
+
+  @override
+  String get demoText =>
+      'Cokoli: velký, malý nebo trochu bláznivý. Napište ho a podívejte se, jak by ho DuaStella uskutečnila.';
+
+  @override
+  String get demoHint => 'např. Mluvit italsky do léta';
+
+  @override
+  String get demoButton => 'Ukažte mi to';
+
+  @override
+  String get demoLoading => 'Plánuji váš cíl…';
+
+  @override
+  String demoBy(String date) {
+    return 'Do $date';
+  }
+
+  @override
+  String get demoMetricsTitle => 'Měřitelné kroky';
+
+  @override
+  String demoMetricLine(int target, String unit, int minutes) {
+    return '$target $unit · $minutes min každé';
+  }
+
+  @override
+  String get demoStepsTitle => 'Etapy';
+
+  @override
+  String get demoSavedForLater =>
+      'Až budete nastavovat cíle, tento bude připravený k uložení.';
+
+  @override
+  String get demoUsed => 'Svůj příklad zdarma jste už využili.';
+
+  @override
+  String get demoError =>
+      'Příklad se nepodařilo vytvořit. Zkuste to znovu nebo cíl napište jinak.';
+
+  @override
+  String get demoSkip => 'Přeskočit';
+
+  @override
+  String get starterTitle => 'Začít se šablonou';
+
+  @override
+  String get starterHint =>
+      'Jedno klepnutí vše vyplní. Změňte, co chcete, a uložte.';
+
+  @override
+  String get starterHoursApplied => 'Vyplněno. Zkontrolujte časy a uložte.';
+
+  @override
+  String get starterStudent => 'Student';
+
+  @override
+  String get starterOffice => 'Kancelář 9–17';
+
+  @override
+  String get starterShift => 'Směnný provoz (6–14)';
+
+  @override
+  String get starterFreelancer => 'Na volné noze';
+
+  @override
+  String get starterBlockClasses => 'Výuka';
+
+  @override
+  String get starterBlockShift => 'Směna';
+
+  @override
+  String get starterObjLanguage => 'Naučit se jazyk';
+
+  @override
+  String get starterObjRun => 'Uběhnout 10 km';
+
+  @override
+  String get starterObjExam => 'Složit zkoušku';
+
+  @override
+  String get starterObjReading => 'Přečíst 6 knih';
+
+  @override
+  String get starterMetricLessons => 'Jazykové lekce';
+
+  @override
+  String get starterMetricRuns => 'Tréninkové běhy';
+
+  @override
+  String get starterMetricStudy => 'Studijní bloky';
+
+  @override
+  String get starterMetricReading => 'Čtení';
+
+  @override
+  String get starterUnitLessons => 'lekcí';
+
+  @override
+  String get starterUnitRuns => 'běhů';
+
+  @override
+  String get starterUnitSessions => 'bloků';
+
+  @override
+  String get starterUnitBooks => 'knih';
+
+  @override
+  String get guideFreeTimeTotal => 'týdně na tvé cíle';
+
+  @override
+  String get guideFitTitle => 'Vejdou se tvé cíle?';
+
+  @override
+  String get guideFitFits =>
+      'Vejdou se. Plány rozloží práci do tvého volného času.';
+
+  @override
+  String get guideFitTight =>
+      'Je to těsné. Jde to, ale s malou rezervou: každý ztracený den bude znát.';
+
+  @override
+  String get guideFitNoFit =>
+      'Takto se nevejdou. Posuň termín, sniž cíl nebo jeden cíl odeber.';
+
+  @override
+  String get guideFitReview => 'Zkontrolovat cíle';
+
+  @override
+  String get guideContinueAnyway => 'Přesto pokračovat';
+
+  @override
+  String get demoUnavailable =>
+      'Ukázka s AI teď není k dispozici. Klepni na Přeskočit a pokračuj: cíle si nastavíš později.';
+
+  @override
+  String get demoBusy =>
+      'AI je teď vytížená. Zkus to znovu za minutu nebo klepni na Přeskočit.';
+
+  @override
+  String get demoLoadingProfile => 'Představuji si někoho, kdo už to dokázal…';
+
+  @override
+  String get demoLoadingActions =>
+      'Měním to na činnosti, které můžeš opakovat a měřit…';
+
+  @override
+  String get demoLoadingSteps => 'Řadím kroky…';
+
+  @override
+  String get introHoursTitle => 'Kdy tvůj den začíná a končí?';
+
+  @override
+  String get introHoursText => 'Klepni a nastav, kdy vstáváš a kdy jdeš spát.';
+
+  @override
+  String get introHoursAwake => 'vzhůru každý den';
+
+  @override
+  String get introHoursNote =>
+      'Tvé plány začínají 30 minut po probuzení a končí 30 minut před spaním. Doladit to můžeš v Nastavení.';
+
+  @override
+  String get introHoursTooShort =>
+      'Nech mezi vstáváním a spaním aspoň 2 hodiny.';
+
+  @override
+  String get introWeekTitle => 'Jak vypadá tvůj běžný týden?';
+
+  @override
+  String introWeekText(String tab) {
+    return 'Vyber ten, který se nejvíc podobá tvému. Každý blok můžeš později změnit v „$tab“.';
+  }
+
+  @override
+  String get introWeekExisting =>
+      'Už máš pevný týden. Jeho bloky můžeš upravit tady nebo později.';
+
+  @override
+  String get introWeekAdjust => 'Upravit bloky';
+
+  @override
+  String introGoalNeeds(String goal, String time) {
+    return '„$goal“ potřebuje asi $time týdně.';
+  }
+
+  @override
+  String get introGoalFits => 'Vejde se, s rezervou.';
+
+  @override
+  String get introGoalTight =>
+      'Vejde se, ale těsně: každý ztracený den bude znát.';
+
+  @override
+  String get introGoalNoFit =>
+      'Takto se nevejde. Při ukládání můžeš posunout termín nebo snížit cíl.';
+
+  @override
+  String get aiRecommended => 'Doporučeno';
 }

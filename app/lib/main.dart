@@ -7,6 +7,7 @@ import 'services/plan_notifications.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/auth_service.dart';
 import 'services/billing_service.dart';
+import 'services/play_billing.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
@@ -30,13 +31,15 @@ Future<void> _initNotifications() async {
   }
 }
 
-/// Loads the saved session and the cached premium flag, then re-checks the
-/// flag with the server in the background (offline is fine: the cached
-/// value stays).
+/// Loads the saved session and the cached premium flag, starts listening to
+/// Google Play purchases (once the session is there to verify them), then
+/// re-checks the flag with the server in the background (offline is fine:
+/// the cached value stays).
 Future<void> _syncPremium() async {
   try {
     await AuthService.instance.load();
     await BillingService.instance.load();
+    PlayBilling.instance.start();
     await BillingService.instance.refreshStatus();
   } catch (e) {
     debugPrint('Premium status sync failed: $e');
@@ -132,8 +135,8 @@ class _StartGateState extends State<_StartGate> {
   Widget build(BuildContext context) {
     return switch (_introDone) {
       null => const Scaffold(body: SizedBox.shrink()),
-      false => OnboardingScreen(
-          onDone: () => setState(() => _introDone = true)),
+      false =>
+        OnboardingScreen(onDone: () => setState(() => _introDone = true)),
       true => const HomeScreen(),
     };
   }
