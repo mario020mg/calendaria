@@ -438,10 +438,6 @@ class AppLocalizationsGa extends AppLocalizations {
   String get premiumBenefit2 => 'Moltaí nuair a thiteann sprioc taobh thiar';
 
   @override
-  String get premiumBenefit3 =>
-      'Spriocanna agus imeachtaí bliantúla gan teorainn';
-
-  @override
   String get premiumActivated =>
       'Premium gníomhachtaithe! Go raibh maith agat.';
 

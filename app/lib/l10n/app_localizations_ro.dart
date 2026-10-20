@@ -444,9 +444,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get premiumBenefit2 => 'Sugestii când un obiectiv rămâne în urmă';
 
   @override
-  String get premiumBenefit3 => 'Obiective și evenimente anuale nelimitate';
-
-  @override
   String get premiumActivated => 'Premium activat! Mulțumim.';
 
   @override

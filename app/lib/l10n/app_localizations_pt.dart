@@ -438,9 +438,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get premiumBenefit2 => 'Sugestões quando um objetivo se atrasa';
 
   @override
-  String get premiumBenefit3 => 'Objetivos e eventos anuais ilimitados';
-
-  @override
   String get premiumActivated => 'Premium ativado! Obrigado.';
 
   @override

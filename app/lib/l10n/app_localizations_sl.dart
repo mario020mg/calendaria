@@ -447,9 +447,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get premiumBenefit2 => 'Predlogi, ko cilj zaostaja';
 
   @override
-  String get premiumBenefit3 => 'Neomejeni cilji in letni dogodki';
-
-  @override
   String get premiumActivated => 'Premium aktiviran! Hvala.';
 
   @override

@@ -437,9 +437,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get premiumBenefit2 => 'Forslag når et mål kommer bagud';
 
   @override
-  String get premiumBenefit3 => 'Ubegrænsede mål og årlige begivenheder';
-
-  @override
   String get premiumActivated => 'Premium aktiveret! Tak.';
 
   @override

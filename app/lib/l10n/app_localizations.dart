@@ -797,12 +797,6 @@ abstract class AppLocalizations {
   /// **'Suggestions when a goal falls behind'**
   String get premiumBenefit2;
 
-  /// No description provided for @premiumBenefit3.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited goals and annual events'**
-  String get premiumBenefit3;
-
   /// No description provided for @premiumActivated.
   ///
   /// In en, this message translates to:

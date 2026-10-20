@@ -437,9 +437,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get premiumBenefit2 => 'Предложения, когато цел изостава';
 
   @override
-  String get premiumBenefit3 => 'Неограничени цели и годишни събития';
-
-  @override
   String get premiumActivated => 'Premium е активиран! Благодарим.';
 
   @override

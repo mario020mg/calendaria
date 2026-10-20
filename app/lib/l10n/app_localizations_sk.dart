@@ -443,9 +443,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get premiumBenefit2 => 'Návrhy, keď cieľ zaostáva';
 
   @override
-  String get premiumBenefit3 => 'Neobmedzené ciele a výročné udalosti';
-
-  @override
   String get premiumActivated => 'Premium aktivované! Ďakujeme.';
 
   @override

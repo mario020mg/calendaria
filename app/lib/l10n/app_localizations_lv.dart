@@ -438,9 +438,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get premiumBenefit2 => 'Ieteikumi, kad mērķis atpaliek';
 
   @override
-  String get premiumBenefit3 => 'Neierobežoti mērķi un ikgadējie notikumi';
-
-  @override
   String get premiumActivated => 'Premium aktivizēts! Paldies.';
 
   @override

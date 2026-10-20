@@ -437,9 +437,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get premiumBenefit2 => 'Suggesties als een doel achterloopt';
 
   @override
-  String get premiumBenefit3 => 'Onbeperkte doelen en jaarlijkse evenementen';
-
-  @override
   String get premiumActivated => 'Premium geactiveerd! Bedankt.';
 
   @override

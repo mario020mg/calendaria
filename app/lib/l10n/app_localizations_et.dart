@@ -437,10 +437,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get premiumBenefit2 => 'Soovitused, kui eesmärk jääb maha';
 
   @override
-  String get premiumBenefit3 =>
-      'Piiramatult eesmärke ja iga-aastaseid sündmusi';
-
-  @override
   String get premiumActivated => 'Premium aktiveeritud! Aitäh.';
 
   @override

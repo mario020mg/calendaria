@@ -439,9 +439,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get premiumBenefit2 => 'Prijedlozi kad cilj zaostaje';
 
   @override
-  String get premiumBenefit3 => 'Neograničeni ciljevi i godišnji događaji';
-
-  @override
   String get premiumActivated => 'Premium aktiviran! Hvala.';
 
   @override

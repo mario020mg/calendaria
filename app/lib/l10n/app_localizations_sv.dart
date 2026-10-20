@@ -437,9 +437,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get premiumBenefit2 => 'Förslag när ett mål halkar efter';
 
   @override
-  String get premiumBenefit3 => 'Obegränsade mål och årliga händelser';
-
-  @override
   String get premiumActivated => 'Premium aktiverat! Tack.';
 
   @override

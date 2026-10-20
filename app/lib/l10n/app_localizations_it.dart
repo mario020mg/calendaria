@@ -440,9 +440,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Suggerimenti quando un obiettivo resta indietro';
 
   @override
-  String get premiumBenefit3 => 'Obiettivi ed eventi annuali illimitati';
-
-  @override
   String get premiumActivated => 'Premium attivato! Grazie.';
 
   @override

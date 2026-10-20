@@ -437,9 +437,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get premiumBenefit2 => 'Προτάσεις όταν ένας στόχος μένει πίσω';
 
   @override
-  String get premiumBenefit3 => 'Απεριόριστοι στόχοι και ετήσια γεγονότα';
-
-  @override
   String get premiumActivated => 'Το Premium ενεργοποιήθηκε! Ευχαριστούμε.';
 
   @override

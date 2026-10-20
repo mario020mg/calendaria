@@ -439,9 +439,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get premiumBenefit2 => 'Vorschläge, wenn ein Ziel in Rückstand gerät';
 
   @override
-  String get premiumBenefit3 => 'Unbegrenzte Ziele und Jahrestermine';
-
-  @override
   String get premiumActivated => 'Premium aktiviert! Danke.';
 
   @override

@@ -353,7 +353,7 @@ class _PremiumScreenState extends State<PremiumScreen>
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final benefits = [l.premiumBenefit1, l.premiumBenefit2, l.premiumBenefit3];
+    final benefits = [l.premiumBenefit1, l.premiumBenefit2];
     return Scaffold(
       appBar: AppBar(
           title: Text(widget.picker ? l.onboardingPlansTitle : l.premiumTitle)),

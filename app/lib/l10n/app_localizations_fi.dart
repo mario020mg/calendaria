@@ -437,10 +437,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get premiumBenefit2 => 'Ehdotuksia, kun tavoite jää jälkeen';
 
   @override
-  String get premiumBenefit3 =>
-      'Rajattomasti tavoitteita ja vuosittaisia tapahtumia';
-
-  @override
   String get premiumActivated => 'Premium aktivoitu! Kiitos.';
 
   @override

@@ -437,9 +437,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get premiumBenefit2 => 'Javaslatok, ha egy cél lemarad';
 
   @override
-  String get premiumBenefit3 => 'Korlátlan cél és éves esemény';
-
-  @override
   String get premiumActivated => 'Prémium aktiválva! Köszönjük.';
 
   @override

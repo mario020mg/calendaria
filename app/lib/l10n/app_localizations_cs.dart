@@ -442,9 +442,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get premiumBenefit2 => 'Návrhy, když cíl zaostává';
 
   @override
-  String get premiumBenefit3 => 'Neomezené cíle a výroční události';
-
-  @override
   String get premiumActivated => 'Premium aktivováno! Děkujeme.';
 
   @override

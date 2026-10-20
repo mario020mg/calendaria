@@ -438,10 +438,6 @@ class AppLocalizationsMt extends AppLocalizations {
   String get premiumBenefit2 => 'Suġġerimenti meta għan jibqa\' lura';
 
   @override
-  String get premiumBenefit3 =>
-      'Għanijiet u avvenimenti annwali mingħajr limitu';
-
-  @override
   String get premiumActivated => 'Premium attivat! Grazzi.';
 
   @override

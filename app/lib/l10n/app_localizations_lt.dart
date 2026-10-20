@@ -441,9 +441,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get premiumBenefit2 => 'Pasiūlymai, kai tikslas atsilieka';
 
   @override
-  String get premiumBenefit3 => 'Neriboti tikslai ir kasmetiniai įvykiai';
-
-  @override
   String get premiumActivated => 'Premium aktyvuotas! Ačiū.';
 
   @override
