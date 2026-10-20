@@ -8,6 +8,7 @@ import '../models/models.dart';
 import '../services/ai_service.dart';
 import '../services/auth_service.dart';
 import '../services/billing_service.dart';
+import '../services/calendar_sync_settings.dart';
 import '../services/event_suggestion_service.dart';
 import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
@@ -99,6 +100,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _auth = widget.auth ?? AuthService.instance;
     _billing.load();
     _auth.load();
+    CalendarSyncSettings.instance.load();
     _load();
   }
 
@@ -561,6 +563,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onChanged: (v) => PlanNotifications.instance.setEnabled(v),
           ),
         )),
+        const SizedBox(height: 12),
+
+        // Calendar sync: both switches off by default and saved right away.
+        Card(
+            child: Column(children: [
+          ListTile(
+              title: Text('📆 ${l.settingsCalendarSync}',
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text(l.settingsCalendarSyncHint)),
+          ValueListenableBuilder<bool>(
+            valueListenable: CalendarSyncSettings.instance.readEnabled,
+            builder: (context, on, _) => SwitchListTile(
+              title: Text(l.settingsCalendarRead),
+              subtitle: Text(l.settingsCalendarReadHint),
+              value: on,
+              onChanged: (v) => CalendarSyncSettings.instance.setReadEnabled(v),
+            ),
+          ),
+          ValueListenableBuilder<bool>(
+            valueListenable: CalendarSyncSettings.instance.writeEnabled,
+            builder: (context, on, _) => SwitchListTile(
+              title: Text(l.settingsCalendarWrite),
+              subtitle: Text(l.settingsCalendarWriteHint),
+              value: on,
+              onChanged: (v) =>
+                  CalendarSyncSettings.instance.setWriteEnabled(v),
+            ),
+          ),
+        ])),
         const SizedBox(height: 12),
 
         _accountCard(),

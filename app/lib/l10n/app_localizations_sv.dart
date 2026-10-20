@@ -1404,6 +1404,26 @@ class AppLocalizationsSv extends AppLocalizations {
       'En avisering när varje block i din plan börjar.';
 
   @override
+  String get settingsCalendarSync => 'Kalendersynkning';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Av som standard. Använder Google-, Apple- eller Outlook-kalendrarna på den här telefonen.';
+
+  @override
+  String get settingsCalendarRead => 'Läs mina kalendrar';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Din plan krockar aldrig med dina möten.';
+
+  @override
+  String get settingsCalendarWrite => 'Skriv planen till en DuaStella-kalender';
+
+  @override
+  String get settingsCalendarWriteHint => 'Dina andra kalendrar ändras aldrig.';
+
+  @override
   String get signInTitle => 'Logga in eller skapa konto';
 
   @override

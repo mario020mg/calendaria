@@ -1421,6 +1421,27 @@ class AppLocalizationsSl extends AppLocalizations {
       'Obvestilo, ko se začne vsak blok tvojega načrta.';
 
   @override
+  String get settingsCalendarSync => 'Sinhronizacija koledarjev';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Privzeto izklopljeno. Uporablja koledarje Google, Apple ali Outlook v tem telefonu.';
+
+  @override
+  String get settingsCalendarRead => 'Beri moje koledarje';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Tvoj načrt se nikoli ne prekriva s sestanki.';
+
+  @override
+  String get settingsCalendarWrite => 'Zapisuj načrt v koledar DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Drugi koledarji se nikoli ne spremenijo.';
+
+  @override
   String get signInTitle => 'Prijava ali nov račun';
 
   @override

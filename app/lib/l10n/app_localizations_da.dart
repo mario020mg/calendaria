@@ -1405,6 +1405,26 @@ class AppLocalizationsDa extends AppLocalizations {
       'En notifikation, når hver blok i din plan begynder.';
 
   @override
+  String get settingsCalendarSync => 'Kalendersynkronisering';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Slået fra som standard. Bruger Google-, Apple- eller Outlook-kalenderne på denne telefon.';
+
+  @override
+  String get settingsCalendarRead => 'Læs mine kalendere';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Din plan overlapper aldrig dine møder.';
+
+  @override
+  String get settingsCalendarWrite => 'Skriv planen i en DuaStella-kalender';
+
+  @override
+  String get settingsCalendarWriteHint => 'Dine andre kalendere ændres aldrig.';
+
+  @override
   String get signInTitle => 'Log ind eller opret konto';
 
   @override

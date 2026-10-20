@@ -1405,6 +1405,27 @@ class AppLocalizationsEt extends AppLocalizations {
       'Teavitus, kui sinu plaani mõni plokk algab.';
 
   @override
+  String get settingsCalendarSync => 'Kalendrite sünkroonimine';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Vaikimisi väljas. Kasutab selle telefoni Google\'i, Apple\'i või Outlooki kalendreid.';
+
+  @override
+  String get settingsCalendarRead => 'Loe minu kalendreid';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Sinu plaan ei kattu kunagi su kohtumistega.';
+
+  @override
+  String get settingsCalendarWrite => 'Kirjuta plaan DuaStella kalendrisse';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Sinu teisi kalendreid ei muudeta kunagi.';
+
+  @override
   String get signInTitle => 'Logi sisse või loo konto';
 
   @override

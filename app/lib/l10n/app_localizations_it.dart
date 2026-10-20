@@ -1412,6 +1412,28 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una notifica quando inizia ogni blocco del tuo piano.';
 
   @override
+  String get settingsCalendarSync => 'Sincronizzazione calendari';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Disattivata per impostazione predefinita. Usa i calendari Google, Apple o Outlook di questo telefono.';
+
+  @override
+  String get settingsCalendarRead => 'Leggi i miei calendari';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Il tuo piano non si sovrappone mai alle tue riunioni.';
+
+  @override
+  String get settingsCalendarWrite =>
+      'Scrivi il piano in un calendario DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Gli altri tuoi calendari non vengono mai modificati.';
+
+  @override
   String get signInTitle => 'Accedi o crea un account';
 
   @override

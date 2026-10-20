@@ -1418,6 +1418,28 @@ class AppLocalizationsGa extends AppLocalizations {
       'Fógra nuair a thosaíonn gach bloc de do phlean.';
 
   @override
+  String get settingsCalendarSync => 'Sioncrónú féilire';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'As de réir réamhshocraithe. Úsáideann sé féilirí Google, Apple nó Outlook ar an bhfón seo.';
+
+  @override
+  String get settingsCalendarRead => 'Léigh mo chuid féilirí';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Ní bhíonn do phlean riamh thar do chruinnithe.';
+
+  @override
+  String get settingsCalendarWrite =>
+      'Scríobh an plean chuig féilire DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Ní athraítear do chuid féilirí eile riamh.';
+
+  @override
   String get signInTitle => 'Sínigh isteach nó cruthaigh cuntas';
 
   @override

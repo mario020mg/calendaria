@@ -1416,6 +1416,26 @@ class AppLocalizationsSk extends AppLocalizations {
       'Upozornenie, keď začína každý blok tvojho plánu.';
 
   @override
+  String get settingsCalendarSync => 'Synchronizácia kalendárov';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Predvolene vypnutá. Používa kalendáre Google, Apple alebo Outlook v tomto telefóne.';
+
+  @override
+  String get settingsCalendarRead => 'Čítať moje kalendáre';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Tvoj plán sa nikdy neprekrýva so stretnutiami.';
+
+  @override
+  String get settingsCalendarWrite => 'Zapisovať plán do kalendára DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint => 'Ostatné kalendáre sa nikdy nemenia.';
+
+  @override
   String get signInTitle => 'Prihlásiť sa alebo vytvoriť účet';
 
   @override

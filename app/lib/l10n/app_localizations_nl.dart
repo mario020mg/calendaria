@@ -1410,6 +1410,27 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een melding als elk blok van je plan begint.';
 
   @override
+  String get settingsCalendarSync => 'Agenda-synchronisatie';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Standaard uit. Gebruikt de Google-, Apple- of Outlook-agenda\'s op deze telefoon.';
+
+  @override
+  String get settingsCalendarRead => 'Mijn agenda\'s lezen';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Je plan overlapt nooit met je afspraken.';
+
+  @override
+  String get settingsCalendarWrite => 'Het plan in een DuaStella-agenda zetten';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Je andere agenda\'s worden nooit gewijzigd.';
+
+  @override
   String get signInTitle => 'Inloggen of account maken';
 
   @override

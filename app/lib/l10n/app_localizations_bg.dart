@@ -1407,6 +1407,27 @@ class AppLocalizationsBg extends AppLocalizations {
       'Известие, когато започва всеки блок от плана ти.';
 
   @override
+  String get settingsCalendarSync => 'Синхронизиране на календари';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Изключено по подразбиране. Използва календарите на Google, Apple или Outlook на този телефон.';
+
+  @override
+  String get settingsCalendarRead => 'Чети моите календари';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Планът ти никога не се застъпва със срещите ти.';
+
+  @override
+  String get settingsCalendarWrite => 'Записвай плана в календар DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Другите ти календари никога не се променят.';
+
+  @override
   String get signInTitle => 'Вход или нов профил';
 
   @override

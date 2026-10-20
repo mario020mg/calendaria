@@ -1408,6 +1408,28 @@ class AppLocalizationsFi extends AppLocalizations {
       'Ilmoitus, kun suunnitelmasi jokin lohko alkaa.';
 
   @override
+  String get settingsCalendarSync => 'Kalenterien synkronointi';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Oletuksena pois päältä. Käyttää tämän puhelimen Google-, Apple- tai Outlook-kalentereita.';
+
+  @override
+  String get settingsCalendarRead => 'Lue kalenterini';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Suunnitelmasi ei koskaan mene päällekkäin tapaamistesi kanssa.';
+
+  @override
+  String get settingsCalendarWrite =>
+      'Kirjoita suunnitelma DuaStella-kalenteriin';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Muita kalentereitasi ei koskaan muuteta.';
+
+  @override
   String get signInTitle => 'Kirjaudu tai luo tili';
 
   @override

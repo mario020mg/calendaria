@@ -1410,6 +1410,26 @@ class AppLocalizationsCs extends AppLocalizations {
       'Oznámení, když začíná každý blok tvého plánu.';
 
   @override
+  String get settingsCalendarSync => 'Synchronizace kalendářů';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Ve výchozím stavu vypnuto. Používá kalendáře Google, Apple nebo Outlook v tomto telefonu.';
+
+  @override
+  String get settingsCalendarRead => 'Číst mé kalendáře';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Tvůj plán se nikdy nepřekrývá se schůzkami.';
+
+  @override
+  String get settingsCalendarWrite => 'Zapisovat plán do kalendáře DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint => 'Ostatní kalendáře se nikdy nemění.';
+
+  @override
   String get signInTitle => 'Přihlásit se nebo vytvořit účet';
 
   @override

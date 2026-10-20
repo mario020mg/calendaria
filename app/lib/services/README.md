@@ -59,6 +59,13 @@
   account id; `restore()` asks Google Play for the account's purchases again.
   Outcomes go out on `results` (`PlayPurchaseResult`). `supported` is true
   on Android only.
+- `calendar_sync_settings.dart` — `CalendarSyncSettings` (singleton), the
+  two calendar-sync opt-ins, both off by default: `readEnabled` (read the
+  device's calendars so plans avoid meetings) and `writeEnabled` (write plan
+  blocks to a 'DuaStella' calendar). `ValueNotifier`s backed by
+  shared_preferences (`calendar_sync_read_enabled`,
+  `calendar_sync_write_enabled`); `load()` runs when Settings opens, the
+  setters save right away. Shown in Settings' "Calendar sync" card.
 - `plan_notifications.dart` — `PlanNotifications` (singleton), plan
   reminders with `flutter_local_notifications`: `DayPlanDao.savePlan` calls
   `schedulePlan`, which replaces that day's reminders with one per block

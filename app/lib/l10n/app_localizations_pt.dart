@@ -1410,6 +1410,28 @@ class AppLocalizationsPt extends AppLocalizations {
       'Uma notificação quando começa cada bloco do teu plano.';
 
   @override
+  String get settingsCalendarSync => 'Sincronizar calendários';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Desativado por predefinição. Usa os calendários Google, Apple ou Outlook deste telemóvel.';
+
+  @override
+  String get settingsCalendarRead => 'Ler os meus calendários';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'O teu plano nunca se sobrepõe às tuas reuniões.';
+
+  @override
+  String get settingsCalendarWrite =>
+      'Escrever o plano num calendário DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Os teus outros calendários nunca são alterados.';
+
+  @override
   String get signInTitle => 'Iniciar sessão ou criar conta';
 
   @override

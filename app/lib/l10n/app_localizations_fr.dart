@@ -1416,6 +1416,28 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une notification au début de chaque bloc de ton plan.';
 
   @override
+  String get settingsCalendarSync => 'Synchronisation des calendriers';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Désactivée par défaut. Utilise les calendriers Google, Apple ou Outlook de ce téléphone.';
+
+  @override
+  String get settingsCalendarRead => 'Lire mes calendriers';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Ton plan ne chevauche jamais tes réunions.';
+
+  @override
+  String get settingsCalendarWrite =>
+      'Écrire le plan dans un calendrier DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Tes autres calendriers ne sont jamais modifiés.';
+
+  @override
   String get signInTitle => 'Se connecter ou créer un compte';
 
   @override

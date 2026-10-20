@@ -1413,6 +1413,27 @@ class AppLocalizationsMt extends AppLocalizations {
       'Notifika meta jibda kull blokk tal-pjan tiegħek.';
 
   @override
+  String get settingsCalendarSync => 'Sinkronizzazzjoni tal-kalendarji';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Mitfi b\'mod awtomatiku. Juża l-kalendarji ta\' Google, Apple jew Outlook fuq dan il-mowbajl.';
+
+  @override
+  String get settingsCalendarRead => 'Aqra l-kalendarji tiegħi';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Il-pjan tiegħek qatt ma jaħbat mal-laqgħat tiegħek.';
+
+  @override
+  String get settingsCalendarWrite => 'Ikteb il-pjan f\'kalendarju DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Il-kalendarji l-oħra tiegħek qatt ma jinbidlu.';
+
+  @override
   String get signInTitle => 'Idħol jew oħloq kont';
 
   @override

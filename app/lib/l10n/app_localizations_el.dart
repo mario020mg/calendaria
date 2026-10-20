@@ -1417,6 +1417,28 @@ class AppLocalizationsEl extends AppLocalizations {
       'Μια ειδοποίηση όταν αρχίζει κάθε μπλοκ του πλάνου σου.';
 
   @override
+  String get settingsCalendarSync => 'Συγχρονισμός ημερολογίων';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Απενεργοποιημένο από προεπιλογή. Χρησιμοποιεί τα ημερολόγια Google, Apple ή Outlook αυτού του κινητού.';
+
+  @override
+  String get settingsCalendarRead => 'Ανάγνωση των ημερολογίων μου';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Το πλάνο σου δεν επικαλύπτει ποτέ τις συναντήσεις σου.';
+
+  @override
+  String get settingsCalendarWrite =>
+      'Εγγραφή του πλάνου σε ημερολόγιο DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Τα άλλα ημερολόγιά σου δεν αλλάζουν ποτέ.';
+
+  @override
   String get signInTitle => 'Σύνδεση ή νέος λογαριασμός';
 
   @override

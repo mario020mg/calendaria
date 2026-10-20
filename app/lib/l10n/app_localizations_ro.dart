@@ -1421,6 +1421,27 @@ class AppLocalizationsRo extends AppLocalizations {
       'O notificare când începe fiecare bloc din plan.';
 
   @override
+  String get settingsCalendarSync => 'Sincronizarea calendarelor';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Dezactivată implicit. Folosește calendarele Google, Apple sau Outlook de pe acest telefon.';
+
+  @override
+  String get settingsCalendarRead => 'Citește calendarele mele';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Planul tău nu se suprapune niciodată cu întâlnirile tale.';
+
+  @override
+  String get settingsCalendarWrite => 'Scrie planul într-un calendar DuaStella';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Celelalte calendare ale tale nu sunt modificate niciodată.';
+
+  @override
   String get signInTitle => 'Autentifică-te sau creează cont';
 
   @override

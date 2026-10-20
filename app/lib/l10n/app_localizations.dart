@@ -2477,6 +2477,42 @@ abstract class AppLocalizations {
   /// **'A notification when each block of your plan starts.'**
   String get settingsNotificationsHint;
 
+  /// No description provided for @settingsCalendarSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar sync'**
+  String get settingsCalendarSync;
+
+  /// No description provided for @settingsCalendarSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. Uses the Google, Apple or Outlook calendars on this phone.'**
+  String get settingsCalendarSyncHint;
+
+  /// No description provided for @settingsCalendarRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read my calendars'**
+  String get settingsCalendarRead;
+
+  /// No description provided for @settingsCalendarReadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan never overlaps your meetings.'**
+  String get settingsCalendarReadHint;
+
+  /// No description provided for @settingsCalendarWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the plan to a DuaStella calendar'**
+  String get settingsCalendarWrite;
+
+  /// No description provided for @settingsCalendarWriteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your other calendars are never changed.'**
+  String get settingsCalendarWriteHint;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:

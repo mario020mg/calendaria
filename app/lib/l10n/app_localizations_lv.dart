@@ -1404,6 +1404,27 @@ class AppLocalizationsLv extends AppLocalizations {
       'Paziņojums, kad sākas katrs tava plāna bloks.';
 
   @override
+  String get settingsCalendarSync => 'Kalendāru sinhronizācija';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Pēc noklusējuma izslēgta. Izmanto šī tālruņa Google, Apple vai Outlook kalendārus.';
+
+  @override
+  String get settingsCalendarRead => 'Lasīt manus kalendārus';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'Tavs plāns nekad nepārklājas ar tavām sanāksmēm.';
+
+  @override
+  String get settingsCalendarWrite => 'Rakstīt plānu DuaStella kalendārā';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'Tavi pārējie kalendāri nekad netiek mainīti.';
+
+  @override
   String get signInTitle => 'Pieteikties vai izveidot kontu';
 
   @override

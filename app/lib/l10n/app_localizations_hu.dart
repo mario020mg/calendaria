@@ -1407,6 +1407,27 @@ class AppLocalizationsHu extends AppLocalizations {
       'Értesítés, amikor a terved egy blokkja kezdődik.';
 
   @override
+  String get settingsCalendarSync => 'Naptárszinkronizálás';
+
+  @override
+  String get settingsCalendarSyncHint =>
+      'Alapból kikapcsolva. A telefonon lévő Google-, Apple- vagy Outlook-naptárakat használja.';
+
+  @override
+  String get settingsCalendarRead => 'Naptáraim olvasása';
+
+  @override
+  String get settingsCalendarReadHint =>
+      'A terved soha nem ütközik a megbeszéléseiddel.';
+
+  @override
+  String get settingsCalendarWrite => 'A terv írása egy DuaStella naptárba';
+
+  @override
+  String get settingsCalendarWriteHint =>
+      'A többi naptáradat soha nem módosítja.';
+
+  @override
   String get signInTitle => 'Bejelentkezés vagy fiók létrehozása';
 
   @override
