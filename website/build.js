@@ -63,7 +63,7 @@ const PLANS = [
   { key: 'plan.yearly', price: '39.99' },
 ];
 // The FAQ in page order (also the FAQPage JSON-LD).
-const FAQ = ['0', '4', '5', '1', '2', '3', '6'];
+const FAQ = ['0', '4', '5', '1', '7', '2', '3', '6'];
 const FEATURES = ['goals', 'routine', 'events', 'energy', 'ai', 'privacy', 'suggestions'];
 
 const pathFor = (lang) => (lang === DEFAULT ? '/' : `/${lang}/`);

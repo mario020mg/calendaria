@@ -44,7 +44,11 @@ Every week, or whenever you ask, Premium searches the web for real events relate
 
 ### Is Calendaria Duastella free?
 
-Yes. Goals, weekly templates and yearly events are free. Premium adds unlimited AI planning and smart suggestions.
+Yes. Daily planning, goals, weekly routines, yearly dates and reminders are free, with no limits. Premium only adds hosted AI.
+
+### Will free features stay free?
+
+Yes. Every feature that is free today will stay free. We will never move a free feature behind Premium; Premium only pays for hosted AI.
 
 ### Can I cancel my subscription?
 
