@@ -80,8 +80,9 @@
   calendar id/name; `startMinute`/`endMinute` 0..1440), sorted by start.
   It skips all-day, free/transparent and cancelled events and clips each one
   to the date. It loads the saved selection itself if needed.
-  Hoy's "Generar" loads the sync settings, calls it for the plan date and
-  passes the result to `AiContextBuilder.buildContext(busyBlocks:)`, which
+  Hoy's "Generar" and "Ajustar plan" load the sync settings, call it for
+  the plan date and
+  pass the result to `AiContextBuilder.buildContext(busyBlocks:)`, which
   lists them as `ctx['external_busy']` (`start`/`end`, `start_minute`/
   `end_minute` 0..1440, `title`, `calendar`). `_enforceIndicatorSessions`
   holds them as blocked time (`origin: 'external'` blocks in `kept`, so
@@ -89,7 +90,10 @@
   takes them out at the end, and `_outsideBusy` cuts fixed blocks and slot
   events around them (an overlapping indicator block would be dropped
   whole; free and done blocks are left as they are). Reps that no longer
-  fit go to "No caben hoy" as usual.
+  fit go to "No caben hoy" as usual. Every plan, local or AI (generate and
+  adjust), goes through `_parseResponse` → `_enforceIndicatorSessions`, so
+  an AI block on a meeting is moved (reps re-placed in a free gap) or
+  removed before the plan is saved.
 - `plan_notifications.dart` — `PlanNotifications` (singleton), plan
   reminders with `flutter_local_notifications`: `DayPlanDao.savePlan` calls
   `schedulePlan`, which replaces that day's reminders with one per block

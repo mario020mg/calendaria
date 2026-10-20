@@ -549,6 +549,11 @@ class _TodayScreenState extends State<TodayScreen> {
       await _objectiveDao.splitLongReps();
       final objectives = await _objectiveDao.getObjectives();
       final recentPlans = await _dayPlanDao.getRecentPlans(limit: 7);
+      // Meetings in the user's calendars, as in _generate: the AI is told
+      // about them and AiService moves or drops any block it puts on one.
+      await CalendarSyncSettings.instance.load();
+      final busyBlocks =
+          await CalendarSyncService.instance.busyBlocksFor(_plan!.targetDate);
 
       final ctx = AiContextBuilder.buildContext(
         date: _plan!.targetDate,
@@ -561,6 +566,7 @@ class _TodayScreenState extends State<TodayScreen> {
         recentPlans: recentPlans,
         doneBlocks: _doneBlocksToday(),
         locale: locale,
+        busyBlocks: busyBlocks,
       );
 
       var plan = await _aiService.adjustPlan(
