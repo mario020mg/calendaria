@@ -632,6 +632,38 @@ class DayBlock {
   }
 }
 
+// ── ExternalBusyBlock ──────────────────────────────────────────────────────
+
+/// Busy time from one of the user's device calendars (a real meeting), already
+/// clipped to a single plan date. Never stored in the DB: it is read fresh
+/// from the calendar by `CalendarSyncService.busyBlocksFor`.
+class ExternalBusyBlock {
+  /// Local start/end, both inside the plan date; [end] may be the next
+  /// midnight when the event runs to the end of the day.
+  final DateTime start;
+  final DateTime end;
+  final String title;
+  final String calendarId;
+  final String calendarName;
+
+  const ExternalBusyBlock({
+    required this.start,
+    required this.end,
+    this.title = '',
+    required this.calendarId,
+    this.calendarName = '',
+  });
+
+  /// Minutes from the plan date's midnight (0..1440), for slot maths.
+  int get startMinute => start.hour * 60 + start.minute;
+  int get endMinute {
+    final m = end.hour * 60 + end.minute;
+    return (m == 0 && end.isAfter(start)) ? 1440 : m;
+  }
+
+  int get durationMinutes => end.difference(start).inMinutes;
+}
+
 // ── DayPlan ────────────────────────────────────────────────────────────────
 
 class DayPlan {

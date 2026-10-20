@@ -66,6 +66,10 @@ miscased identifier added to this file later.
   caller's `isDone`, mirroring how it already ignores the caller's `id`/
   `planId`). `fromMap` defaults it to `false` given a map with no `is_done`
   key, the same safe-default convention `is_free` already follows.
+- `ExternalBusyBlock` — a meeting read from a device calendar, clipped to
+  one plan date (`start`/`end` as local `DateTime`, `title`, `calendarId`,
+  `calendarName`). Not stored in the DB; `CalendarSyncService.busyBlocksFor`
+  builds it fresh. `endMinute` is 1440 when it runs to midnight.
 - `AnnualEvent` / `PostEventAction` — a yearly-recurring date with an
   optional prep window, an optional forced minimum activation level, and
   follow-up actions with their own deadlines (in hours after the event).

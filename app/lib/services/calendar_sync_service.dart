@@ -2,6 +2,7 @@ import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/models.dart';
 import 'calendar_sync_settings.dart';
 
 /// One calendar from an account on the device (Google, Apple/iCloud,
@@ -93,11 +94,62 @@ class CalendarSyncService {
     }
   }
 
+  /// The busy time on [date] from the picked calendars, sorted by start.
+  /// All-day, free/transparent and cancelled events are skipped, and each
+  /// event is clipped to [date] (local midnight to midnight). Empty, with no
+  /// plugin call, while read is off, access is missing or nothing is picked.
+  Future<List<ExternalBusyBlock>> busyBlocksFor(DateTime date) async {
+    if (!_readOn) return const [];
+    if (!_selectionLoaded) await loadSelection();
+    final ids = selectedIds.value;
+    if (ids.isEmpty || !await hasPermission()) return const [];
+
+    final dayStart = DateTime(date.year, date.month, date.day);
+    final dayEnd = DateTime(date.year, date.month, date.day + 1);
+    final names = {for (final c in await listCalendars()) c.id: c.name};
+    final out = <ExternalBusyBlock>[];
+    for (final id in ids) {
+      // Skips a picked calendar that was since removed from the device.
+      if (!names.containsKey(id)) continue;
+      try {
+        final r = await _plugin.retrieveEvents(
+            id, RetrieveEventsParams(startDate: dayStart, endDate: dayEnd));
+        if (!r.isSuccess || r.data == null) continue;
+        for (final e in r.data!) {
+          if (e.allDay == true) continue;
+          if (e.availability == Availability.Free) continue;
+          if (e.status == EventStatus.Canceled) continue;
+          if (e.start == null || e.end == null) continue;
+          var s = DateTime.fromMillisecondsSinceEpoch(
+              e.start!.millisecondsSinceEpoch);
+          var t = DateTime.fromMillisecondsSinceEpoch(
+              e.end!.millisecondsSinceEpoch);
+          if (s.isBefore(dayStart)) s = dayStart;
+          if (t.isAfter(dayEnd)) t = dayEnd;
+          if (!t.isAfter(s)) continue;
+          out.add(ExternalBusyBlock(
+              start: s,
+              end: t,
+              title: e.title ?? '',
+              calendarId: id,
+              calendarName: names[id] ?? ''));
+        }
+      } catch (e) {
+        debugPrint('CalendarSyncService.busyBlocksFor($id) failed: $e');
+      }
+    }
+    out.sort((a, b) => a.start.compareTo(b.start));
+    return out;
+  }
+
+  bool _selectionLoaded = false;
+
   /// Reads the saved calendar selection.
   Future<void> loadSelection() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       selectedIds.value = (prefs.getStringList(selectedKey) ?? const []).toSet();
+      _selectionLoaded = true;
     } catch (e) {
       debugPrint('CalendarSyncService.loadSelection failed: $e');
     }

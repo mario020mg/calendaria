@@ -75,6 +75,11 @@
   `calendar_sync_selected_ids` by `setSelected()`. Every call returns
   false/empty with no plugin call while `readEnabled` is off. Settings shows
   the calendars as checkboxes under the "Read my calendars" switch.
+  `busyBlocksFor(date)` returns that date's busy time from the picked
+  calendars as `ExternalBusyBlock`s (models.dart: local start/end, title,
+  calendar id/name; `startMinute`/`endMinute` 0..1440), sorted by start.
+  It skips all-day, free/transparent and cancelled events and clips each one
+  to the date. It loads the saved selection itself if needed.
 - `plan_notifications.dart` — `PlanNotifications` (singleton), plan
   reminders with `flutter_local_notifications`: `DayPlanDao.savePlan` calls
   `schedulePlan`, which replaces that day's reminders with one per block
