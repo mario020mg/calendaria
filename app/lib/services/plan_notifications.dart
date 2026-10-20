@@ -160,14 +160,23 @@ class PlanNotifications {
     }
   }
 
-  /// Switches gentle coach mode on or off and reschedules today's saved plan
-  /// so its coach notifications appear or go away.
+  /// Switches gentle coach mode on or off. Off cancels every pending coach
+  /// notification (any day); on reschedules today's saved plan so its coach
+  /// notifications appear.
   Future<void> setCoachMode(bool on) async {
     coachMode.value = on;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_coachKey, on);
     if (!_ready) return;
     try {
+      if (!on) {
+        for (final pending in await _plugin.pendingNotificationRequests()) {
+          if (pending.id >= _coachIdOffset) {
+            await _plugin.cancel(id: pending.id);
+          }
+        }
+        return;
+      }
       final plan =
           await Repository.instance.dayPlan.getPlanForDate(DateTime.now());
       if (plan != null) await schedulePlan(plan);
@@ -284,11 +293,14 @@ class PlanNotifications {
     }
   }
 
-  /// Drops the reminder of a block that was marked done.
+  /// Drops the reminder of a block that was marked done, with its coach
+  /// heads-up and "still on it?" check-in.
   Future<void> cancelBlock(int blockId) async {
     if (!_ready) return;
     try {
       await _plugin.cancel(id: blockId);
+      await _plugin.cancel(id: headsUpId(blockId));
+      await _plugin.cancel(id: stillOnItId(blockId));
     } catch (e) {
       debugPrint('PlanNotifications.cancelBlock failed: $e');
     }
