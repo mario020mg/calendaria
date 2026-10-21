@@ -1,6 +1,7 @@
 import '../../models/models.dart';
 import '../../utils/rep_split.dart';
 import '../app_database.dart';
+import '../change_tracker.dart';
 
 class ObjectiveDao {
   ObjectiveDao(this._appDb);
@@ -10,16 +11,20 @@ class ObjectiveDao {
 
   Future<List<Objective>> getObjectives() async {
     final d = await _appDb.db;
-    final rows = await d.query('Objectives');
+    final rows = await d.query('Objectives', where: 'deleted = 0');
     final objectives = <Objective>[];
     for (final row in rows) {
       final m = Objective.fromMap(row);
       final entries = await d.query('Objective_entries',
-          where: 'Objective_id = ?', whereArgs: [m.id], orderBy: 'date ASC');
+          where: 'Objective_id = ? AND deleted = 0',
+          whereArgs: [m.id],
+          orderBy: 'date ASC');
       // Insertion order is the order the user listed them in, which is the
       // step order of a step-by-step objective.
       final metricRows = await d.query('metrics',
-          where: 'Objective_id = ?', whereArgs: [m.id], orderBy: 'id ASC');
+          where: 'Objective_id = ? AND deleted = 0',
+          whereArgs: [m.id],
+          orderBy: 'id ASC');
       objectives.add(m.copyWith(
         history: entries.map(ObjectiveEntry.fromMap).toList(),
         metrics: metricRows.map(Metric.fromMap).toList(),
@@ -30,10 +35,11 @@ class ObjectiveDao {
 
   Future<void> updateObjective(Objective m) async {
     final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
     // Usamos m.toMap() para mantener la consistencia con el resto del código y tus modelos
     await d.update(
       'Objectives',
-      m.toMap(),
+      t.next().update(m.toMap()),
       where: 'id = ?',
       whereArgs: [m.id],
     );
@@ -41,22 +47,34 @@ class ObjectiveDao {
 
   Future<Objective> insertObjective(Objective m) async {
     final d = await _appDb.db;
-    final id = await d.insert('Objectives', m.toMap());
+    final t = await ChangeTracker.instance.ready(d);
+    final id = await d.insert('Objectives', t.next().insert(m.toMap()));
     return m.copyWith(id: id);
   }
 
+  /// Tombstones the objective with its history entries and metrics (soft
+  /// deletes don't trigger the ON DELETE CASCADE).
   Future<void> deleteObjective(int id) async {
     final d = await _appDb.db;
-    // Si configuras foreign_keys ON en el _init, estas eliminaciones manuales ya no harían falta,
-    // pero las dejamos por seguridad si tus modelos no manejan la cascada interna.
-    await d.delete('Objectives', where: 'id = ?', whereArgs: [id]);
+    final t = await ChangeTracker.instance.ready(d);
+    await d.transaction((txn) async {
+      final s = t.next();
+      for (final child in ['Objective_entries', 'metrics']) {
+        await txn.update(child, s.tombstone,
+            where: 'Objective_id = ? AND deleted = 0', whereArgs: [id]);
+      }
+      await txn.update('Objectives', s.tombstone,
+          where: 'id = ?', whereArgs: [id]);
+    });
   }
 
   // ── Objective entries ────────────────────────────────────────────────
 
   Future<ObjectiveEntry> addObjectiveEntry(ObjectiveEntry e) async {
     final d = await _appDb.db;
-    final id = await d.insert('Objective_entries', e.toMap());
+    final t = await ChangeTracker.instance.ready(d);
+    final id =
+        await d.insert('Objective_entries', t.next().insert(e.toMap()));
     return e.copyWith(id: id);
   }
 
@@ -64,25 +82,29 @@ class ObjectiveDao {
 
   Future<Metric> insertIndicator(Metric ind) async {
     final d = await _appDb.db;
-    final id = await d.insert('metrics', ind.toMap());
+    final t = await ChangeTracker.instance.ready(d);
+    final id = await d.insert('metrics', t.next().insert(ind.toMap()));
     return ind.copyWith(id: id);
   }
 
   Future<void> updateIndicator(Metric ind) async {
     final d = await _appDb.db;
-    await d
-        .update('metrics', ind.toMap(), where: 'id = ?', whereArgs: [ind.id]);
+    final t = await ChangeTracker.instance.ready(d);
+    await d.update('metrics', t.next().update(ind.toMap()),
+        where: 'id = ?', whereArgs: [ind.id]);
   }
 
   /// Adds [delta] (negative to undo) to a metric's `current`, never going
   /// below 0 -- used when a day block for that metric is marked (un)done.
   /// A single UPDATE, so it can't race a stale in-memory copy of the
-  /// metric. Does nothing if the metric no longer exists.
+  /// metric. Does nothing if the metric no longer exists or is deleted.
   Future<void> addIndicatorProgress(int metricId, double delta) async {
     final d = await _appDb.db;
+    final s = (await ChangeTracker.instance.ready(d)).next();
     await d.rawUpdate(
-      'UPDATE metrics SET current = MAX(0, current + ?) WHERE id = ?',
-      [delta, metricId],
+      'UPDATE metrics SET current = MAX(0, current + ?), '
+      'updated_at = ?, device_id = ? WHERE id = ? AND deleted = 0',
+      [delta, s.updatedAt, s.deviceId, metricId],
     );
   }
 
@@ -92,22 +114,28 @@ class ObjectiveDao {
   /// anything changed.
   Future<bool> splitLongReps() async {
     final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
     return d.transaction((txn) async {
       final rows = await txn.query('metrics',
-          where: 'timePerAction > ?', whereArgs: [maxRepMinutes]);
+          where: 'timePerAction > ? AND deleted = 0',
+          whereArgs: [maxRepMinutes]);
+      if (rows.isEmpty) return false;
+      final s = t.next();
       for (final row in rows) {
         final m = splitLongRep(Metric.fromMap(row));
-        await txn
-            .update('metrics', m.toMap(), where: 'id = ?', whereArgs: [m.id]);
+        await txn.update('metrics', s.update(m.toMap()),
+            where: 'id = ?', whereArgs: [m.id]);
       }
-      return rows.isNotEmpty;
+      return true;
     });
   }
 
+  /// Tombstones every metric of the objective.
   Future<void> deleteIndicatorsForObjective(int objectiveId) async {
     final d = await _appDb.db;
-    await d
-        .delete('metrics', where: 'Objective_id = ?', whereArgs: [objectiveId]);
+    final t = await ChangeTracker.instance.ready(d);
+    await d.update('metrics', t.next().tombstone,
+        where: 'Objective_id = ? AND deleted = 0', whereArgs: [objectiveId]);
   }
 
   // ── Consolidated writes (cycle #22) ────────────────────────────────────
@@ -140,22 +168,24 @@ class ObjectiveDao {
     double? initialValue,
   }) async {
     final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
     final id = await d.transaction((txn) async {
-      final id = await txn.insert('Objectives', objective.toMap());
+      final s = t.next();
+      final id = await txn.insert('Objectives', s.insert(objective.toMap()));
       if (initialValue != null) {
         await txn.insert(
           'Objective_entries',
-          ObjectiveEntry(
+          s.insert(ObjectiveEntry(
             ObjectiveId: id,
             date: DateTime.now(),
             value: initialValue,
-          ).toMap(),
+          ).toMap()),
         );
       }
       for (final m in metrics) {
         await txn.insert(
           'metrics',
-          Metric(
+          s.insert(Metric(
             ObjectiveId: id,
             name: m.name,
             unit: m.unit,
@@ -166,7 +196,7 @@ class ObjectiveDao {
             deadline: m.deadline,
             timePerAction: m.timePerAction,
             maxRepsPerDay: m.maxRepsPerDay,
-          ).toMap(),
+          ).toMap()),
         );
       }
       return id;
@@ -179,18 +209,21 @@ class ObjectiveDao {
   /// every objective is saved or none is.
   Future<void> insertObjectives(List<Objective> objectives) async {
     final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
     await d.transaction((txn) async {
+      final s = t.next();
       for (final o in objectives) {
-        final id = await txn.insert('Objectives', o.toMap());
+        final id = await txn.insert('Objectives', s.insert(o.toMap()));
         for (final m in o.metrics) {
-          await txn.insert('metrics', m.copyWith(ObjectiveId: id).toMap());
+          await txn.insert(
+              'metrics', s.insert(m.copyWith(ObjectiveId: id).toMap()));
         }
       }
     });
   }
 
   /// Updates [objective] and atomically replaces its whole metric set with
-  /// [metrics] (delete-then-reinsert) in one transaction, instead of the
+  /// [metrics] (tombstone-then-reinsert) in one transaction, instead of the
   /// separate `updateObjective`/`deleteIndicatorsForObjective`/
   /// `insertIndicator`-loop calls this used to be.
   Future<void> updateObjectiveWithIndicators(
@@ -198,22 +231,25 @@ class ObjectiveDao {
     List<Metric> metrics,
   ) async {
     final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
     await d.transaction((txn) async {
+      final s = t.next();
       await txn.update(
         'Objectives',
-        objective.toMap(),
+        s.update(objective.toMap()),
         where: 'id = ?',
         whereArgs: [objective.id],
       );
-      await txn.delete(
+      await txn.update(
         'metrics',
-        where: 'Objective_id = ?',
+        s.tombstone,
+        where: 'Objective_id = ? AND deleted = 0',
         whereArgs: [objective.id],
       );
       for (final m in metrics) {
         await txn.insert(
           'metrics',
-          Metric(
+          s.insert(Metric(
             ObjectiveId: objective.id!,
             name: m.name,
             unit: m.unit,
@@ -224,7 +260,7 @@ class ObjectiveDao {
             deadline: m.deadline,
             timePerAction: m.timePerAction,
             maxRepsPerDay: m.maxRepsPerDay,
-          ).toMap(),
+          ).toMap()),
         );
       }
     });

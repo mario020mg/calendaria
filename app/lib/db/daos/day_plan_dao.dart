@@ -2,6 +2,7 @@ import '../../models/models.dart';
 import '../../services/calendar_sync_service.dart';
 import '../../services/plan_notifications.dart';
 import '../app_database.dart';
+import '../change_tracker.dart';
 
 class DayPlanDao {
   DayPlanDao(this._appDb);
@@ -10,12 +11,14 @@ class DayPlanDao {
   Future<DayPlan?> getPlanForDate(DateTime date) async {
     final d = await _appDb.db;
     final dateStr = date.toIso8601String().substring(0, 10);
-    final rows = await d
-        .query('day_plans', where: 'target_date = ?', whereArgs: [dateStr]);
+    final rows = await d.query('day_plans',
+        where: 'target_date = ? AND deleted = 0', whereArgs: [dateStr]);
     if (rows.isEmpty) return null;
     final plan = DayPlan.fromMap(rows.first);
     final blocks = await d.query('day_blocks',
-        where: 'plan_id = ?', whereArgs: [plan.id], orderBy: 'start ASC');
+        where: 'plan_id = ? AND deleted = 0',
+        whereArgs: [plan.id],
+        orderBy: 'start ASC');
     return DayPlan(
       id: plan.id,
       targetDate: plan.targetDate,
@@ -45,18 +48,25 @@ class DayPlanDao {
   // not only after the next reload via getPlanForDate.
   Future<DayPlan> savePlan(DayPlan plan) async {
     final d = await _appDb.db;
+    final tracker = await ChangeTracker.instance.ready(d);
     final dateStr = plan.targetDate.toIso8601String().substring(0, 10);
     final (id, savedBlocks) = await d.transaction((txn) async {
+      final s = tracker.next();
+      // A tombstoned plan for the day is revived (target_date is UNIQUE).
       final existing = await txn
           .query('day_plans', where: 'target_date = ?', whereArgs: [dateStr]);
       int id;
       if (existing.isNotEmpty) {
         id = existing.first['id'] as int;
-        await txn.delete('day_blocks', where: 'plan_id = ?', whereArgs: [id]);
-        await txn.update('day_plans', plan.toMap(),
+        await txn.update('day_blocks', s.tombstone,
+            where: 'plan_id = ? AND deleted = 0', whereArgs: [id]);
+        // Without `id`: the caller's may be stale or null.
+        final row = plan.toMap()..remove('id');
+        await txn.update('day_plans', s.update({...row, 'deleted': 0}),
             where: 'id = ?', whereArgs: [id]);
       } else {
-        id = await txn.insert('day_plans', plan.toMap());
+        id = await txn.insert(
+            'day_plans', s.insert(plan.toMap()..remove('id')));
       }
       final inserted = <DayBlock>[];
       for (final b in plan.blocks) {
@@ -72,7 +82,7 @@ class DayPlanDao {
           metricId: b.metricId,
           reps: b.reps,
         );
-        final blockId = await txn.insert('day_blocks', block.toMap());
+        final blockId = await txn.insert('day_blocks', s.insert(block.toMap()));
         inserted.add(DayBlock(
           id: blockId,
           planId: block.planId,
@@ -112,10 +122,11 @@ class DayPlanDao {
   /// the delete-then-reinsert sequences above do.
   Future<void> setBlockDone(int blockId, bool done) async {
     final d = await _appDb.db;
+    final s = (await ChangeTracker.instance.ready(d)).next();
     await d.update(
       'day_blocks',
-      {'is_done': done ? 1 : 0},
-      where: 'id = ?',
+      s.update({'is_done': done ? 1 : 0}),
+      where: 'id = ? AND deleted = 0',
       whereArgs: [blockId],
     );
     if (done) PlanNotifications.instance.cancelBlock(blockId);
@@ -131,7 +142,7 @@ class DayPlanDao {
     final rows = await d.query(
       'day_plans',
       columns: ['target_date'],
-      where: 'target_date >= ? AND target_date <= ?',
+      where: 'target_date >= ? AND target_date <= ? AND deleted = 0',
       whereArgs: [fromStr, toStr],
     );
     return {
@@ -145,7 +156,7 @@ class DayPlanDao {
     final today = DateTime.now().toIso8601String().substring(0, 10);
     final rows = await d.query(
       'day_plans',
-      where: 'target_date < ?',
+      where: 'target_date < ? AND deleted = 0',
       whereArgs: [today],
       orderBy: 'target_date DESC',
       limit: limit,
@@ -155,7 +166,7 @@ class DayPlanDao {
       final plan = DayPlan.fromMap(row);
       final blocks = await d.query(
         'day_blocks',
-        where: 'plan_id = ?',
+        where: 'plan_id = ? AND deleted = 0',
         whereArgs: [plan.id],
         orderBy: 'start ASC',
       );

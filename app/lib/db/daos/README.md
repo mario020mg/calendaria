@@ -11,6 +11,10 @@ None of these should be constructed directly outside `lib/db/repository.dart`
 - `annual_event_dao.dart` — `AnnualEventDao`
 - `objective_dao.dart` — `ObjectiveDao`
 - `day_plan_dao.dart` — `DayPlanDao`
+- `sync_dao.dart` — `SyncDao` and `SyncChange`: `changesSince` and
+  `applyRemoteChanges`, reached through `Repository` (see "Change
+  tracking" in [`../README.md`](../README.md)). Every other DAO here stamps
+  `updated_at`/`device_id` on each write and soft-deletes (`deleted = 1`).
 - `calendar_sync_event_dao.dart` — `CalendarSyncEventDao` (`eventsFor`,
   `replaceFor`: the 'DuaStella' event IDs written per plan day; `all` and
   `clear` for when the 'DuaStella' calendar is deleted)

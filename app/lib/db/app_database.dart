@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 
+import 'change_tracker.dart';
 import 'db_factory.dart';
 
 /// Owns the single sqflite [Database] connection and the schema definition.
@@ -24,7 +25,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 9,
+      version: 10,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -74,6 +75,37 @@ class AppDatabase {
       // v9: device-calendar events written for each plan day (see
       // CalendarSyncEventDao), so saving the day again replaces them.
       await _createCalendarSyncEvents(db);
+    }
+    if (oldVersion < 10) {
+      // v10: change tracking for sync (see ChangeTracker).
+      await _addSyncColumns(db);
+    }
+  }
+
+  /// Gives every synced table a globally unique `uid`, `updated_at` (epoch
+  /// ms), `device_id` and a `deleted` tombstone flag. Rows that already
+  /// exist get a random uid and are stamped as written now by this device,
+  /// so the first sync uploads them.
+  Future<void> _addSyncColumns(Database db) async {
+    final deviceId = await ChangeTracker.instance.deviceId();
+    final now = DateTime.now().millisecondsSinceEpoch;
+    for (final t in syncedTables) {
+      final name = t.name;
+      await db.execute('ALTER TABLE $name ADD COLUMN uid TEXT');
+      await db.execute(
+          'ALTER TABLE $name ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0');
+      await db.execute('ALTER TABLE $name ADD COLUMN device_id TEXT');
+      await db.execute(
+          'ALTER TABLE $name ADD COLUMN deleted INTEGER NOT NULL DEFAULT 0');
+      await db.rawUpdate(
+        'UPDATE $name SET uid = lower(hex(randomblob(16))), '
+        'updated_at = ?, device_id = ?',
+        [now, deviceId],
+      );
+      await db.execute(
+          'CREATE UNIQUE INDEX idx_${name.toLowerCase()}_uid ON $name(uid)');
+      await db.execute('CREATE INDEX idx_${name.toLowerCase()}_updated_at '
+          'ON $name(updated_at)');
     }
   }
 
@@ -225,5 +257,6 @@ class AppDatabase {
     ''');
 
     await _createCalendarSyncEvents(db);
+    await _addSyncColumns(db);
   }
 }

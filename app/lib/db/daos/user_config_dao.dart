@@ -1,5 +1,6 @@
 import '../../models/models.dart';
 import '../app_database.dart';
+import '../change_tracker.dart';
 
 class UserConfigDao {
   UserConfigDao(this._appDb);
@@ -18,11 +19,16 @@ class UserConfigDao {
   // already applied to every other parent/child DAO write in cycles #19/#22.
   Future<UserConfig> getConfig() async {
     final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
     return d.transaction((txn) async {
-      final rows = await txn.query('user_config', limit: 1);
+      final rows = await txn.query('user_config',
+          where: 'deleted = 0', orderBy: 'id ASC', limit: 1);
       if (rows.isEmpty) {
+        // Stamped at time 0 so a second device's defaults never overwrite
+        // the settings synced from the first one.
         const cfg = UserConfig();
-        final id = await txn.insert('user_config', cfg.toMap());
+        final id =
+            await txn.insert('user_config', t.seed().insert(cfg.toMap()));
         return cfg.copyWith(id: id);
       }
       return UserConfig.fromMap(rows.first);
@@ -31,10 +37,11 @@ class UserConfigDao {
 
   Future<void> saveConfig(UserConfig cfg) async {
     final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
     if (cfg.id == null) {
-      await d.insert('user_config', cfg.toMap());
+      await d.insert('user_config', t.next().insert(cfg.toMap()));
     } else {
-      await d.update('user_config', cfg.toMap(),
+      await d.update('user_config', t.next().update(cfg.toMap()),
           where: 'id = ?', whereArgs: [cfg.id]);
     }
   }

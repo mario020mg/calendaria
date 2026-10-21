@@ -86,7 +86,45 @@ entity.
   that wires up `AppDatabase` and all five DAOs in one place. Prefer
   `Repository.instance.userConfig`, `Repository.instance.dayPlan`, etc.
   from call sites; inject individual DAOs directly only where that's more
-  convenient (e.g. tests).
+  convenient (e.g. tests). It also exposes sync's two entry points,
+  `changesSince(cursor, {localOnly})` and `applyRemoteChanges(changes)`
+  (implemented in `daos/sync_dao.dart`, see "Change tracking" below).
+- `change_tracker.dart` — `syncedTables` (the ten user-data tables, parents
+  first, with their foreign keys and UNIQUE keys), `ChangeTracker` (this
+  install's `device_id`, kept in `shared_preferences` as `sync_device_id`,
+  and a monotonic clock for `updated_at`) and `SyncStamp`.
+
+## Change tracking (v10)
+
+Every table in `syncedTables` has `uid` (globally unique, UNIQUE index),
+`updated_at` (epoch ms, indexed), `device_id` and `deleted` (tombstone).
+`calendar_sync_events` is device-local and has none of them.
+
+- **Every DAO write stamps them.** Get the tracker *outside* a transaction
+  (`await ChangeTracker.instance.ready(d)`), then call `next()` inside it:
+  sqflite runs one transaction at a time, so stamps follow commit order and
+  a `changesSince` cursor never skips a write. `stamp.insert(row)` adds a
+  fresh uid; `stamp.update(row)` keeps the uid and the `deleted` flag.
+- **Nothing is hard-deleted.** Deletes and the delete-then-reinsert of
+  child rows set `deleted = 1` (`stamp.tombstone`), and soft deletes don't
+  cascade, so a parent's delete tombstones its children too. Every read
+  filters `deleted = 0`. A deleted template is renamed `deleted:<uid>` to
+  free its UNIQUE name; `savePlan` revives a tombstoned plan for its date.
+- **The lazily seeded `user_config` row is stamped at time 0**
+  (`ChangeTracker.seed()`), so a new device's defaults never beat the
+  settings synced from another device.
+- **`changesSince(cursor)`** returns `SyncChange`s (`table`, `uid`,
+  `updatedAt`, `deviceId`, `deleted`, `data`) for rows with `updated_at >
+  cursor`, oldest first. In `data`, foreign keys hold the parent's uid, not
+  the local id. `localOnly: true` keeps only this device's writes (what to
+  push). The server record id is `SyncChange.recordId` (`table:uid`).
+- **`applyRemoteChanges(changes)`** merges in one transaction, parents
+  first, last writer wins by `updatedAt` (tie: larger `deviceId`, as on the
+  server). Applied rows keep the remote `updated_at`/`device_id`, and the
+  local clock moves past them. A child whose parent isn't here is skipped. A
+  new row clashing on a UNIQUE key (template name, plan date, the settings
+  row) replaces the local one only if newer — the local row takes its uid
+  and its children become tombstones.
 
 ## Adding a new entity
 
@@ -107,6 +145,9 @@ entity.
   each plan day (`daos/calendar_sync_event_dao.dart`,
   `Repository.instance.calendarSyncEvents`). Keyed by date because
   `savePlan` re-inserts blocks under new ids.
+- **v10** adds the change-tracking columns (`uid`, `updated_at`,
+  `device_id`, `deleted`) to every synced table, giving existing rows a
+  random uid stamped now by this device (see "Change tracking").
 - **v6** adds `annual_events.year` (INTEGER, nullable): the year of a
   one-off event (e.g. 2026-11-15), or null for an event that repeats every
   year.
