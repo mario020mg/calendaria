@@ -1454,6 +1454,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get todayExternalEventBusy => 'Obsazeno';
 
   @override
+  String get settingsCoachMode => 'Laskavý kouč';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Když je těžké začít: upozornění 5 minut před každým blokem a „Pořád na tom?“, když skončí.';
+
+  @override
   String get signInTitle => 'Přihlásit se nebo vytvořit účet';
 
   @override
@@ -1483,6 +1490,20 @@ class AppLocalizationsCs extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Teď: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Začíná za 5 min: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Pořád na tom?';
+
+  @override
+  String get notifActionDone => 'Hotovo';
+
+  @override
+  String get notifActionMoveLater => 'Přesunout na později';
 
   @override
   String get progressAndDate => 'Pokrok a datum';

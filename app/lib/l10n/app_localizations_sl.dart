@@ -1466,6 +1466,13 @@ class AppLocalizationsSl extends AppLocalizations {
   String get todayExternalEventBusy => 'Zasedeno';
 
   @override
+  String get settingsCoachMode => 'Nežen trener';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Ko je težko začeti: opomnik 5 minut pred vsakim blokom in »Še vedno pri tem?«, ko se konča.';
+
+  @override
   String get signInTitle => 'Prijava ali nov račun';
 
   @override
@@ -1495,6 +1502,20 @@ class AppLocalizationsSl extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Zdaj: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Začne se čez 5 min: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Še vedno delaš na tem?';
+
+  @override
+  String get notifActionDone => 'Opravljeno';
+
+  @override
+  String get notifActionMoveLater => 'Premakni na pozneje';
 
   @override
   String get progressAndDate => 'Napredek in datum';

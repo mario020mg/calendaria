@@ -1453,6 +1453,13 @@ class AppLocalizationsBg extends AppLocalizations {
   String get todayExternalEventBusy => 'Зает';
 
   @override
+  String get settingsCoachMode => 'Мек коуч';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Когато е трудно да започнеш: напомняне 5 минути преди всеки блок и „Още ли си на него?“ в края му.';
+
+  @override
   String get signInTitle => 'Вход или нов профил';
 
   @override
@@ -1482,6 +1489,20 @@ class AppLocalizationsBg extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Сега: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Започва след 5 мин: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Още ли си на това?';
+
+  @override
+  String get notifActionDone => 'Готово';
+
+  @override
+  String get notifActionMoveLater => 'Премести по-късно';
 
   @override
   String get progressAndDate => 'Напредък и дата';

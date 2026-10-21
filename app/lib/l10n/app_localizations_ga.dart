@@ -1464,6 +1464,13 @@ class AppLocalizationsGa extends AppLocalizations {
   String get todayExternalEventBusy => 'Gafa';
 
   @override
+  String get settingsCoachMode => 'Cóitseálaí séimh';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Nuair is deacair tosú: rabhadh 5 nóiméad roimh gach bloc agus \"Fós ag obair air?\" nuair a chríochnaíonn sé.';
+
+  @override
   String get signInTitle => 'Sínigh isteach nó cruthaigh cuntas';
 
   @override
@@ -1493,6 +1500,20 @@ class AppLocalizationsGa extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Anois: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Ag tosú i gceann 5 nóim: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Fós air?';
+
+  @override
+  String get notifActionDone => 'Déanta';
+
+  @override
+  String get notifActionMoveLater => 'Bog níos déanaí';
 
   @override
   String get progressAndDate => 'Dul chun cinn agus dáta';

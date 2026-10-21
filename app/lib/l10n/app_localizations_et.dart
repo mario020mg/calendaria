@@ -1450,6 +1450,13 @@ class AppLocalizationsEt extends AppLocalizations {
   String get todayExternalEventBusy => 'Hõivatud';
 
   @override
+  String get settingsCoachMode => 'Leebe treener';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kui alustamine on raske: meeldetuletus 5 minutit enne iga plokki ja „Ikka veel sellega?“, kui see lõpeb.';
+
+  @override
   String get signInTitle => 'Logi sisse või loo konto';
 
   @override
@@ -1479,6 +1486,20 @@ class AppLocalizationsEt extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Nüüd: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Algab 5 min pärast: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Ikka selle kallal?';
+
+  @override
+  String get notifActionDone => 'Tehtud';
+
+  @override
+  String get notifActionMoveLater => 'Lükka hilisemaks';
 
   @override
   String get progressAndDate => 'Edenemine ja kuupäev';

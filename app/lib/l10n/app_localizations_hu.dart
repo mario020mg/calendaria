@@ -1452,6 +1452,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get todayExternalEventBusy => 'Foglalt';
 
   @override
+  String get settingsCoachMode => 'Kedves edző';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Amikor nehéz elkezdeni: figyelmeztetés 5 perccel minden blokk előtt, és egy „Még rajta vagy?” a végén.';
+
+  @override
   String get signInTitle => 'Bejelentkezés vagy fiók létrehozása';
 
   @override
@@ -1481,6 +1488,20 @@ class AppLocalizationsHu extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Most: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return '5 perc múlva kezdődik: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Még rajta vagy?';
+
+  @override
+  String get notifActionDone => 'Kész';
+
+  @override
+  String get notifActionMoveLater => 'Áthelyezés későbbre';
 
   @override
   String get progressAndDate => 'Haladás és dátum';

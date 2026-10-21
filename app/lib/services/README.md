@@ -12,6 +12,13 @@
   `metrics_exceed_available_time` forecast isn't shown (the breakdown's
   budget is now the whole usable window); only reps that really didn't fit
   are reported.
+- **Move to later without AI.** `AiService.moveLater(plan:, blockIndex:,
+  now:, cfg:, doneIndices:, locale:)` is static and pure, like
+  `buildLocalPlan`. The block jumps one unfinished block later; done, fixed,
+  event and free blocks, and the blocks before it, never move, and the blocks after it
+  keep their order and never start before their own start time. Used by
+  Hoy's long-press "Mover a más tarde" and by coach mode's "Move to later"
+  notification action (both through `TodayScreen._moveLater`).
 - **Which AI: `AiMode`** (`ai_mode` in `shared_preferences`, chosen in the
   introduction and in Settings → AI; `AiService.getAiMode` treats "never
   chosen" as `ownKey`, so older installs keep their key). `_callAi`
@@ -124,6 +131,41 @@
   also reschedules today's plan); before it, everything is a no-op, so tests
   get no reminders. `requestPermission()` (the introduction) and
   `setEnabled()` (Settings' "Recordatorios" switch).
+  **Gentle coach mode** (for users who struggle to get started):
+  `setCoachMode(on)` (Settings' switch) saves it in `shared_preferences`
+  (`plan_notifications_coach_mode`, default off) and publishes it on the
+  `coachMode` `ValueNotifier`; `init()` reads it back. With it on,
+  `schedulePlan` adds two notifications per block still ahead, with the same
+  day payload (`yyyy-MM-dd`), so replacing a day's reminders clears them too:
+  - a **heads-up** `headsUpLead` (5 min) before the start, id
+    `headsUpId(blockId)` = `700000000 + blockId`, title
+    `notifHeadsUpTitle`, body the plain `HH:MM–HH:MM` range;
+  - a **"still on it?"** check-in at the block's end, id
+    `stillOnItId(blockId)` = `1400000000 + blockId`, with two buttons:
+    `actionDone` (`coach_done`, runs in the background) and
+    `actionMoveLater` (`coach_move_later`, opens the app); on iOS through
+    the `coach_still_on_it` category registered in `init()`.
+  `cancelBlock` (a block marked done) cancels the block's start reminder,
+  heads-up and check-in. Turning coach mode off cancels every pending
+  notification with an id ≥ 700000000 on every day; turning it on
+  reschedules today's plan.
+  **Actions.** `init()` passes `_onResponse` (app running) and the
+  top-level `coachBackgroundResponse` (`@pragma('vm:entry-point')`, app in
+  the background or closed; it initializes the Flutter binding and plugins
+  first) to the plugin, and runs `_onResponse` for a notification that
+  launched the app (`getNotificationAppLaunchDetails`). Only "still on it?"
+  check-ins act (`_stillOnItTarget`: id ≥ `stillOnItId(0)`, block id = id −
+  `stillOnItId(0)`, day from the payload); other taps just open the app.
+  "Done" goes through `_markDone` in both handlers: it marks the block done
+  in the database, cancels its notifications and, for today's plan, adds
+  its reps to its indicator (as marking it done on Hoy does). "Move to
+  later", or a tap on the check-in, publishes a `CoachRequest(CoachAction
+  .moveLater, blockId, day)` on the `coachRequest` `ValueNotifier` (a new
+  object each time; the receiver sets `handled`). `HomeScreen` switches to
+  Hoy and `TodayScreen` moves the block with the rules (see
+  `AiService.moveLater` below); no AI is involved. Android needs the
+  plugin's `ActionBroadcastReceiver` in `AndroidManifest.xml` for the
+  background "Done".
 - `setup_guide.dart` — `SetupGuide`, the first-run guide's current step
   (usableHours → week → objectives → events → today, with `next()` and
   `back()`), saved in `shared_preferences`. The last step opens Hoy without

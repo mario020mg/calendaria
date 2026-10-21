@@ -1449,6 +1449,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get todayExternalEventBusy => 'Aizņemts';
 
   @override
+  String get settingsCoachMode => 'Saudzīgs treneris';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kad ir grūti sākt: atgādinājums 5 minūtes pirms katra bloka un “Vēl joprojām pie tā?”, kad tas beidzas.';
+
+  @override
   String get signInTitle => 'Pieteikties vai izveidot kontu';
 
   @override
@@ -1478,6 +1485,20 @@ class AppLocalizationsLv extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Tagad: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Sākas pēc 5 min: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Joprojām pie tā?';
+
+  @override
+  String get notifActionDone => 'Izdarīts';
+
+  @override
+  String get notifActionMoveLater => 'Pārcelt uz vēlāku';
 
   @override
   String get progressAndDate => 'Progress un datums';

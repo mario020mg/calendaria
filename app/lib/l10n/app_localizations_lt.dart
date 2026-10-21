@@ -1459,6 +1459,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get todayExternalEventBusy => 'Užimta';
 
   @override
+  String get settingsCoachMode => 'Švelnus treneris';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kai sunku pradėti: priminimas 5 minutės prieš kiekvieną bloką ir „Vis dar užsiėmęs?“, kai jis baigiasi.';
+
+  @override
   String get signInTitle => 'Prisijungti arba sukurti paskyrą';
 
   @override
@@ -1488,6 +1495,20 @@ class AppLocalizationsLt extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Dabar: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Prasideda po 5 min.: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Vis dar dirbi?';
+
+  @override
+  String get notifActionDone => 'Atlikta';
+
+  @override
+  String get notifActionMoveLater => 'Perkelti vėliau';
 
   @override
   String get progressAndDate => 'Pažanga ir data';

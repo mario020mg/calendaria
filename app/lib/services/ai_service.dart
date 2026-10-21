@@ -573,6 +573,185 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
     return _parseResponse(raw, ctx, cfg);
   }
 
+  /// "Move to later", with the app's rules and no AI. The block at
+  /// [blockIndex] goes after the next unfinished block (with none, it starts
+  /// again at [now], or right after its own end when it hasn't started yet),
+  /// and it and every unfinished block after it are placed again, in that
+  /// order, at or after [now] and never before their own start, around
+  /// everything that stays put: done blocks ([DayBlock.isDone] or in
+  /// [doneIndices]), blocks before the moved one, fixed commitments, events
+  /// and free time. Nothing goes outside the usable hours: an indicator
+  /// block that doesn't fit keeps the whole reps that do and the rest goes
+  /// to "No caben hoy" (`breakdown.unplaced`); any other block that doesn't
+  /// fit becomes a warning. Done blocks come back with `isDone: true`, so the
+  /// caller can mark them done again after `DayPlanDao.savePlan`.
+  static DayPlan moveLater({
+    required DayPlan plan,
+    required int blockIndex,
+    required TimeOfDay now,
+    required UserConfig cfg,
+    Set<int> doneIndices = const {},
+    Locale? locale,
+  }) {
+    final blocks = plan.blocks;
+    if (blockIndex < 0 || blockIndex >= blocks.length) return plan;
+    bool isDone(int i) => blocks[i].isDone || doneIndices.contains(i);
+    final moved = blocks[blockIndex];
+    if (isDone(blockIndex) || moved.origin == 'fixed' || moved.isFree) {
+      return plan;
+    }
+
+    DayBlock copy(DayBlock b,
+            {int? start, int? end, String? description, double? reps,
+            bool done = false}) =>
+        DayBlock(
+          start: start == null ? b.start : _fromMinutes(start),
+          end: end == null ? b.end : _fromMinutes(end),
+          action: b.action,
+          description: description ?? b.description,
+          priority: b.priority,
+          origin: b.origin,
+          isFree: b.isFree,
+          isDone: done,
+          metricId: b.metricId,
+          reps: reps ?? b.reps,
+        );
+
+    final nowMin = _minutesOf(now);
+    final movedStart = _minutesOf(moved.start);
+    final windowEnd = _minutesOf(cfg.usableEnd);
+    final buffer = cfg.transitionBufferMinutes;
+
+    final kept = <DayBlock>[];
+    final later = <DayBlock>[];
+    for (var i = 0; i < blocks.length; i++) {
+      if (i == blockIndex) continue;
+      final b = blocks[i];
+      if (isDone(i) ||
+          b.origin == 'fixed' ||
+          b.origin == 'event' ||
+          b.isFree ||
+          _minutesOf(b.start) < movedStart) {
+        kept.add(copy(b, done: isDone(i)));
+      } else {
+        later.add(b);
+      }
+    }
+    later.sort(_compareByStart);
+    final jump = later.indexWhere((b) => b.origin != 'rest');
+    final order = [...later]..insert(jump + 1, moved);
+
+    var cursor = math.max(nowMin, _minutesOf(cfg.usableStart));
+    if (jump == -1 && movedStart > nowMin) {
+      cursor = math.max(cursor, _minutesOf(moved.end));
+    }
+
+    final l = l10nFor(locale);
+    final warnings = [...plan.warnings];
+    final unplaced = <int, UnplacedReps>{
+      for (final u in plan.breakdown?.unplaced ?? const <UnplacedReps>[])
+        u.metricId: u,
+    };
+    final placed = <DayBlock>[];
+    for (final b in order) {
+      final earliest = identical(b, moved)
+          ? cursor
+          : math.max(cursor, _minutesOf(b.start));
+      final gaps = _gaps([...kept, ...placed], earliest, windowEnd, buffer);
+      final duration = b.durationMinutes;
+      final reps = b.reps;
+      final metricId = b.metricId;
+      int? start;
+      var minutes = duration;
+      var fitReps = reps;
+      for (final (gapStart, gapEnd) in gaps) {
+        if (gapEnd - gapStart >= duration) {
+          start = gapStart;
+          break;
+        }
+      }
+      // Too long for any gap: an indicator block keeps the whole reps that
+      // fit in the first gap with room for at least one.
+      if (start == null && metricId != null && reps != null && reps > 0) {
+        final perRep = duration / reps;
+        for (final (gapStart, gapEnd) in gaps) {
+          var k = reps.floorToDouble();
+          if (k == reps) k -= 1;
+          while (k >= 1 && (k * perRep - 1e-9).ceil() > gapEnd - gapStart) {
+            k -= 1;
+          }
+          if (k >= 1) {
+            start = gapStart;
+            fitReps = k;
+            minutes = (k * perRep - 1e-9).ceil();
+            break;
+          }
+        }
+      }
+      if (start == null) fitReps = 0;
+
+      if (start != null) {
+        placed.add(copy(
+          b,
+          start: start,
+          end: start + minutes,
+          reps: fitReps,
+          description: fitReps == reps
+              ? null
+              : '${_fmtReps(fitReps!)} × ${_repLabel(b)}',
+        ));
+        cursor = start + minutes;
+      }
+      if (metricId != null &&
+          reps != null &&
+          fitReps != null &&
+          fitReps < reps - 1e-9) {
+        final prev = unplaced[metricId];
+        unplaced[metricId] = UnplacedReps(
+          metricId: metricId,
+          name: prev?.name ?? _repLabel(b),
+          label: prev?.label ?? _repLabel(b),
+          reps: (prev?.reps ?? 0) + reps - fitReps,
+          minutesPerRep: prev?.minutesPerRep ?? duration / reps,
+          action: b.action,
+        );
+      } else if (start == null && b.origin != 'rest') {
+        warnings.add('📅 ${l.doesNotFitToday}: '
+            '${b.description.isNotEmpty ? b.description : b.action.localized(l)}');
+      }
+    }
+
+    final result = [...kept, ...placed]..sort(_compareByStart);
+    final breakdown = plan.breakdown?.withUnplaced(unplaced.values.toList());
+    // Without a breakdown to hold them, what didn't fit is a short note.
+    if (breakdown == null) {
+      for (final u in unplaced.values) {
+        warnings
+            .add('📅 ${l.doesNotFitToday}: ${u.name} (${_fmtReps(u.reps)})');
+      }
+    }
+    return DayPlan(
+      id: plan.id,
+      targetDate: plan.targetDate,
+      activationLevel: plan.activationLevel,
+      contextSwitches: ScheduleAnalysis.countSwitches(result),
+      aiReasoning: plan.aiReasoning,
+      warnings: warnings,
+      blocks: result,
+      breakdown: breakdown,
+    );
+  }
+
+  /// An indicator block's title without its rep count: "3 × Chess
+  /// problems" → "Chess problems", "Reading · 2.5 pages" → "Reading".
+  static String _repLabel(DayBlock b) {
+    final d = b.description;
+    final count = RegExp(r'^[\d.,]+ × ').firstMatch(d);
+    if (count != null) return d.substring(count.end);
+    final dot = d.lastIndexOf(' · ');
+    return dot > 0 ? d.substring(0, dot) : d;
+  }
+
   // ── Indicator generation ───────────────────────────────────────────────────
 
   /// How metrics are made, shared by [_metricSystemPrompt] and

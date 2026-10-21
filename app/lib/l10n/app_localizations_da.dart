@@ -1449,6 +1449,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get todayExternalEventBusy => 'Optaget';
 
   @override
+  String get settingsCoachMode => 'Venlig coach';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Når det er svært at komme i gang: en påmindelse 5 minutter før hver blok og et \"stadig i gang?\", når den slutter.';
+
+  @override
   String get signInTitle => 'Log ind eller opret konto';
 
   @override
@@ -1478,6 +1485,20 @@ class AppLocalizationsDa extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Nu: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Starter om 5 min: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Stadig i gang?';
+
+  @override
+  String get notifActionDone => 'Færdig';
+
+  @override
+  String get notifActionMoveLater => 'Flyt til senere';
 
   @override
   String get progressAndDate => 'Fremskridt og dato';

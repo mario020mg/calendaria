@@ -1466,6 +1466,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get todayExternalEventBusy => 'Ocupat';
 
   @override
+  String get settingsCoachMode => 'Antrenor blând';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Când e greu să începi: o atenționare cu 5 minute înainte de fiecare bloc și un „Încă la asta?” la final.';
+
+  @override
   String get signInTitle => 'Autentifică-te sau creează cont';
 
   @override
@@ -1495,6 +1502,20 @@ class AppLocalizationsRo extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Acum: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Începe în 5 min: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Încă lucrezi la asta?';
+
+  @override
+  String get notifActionDone => 'Gata';
+
+  @override
+  String get notifActionMoveLater => 'Mută mai târziu';
 
   @override
   String get progressAndDate => 'Progres și dată';

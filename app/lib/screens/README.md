@@ -95,6 +95,22 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   "Próximos meses" (cycle #62): an AppBar `Icons.calendar_month` button
   pushes `upcoming_months_screen.dart` with the same `_dayPlanDao`/
   `_annualEventDao`; a day popped back goes through `_selectDate`.
+  Move to later, with rules (coach mode): a block's long-press "Mover a más
+  tarde" (`TimelineBlock.onMoveLater`) calls `_moveLater(index)`, the single
+  entry point for it. It replans the rest of the day with
+  `AiService.moveLater` (no AI call, no API key; see
+  `lib/services/README.md`): the block jumps one unfinished block later,
+  and done, fixed, event and free blocks stay put. It saves the plan (which
+  reschedules its notifications) and re-persists the done blocks. "Saltar
+  este bloque" still goes through `onQuickAdjust` and the AI.
+  Coach notifications: `TodayScreen` listens to
+  `PlanNotifications.instance.coachRequest` (and checks it once after the
+  first frame, for a notification that launched the app). `_onCoachRequest`
+  marks the request `handled`, shows its day, waits for any running plan
+  change, reloads, finds the block by id and, for "Move to later" or a tap
+  on "still on it?", calls `_moveLater`. A `WidgetsBindingObserver` reloads
+  the plan when the app resumes, so a "Done" pressed on the notification in
+  the background shows up (and a later save can't undo it).
 - `upcoming_months_screen.dart` (cycle #62) — `UpcomingMonthsScreen`: the
   current month and the next two (`monthCount`) as Monday-first grids. A
   dot marks days with an annual event (`AnnualEventDao.getEvents()` +
@@ -265,6 +281,14 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   them after `saveConfig`, and both are in `_snapshot()`, so editing them
   enables "Guardar". `EventSuggestionService.search` reads the same keys and
   sends `city`/`onlineOnly` with every request (no city means online only).
+  Notification switches: "🔔 Recordatorios" (`PlanNotifications.setEnabled`)
+  and, under it, "🧭 Coach amable" (`settingsCoachMode` /
+  `settingsCoachModeHint`), a `SwitchListTile` on
+  `PlanNotifications.instance.coachMode` that calls `setCoachMode` right
+  away (it doesn't wait for "Guardar" and isn't in `_snapshot()`). On, each
+  block also gets a heads-up 5 minutes before it and a "still on it?"
+  check-in with "Done" / "Move to later" at its end; off cancels them all.
+  See `lib/services/README.md`.
 - `ai_settings_screen.dart` — now starts with the same three `AiMode`
   choices as the introduction (`AiModeTile`). The provider/key/model card
   only shows for "Mi propia key". "Guardar" saves the mode, and for "Mi
@@ -452,6 +476,9 @@ Pushed on top of a tab:
   While `SetupGuide.firstRun` (the guide was never finished) there is no ✕
   and only Eventos has "Saltar"; a replay gets ✕ and "Saltar" on every
   step.
+  It also listens to `PlanNotifications.instance.coachRequest`: an
+  unhandled move-later request from a coach notification switches to Hoy,
+  which does the move.
 
 - `objective_form_screen.dart` / `objective_detail_screen.dart` — create,
   edit, log progress on, and delete a single `Objective` and its metrics.

@@ -2555,6 +2555,18 @@ abstract class AppLocalizations {
   /// **'Busy'**
   String get todayExternalEventBusy;
 
+  /// No description provided for @settingsCoachMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle coach'**
+  String get settingsCoachMode;
+
+  /// No description provided for @settingsCoachModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For when getting started is hard: a heads-up 5 minutes before each block and a \"still on it?\" check when it ends.'**
+  String get settingsCoachModeHint;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:
@@ -2608,6 +2620,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Now: {start}–{end}'**
   String notifBody(Object start, Object end);
+
+  /// No description provided for @notifHeadsUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting in 5 min: {task}'**
+  String notifHeadsUpTitle(Object task);
+
+  /// No description provided for @notifStillOnItTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still on it?'**
+  String get notifStillOnItTitle;
+
+  /// No description provided for @notifActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get notifActionDone;
+
+  /// No description provided for @notifActionMoveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to later'**
+  String get notifActionMoveLater;
 
   /// No description provided for @progressAndDate.
   ///

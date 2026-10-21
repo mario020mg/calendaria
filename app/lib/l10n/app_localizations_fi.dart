@@ -1454,6 +1454,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get todayExternalEventBusy => 'Varattu';
 
   @override
+  String get settingsCoachMode => 'Lempeä valmentaja';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Kun aloittaminen on vaikeaa: muistutus 5 minuuttia ennen jokaista lohkoa ja ”Vieläkö sen parissa?” sen päättyessä.';
+
+  @override
   String get signInTitle => 'Kirjaudu tai luo tili';
 
   @override
@@ -1483,6 +1490,20 @@ class AppLocalizationsFi extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Nyt: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Alkaa 5 min päästä: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Vieläkö työn alla?';
+
+  @override
+  String get notifActionDone => 'Valmis';
+
+  @override
+  String get notifActionMoveLater => 'Siirrä myöhemmäksi';
 
   @override
   String get progressAndDate => 'Edistyminen ja päivämäärä';

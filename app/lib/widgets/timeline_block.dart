@@ -36,6 +36,9 @@ class TimelineBlock extends StatelessWidget {
   final VoidCallback onToggleDone;
   final void Function(String) onQuickAdjust;
 
+  /// "Move to later": replans the rest of the day with the app's rules.
+  final VoidCallback onMoveLater;
+
   const TimelineBlock({
     super.key,
     required this.block,
@@ -43,6 +46,7 @@ class TimelineBlock extends StatelessWidget {
     required this.height,
     required this.onToggleDone,
     required this.onQuickAdjust,
+    required this.onMoveLater,
   });
 
   static double _vPad(bool compact) => compact ? 4 : 8;
@@ -328,8 +332,7 @@ class TimelineBlock extends StatelessWidget {
             if (!block.isFree)
               _menuItem(ctx, Icons.check_circle_outline, l.blockMarkDone,
                   () => onToggleDone()),
-            _menuItem(ctx, Icons.schedule, l.blockMoveLater,
-                () => onQuickAdjust(l.blockMoveLaterRequest(label))),
+            _menuItem(ctx, Icons.schedule, l.blockMoveLater, onMoveLater),
             _menuItem(ctx, Icons.skip_next_outlined, l.blockSkip,
                 () => onQuickAdjust(l.blockSkipRequest(label))),
             const SizedBox(height: 8),

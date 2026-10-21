@@ -1455,6 +1455,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get todayExternalEventBusy => 'Bezet';
 
   @override
+  String get settingsCoachMode => 'Zachte coach';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Voor als beginnen moeilijk is: een seintje 5 minuten voor elk blok en een \"Nog bezig?\" als het afloopt.';
+
+  @override
   String get signInTitle => 'Inloggen of account maken';
 
   @override
@@ -1484,6 +1491,20 @@ class AppLocalizationsNl extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Nu: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Begint over 5 min: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Nog mee bezig?';
+
+  @override
+  String get notifActionDone => 'Klaar';
+
+  @override
+  String get notifActionMoveLater => 'Naar later verplaatsen';
 
   @override
   String get progressAndDate => 'Voortgang en datum';

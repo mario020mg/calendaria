@@ -1464,6 +1464,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get todayExternalEventBusy => 'Απασχολημένος';
 
   @override
+  String get settingsCoachMode => 'Ήπιος προπονητής';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Όταν δυσκολεύεσαι να ξεκινήσεις: ειδοποίηση 5 λεπτά πριν από κάθε μπλοκ και ένα «Ακόμα σε αυτό;» όταν τελειώνει.';
+
+  @override
   String get signInTitle => 'Σύνδεση ή νέος λογαριασμός';
 
   @override
@@ -1493,6 +1500,20 @@ class AppLocalizationsEl extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Τώρα: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Ξεκινά σε 5 λεπτά: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Ακόμα σε αυτό;';
+
+  @override
+  String get notifActionDone => 'Έγινε';
+
+  @override
+  String get notifActionMoveLater => 'Μετακίνηση αργότερα';
 
   @override
   String get progressAndDate => 'Πρόοδος και ημερομηνία';

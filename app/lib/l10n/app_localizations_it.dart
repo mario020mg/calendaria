@@ -1459,6 +1459,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get todayExternalEventBusy => 'Occupato';
 
   @override
+  String get settingsCoachMode => 'Coach gentile';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Per quando iniziare è difficile: un avviso 5 minuti prima di ogni blocco e un \"Ci sei ancora?\" alla fine.';
+
+  @override
   String get signInTitle => 'Accedi o crea un account';
 
   @override
@@ -1488,6 +1495,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Ora: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Inizia tra 5 min: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Ci sei ancora?';
+
+  @override
+  String get notifActionDone => 'Fatto';
+
+  @override
+  String get notifActionMoveLater => 'Sposta più tardi';
 
   @override
   String get progressAndDate => 'Progresso e data';

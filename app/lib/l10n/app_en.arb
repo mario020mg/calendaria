@@ -870,7 +870,9 @@
   "settingsCalendarNoAccess": "No access to your calendars. Tap to allow it.",
   "todayExternalEventLabel": "Calendar event",
   "todayExternalEventBusy": "Busy",
-  "signInTitle":"Sign in or create account",
+  "settingsCoachMode": "Gentle coach",
+  "settingsCoachModeHint": "For when getting started is hard: a heads-up 5 minutes before each block and a \"still on it?\" check when it ends.",
+  "signInTitle": "Sign in or create account",
   "signInAccountIntro": "Creating an account and signing in are the same step: the first time, your account is created. Your plans stay on this phone.",
   "signInWithGoogle": "Continue with Google",
   "signInOr": "or",
@@ -889,6 +891,17 @@
       }
     }
   },
+  "notifHeadsUpTitle": "Starting in 5 min: {task}",
+  "@notifHeadsUpTitle": {
+    "placeholders": {
+      "task": {
+        "type": "Object"
+      }
+    }
+  },
+  "notifStillOnItTitle": "Still on it?",
+  "notifActionDone": "Done",
+  "notifActionMoveLater": "Move to later",
   "progressAndDate": "Progress and date",
   "planLoadError": "Couldn't load the plan. Please try again.",
   "pickDay": "Pick a day",

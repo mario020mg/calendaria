@@ -1457,6 +1457,13 @@ class AppLocalizationsMt extends AppLocalizations {
   String get todayExternalEventBusy => 'Okkupat';
 
   @override
+  String get settingsCoachMode => 'Kowċ ġentili';
+
+  @override
+  String get settingsCoachModeHint =>
+      'Meta jkun diffiċli tibda: twissija 5 minuti qabel kull blokk u \"Għadek fuqu?\" meta jispiċċa.';
+
+  @override
   String get signInTitle => 'Idħol jew oħloq kont';
 
   @override
@@ -1486,6 +1493,20 @@ class AppLocalizationsMt extends AppLocalizations {
   String notifBody(Object start, Object end) {
     return 'Issa: $start–$end';
   }
+
+  @override
+  String notifHeadsUpTitle(Object task) {
+    return 'Jibda fi 5 min: $task';
+  }
+
+  @override
+  String get notifStillOnItTitle => 'Għadek fuqha?';
+
+  @override
+  String get notifActionDone => 'Lest';
+
+  @override
+  String get notifActionMoveLater => 'Ċaqlaq aktar tard';
 
   @override
   String get progressAndDate => 'Progress u data';
