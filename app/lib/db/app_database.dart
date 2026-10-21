@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:path/path.dart';
+
+import 'db_factory.dart';
 
 /// Owns the single sqflite [Database] connection and the schema definition.
 /// Entity-specific read/write logic lives in the `daos/` folder — this class
@@ -11,8 +12,15 @@ class AppDatabase {
 
   Future<Database> get db async => _db ??= await _init();
 
+  /// Sets up the platform's SQLite (see [initDatabaseFactory]: plain
+  /// `sqflite` on Android/iOS, `sqflite_common_ffi` on desktop,
+  /// `sqflite_common_ffi_web` on web). `main` calls it before anything
+  /// else; [_init] calls it again in case nothing did.
+  static void initFactory() => initDatabaseFactory();
+
   Future<Database> _init() async {
-    final path = join(await getDatabasesPath(), 'ai_calendar.db');
+    initFactory();
+    final path = await databasePath('ai_calendar.db');
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,

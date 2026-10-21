@@ -1,6 +1,7 @@
 import 'package:ai_calendar/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'l10n/l10n.dart';
+import 'db/app_database.dart';
 import 'db/repository.dart';
 import 'screens/home_screen.dart';
 import 'services/plan_notifications.dart';
@@ -8,10 +9,15 @@ import 'screens/onboarding_screen.dart';
 import 'services/auth_service.dart';
 import 'services/billing_service.dart';
 import 'services/play_billing.dart';
+import 'utils/platform_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   installGlobalErrorHandling();
+  // The platform's SQLite (mobile plugin, desktop FFI or web WASM) before
+  // any screen touches the database.
+  AppDatabase.initFactory();
   await initializeDateFormatting();
   runApp(const AiCalendarApp());
   _syncPremium();
@@ -19,8 +25,9 @@ void main() async {
 }
 
 /// Sets up plan reminders and (re)schedules today's, e.g. after the app was
-/// updated or its reminders were cleared.
+/// updated or its reminders were cleared. Android/iOS only.
 Future<void> _initNotifications() async {
+  if (!PlatformSupport.notifications) return;
   await PlanNotifications.instance.init();
   try {
     final plan =
@@ -39,7 +46,7 @@ Future<void> _syncPremium() async {
   try {
     await AuthService.instance.load();
     await BillingService.instance.load();
-    PlayBilling.instance.start();
+    if (PlayBilling.supported) PlayBilling.instance.start();
     await BillingService.instance.refreshStatus();
   } catch (e) {
     debugPrint('Premium status sync failed: $e');

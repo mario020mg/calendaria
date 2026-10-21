@@ -10,6 +10,16 @@ entity.
   `Objective_entries`, `metrics`, `day_plans`, `day_blocks`). This class
   should stay limited to connection setup and table creation — entity
   read/write logic lives in `daos/`.
+- `db_factory.dart` — `initDatabaseFactory()`/`databasePath(name)`, picked
+  by conditional export: `db_factory_io.dart` (Android/iOS keep the plain
+  `sqflite` plugin; Windows/macOS/Linux switch the global `databaseFactory`
+  to `sqflite_common_ffi` and keep the file in the app support directory
+  from `path_provider`) or `db_factory_web.dart` (`sqflite_common_ffi_web`,
+  WASM SQLite in IndexedDB; needs `web/sqlite3.wasm` + `web/sqflite_sw.js`
+  from `dart run sqflite_common_ffi_web:setup`). `main()` calls
+  `AppDatabase.initFactory()` before anything else, and `AppDatabase._init`
+  calls it again, so the right factory is always set before the first DB
+  call.
 - `daos/` — one class per entity, each taking an `AppDatabase` in its
   constructor and exposing CRUD methods that return/accept the matching
   type from `lib/models/`:

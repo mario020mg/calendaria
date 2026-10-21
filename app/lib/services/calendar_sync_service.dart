@@ -8,6 +8,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../utils/platform_support.dart';
 import 'calendar_sync_settings.dart';
 
 /// One calendar from an account on the device (Google, Apple/iCloud,
@@ -49,7 +50,11 @@ class CalendarSyncService {
   /// IDs of the calendars whose events the plan must avoid.
   final ValueNotifier<Set<String>> selectedIds = ValueNotifier(const {});
 
-  bool get _readOn => _settings.readEnabled.value;
+  /// `device_calendar` only works on Android/iOS; elsewhere every call
+  /// below returns its "off" value without touching the plugin.
+  static bool get supported => PlatformSupport.deviceCalendar;
+
+  bool get _readOn => supported && _settings.readEnabled.value;
 
   /// Whether calendar access is already granted (false while read is off).
   Future<bool> hasPermission() async {
@@ -149,7 +154,7 @@ class CalendarSyncService {
 
   // ---- Write-back: the day's plan into the 'DuaStella' calendar ----
 
-  bool get _writeOn => _settings.writeEnabled.value;
+  bool get _writeOn => supported && _settings.writeEnabled.value;
 
   /// Asks the OS for calendar access so the plan can be written; false
   /// with no plugin call while write-back is off.
@@ -177,6 +182,7 @@ class CalendarSyncService {
   /// does nothing (no plugin call) while write-back is off or calendar
   /// access isn't granted, and never throws.
   Future<void> writePlan(DayPlan plan) {
+    if (!supported) return Future.value();
     final next = _writeQueue.then((_) => _writePlan(plan));
     _writeQueue = next.catchError((Object e) {
       debugPrint('CalendarSyncService.writePlan failed: $e');
@@ -241,6 +247,8 @@ class CalendarSyncService {
   /// any pending [writePlan]. Only writable calendars named 'DuaStella' are
   /// deleted. True when nothing of DuaStella is left on the device.
   Future<bool> removeDuaStellaCalendar() {
+    // Nothing of DuaStella can be on a device without calendar support.
+    if (!supported) return Future.value(true);
     final next = _writeQueue.then((_) => _removeDuaStellaCalendar());
     _writeQueue = next.then((_) {}, onError: (Object e) {
       debugPrint('CalendarSyncService.removeDuaStellaCalendar failed: $e');
