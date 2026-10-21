@@ -6,6 +6,9 @@
 // `accounts`, `login_codes` and `sessions` back sign-in (see auth.js); a
 // user's id is their account id (`acc_<uuid>`). `demo_uses` holds a hash of
 // each email that used its free demo call (ai.js); it outlives the account.
+// `sync_records` holds each account's end-to-end encrypted sync blobs
+// (sync.js): an opaque record id, its change time, device id, nonce and
+// ciphertext, and no plaintext of the person's data.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -13,6 +16,9 @@ const Database = require('better-sqlite3');
 
 // Subscription statuses that grant Premium (Stripe's names).
 const PREMIUM_STATUSES = new Set(['active', 'trialing']);
+
+// Thrown inside the sync push transaction to roll it back.
+class SyncLimitError extends Error {}
 
 function openDatabase(databasePath) {
   if (databasePath !== ':memory:') {
@@ -69,6 +75,19 @@ function openDatabase(databasePath) {
       email_hash TEXT PRIMARY KEY,
       created_at INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS sync_records (
+      seq         INTEGER PRIMARY KEY AUTOINCREMENT,
+      account_id  TEXT NOT NULL,
+      record_id   TEXT NOT NULL,
+      updated_at  INTEGER NOT NULL,
+      device_id   TEXT NOT NULL,
+      nonce       TEXT NOT NULL,
+      ciphertext  TEXT NOT NULL,
+      received_at INTEGER NOT NULL,
+      UNIQUE (account_id, record_id)
+    );
+    CREATE INDEX IF NOT EXISTS sync_records_account_seq
+      ON sync_records (account_id, seq);
   `);
   // Email + password sign-in (website): added to databases created before it.
   const accountColumns = db.prepare('PRAGMA table_info(accounts)').all().map((c) => c.name);
@@ -172,6 +191,25 @@ function openDatabase(databasePath) {
       'INSERT OR IGNORE INTO demo_uses (email_hash, created_at) VALUES (?, ?)'
     ),
     deleteDemoUse: db.prepare('DELETE FROM demo_uses WHERE email_hash = ?'),
+
+    getSyncRecord: db.prepare(
+      'SELECT seq, updated_at, device_id, LENGTH(ciphertext) AS size FROM sync_records WHERE account_id = ? AND record_id = ?'
+    ),
+    syncBytesOf: db.prepare(
+      'SELECT COALESCE(SUM(LENGTH(ciphertext)), 0) AS bytes FROM sync_records WHERE account_id = ?'
+    ),
+    syncCursorOf: db.prepare(
+      'SELECT COALESCE(MAX(seq), 0) AS cursor FROM sync_records WHERE account_id = ?'
+    ),
+    deleteSyncRecord: db.prepare('DELETE FROM sync_records WHERE seq = ?'),
+    insertSyncRecord: db.prepare(`
+      INSERT INTO sync_records (account_id, record_id, updated_at, device_id, nonce, ciphertext, received_at)
+      VALUES (@accountId, @id, @updatedAt, @deviceId, @nonce, @ciphertext, @now)
+    `),
+    pullSyncRecords: db.prepare(
+      'SELECT * FROM sync_records WHERE account_id = ? AND seq > ? ORDER BY seq LIMIT ?'
+    ),
+    deleteSyncRecordsOf: db.prepare('DELETE FROM sync_records WHERE account_id = ?'),
   };
 
   // The free demo is tracked by a hash of the email, not the account id, so
@@ -196,7 +234,34 @@ function openDatabase(databasePath) {
     stmts.deleteSubscriptionOf.run(accountId);
     stmts.deleteCustomerOf.run(accountId);
     stmts.deleteSearchesOf.run(accountId);
+    stmts.deleteSyncRecordsOf.run(accountId);
     stmts.deleteAccount.run(accountId);
+  });
+
+  // Stores a push of encrypted sync records in one transaction. A record
+  // replaces the stored one only when it is newer (last writer wins by
+  // `updatedAt`, ties by `deviceId`); a replaced record is re-inserted so it
+  // gets a new cursor. Nothing is written if the account would go over
+  // `maxBytes` of ciphertext.
+  const pushSync = db.transaction((accountId, records, maxBytes) => {
+    let { bytes } = stmts.syncBytesOf.get(accountId);
+    const now = Date.now();
+    let accepted = 0;
+    let skipped = 0;
+    for (const record of records) {
+      const existing = stmts.getSyncRecord.get(accountId, record.id);
+      if (existing && (existing.updated_at > record.updatedAt
+        || (existing.updated_at === record.updatedAt && existing.device_id >= record.deviceId))) {
+        skipped += 1;
+        continue;
+      }
+      bytes += record.ciphertext.length - (existing ? existing.size : 0);
+      if (bytes > maxBytes) throw new SyncLimitError();
+      if (existing) stmts.deleteSyncRecord.run(existing.seq);
+      stmts.insertSyncRecord.run({ accountId, now, ...record });
+      accepted += 1;
+    }
+    return { accepted, skipped, cursor: stmts.syncCursorOf.get(accountId).cursor };
   });
 
   // Checks the quota and records the search in one transaction, so concurrent
@@ -418,9 +483,27 @@ function openDatabase(databasePath) {
       return claimInstall(installId, accountId);
     },
 
-    // Removes the account and everything stored for it.
+    // Removes the account and everything stored for it (sync records included).
     deleteAccount(accountId) {
       deleteAccountData(accountId);
+    },
+
+    // --- Encrypted sync (see sync.js) ------------------------------------
+
+    // `{ accepted, skipped, cursor }`, or `{ tooLarge: true }` (nothing saved)
+    // when the account would store more than `maxBytes` of ciphertext.
+    pushSyncRecords(accountId, records, maxBytes) {
+      try {
+        return pushSync(accountId, records, maxBytes);
+      } catch (err) {
+        if (err instanceof SyncLimitError) return { tooLarge: true };
+        throw err;
+      }
+    },
+
+    // Up to `limit` stored records with a cursor (`seq`) above `since`, oldest first.
+    pullSyncRecords(accountId, since, limit) {
+      return stmts.pullSyncRecords.all(accountId, since, limit);
     },
 
     close() {

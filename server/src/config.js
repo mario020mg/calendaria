@@ -76,6 +76,10 @@ const config = {
   aiModel: process.env.AI_MODEL
     || (aiProvider === 'openai' ? 'gpt-5' : 'claude-sonnet-5-5'),
   aiTimeoutMs: positiveInt(process.env.AI_TIMEOUT_MS, 60000),
+  // Encrypted sync (sync.js): ciphertext stored per account, and push/pull
+  // requests allowed per account per minute.
+  syncMaxAccountBytes: positiveInt(process.env.SYNC_MAX_ACCOUNT_MB, 50) * 1024 * 1024,
+  syncRequestsPerMinute: positiveInt(process.env.SYNC_REQUESTS_PER_MINUTE, 120),
   // SMTP server for the sign-in code emails. Without a host, codes are only
   // logged (development); in production, sign-in then answers 503.
   smtpHost: (process.env.SMTP_HOST || '').trim(),

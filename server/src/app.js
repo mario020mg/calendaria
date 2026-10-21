@@ -9,6 +9,7 @@ const { createGooglePlay } = require('./googlePlay');
 const { createEvents } = require('./events');
 const { createAi } = require('./ai');
 const { createAuth } = require('./auth');
+const { createSync } = require('./sync');
 const { createMailer } = require('./mailer');
 
 // `deps.db` / `deps.stripe` / `deps.fetch` / `deps.mailer` can be injected; by
@@ -58,6 +59,7 @@ function createApp(config, deps = {}) {
     console.warn('[server] No AI API key set: DuaStella AI (/api/ai) is disabled');
   }
   const ai = createAi({ config, db, auth, fetchImpl: deps.fetch });
+  const sync = createSync({ config, db, auth });
 
   const api = express.Router();
   // The webhook needs the raw body for signature checks, so it is registered
@@ -65,6 +67,8 @@ function createApp(config, deps = {}) {
   api.post('/webhook', express.raw({ type: '*/*' }), payments.webhook);
   // `/ai` parses its own, larger JSON bodies (images), so it also goes first.
   api.use(ai.router);
+  // So does `/sync/push` (batches of encrypted records).
+  api.use(sync.router);
   api.use(express.json());
 
   api.get('/health', (req, res) => {
