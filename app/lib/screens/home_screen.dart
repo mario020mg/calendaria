@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../services/ai_service.dart';
+import '../services/billing_service.dart';
+import '../services/server_status.dart';
 import '../services/setup_guide.dart';
 import '../theme/app_theme.dart';
 import '../widgets/guide_insight_sheets.dart';
@@ -20,7 +22,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // Tab order of the bottom bar (then Semana = 3, Ajustes = 4).
   static const _today = 0, _objectives = 1, _events = 2;
 
@@ -53,14 +55,68 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
     _guide.addListener(_onGuideChanged);
     _guide.load();
+    WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _guide.removeListener(_onGuideChanged);
     _poll?.cancel();
     _objectivesOpened.dispose();
     super.dispose();
+  }
+
+  /// Back in the foreground while offline: check whether the server is
+  /// reachable again.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        ServerStatus.instance.offline.value) {
+      _retryServer();
+    }
+  }
+
+  /// The offline badge's retry: once the server answers again, Premium is
+  /// re-checked (until then its cached value stays).
+  Future<void> _retryServer() async {
+    if (!await ServerStatus.instance.recheck()) return;
+    try {
+      await BillingService.instance.refreshStatus();
+    } catch (e) {
+      debugPrint('HomeScreen._retryServer: premium refresh failed: $e');
+    }
+  }
+
+  /// Shown above the bottom bar while the last server call failed. Nothing
+  /// is blocked: plans, objectives, events and templates are all local.
+  Widget _offlineBadge(BuildContext context) {
+    final l = context.l10n;
+    return Material(
+      color: AppColors.surface,
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 2, 8, 2),
+          child: Row(children: [
+            const Icon(Icons.cloud_off, size: 16, color: AppColors.onSurface),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(l.offlineBadge,
+                  style: const TextStyle(
+                      color: AppColors.onSurface, fontSize: 12)),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact),
+              onPressed: _retryServer,
+              child: Text(l.retry),
+            ),
+          ]),
+        ),
+      ),
+    );
   }
 
   int? _tabFor(GuideStep? step) => switch (step) {
@@ -241,6 +297,11 @@ class _HomeScreenState extends State<HomeScreen> {
         children: _screens,
       ),
       bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
+        ValueListenableBuilder<bool>(
+          valueListenable: ServerStatus.instance.offline,
+          builder: (context, offline, _) =>
+              offline ? _offlineBadge(context) : const SizedBox.shrink(),
+        ),
         if (banner != null) banner,
         NavigationBar(
           selectedIndex: _idx,

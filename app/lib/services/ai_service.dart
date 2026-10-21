@@ -15,6 +15,7 @@ import '../utils/step_deadlines.dart';
 import './auth_service.dart';
 import './billing_service.dart';
 import './calendar_engine/calendar_engine.dart';
+import './server_status.dart';
 
 // ── Exceptions ─────────────────────────────────────────────────────────────────
 
@@ -262,7 +263,7 @@ final class DuaStellaProvider implements AiProvider {
       throw const DuaStellaAiException(DuaStellaAiError.signedOut);
     }
     final base = await BillingService.instance.getBaseUrl();
-    final response = await _client.post(
+    final response = await ServerStatus.instance.track(_client.post(
       Uri.parse('$base/api/ai'),
       headers: {
         HttpHeaders.contentTypeHeader: 'application/json',
@@ -277,7 +278,7 @@ final class DuaStellaProvider implements AiProvider {
             {'mediaType': i.mediaType, 'data': i.base64Data},
         ],
       }),
-    );
+    ));
 
     if (response.statusCode == 401) {
       throw const DuaStellaAiException(DuaStellaAiError.signedOut);

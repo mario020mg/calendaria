@@ -15,6 +15,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get errorFallback => 'Ceva n-a mers bine. Încearcă din nou.';
 
   @override
+  String get offlineBadge =>
+      'Offline · datele tale sunt salvate pe acest dispozitiv';
+
+  @override
   String get activationRecovery => 'Zi de recuperare';
 
   @override

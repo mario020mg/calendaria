@@ -15,6 +15,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get errorFallback => 'Něco se pokazilo. Zkus to znovu.';
 
   @override
+  String get offlineBadge =>
+      'Offline · tvoje data jsou uložena v tomto zařízení';
+
+  @override
   String get activationRecovery => 'Den regenerace';
 
   @override

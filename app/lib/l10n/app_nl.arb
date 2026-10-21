@@ -2,6 +2,7 @@
   "@@locale": "nl",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Er ging iets mis. Probeer het opnieuw.",
+  "offlineBadge": "Offline · je gegevens zijn op dit apparaat opgeslagen",
   "activationRecovery": "Hersteldag",
   "activationSoft": "Rustig tempo",
   "activationNormal": "Normale dag",

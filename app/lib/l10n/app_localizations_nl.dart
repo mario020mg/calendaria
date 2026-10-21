@@ -15,6 +15,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get errorFallback => 'Er ging iets mis. Probeer het opnieuw.';
 
   @override
+  String get offlineBadge =>
+      'Offline · je gegevens zijn op dit apparaat opgeslagen';
+
+  @override
   String get activationRecovery => 'Hersteldag';
 
   @override

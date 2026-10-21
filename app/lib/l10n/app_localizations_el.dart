@@ -15,6 +15,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get errorFallback => 'Κάτι πήγε στραβά. Δοκίμασε ξανά.';
 
   @override
+  String get offlineBadge =>
+      'Εκτός σύνδεσης · τα δεδομένα σου είναι αποθηκευμένα σε αυτή τη συσκευή';
+
+  @override
   String get activationRecovery => 'Ημέρα αποκατάστασης';
 
   @override

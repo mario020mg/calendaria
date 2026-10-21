@@ -40,8 +40,9 @@ Future<void> _initNotifications() async {
 
 /// Loads the saved session and the cached premium flag, starts listening to
 /// Google Play purchases (once the session is there to verify them), then
-/// re-checks the flag with the server in the background (offline is fine:
-/// the cached value stays).
+/// re-checks the flag with the server in the background. Not awaited, so
+/// startup never waits on the network; offline the cached value stays and
+/// `ServerStatus` shows the offline badge.
 Future<void> _syncPremium() async {
   try {
     await AuthService.instance.load();

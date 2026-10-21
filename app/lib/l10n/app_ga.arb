@@ -2,6 +2,7 @@
   "@@locale": "ga",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Tharla earráid. Bain triail eile as.",
+  "offlineBadge": "As líne · tá do chuid sonraí sábháilte ar an ngléas seo",
   "activationRecovery": "Lá téarnaimh",
   "activationSoft": "Luas réidh",
   "activationNormal": "Gnáthlá",

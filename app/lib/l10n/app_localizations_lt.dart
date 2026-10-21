@@ -15,6 +15,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get errorFallback => 'Kažkas nepavyko. Bandyk dar kartą.';
 
   @override
+  String get offlineBadge =>
+      'Neprisijungta · tavo duomenys išsaugoti šiame įrenginyje';
+
+  @override
   String get activationRecovery => 'Atsigavimo diena';
 
   @override

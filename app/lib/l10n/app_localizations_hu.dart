@@ -15,6 +15,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get errorFallback => 'Valami hiba történt. Próbáld újra.';
 
   @override
+  String get offlineBadge =>
+      'Offline · az adataid ezen az eszközön vannak mentve';
+
+  @override
   String get activationRecovery => 'Pihenőnap';
 
   @override

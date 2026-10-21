@@ -15,6 +15,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get errorFallback => 'Niečo sa pokazilo. Skús to znova.';
 
   @override
+  String get offlineBadge =>
+      'Offline · tvoje údaje sú uložené v tomto zariadení';
+
+  @override
   String get activationRecovery => 'Deň regenerácie';
 
   @override

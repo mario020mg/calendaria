@@ -2,6 +2,7 @@
   "@@locale": "fi",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Jokin meni pieleen. Yritä uudelleen.",
+  "offlineBadge": "Ei yhteyttä · tietosi on tallennettu tälle laitteelle",
   "activationRecovery": "Palautumispäivä",
   "activationSoft": "Kevyt tahti",
   "activationNormal": "Tavallinen päivä",

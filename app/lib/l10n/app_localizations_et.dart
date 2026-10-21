@@ -15,6 +15,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get errorFallback => 'Midagi läks valesti. Proovi uuesti.';
 
   @override
+  String get offlineBadge =>
+      'Võrguühenduseta · sinu andmed on salvestatud selles seadmes';
+
+  @override
   String get activationRecovery => 'Taastumispäev';
 
   @override

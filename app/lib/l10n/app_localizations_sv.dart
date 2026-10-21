@@ -15,6 +15,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get errorFallback => 'Något gick fel. Försök igen.';
 
   @override
+  String get offlineBadge => 'Offline · dina data är sparade på den här enheten';
+
+  @override
   String get activationRecovery => 'Återhämtningsdag';
 
   @override

@@ -2,6 +2,7 @@
   "@@locale": "lt",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Kažkas nepavyko. Bandyk dar kartą.",
+  "offlineBadge": "Neprisijungta · tavo duomenys išsaugoti šiame įrenginyje",
   "activationRecovery": "Atsigavimo diena",
   "activationSoft": "Ramus tempas",
   "activationNormal": "Įprasta diena",

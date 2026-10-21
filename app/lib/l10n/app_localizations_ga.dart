@@ -15,6 +15,10 @@ class AppLocalizationsGa extends AppLocalizations {
   String get errorFallback => 'Tharla earráid. Bain triail eile as.';
 
   @override
+  String get offlineBadge =>
+      'As líne · tá do chuid sonraí sábháilte ar an ngléas seo';
+
+  @override
   String get activationRecovery => 'Lá téarnaimh';
 
   @override

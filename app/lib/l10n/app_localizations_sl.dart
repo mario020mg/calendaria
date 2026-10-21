@@ -15,6 +15,10 @@ class AppLocalizationsSl extends AppLocalizations {
   String get errorFallback => 'Prišlo je do napake. Poskusi znova.';
 
   @override
+  String get offlineBadge =>
+      'Brez povezave · tvoji podatki so shranjeni v tej napravi';
+
+  @override
   String get activationRecovery => 'Dan za regeneracijo';
 
   @override

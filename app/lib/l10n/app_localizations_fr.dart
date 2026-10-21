@@ -15,6 +15,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get errorFallback => 'Une erreur s\'est produite. Veuillez réessayer.';
 
   @override
+  String get offlineBadge =>
+      'Hors ligne · vos données sont enregistrées sur cet appareil';
+
+  @override
   String get activationRecovery => 'Jour de récupération';
 
   @override

@@ -15,6 +15,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get errorFallback => 'Нещо се обърка. Опитай отново.';
 
   @override
+  String get offlineBadge =>
+      'Офлайн · данните ви са запазени на това устройство';
+
+  @override
   String get activationRecovery => 'Ден за възстановяване';
 
   @override

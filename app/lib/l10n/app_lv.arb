@@ -2,6 +2,7 @@
   "@@locale": "lv",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
+  "offlineBadge": "Bezsaistē · tavi dati ir saglabāti šajā ierīcē",
   "activationRecovery": "Atjaunošanās diena",
   "activationSoft": "Mierīgs temps",
   "activationNormal": "Parasta diena",

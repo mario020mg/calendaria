@@ -49,6 +49,20 @@
   `PurchaseOwnedElsewhereException`); the status also carries `store`
   (`google`/`stripe`), cached like the plan. `playSubscriptionsUrl(plan)`
   is Google Play's page to manage the subscription.
+- `server_status.dart` — `ServerStatus` (singleton), whether our server
+  answered the last call. Every request to `server/` (`BillingService`,
+  `AuthService`, `EventSuggestionService.search`, `ObjectiveDemoService.run`,
+  `DuaStellaProvider`) is wrapped in `ServerStatus.instance.track(...)`,
+  each with its own timeout: any HTTP answer sets `offline` to false, a
+  thrown error (no network, DNS, TLS, timeout) sets it to true. `HomeScreen`
+  shows an "offline" strip above the bottom bar while it's true, with a
+  retry (`recheck()` → `GET /api/health`, then `refreshStatus`); it also
+  rechecks when the app comes back to the foreground. Nothing waits on the
+  server: startup's `_syncPremium` isn't awaited, `refreshStatus` throws
+  `BillingOfflineException` and keeps the cached Premium flag, and every
+  screen catches these errors. Plans ("Generar" → `buildLocalPlan`) and all
+  CRUD are local. Direct calls to Anthropic/OpenAI with the user's key are
+  not tracked (they aren't our server).
 - `play_billing.dart` — `PlayBilling` (singleton), Premium on Android via
   `in_app_purchase` (Google Play Billing). `start()` (from `main.dart`)
   listens to Google Play's purchase updates; each purchased or restored

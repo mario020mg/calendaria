@@ -2,6 +2,7 @@
   "@@locale": "ro",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Ceva n-a mers bine. Încearcă din nou.",
+  "offlineBadge": "Offline · datele tale sunt salvate pe acest dispozitiv",
   "activationRecovery": "Zi de recuperare",
   "activationSoft": "Ritm lejer",
   "activationNormal": "Zi normală",

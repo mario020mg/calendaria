@@ -15,6 +15,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get errorFallback => 'Jokin meni pieleen. Yritä uudelleen.';
 
   @override
+  String get offlineBadge =>
+      'Ei yhteyttä · tietosi on tallennettu tälle laitteelle';
+
+  @override
   String get activationRecovery => 'Palautumispäivä';
 
   @override

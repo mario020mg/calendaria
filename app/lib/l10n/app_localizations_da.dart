@@ -15,6 +15,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get errorFallback => 'Noget gik galt. Prøv igen.';
 
   @override
+  String get offlineBadge => 'Offline · dine data er gemt på denne enhed';
+
+  @override
   String get activationRecovery => 'Restitutionsdag';
 
   @override

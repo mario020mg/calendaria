@@ -15,6 +15,10 @@ class AppLocalizationsMt extends AppLocalizations {
   String get errorFallback => 'Xi ħaġa marret ħażin. Erġa\' pprova.';
 
   @override
+  String get offlineBadge =>
+      'Offline · id-data tiegħek hija salvata fuq dan l-apparat';
+
+  @override
   String get activationRecovery => 'Jum ta\' rkupru';
 
   @override

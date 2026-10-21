@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 
 import 'auth_service.dart';
 import 'play_billing.dart';
+import 'server_status.dart';
 
 /// What `GET /api/subscription/:userId` reports for this install.
 class SubscriptionStatus {
@@ -147,13 +148,13 @@ class BillingService {
     final auth = await authHeaders();
     if (auth.isEmpty) throw const SignInRequiredException();
     final base = await getBaseUrl();
-    final res = await _client
+    final res = await ServerStatus.instance.track(_client
         .post(
           Uri.parse('$base/api/checkout'),
           headers: {'Content-Type': 'application/json', ...auth},
           body: jsonEncode({'planId': planId}),
         )
-        .timeout(const Duration(seconds: 20));
+        .timeout(const Duration(seconds: 20)));
     if (res.statusCode == 401) {
       await _auth.clearLocal(); // the session expired
       throw const SignInRequiredException();
@@ -182,13 +183,13 @@ class BillingService {
     final auth = await authHeaders();
     if (auth.isEmpty) throw const SignInRequiredException();
     final base = await getBaseUrl();
-    final res = await _client
+    final res = await ServerStatus.instance.track(_client
         .post(
           Uri.parse('$base/api/billing/google/verify'),
           headers: {'Content-Type': 'application/json', ...auth},
           body: jsonEncode({'purchaseToken': purchaseToken}),
         )
-        .timeout(const Duration(seconds: 30));
+        .timeout(const Duration(seconds: 30)));
     if (res.statusCode == 401) {
       await _auth.clearLocal(); // the session expired
       throw const SignInRequiredException();
@@ -212,6 +213,8 @@ class BillingService {
 
   /// Fetches the signed-in account's subscription and stores the premium
   /// flag. Signed out (or with an expired session) there is no Premium.
+  /// When the server can't be reached it throws [BillingOfflineException]
+  /// and the cached flag (see [load]) stays as it was.
   Future<SubscriptionStatus> refreshStatus() async {
     const none = SubscriptionStatus(premium: false);
     final auth = await authHeaders();
@@ -219,10 +222,16 @@ class BillingService {
       await _save(none);
       return none;
     }
+    await load();
     final base = await getBaseUrl();
-    final res = await _client
-        .get(Uri.parse('$base/api/auth/me'), headers: auth)
-        .timeout(const Duration(seconds: 20));
+    final http.Response res;
+    try {
+      res = await ServerStatus.instance.track(_client
+          .get(Uri.parse('$base/api/auth/me'), headers: auth)
+          .timeout(const Duration(seconds: 20)));
+    } catch (e) {
+      throw BillingOfflineException('$e');
+    }
     if (res.statusCode == 401) {
       await _auth.clearLocal(); // also clears the premium flag
       return none;
@@ -293,6 +302,11 @@ class BillingException implements Exception {
   const BillingException(this.message);
   @override
   String toString() => 'BillingException: $message';
+}
+
+/// The server couldn't be reached; the cached Premium flag is kept.
+class BillingOfflineException extends BillingException {
+  const BillingOfflineException(super.message);
 }
 
 /// Buying Premium needs a signed-in account; the UI opens the sign-in screen.

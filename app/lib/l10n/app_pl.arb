@@ -2,6 +2,7 @@
   "@@locale": "pl",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Coś poszło nie tak. Spróbuj ponownie.",
+  "offlineBadge": "Offline · Twoje dane są zapisane na tym urządzeniu",
   "activationRecovery": "Dzień regeneracji",
   "activationSoft": "Spokojne tempo",
   "activationNormal": "Zwykły dzień",

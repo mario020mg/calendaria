@@ -16,6 +16,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
 
   @override
+  String get offlineBadge =>
+      'Offline · deine Daten sind auf diesem Gerät gespeichert';
+
+  @override
   String get activationRecovery => 'Erholungstag';
 
   @override

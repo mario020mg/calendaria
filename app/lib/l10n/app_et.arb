@@ -2,6 +2,7 @@
   "@@locale": "et",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Midagi läks valesti. Proovi uuesti.",
+  "offlineBadge": "Võrguühenduseta · sinu andmed on salvestatud selles seadmes",
   "activationRecovery": "Taastumispäev",
   "activationSoft": "Rahulik tempo",
   "activationNormal": "Tavaline päev",

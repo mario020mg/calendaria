@@ -15,6 +15,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get errorFallback => 'Qualcosa è andato storto. Riprova.';
 
   @override
+  String get offlineBadge =>
+      'Offline · i tuoi dati sono salvati su questo dispositivo';
+
+  @override
   String get activationRecovery => 'Giorno di recupero';
 
   @override

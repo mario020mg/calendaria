@@ -15,6 +15,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get errorFallback => 'Nešto je pošlo po zlu. Pokušaj ponovno.';
 
   @override
+  String get offlineBadge =>
+      'Izvan mreže · tvoji su podaci spremljeni na ovom uređaju';
+
+  @override
   String get activationRecovery => 'Dan oporavka';
 
   @override

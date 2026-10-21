@@ -2,6 +2,7 @@
   "@@locale": "mt",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Xi ħaġa marret ħażin. Erġa' pprova.",
+  "offlineBadge": "Offline · id-data tiegħek hija salvata fuq dan l-apparat",
   "activationRecovery": "Jum ta' rkupru",
   "activationSoft": "Pass ħafif",
   "activationNormal": "Jum normali",

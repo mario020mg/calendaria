@@ -2,6 +2,7 @@
   "@@locale": "sl",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Prišlo je do napake. Poskusi znova.",
+  "offlineBadge": "Brez povezave · tvoji podatki so shranjeni v tej napravi",
   "activationRecovery": "Dan za regeneracijo",
   "activationSoft": "Umirjen tempo",
   "activationNormal": "Običajen dan",

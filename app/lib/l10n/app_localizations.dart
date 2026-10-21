@@ -154,6 +154,12 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get errorFallback;
 
+  /// No description provided for @offlineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · your data is saved on this device'**
+  String get offlineBadge;
+
   /// No description provided for @activationRecovery.
   ///
   /// In en, this message translates to:

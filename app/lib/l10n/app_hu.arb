@@ -2,6 +2,7 @@
   "@@locale": "hu",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Valami hiba történt. Próbáld újra.",
+  "offlineBadge": "Offline · az adataid ezen az eszközön vannak mentve",
   "activationRecovery": "Pihenőnap",
   "activationSoft": "Laza tempó",
   "activationNormal": "Átlagos nap",

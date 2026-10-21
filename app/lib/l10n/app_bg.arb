@@ -2,6 +2,7 @@
   "@@locale": "bg",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Нещо се обърка. Опитай отново.",
+  "offlineBadge": "Офлайн · данните ви са запазени на това устройство",
   "activationRecovery": "Ден за възстановяване",
   "activationSoft": "Спокойно темпо",
   "activationNormal": "Нормален ден",

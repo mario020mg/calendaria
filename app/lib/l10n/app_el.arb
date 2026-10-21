@@ -2,6 +2,7 @@
   "@@locale": "el",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Κάτι πήγε στραβά. Δοκίμασε ξανά.",
+  "offlineBadge": "Εκτός σύνδεσης · τα δεδομένα σου είναι αποθηκευμένα σε αυτή τη συσκευή",
   "activationRecovery": "Ημέρα αποκατάστασης",
   "activationSoft": "Χαλαρός ρυθμός",
   "activationNormal": "Κανονική ημέρα",

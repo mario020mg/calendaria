@@ -15,6 +15,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get errorFallback => 'Kaut kas nogāja greizi. Mēģini vēlreiz.';
 
   @override
+  String get offlineBadge => 'Bezsaistē · tavi dati ir saglabāti šajā ierīcē';
+
+  @override
   String get activationRecovery => 'Atjaunošanās diena';
 
   @override

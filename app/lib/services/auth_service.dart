@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'billing_service.dart';
+import 'server_status.dart';
 
 /// The signed-in account.
 class Account {
@@ -254,9 +255,9 @@ class AuthService {
     if (headers.isNotEmpty) {
       try {
         final base = await _billing.getBaseUrl();
-        await _client
+        await ServerStatus.instance.track(_client
             .post(Uri.parse('$base/api/auth/logout'), headers: headers)
-            .timeout(const Duration(seconds: 10));
+            .timeout(const Duration(seconds: 10)));
       } catch (e) {
         debugPrint('AuthService.signOut: server logout failed: $e');
       }
@@ -279,9 +280,9 @@ class AuthService {
     final base = await _billing.getBaseUrl();
     final http.Response res;
     try {
-      res = await _client
+      res = await ServerStatus.instance.track(_client
           .delete(Uri.parse('$base/api/auth/account'), headers: headers)
-          .timeout(const Duration(seconds: 30));
+          .timeout(const Duration(seconds: 30)));
     } catch (e) {
       throw AuthException(AuthError.network, '$e');
     }
@@ -315,13 +316,13 @@ class AuthService {
   Future<http.Response> _post(String path, Map<String, dynamic> body) async {
     final base = await _billing.getBaseUrl();
     try {
-      return await _client
+      return await ServerStatus.instance.track(_client
           .post(
             Uri.parse('$base$path'),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode(body),
           )
-          .timeout(const Duration(seconds: 20));
+          .timeout(const Duration(seconds: 20)));
     } catch (e) {
       throw AuthException(AuthError.network, '$e');
     }
