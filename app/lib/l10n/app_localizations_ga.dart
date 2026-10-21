@@ -1436,7 +1436,8 @@ class AppLocalizationsGa extends AppLocalizations {
       'Scríobh an plean chuig féilire DuaStella';
 
   @override
-  String get settingsCalendarCleanupTitle => 'An féilire DuaStella a scriosadh?';
+  String get settingsCalendarCleanupTitle =>
+      'An féilire DuaStella a scriosadh?';
 
   @override
   String get settingsCalendarCleanupBody =>
@@ -1448,6 +1449,19 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get settingsCalendarWriteHint =>
       'Ní athraítear do chuid féilirí eile riamh.';
+
+  @override
+  String get settingsCalendarPick => 'Féilirí le seiceáil';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Níl rochtain ar do chuid féilirí. Tapáil chun é a cheadú.';
+
+  @override
+  String get todayExternalEventLabel => 'Imeacht féilire';
+
+  @override
+  String get todayExternalEventBusy => 'Gafa';
 
   @override
   String get signInTitle => 'Sínigh isteach nó cruthaigh cuntas';
@@ -2050,17 +2064,4 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Molta';
-
-  @override
-  String get settingsCalendarPick => 'Féilirí le seiceáil';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Níl rochtain ar do chuid féilirí. Tapáil chun é a cheadú.';
-
-  @override
-  String get todayExternalEventLabel => 'Imeacht féilire';
-
-  @override
-  String get todayExternalEventBusy => 'Gafa';
 }

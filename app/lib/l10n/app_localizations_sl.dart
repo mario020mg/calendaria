@@ -1453,6 +1453,19 @@ class AppLocalizationsSl extends AppLocalizations {
       'Drugi koledarji se nikoli ne spremenijo.';
 
   @override
+  String get settingsCalendarPick => 'Koledarji za preverjanje';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Ni dostopa do tvojih koledarjev. Tapni, da ga dovoliš.';
+
+  @override
+  String get todayExternalEventLabel => 'Dogodek v koledarju';
+
+  @override
+  String get todayExternalEventBusy => 'Zasedeno';
+
+  @override
   String get signInTitle => 'Prijava ali nov račun';
 
   @override
@@ -2050,17 +2063,4 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Priporočeno';
-
-  @override
-  String get settingsCalendarPick => 'Koledarji za preverjanje';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Ni dostopa do tvojih koledarjev. Tapni, da ga dovoliš.';
-
-  @override
-  String get todayExternalEventLabel => 'Dogodek v koledarju';
-
-  @override
-  String get todayExternalEventBusy => 'Zasedeno';
 }

@@ -1422,7 +1422,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get settingsCalendarWrite => 'Kirjuta plaan DuaStella kalendrisse';
 
   @override
-  String get settingsCalendarCleanupTitle => 'Kas kustutada DuaStella kalender?';
+  String get settingsCalendarCleanupTitle =>
+      'Kas kustutada DuaStella kalender?';
 
   @override
   String get settingsCalendarCleanupBody =>
@@ -1434,6 +1435,19 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get settingsCalendarWriteHint =>
       'Sinu teisi kalendreid ei muudeta kunagi.';
+
+  @override
+  String get settingsCalendarPick => 'Kontrollitavad kalendrid';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Puudub ligipääs sinu kalendritele. Puuduta, et lubada.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalendrisündmus';
+
+  @override
+  String get todayExternalEventBusy => 'Hõivatud';
 
   @override
   String get signInTitle => 'Logi sisse või loo konto';
@@ -2030,17 +2044,4 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Soovitatud';
-
-  @override
-  String get settingsCalendarPick => 'Kontrollitavad kalendrid';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Puudub ligipääs sinu kalendritele. Puuduta, et lubada.';
-
-  @override
-  String get todayExternalEventLabel => 'Kalendrisündmus';
-
-  @override
-  String get todayExternalEventBusy => 'Hõivatud';
 }

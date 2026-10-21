@@ -1435,6 +1435,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settingsCalendarWriteHint => 'Dina andra kalendrar ändras aldrig.';
 
   @override
+  String get settingsCalendarPick => 'Kalendrar att kontrollera';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Ingen åtkomst till dina kalendrar. Tryck för att tillåta.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalenderhändelse';
+
+  @override
+  String get todayExternalEventBusy => 'Upptagen';
+
+  @override
   String get signInTitle => 'Logga in eller skapa konto';
 
   @override
@@ -2030,17 +2043,4 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rekommenderas';
-
-  @override
-  String get settingsCalendarPick => 'Kalendrar att kontrollera';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Ingen åtkomst till dina kalendrar. Tryck för att tillåta.';
-
-  @override
-  String get todayExternalEventLabel => 'Kalenderhändelse';
-
-  @override
-  String get todayExternalEventBusy => 'Upptagen';
 }

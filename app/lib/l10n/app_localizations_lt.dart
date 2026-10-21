@@ -1446,6 +1446,19 @@ class AppLocalizationsLt extends AppLocalizations {
       'Kiti tavo kalendoriai niekada nekeičiami.';
 
   @override
+  String get settingsCalendarPick => 'Tikrinami kalendoriai';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nėra prieigos prie tavo kalendorių. Bakstelėk, kad leistum.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalendoriaus įvykis';
+
+  @override
+  String get todayExternalEventBusy => 'Užimta';
+
+  @override
   String get signInTitle => 'Prisijungti arba sukurti paskyrą';
 
   @override
@@ -2039,17 +2052,4 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rekomenduojama';
-
-  @override
-  String get settingsCalendarPick => 'Tikrinami kalendoriai';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Nėra prieigos prie tavo kalendorių. Bakstelėk, kad leistum.';
-
-  @override
-  String get todayExternalEventLabel => 'Kalendoriaus įvykis';
-
-  @override
-  String get todayExternalEventBusy => 'Užimta';
 }

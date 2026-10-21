@@ -1454,6 +1454,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Deine anderen Kalender werden nie geändert.';
 
   @override
+  String get settingsCalendarPick => 'Zu prüfende Kalender';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Kein Zugriff auf deine Kalender. Tippe, um ihn zu erlauben.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalendertermin';
+
+  @override
+  String get todayExternalEventBusy => 'Belegt';
+
+  @override
   String get signInTitle => 'Anmelden oder Konto erstellen';
 
   @override
@@ -2058,17 +2071,4 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Empfohlen';
-
-  @override
-  String get settingsCalendarPick => 'Zu prüfende Kalender';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Kein Zugriff auf deine Kalender. Tippe, um ihn zu erlauben.';
-
-  @override
-  String get todayExternalEventLabel => 'Kalendertermin';
-
-  @override
-  String get todayExternalEventBusy => 'Belegt';
 }

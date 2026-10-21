@@ -1440,6 +1440,19 @@ class AppLocalizationsBg extends AppLocalizations {
       'Другите ти календари никога не се променят.';
 
   @override
+  String get settingsCalendarPick => 'Календари за проверка';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Няма достъп до календарите ти. Докосни, за да го разрешиш.';
+
+  @override
+  String get todayExternalEventLabel => 'Събитие от календара';
+
+  @override
+  String get todayExternalEventBusy => 'Зает';
+
+  @override
   String get signInTitle => 'Вход или нов профил';
 
   @override
@@ -2033,17 +2046,4 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Препоръчано';
-
-  @override
-  String get settingsCalendarPick => 'Календари за проверка';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Няма достъп до календарите ти. Докосни, за да го разрешиш.';
-
-  @override
-  String get todayExternalEventLabel => 'Събитие от календара';
-
-  @override
-  String get todayExternalEventBusy => 'Зает';
 }

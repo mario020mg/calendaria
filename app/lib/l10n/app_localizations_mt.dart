@@ -1430,8 +1430,7 @@ class AppLocalizationsMt extends AppLocalizations {
   String get settingsCalendarWrite => 'Ikteb il-pjan f\'kalendarju DuaStella';
 
   @override
-  String get settingsCalendarCleanupTitle =>
-      'Tħassar il-kalendarju DuaStella?';
+  String get settingsCalendarCleanupTitle => 'Tħassar il-kalendarju DuaStella?';
 
   @override
   String get settingsCalendarCleanupBody =>
@@ -1443,6 +1442,19 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get settingsCalendarWriteHint =>
       'Il-kalendarji l-oħra tiegħek qatt ma jinbidlu.';
+
+  @override
+  String get settingsCalendarPick => 'Kalendarji biex jiġu ċċekkjati';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'M\'hemmx aċċess għall-kalendarji tiegħek. Agħfas biex tippermettih.';
+
+  @override
+  String get todayExternalEventLabel => 'Avveniment tal-kalendarju';
+
+  @override
+  String get todayExternalEventBusy => 'Okkupat';
 
   @override
   String get signInTitle => 'Idħol jew oħloq kont';
@@ -2040,17 +2052,4 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rakkomandata';
-
-  @override
-  String get settingsCalendarPick => 'Kalendarji biex jiġu ċċekkjati';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      "M'hemmx aċċess għall-kalendarji tiegħek. Agħfas biex tippermettih.";
-
-  @override
-  String get todayExternalEventLabel => 'Avveniment tal-kalendarju';
-
-  @override
-  String get todayExternalEventBusy => 'Okkupat';
 }

@@ -1439,6 +1439,19 @@ class AppLocalizationsHu extends AppLocalizations {
       'A többi naptáradat soha nem módosítja.';
 
   @override
+  String get settingsCalendarPick => 'Ellenőrizendő naptárak';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nincs hozzáférés a naptáraidhoz. Koppints az engedélyezéshez.';
+
+  @override
+  String get todayExternalEventLabel => 'Naptáresemény';
+
+  @override
+  String get todayExternalEventBusy => 'Foglalt';
+
+  @override
   String get signInTitle => 'Bejelentkezés vagy fiók létrehozása';
 
   @override
@@ -2037,17 +2050,4 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Ajánlott';
-
-  @override
-  String get settingsCalendarPick => 'Ellenőrizendő naptárak';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Nincs hozzáférés a naptáraidhoz. Koppints az engedélyezéshez.';
-
-  @override
-  String get todayExternalEventLabel => 'Naptáresemény';
-
-  @override
-  String get todayExternalEventBusy => 'Foglalt';
 }

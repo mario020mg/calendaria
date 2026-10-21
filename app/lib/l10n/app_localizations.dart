@@ -2507,12 +2507,6 @@ abstract class AppLocalizations {
   /// **'Write the plan to a DuaStella calendar'**
   String get settingsCalendarWrite;
 
-  /// No description provided for @settingsCalendarWriteHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your other calendars are never changed.'**
-  String get settingsCalendarWriteHint;
-
   /// No description provided for @settingsCalendarCleanupTitle.
   ///
   /// In en, this message translates to:
@@ -2530,6 +2524,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep it'**
   String get settingsCalendarCleanupKeep;
+
+  /// No description provided for @settingsCalendarWriteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your other calendars are never changed.'**
+  String get settingsCalendarWriteHint;
 
   /// No description provided for @settingsCalendarPick.
   ///

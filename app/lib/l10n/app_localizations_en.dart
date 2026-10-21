@@ -1436,6 +1436,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your other calendars are never changed.';
 
   @override
+  String get settingsCalendarPick => 'Calendars to check';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'No access to your calendars. Tap to allow it.';
+
+  @override
+  String get todayExternalEventLabel => 'Calendar event';
+
+  @override
+  String get todayExternalEventBusy => 'Busy';
+
+  @override
   String get signInTitle => 'Sign in or create account';
 
   @override
@@ -2029,17 +2042,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Recommended';
-
-  @override
-  String get settingsCalendarPick => 'Calendars to check';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'No access to your calendars. Tap to allow it.';
-
-  @override
-  String get todayExternalEventLabel => 'Calendar event';
-
-  @override
-  String get todayExternalEventBusy => 'Busy';
 }

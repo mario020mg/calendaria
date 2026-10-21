@@ -1441,6 +1441,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsCalendarWriteHint => 'Ostatní kalendáře se nikdy nemění.';
 
   @override
+  String get settingsCalendarPick => 'Kalendáře ke kontrole';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Žádný přístup ke kalendářům. Klepni a povol ho.';
+
+  @override
+  String get todayExternalEventLabel => 'Událost z kalendáře';
+
+  @override
+  String get todayExternalEventBusy => 'Obsazeno';
+
+  @override
   String get signInTitle => 'Přihlásit se nebo vytvořit účet';
 
   @override
@@ -2034,17 +2047,4 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Doporučeno';
-
-  @override
-  String get settingsCalendarPick => 'Kalendáře ke kontrole';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Žádný přístup ke kalendářům. Klepni a povol ho.';
-
-  @override
-  String get todayExternalEventLabel => 'Událost z kalendáře';
-
-  @override
-  String get todayExternalEventBusy => 'Obsazeno';
 }

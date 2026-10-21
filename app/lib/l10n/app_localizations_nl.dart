@@ -1442,6 +1442,19 @@ class AppLocalizationsNl extends AppLocalizations {
       'Je andere agenda\'s worden nooit gewijzigd.';
 
   @override
+  String get settingsCalendarPick => 'Agenda\'s om te controleren';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Geen toegang tot je agenda\'s. Tik om het toe te staan.';
+
+  @override
+  String get todayExternalEventLabel => 'Agenda-afspraak';
+
+  @override
+  String get todayExternalEventBusy => 'Bezet';
+
+  @override
   String get signInTitle => 'Inloggen of account maken';
 
   @override
@@ -2041,17 +2054,4 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Aanbevolen';
-
-  @override
-  String get settingsCalendarPick => "Agenda's om te controleren";
-
-  @override
-  String get settingsCalendarNoAccess =>
-      "Geen toegang tot je agenda's. Tik om het toe te staan.";
-
-  @override
-  String get todayExternalEventLabel => 'Agenda-afspraak';
-
-  @override
-  String get todayExternalEventBusy => 'Bezet';
 }

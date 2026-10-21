@@ -1436,6 +1436,19 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsCalendarWriteHint => 'Dine andre kalendere ændres aldrig.';
 
   @override
+  String get settingsCalendarPick => 'Kalendere der skal tjekkes';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Ingen adgang til dine kalendere. Tryk for at tillade det.';
+
+  @override
+  String get todayExternalEventLabel => 'Kalenderbegivenhed';
+
+  @override
+  String get todayExternalEventBusy => 'Optaget';
+
+  @override
   String get signInTitle => 'Log ind eller opret konto';
 
   @override
@@ -2030,17 +2043,4 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Anbefalet';
-
-  @override
-  String get settingsCalendarPick => 'Kalendere der skal tjekkes';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Ingen adgang til dine kalendere. Tryk for at tillade det.';
-
-  @override
-  String get todayExternalEventLabel => 'Kalenderbegivenhed';
-
-  @override
-  String get todayExternalEventBusy => 'Optaget';
 }

@@ -1453,6 +1453,19 @@ class AppLocalizationsRo extends AppLocalizations {
       'Celelalte calendare ale tale nu sunt modificate niciodată.';
 
   @override
+  String get settingsCalendarPick => 'Calendare de verificat';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nu există acces la calendarele tale. Atinge pentru a-l permite.';
+
+  @override
+  String get todayExternalEventLabel => 'Eveniment din calendar';
+
+  @override
+  String get todayExternalEventBusy => 'Ocupat';
+
+  @override
   String get signInTitle => 'Autentifică-te sau creează cont';
 
   @override
@@ -2051,17 +2064,4 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Recomandată';
-
-  @override
-  String get settingsCalendarPick => 'Calendare de verificat';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Nu există acces la calendarele tale. Atinge pentru a-l permite.';
-
-  @override
-  String get todayExternalEventLabel => 'Eveniment din calendar';
-
-  @override
-  String get todayExternalEventBusy => 'Ocupat';
 }

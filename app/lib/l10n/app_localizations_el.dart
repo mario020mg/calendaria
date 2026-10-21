@@ -1451,6 +1451,19 @@ class AppLocalizationsEl extends AppLocalizations {
       'Τα άλλα ημερολόγιά σου δεν αλλάζουν ποτέ.';
 
   @override
+  String get settingsCalendarPick => 'Ημερολόγια για έλεγχο';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Δεν υπάρχει πρόσβαση στα ημερολόγιά σου. Πάτησε για να την επιτρέψεις.';
+
+  @override
+  String get todayExternalEventLabel => 'Συμβάν ημερολογίου';
+
+  @override
+  String get todayExternalEventBusy => 'Απασχολημένος';
+
+  @override
   String get signInTitle => 'Σύνδεση ή νέος λογαριασμός';
 
   @override
@@ -2053,17 +2066,4 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Προτεινόμενη';
-
-  @override
-  String get settingsCalendarPick => 'Ημερολόγια για έλεγχο';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Δεν υπάρχει πρόσβαση στα ημερολόγιά σου. Πάτησε για να την επιτρέψεις.';
-
-  @override
-  String get todayExternalEventLabel => 'Συμβάν ημερολογίου';
-
-  @override
-  String get todayExternalEventBusy => 'Απασχολημένος';
 }

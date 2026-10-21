@@ -1452,6 +1452,19 @@ class AppLocalizationsPl extends AppLocalizations {
       'Twoje inne kalendarze nigdy nie są zmieniane.';
 
   @override
+  String get settingsCalendarPick => 'Kalendarze do sprawdzenia';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Brak dostępu do twoich kalendarzy. Dotknij, aby zezwolić.';
+
+  @override
+  String get todayExternalEventLabel => 'Wydarzenie z kalendarza';
+
+  @override
+  String get todayExternalEventBusy => 'Zajęty';
+
+  @override
   String get signInTitle => 'Zaloguj się lub załóż konto';
 
   @override
@@ -2053,17 +2066,4 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Polecana';
-
-  @override
-  String get settingsCalendarPick => 'Kalendarze do sprawdzenia';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Brak dostępu do twoich kalendarzy. Dotknij, aby zezwolić.';
-
-  @override
-  String get todayExternalEventLabel => 'Wydarzenie z kalendarza';
-
-  @override
-  String get todayExternalEventBusy => 'Zajęty';
 }

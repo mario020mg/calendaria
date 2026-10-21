@@ -1441,6 +1441,19 @@ class AppLocalizationsHr extends AppLocalizations {
       'Tvoji ostali kalendari nikad se ne mijenjaju.';
 
   @override
+  String get settingsCalendarPick => 'Kalendari za provjeru';
+
+  @override
+  String get settingsCalendarNoAccess =>
+      'Nema pristupa tvojim kalendarima. Dodirni da ga dopustiš.';
+
+  @override
+  String get todayExternalEventLabel => 'Događaj iz kalendara';
+
+  @override
+  String get todayExternalEventBusy => 'Zauzeto';
+
+  @override
   String get signInTitle => 'Prijava ili novi račun';
 
   @override
@@ -2035,17 +2048,4 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Preporučeno';
-
-  @override
-  String get settingsCalendarPick => 'Kalendari za provjeru';
-
-  @override
-  String get settingsCalendarNoAccess =>
-      'Nema pristupa tvojim kalendarima. Dodirni da ga dopustiš.';
-
-  @override
-  String get todayExternalEventLabel => 'Događaj iz kalendara';
-
-  @override
-  String get todayExternalEventBusy => 'Zauzeto';
 }
