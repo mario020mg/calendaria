@@ -198,8 +198,16 @@
   prompts from the context `calendar_engine/` assembles, calls the
   configured provider (`AnthropicProvider` or `OpenAiProvider`, both
   implementing `AiProvider`), parses the response back into a `DayPlan`,
-  and validates it. API keys are stored via `shared_preferences`
-  (`ApiKeyStore`). Exposes `generatePlan`, `adjustPlan`, and
+  and validates it. The user's own API key is kept by `SecureKeyStore`
+  (`ApiKeyStore`) in the OS secure store via `flutter_secure_storage`
+  (Keychain, Keystore-backed encrypted prefs, DPAPI, libsecret, and
+  WebCrypto-encrypted storage on web); a key left in `shared_preferences` by
+  older installs is moved there on first load and the old entry deleted. The
+  key is never written to the database or `shared_preferences`, so sync
+  (which only reads DB records) can't carry it; the only requests that send
+  it are `AnthropicProvider`/`OpenAiProvider` and `checkApiKey`, straight to
+  api.anthropic.com / api.openai.com (`DuaStellaProvider` gets an empty
+  key). Exposes `generatePlan`, `adjustPlan`, and
   `generateIndicators`. Validation (`_validatePlan`) checks context-switch
   counts and active-minute bounds. `_parseResponse` also runs
   `_restoreFixedBlocks` (cycle #13, made self-enforcing in cycle #23) against

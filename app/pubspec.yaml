@@ -26,8 +26,11 @@ dependencies:
   # HTTP para IA
   http: ^1.2.1
 
-  # Almacenamiento simple para API key
+  # Ajustes simples (no secretos)
   shared_preferences: ^2.2.2
+  # API key del usuario en el almacén seguro del sistema (SecureKeyStore).
+  # Linux necesita libsecret-1-dev para compilar.
+  flutter_secure_storage: ^9.2.4
 
   # Utilidades
   intl: ^0.20.2
