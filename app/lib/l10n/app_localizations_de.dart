@@ -2190,4 +2190,28 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get syncServerError =>
       'Synchronisierung fehlgeschlagen. Sie wird gleich erneut versucht.';
+
+  @override
+  String get privacyHeadline => 'Deine Daten gehören dir';
+
+  @override
+  String get privacyOfflineTitle => 'Funktioniert offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Die ganze App läuft auf deinem Gerät. Plane deinen Tag, bearbeite Ziele und erhalte Erinnerungen ohne Verbindung; Änderungen werden synchronisiert, sobald du wieder online bist.';
+
+  @override
+  String get privacySyncTitle => 'Synchronisiert privat';
+
+  @override
+  String get privacySyncText =>
+      'Handy, Computer und Browser teilen dieselben Pläne, Ende-zu-Ende-verschlüsselt mit einem Schlüssel, den nur deine Geräte haben. Unser Server speichert Daten, die er nicht lesen kann.';
+
+  @override
+  String get privacyKeyTitle => 'Dein KI-Schlüssel verlässt nie dein Gerät';
+
+  @override
+  String get privacyKeyText =>
+      'Nutze deinen eigenen KI-Schlüssel: Er liegt im sicheren Speicher deines Geräts und geht nur an deinen KI-Anbieter, nie an unseren Server und nie in die Synchronisierung.';
 }

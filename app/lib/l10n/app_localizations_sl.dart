@@ -2181,4 +2181,29 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get syncServerError =>
       'Sinhronizacija ni uspela. Kmalu bo poskusila znova.';
+
+  @override
+  String get privacyHeadline => 'Tvoji podatki so tvoji';
+
+  @override
+  String get privacyOfflineTitle => 'Deluje brez povezave';
+
+  @override
+  String get privacyOfflineText =>
+      'Celotna aplikacija teče v tvoji napravi. Načrtuj dan, urejaj cilje in prejemaj opomnike brez povezave; spremembe se sinhronizirajo, ko si spet na spletu.';
+
+  @override
+  String get privacySyncTitle => 'Sinhronizira zasebno';
+
+  @override
+  String get privacySyncText =>
+      'Telefon, računalnik in brskalnik si delijo iste načrte, šifrirane od konca do konca s ključem, ki ga imajo samo tvoje naprave. Naš strežnik hrani podatke, ki jih ne more prebrati.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Tvoj ključ za UI nikoli ne zapusti tvoje naprave';
+
+  @override
+  String get privacyKeyText =>
+      'Uporabi svoj ključ za UI: ostane v varni shrambi tvoje naprave in gre samo k tvojemu ponudniku UI, nikoli na naš strežnik in nikoli v sinhronizacijo.';
 }

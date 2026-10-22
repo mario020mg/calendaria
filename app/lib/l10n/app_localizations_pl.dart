@@ -2184,4 +2184,29 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get syncServerError =>
       'Synchronizacja nie powiodła się. Wkrótce nastąpi kolejna próba.';
+
+  @override
+  String get privacyHeadline => 'Twoje dane należą do Ciebie';
+
+  @override
+  String get privacyOfflineTitle => 'Działa offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Cała aplikacja działa na Twoim urządzeniu. Planuj dzień, edytuj cele i dostawaj przypomnienia bez połączenia; zmiany zsynchronizują się, gdy wrócisz do sieci.';
+
+  @override
+  String get privacySyncTitle => 'Synchronizuje prywatnie';
+
+  @override
+  String get privacySyncText =>
+      'Telefon, komputer i przeglądarka mają te same plany, szyfrowane end-to-end kluczem, który mają tylko Twoje urządzenia. Nasz serwer przechowuje dane, których nie potrafi odczytać.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Twój klucz AI nigdy nie opuszcza Twojego urządzenia';
+
+  @override
+  String get privacyKeyText =>
+      'Używaj własnego klucza AI: zostaje w bezpiecznym magazynie Twojego urządzenia i trafia tylko do Twojego dostawcy AI, nigdy na nasz serwer ani do synchronizacji.';
 }

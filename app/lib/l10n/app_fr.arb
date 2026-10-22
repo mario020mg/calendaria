@@ -596,5 +596,12 @@
   "syncOffline": "Hors ligne. Tes modifications sont enregistrées sur cet appareil et seront envoyées dès que tu seras de nouveau en ligne.",
   "syncWrongKey": "Modifications d’un autre appareil impossibles à déchiffrer : {count}. Vérifie que tous les appareils affichent la même empreinte de clé.",
   "syncStorageFull": "L’espace de synchronisation de ton compte est plein.",
-  "syncServerError": "La synchronisation a échoué. Nouvel essai sous peu."
+  "syncServerError": "La synchronisation a échoué. Nouvel essai sous peu.",
+  "privacyHeadline": "Tes données restent à toi",
+  "privacyOfflineTitle": "Fonctionne hors ligne",
+  "privacyOfflineText": "Toute l’app tourne sur ton appareil. Planifie ta journée, modifie tes objectifs et reçois tes rappels sans connexion ; les changements se synchronisent dès que tu es de nouveau en ligne.",
+  "privacySyncTitle": "Se synchronise en privé",
+  "privacySyncText": "Ton téléphone, ton ordinateur et ton navigateur partagent les mêmes plans, chiffrés de bout en bout avec une clé que seuls tes appareils détiennent. Notre serveur stocke des données qu’il ne peut pas lire.",
+  "privacyKeyTitle": "Ta clé d’IA ne quitte jamais ton appareil",
+  "privacyKeyText": "Utilise ta propre clé d’IA : elle reste dans le stockage sécurisé de ton appareil et ne va qu’à ton fournisseur d’IA, jamais à notre serveur ni dans la synchronisation."
 }

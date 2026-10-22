@@ -2160,4 +2160,28 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get syncServerError =>
       'Synkroniseringen misslyckades. Den försöker igen strax.';
+
+  @override
+  String get privacyHeadline => 'Dina data är dina';
+
+  @override
+  String get privacyOfflineTitle => 'Fungerar offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Hela appen körs på din enhet. Planera dagen, redigera mål och få påminnelser utan anslutning; ändringar synkas när du är online igen.';
+
+  @override
+  String get privacySyncTitle => 'Synkar privat';
+
+  @override
+  String get privacySyncText =>
+      'Din telefon, dator och webbläsare delar samma planer, end-to-end-krypterade med en nyckel som bara dina enheter har. Vår server lagrar data som den inte kan läsa.';
+
+  @override
+  String get privacyKeyTitle => 'Din AI-nyckel lämnar aldrig din enhet';
+
+  @override
+  String get privacyKeyText =>
+      'Använd din egen AI-nyckel: den ligger i enhetens säkra lagring och går bara till din AI-leverantör, aldrig till vår server och aldrig med i synkningen.';
 }

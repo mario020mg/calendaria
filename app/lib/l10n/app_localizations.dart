@@ -2747,6 +2747,48 @@ abstract class AppLocalizations {
   /// **'Sync failed. It will try again shortly.'**
   String get syncServerError;
 
+  /// No description provided for @privacyHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays yours'**
+  String get privacyHeadline;
+
+  /// No description provided for @privacyOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline'**
+  String get privacyOfflineTitle;
+
+  /// No description provided for @privacyOfflineText.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole app runs on your device. Plan your day, edit goals and get reminders with no connection; changes sync when you’re back online.'**
+  String get privacyOfflineText;
+
+  /// No description provided for @privacySyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncs privately'**
+  String get privacySyncTitle;
+
+  /// No description provided for @privacySyncText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone, computer and browser share the same plans, end-to-end encrypted with a key only your devices hold. Our server stores data it cannot read.'**
+  String get privacySyncText;
+
+  /// No description provided for @privacyKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI key never leaves your device'**
+  String get privacyKeyTitle;
+
+  /// No description provided for @privacyKeyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your own AI key: it stays in your device’s secure storage and goes only to your AI provider, never to our server and never into sync.'**
+  String get privacyKeyText;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:

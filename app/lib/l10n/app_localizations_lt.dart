@@ -2171,4 +2171,29 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get syncServerError =>
       'Sinchronizuoti nepavyko. Netrukus bus bandoma dar kartą.';
+
+  @override
+  String get privacyHeadline => 'Tavo duomenys priklauso tau';
+
+  @override
+  String get privacyOfflineTitle => 'Veikia be interneto';
+
+  @override
+  String get privacyOfflineText =>
+      'Visa programėlė veikia tavo įrenginyje. Planuok dieną, redaguok tikslus ir gauk priminimus be ryšio; pakeitimai sinchronizuojami, kai vėl prisijungi.';
+
+  @override
+  String get privacySyncTitle => 'Sinchronizuoja privačiai';
+
+  @override
+  String get privacySyncText =>
+      'Telefonas, kompiuteris ir naršyklė dalijasi tais pačiais planais, užšifruotais nuo galo iki galo raktu, kurį turi tik tavo įrenginiai. Mūsų serveris saugo duomenis, kurių negali perskaityti.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Tavo DI raktas niekada nepalieka tavo įrenginio';
+
+  @override
+  String get privacyKeyText =>
+      'Naudok savo DI raktą: jis lieka saugioje tavo įrenginio saugykloje ir siunčiamas tik tavo DI paslaugų teikėjui, niekada mūsų serveriui ir niekada į sinchronizavimą.';
 }

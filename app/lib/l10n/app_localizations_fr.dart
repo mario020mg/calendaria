@@ -2187,4 +2187,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get syncServerError =>
       'La synchronisation a échoué. Nouvel essai sous peu.';
+
+  @override
+  String get privacyHeadline => 'Tes données restent à toi';
+
+  @override
+  String get privacyOfflineTitle => 'Fonctionne hors ligne';
+
+  @override
+  String get privacyOfflineText =>
+      'Toute l’app tourne sur ton appareil. Planifie ta journée, modifie tes objectifs et reçois tes rappels sans connexion ; les changements se synchronisent dès que tu es de nouveau en ligne.';
+
+  @override
+  String get privacySyncTitle => 'Se synchronise en privé';
+
+  @override
+  String get privacySyncText =>
+      'Ton téléphone, ton ordinateur et ton navigateur partagent les mêmes plans, chiffrés de bout en bout avec une clé que seuls tes appareils détiennent. Notre serveur stocke des données qu’il ne peut pas lire.';
+
+  @override
+  String get privacyKeyTitle => 'Ta clé d’IA ne quitte jamais ton appareil';
+
+  @override
+  String get privacyKeyText =>
+      'Utilise ta propre clé d’IA : elle reste dans le stockage sécurisé de ton appareil et ne va qu’à ton fournisseur d’IA, jamais à notre serveur ni dans la synchronisation.';
 }

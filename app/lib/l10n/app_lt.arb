@@ -596,5 +596,12 @@
   "syncOffline": "Neprisijungta. Pakeitimai išsaugoti šiame įrenginyje ir bus išsiųsti, kai vėl prisijungsi.",
   "syncWrongKey": "Pakeitimai iš kito įrenginio, kurių nepavyko iššifruoti: {count}. Patikrink, ar visi įrenginiai rodo tą patį rakto kontrolinį kodą.",
   "syncStorageFull": "Tavo paskyros sinchronizavimo saugykla pilna.",
-  "syncServerError": "Sinchronizuoti nepavyko. Netrukus bus bandoma dar kartą."
+  "syncServerError": "Sinchronizuoti nepavyko. Netrukus bus bandoma dar kartą.",
+  "privacyHeadline": "Tavo duomenys priklauso tau",
+  "privacyOfflineTitle": "Veikia be interneto",
+  "privacyOfflineText": "Visa programėlė veikia tavo įrenginyje. Planuok dieną, redaguok tikslus ir gauk priminimus be ryšio; pakeitimai sinchronizuojami, kai vėl prisijungi.",
+  "privacySyncTitle": "Sinchronizuoja privačiai",
+  "privacySyncText": "Telefonas, kompiuteris ir naršyklė dalijasi tais pačiais planais, užšifruotais nuo galo iki galo raktu, kurį turi tik tavo įrenginiai. Mūsų serveris saugo duomenis, kurių negali perskaityti.",
+  "privacyKeyTitle": "Tavo DI raktas niekada nepalieka tavo įrenginio",
+  "privacyKeyText": "Naudok savo DI raktą: jis lieka saugioje tavo įrenginio saugykloje ir siunčiamas tik tavo DI paslaugų teikėjui, niekada mūsų serveriui ir niekada į sinchronizavimą."
 }

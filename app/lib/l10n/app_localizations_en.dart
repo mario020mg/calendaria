@@ -2156,4 +2156,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncServerError => 'Sync failed. It will try again shortly.';
+
+  @override
+  String get privacyHeadline => 'Your data stays yours';
+
+  @override
+  String get privacyOfflineTitle => 'Works offline';
+
+  @override
+  String get privacyOfflineText =>
+      'The whole app runs on your device. Plan your day, edit goals and get reminders with no connection; changes sync when you’re back online.';
+
+  @override
+  String get privacySyncTitle => 'Syncs privately';
+
+  @override
+  String get privacySyncText =>
+      'Your phone, computer and browser share the same plans, end-to-end encrypted with a key only your devices hold. Our server stores data it cannot read.';
+
+  @override
+  String get privacyKeyTitle => 'Your AI key never leaves your device';
+
+  @override
+  String get privacyKeyText =>
+      'Bring your own AI key: it stays in your device’s secure storage and goes only to your AI provider, never to our server and never into sync.';
 }

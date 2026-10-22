@@ -2160,4 +2160,28 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get syncServerError =>
       'Synkroniseringen mislykkedes. Den prøver igen om lidt.';
+
+  @override
+  String get privacyHeadline => 'Dine data er dine';
+
+  @override
+  String get privacyOfflineTitle => 'Virker offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Hele appen kører på din enhed. Planlæg din dag, redigér mål og få påmindelser uden forbindelse; ændringer synkroniseres, når du er online igen.';
+
+  @override
+  String get privacySyncTitle => 'Synkroniserer privat';
+
+  @override
+  String get privacySyncText =>
+      'Din telefon, computer og browser deler de samme planer, end-to-end-krypteret med en nøgle, som kun dine enheder har. Vores server gemmer data, den ikke kan læse.';
+
+  @override
+  String get privacyKeyTitle => 'Din AI-nøgle forlader aldrig din enhed';
+
+  @override
+  String get privacyKeyText =>
+      'Brug din egen AI-nøgle: den ligger i din enheds sikre lager og sendes kun til din AI-udbyder, aldrig til vores server og aldrig med i synkroniseringen.';
 }

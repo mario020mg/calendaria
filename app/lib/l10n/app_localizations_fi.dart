@@ -2169,4 +2169,29 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get syncServerError =>
       'Synkronointi epäonnistui. Sitä yritetään pian uudelleen.';
+
+  @override
+  String get privacyHeadline => 'Tietosi ovat sinun';
+
+  @override
+  String get privacyOfflineTitle => 'Toimii ilman verkkoa';
+
+  @override
+  String get privacyOfflineText =>
+      'Koko sovellus toimii laitteellasi. Suunnittele päiväsi, muokkaa tavoitteita ja saa muistutuksia ilman yhteyttä; muutokset synkronoidaan, kun olet taas verkossa.';
+
+  @override
+  String get privacySyncTitle => 'Synkronoi yksityisesti';
+
+  @override
+  String get privacySyncText =>
+      'Puhelimesi, tietokoneesi ja selaimesi jakavat samat suunnitelmat päästä päähän salattuina avaimella, joka on vain laitteillasi. Palvelimemme tallentaa tietoja, joita se ei pysty lukemaan.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Tekoälyavaimesi ei koskaan poistu laitteeltasi';
+
+  @override
+  String get privacyKeyText =>
+      'Käytä omaa tekoälyavaintasi: se pysyy laitteesi suojatussa tallennustilassa ja menee vain tekoälypalvelullesi, ei koskaan palvelimellemme eikä synkronointiin.';
 }

@@ -2166,4 +2166,28 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get syncServerError =>
       'Sinkronizacija nije uspjela. Uskoro će se pokušati ponovno.';
+
+  @override
+  String get privacyHeadline => 'Tvoji podaci su tvoji';
+
+  @override
+  String get privacyOfflineTitle => 'Radi bez interneta';
+
+  @override
+  String get privacyOfflineText =>
+      'Cijela aplikacija radi na tvom uređaju. Planiraj dan, uređuj ciljeve i primaj podsjetnike bez veze; promjene se sinkroniziraju čim si ponovno na mreži.';
+
+  @override
+  String get privacySyncTitle => 'Sinkronizira privatno';
+
+  @override
+  String get privacySyncText =>
+      'Mobitel, računalo i preglednik dijele iste planove, šifrirane s kraja na kraj ključem koji imaju samo tvoji uređaji. Naš poslužitelj sprema podatke koje ne može pročitati.';
+
+  @override
+  String get privacyKeyTitle => 'Tvoj ključ za AI nikad ne napušta tvoj uređaj';
+
+  @override
+  String get privacyKeyText =>
+      'Koristi vlastiti ključ za AI: ostaje u sigurnoj pohrani tvog uređaja i ide samo tvom pružatelju AI-ja, nikad na naš poslužitelj ni u sinkronizaciju.';
 }

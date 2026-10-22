@@ -596,5 +596,12 @@
   "syncOffline": "Sin conexión. Tus cambios se guardan en este dispositivo y se enviarán cuando vuelvas a estar en línea.",
   "syncWrongKey": "Cambios de otro dispositivo que no se pudieron descifrar: {count}. Comprueba que todos los dispositivos muestran la misma huella de la clave.",
   "syncStorageFull": "El almacenamiento de sincronización de tu cuenta está lleno.",
-  "syncServerError": "La sincronización falló. Se volverá a intentar en breve."
+  "syncServerError": "La sincronización falló. Se volverá a intentar en breve.",
+  "privacyHeadline": "Tus datos son tuyos",
+  "privacyOfflineTitle": "Funciona sin conexión",
+  "privacyOfflineText": "Toda la app funciona en tu dispositivo. Planifica tu día, edita tus metas y recibe recordatorios sin conexión; los cambios se sincronizan cuando vuelves a estar en línea.",
+  "privacySyncTitle": "Sincroniza en privado",
+  "privacySyncText": "Tu móvil, tu ordenador y tu navegador comparten los mismos planes, con cifrado de extremo a extremo y una clave que solo tienen tus dispositivos. Nuestro servidor guarda datos que no puede leer.",
+  "privacyKeyTitle": "Tu clave de IA nunca sale de tu dispositivo",
+  "privacyKeyText": "Usa tu propia clave de IA: se guarda en el almacenamiento seguro de tu dispositivo y solo va a tu proveedor de IA, nunca a nuestro servidor ni a la sincronización."
 }

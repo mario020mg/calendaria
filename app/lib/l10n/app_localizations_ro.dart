@@ -2183,4 +2183,29 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get syncServerError =>
       'Sincronizarea a eșuat. Se va reîncerca în curând.';
+
+  @override
+  String get privacyHeadline => 'Datele tale rămân ale tale';
+
+  @override
+  String get privacyOfflineTitle => 'Funcționează offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Toată aplicația rulează pe dispozitivul tău. Planifică-ți ziua, editează obiectivele și primește mementouri fără conexiune; modificările se sincronizează când revii online.';
+
+  @override
+  String get privacySyncTitle => 'Se sincronizează privat';
+
+  @override
+  String get privacySyncText =>
+      'Telefonul, computerul și browserul tău au aceleași planuri, criptate end-to-end cu o cheie pe care o au doar dispozitivele tale. Serverul nostru stochează date pe care nu le poate citi.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Cheia ta de IA nu părăsește niciodată dispozitivul tău';
+
+  @override
+  String get privacyKeyText =>
+      'Folosește-ți propria cheie de IA: rămâne în stocarea securizată a dispozitivului tău și ajunge doar la furnizorul tău de IA, niciodată la serverul nostru și niciodată în sincronizare.';
 }

@@ -596,5 +596,12 @@
   "syncOffline": "Offline. Zmeny sú uložené v tomto zariadení a odošlú sa, keď budeš znova online.",
   "syncWrongKey": "Zmeny z iného zariadenia, ktoré sa nepodarilo dešifrovať: {count}. Skontroluj, či všetky zariadenia ukazujú rovnaký odtlačok kľúča.",
   "syncStorageFull": "Úložisko synchronizácie tvojho účtu je plné.",
-  "syncServerError": "Synchronizácia zlyhala. Čoskoro sa skúsi znova."
+  "syncServerError": "Synchronizácia zlyhala. Čoskoro sa skúsi znova.",
+  "privacyHeadline": "Tvoje údaje patria tebe",
+  "privacyOfflineTitle": "Funguje offline",
+  "privacyOfflineText": "Celá aplikácia beží v tvojom zariadení. Plánuj deň, upravuj ciele a dostávaj pripomienky bez pripojenia; zmeny sa zosynchronizujú, keď budeš znova online.",
+  "privacySyncTitle": "Synchronizuje súkromne",
+  "privacySyncText": "Telefón, počítač aj prehliadač zdieľajú rovnaké plány, šifrované end-to-end kľúčom, ktorý majú len tvoje zariadenia. Náš server ukladá údaje, ktoré nedokáže prečítať.",
+  "privacyKeyTitle": "Tvoj kľúč k AI nikdy neopustí tvoje zariadenie",
+  "privacyKeyText": "Použi vlastný kľúč k AI: zostáva v zabezpečenom úložisku tvojho zariadenia a ide len k tvojmu poskytovateľovi AI, nikdy na náš server ani do synchronizácie."
 }

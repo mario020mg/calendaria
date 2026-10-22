@@ -596,5 +596,12 @@
   "syncOffline": "Võrguühenduseta. Muudatused on selles seadmes salvestatud ja saadetakse, kui oled taas võrgus.",
   "syncWrongKey": "Teisest seadmest pärit muudatused, mida ei õnnestunud dekrüpteerida: {count}. Kontrolli, et kõik seadmed näitaksid sama võtme sõrmejälge.",
   "syncStorageFull": "Sinu konto sünkroonimisruum on täis.",
-  "syncServerError": "Sünkroonimine ebaõnnestus. Seda proovitakse peagi uuesti."
+  "syncServerError": "Sünkroonimine ebaõnnestus. Seda proovitakse peagi uuesti.",
+  "privacyHeadline": "Sinu andmed on sinu omad",
+  "privacyOfflineTitle": "Töötab võrguta",
+  "privacyOfflineText": "Kogu rakendus töötab sinu seadmes. Planeeri päeva, muuda eesmärke ja saa meeldetuletusi ilma ühenduseta; muudatused sünkroonitakse, kui oled jälle võrgus.",
+  "privacySyncTitle": "Sünkroonib privaatselt",
+  "privacySyncText": "Sinu telefon, arvuti ja brauser jagavad samu plaane, otsast lõpuni krüpteerituna võtmega, mis on ainult sinu seadmetel. Meie server hoiab andmeid, mida ta lugeda ei saa.",
+  "privacyKeyTitle": "Sinu tehisintellekti võti ei lahku kunagi sinu seadmest",
+  "privacyKeyText": "Kasuta oma tehisintellekti võtit: see jääb sinu seadme turvalisse hoidlasse ja läheb ainult sinu tehisintellekti teenusepakkujale, mitte kunagi meie serverisse ega sünkrooni."
 }

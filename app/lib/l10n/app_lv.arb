@@ -596,5 +596,12 @@
   "syncOffline": "Bezsaistē. Izmaiņas ir saglabātas šajā ierīcē un tiks nosūtītas, kad atkal būsi tiešsaistē.",
   "syncWrongKey": "Izmaiņas no citas ierīces, kuras neizdevās atšifrēt: {count}. Pārbaudi, vai visas ierīces rāda vienādu atslēgas pirkstu nospiedumu.",
   "syncStorageFull": "Tava konta sinhronizācijas krātuve ir pilna.",
-  "syncServerError": "Sinhronizācija neizdevās. Drīz tiks mēģināts vēlreiz."
+  "syncServerError": "Sinhronizācija neizdevās. Drīz tiks mēģināts vēlreiz.",
+  "privacyHeadline": "Tavi dati pieder tev",
+  "privacyOfflineTitle": "Darbojas bezsaistē",
+  "privacyOfflineText": "Visa lietotne darbojas tavā ierīcē. Plāno dienu, labo mērķus un saņem atgādinājumus bez savienojuma; izmaiņas sinhronizējas, kad atkal esi tiešsaistē.",
+  "privacySyncTitle": "Sinhronizē privāti",
+  "privacySyncText": "Tavs tālrunis, dators un pārlūks kopīgo tos pašus plānus, šifrētus no gala līdz galam ar atslēgu, kas ir tikai tavām ierīcēm. Mūsu serveris glabā datus, kurus tas nevar izlasīt.",
+  "privacyKeyTitle": "Tava MI atslēga nekad nepamet tavu ierīci",
+  "privacyKeyText": "Izmanto savu MI atslēgu: tā paliek tavas ierīces drošajā krātuvē un tiek sūtīta tikai tavam MI pakalpojumu sniedzējam, nekad mūsu serverim un nekad sinhronizācijā."
 }

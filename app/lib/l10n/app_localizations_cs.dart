@@ -2163,4 +2163,28 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get syncServerError => 'Synchronizace selhala. Brzy se zkusí znovu.';
+
+  @override
+  String get privacyHeadline => 'Tvoje data patří tobě';
+
+  @override
+  String get privacyOfflineTitle => 'Funguje offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Celá aplikace běží v tvém zařízení. Plánuj den, upravuj cíle a dostávej připomínky bez připojení; změny se synchronizují, jakmile budeš znovu online.';
+
+  @override
+  String get privacySyncTitle => 'Synchronizuje soukromě';
+
+  @override
+  String get privacySyncText =>
+      'Telefon, počítač i prohlížeč sdílejí stejné plány, šifrované end-to-end klíčem, který mají jen tvoje zařízení. Náš server ukládá data, která nedokáže přečíst.';
+
+  @override
+  String get privacyKeyTitle => 'Tvůj klíč k AI nikdy neopustí tvoje zařízení';
+
+  @override
+  String get privacyKeyText =>
+      'Použij vlastní klíč k AI: zůstává v zabezpečeném úložišti tvého zařízení a jde jen k tvému poskytovateli AI, nikdy na náš server ani do synchronizace.';
 }

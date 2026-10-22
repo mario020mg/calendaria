@@ -2186,4 +2186,29 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get syncServerError =>
       'Ο συγχρονισμός απέτυχε. Θα γίνει νέα προσπάθεια σύντομα.';
+
+  @override
+  String get privacyHeadline => 'Τα δεδομένα σου είναι δικά σου';
+
+  @override
+  String get privacyOfflineTitle => 'Λειτουργεί εκτός σύνδεσης';
+
+  @override
+  String get privacyOfflineText =>
+      'Όλη η εφαρμογή τρέχει στη συσκευή σου. Σχεδίασε τη μέρα σου, επεξεργάσου στόχους και λάβε υπενθυμίσεις χωρίς σύνδεση· οι αλλαγές συγχρονίζονται μόλις συνδεθείς ξανά.';
+
+  @override
+  String get privacySyncTitle => 'Συγχρονίζει ιδιωτικά';
+
+  @override
+  String get privacySyncText =>
+      'Το κινητό, ο υπολογιστής και ο browser σου μοιράζονται τα ίδια πλάνα, με κρυπτογράφηση από άκρο σε άκρο και κλειδί που έχουν μόνο οι συσκευές σου. Ο διακομιστής μας αποθηκεύει δεδομένα που δεν μπορεί να διαβάσει.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Το κλειδί ΤΝ σου δεν φεύγει ποτέ από τη συσκευή σου';
+
+  @override
+  String get privacyKeyText =>
+      'Χρησιμοποίησε το δικό σου κλειδί ΤΝ: μένει στον ασφαλή χώρο αποθήκευσης της συσκευής σου και πηγαίνει μόνο στον πάροχο ΤΝ σου, ποτέ στον διακομιστή μας και ποτέ στον συγχρονισμό.';
 }

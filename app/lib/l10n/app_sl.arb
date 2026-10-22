@@ -596,5 +596,12 @@
   "syncOffline": "Brez povezave. Spremembe so shranjene v tej napravi in bodo poslane, ko boš spet na spletu.",
   "syncWrongKey": "Spremembe iz druge naprave, ki jih ni bilo mogoče dešifrirati: {count}. Preveri, ali vse naprave prikazujejo enak prstni odtis ključa.",
   "syncStorageFull": "Prostor za sinhronizacijo tvojega računa je poln.",
-  "syncServerError": "Sinhronizacija ni uspela. Kmalu bo poskusila znova."
+  "syncServerError": "Sinhronizacija ni uspela. Kmalu bo poskusila znova.",
+  "privacyHeadline": "Tvoji podatki so tvoji",
+  "privacyOfflineTitle": "Deluje brez povezave",
+  "privacyOfflineText": "Celotna aplikacija teče v tvoji napravi. Načrtuj dan, urejaj cilje in prejemaj opomnike brez povezave; spremembe se sinhronizirajo, ko si spet na spletu.",
+  "privacySyncTitle": "Sinhronizira zasebno",
+  "privacySyncText": "Telefon, računalnik in brskalnik si delijo iste načrte, šifrirane od konca do konca s ključem, ki ga imajo samo tvoje naprave. Naš strežnik hrani podatke, ki jih ne more prebrati.",
+  "privacyKeyTitle": "Tvoj ključ za UI nikoli ne zapusti tvoje naprave",
+  "privacyKeyText": "Uporabi svoj ključ za UI: ostane v varni shrambi tvoje naprave in gre samo k tvojemu ponudniku UI, nikoli na naš strežnik in nikoli v sinhronizacijo."
 }

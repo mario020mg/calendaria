@@ -2168,4 +2168,28 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get syncServerError =>
       'A szinkronizálás nem sikerült. Hamarosan újrapróbáljuk.';
+
+  @override
+  String get privacyHeadline => 'Az adataid a tieid';
+
+  @override
+  String get privacyOfflineTitle => 'Offline is működik';
+
+  @override
+  String get privacyOfflineText =>
+      'Az egész alkalmazás az eszközödön fut. Tervezd meg a napod, szerkeszd a céljaidat és kapj emlékeztetőket kapcsolat nélkül; a módosítások szinkronizálódnak, amint újra online vagy.';
+
+  @override
+  String get privacySyncTitle => 'Privát módon szinkronizál';
+
+  @override
+  String get privacySyncText =>
+      'A telefonod, a számítógéped és a böngésződ ugyanazokat a terveket látja, végpontok közötti titkosítással, olyan kulccsal, amely csak a te eszközeidnél van. A szerverünk olyan adatokat tárol, amelyeket nem tud elolvasni.';
+
+  @override
+  String get privacyKeyTitle => 'Az MI-kulcsod sosem hagyja el az eszközödet';
+
+  @override
+  String get privacyKeyText =>
+      'Használd a saját MI-kulcsodat: az eszközöd biztonságos tárhelyén marad, és csak az MI-szolgáltatódhoz jut el, soha nem a szerverünkre és soha nem a szinkronizálásba.';
 }

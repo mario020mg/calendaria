@@ -2172,4 +2172,29 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get syncServerError =>
       'A sincronização falhou. Será tentada de novo em breve.';
+
+  @override
+  String get privacyHeadline => 'Os teus dados são teus';
+
+  @override
+  String get privacyOfflineTitle => 'Funciona offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Toda a app funciona no teu dispositivo. Planeia o dia, edita objetivos e recebe lembretes sem ligação; as alterações sincronizam-se quando voltares a estar online.';
+
+  @override
+  String get privacySyncTitle => 'Sincroniza em privado';
+
+  @override
+  String get privacySyncText =>
+      'Telemóvel, computador e navegador partilham os mesmos planos, com encriptação ponta a ponta e uma chave que só os teus dispositivos têm. O nosso servidor guarda dados que não consegue ler.';
+
+  @override
+  String get privacyKeyTitle =>
+      'A tua chave de IA nunca sai do teu dispositivo';
+
+  @override
+  String get privacyKeyText =>
+      'Usa a tua própria chave de IA: fica no armazenamento seguro do teu dispositivo e vai apenas para o teu fornecedor de IA, nunca para o nosso servidor nem para a sincronização.';
 }

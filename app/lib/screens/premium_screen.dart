@@ -7,6 +7,7 @@ import '../services/auth_service.dart';
 import '../services/billing_service.dart';
 import '../services/play_billing.dart';
 import '../theme/app_theme.dart';
+import '../widgets/privacy_claims.dart';
 import 'sign_in_screen.dart';
 
 /// One option shown on [PremiumScreen]. Its texts come from the app's
@@ -378,6 +379,8 @@ class _PremiumScreenState extends State<PremiumScreen>
                 Expanded(child: Text(b)),
               ]),
             ),
+          const SizedBox(height: 12),
+          const PrivacyClaims(),
           if (!isPremium) ...[
             const SizedBox(height: 16),
             for (final plan in _plans) _planCard(plan),

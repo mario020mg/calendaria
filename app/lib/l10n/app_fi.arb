@@ -596,5 +596,12 @@
   "syncOffline": "Offline-tilassa. Muutoksesi on tallennettu tälle laitteelle, ja ne lähetetään, kun olet taas verkossa.",
   "syncWrongKey": "Toiselta laitteelta tulleet muutokset, joita ei voitu purkaa: {count}. Tarkista, että kaikki laitteet näyttävät saman avaimen sormenjäljen.",
   "syncStorageFull": "Tilisi synkronointitila on täynnä.",
-  "syncServerError": "Synkronointi epäonnistui. Sitä yritetään pian uudelleen."
+  "syncServerError": "Synkronointi epäonnistui. Sitä yritetään pian uudelleen.",
+  "privacyHeadline": "Tietosi ovat sinun",
+  "privacyOfflineTitle": "Toimii ilman verkkoa",
+  "privacyOfflineText": "Koko sovellus toimii laitteellasi. Suunnittele päiväsi, muokkaa tavoitteita ja saa muistutuksia ilman yhteyttä; muutokset synkronoidaan, kun olet taas verkossa.",
+  "privacySyncTitle": "Synkronoi yksityisesti",
+  "privacySyncText": "Puhelimesi, tietokoneesi ja selaimesi jakavat samat suunnitelmat päästä päähän salattuina avaimella, joka on vain laitteillasi. Palvelimemme tallentaa tietoja, joita se ei pysty lukemaan.",
+  "privacyKeyTitle": "Tekoälyavaimesi ei koskaan poistu laitteeltasi",
+  "privacyKeyText": "Käytä omaa tekoälyavaintasi: se pysyy laitteesi suojatussa tallennustilassa ja menee vain tekoälypalvelullesi, ei koskaan palvelimellemme eikä synkronointiin."
 }

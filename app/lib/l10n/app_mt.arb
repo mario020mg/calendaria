@@ -596,5 +596,12 @@
   "syncOffline": "Offline. Il-bidliet tiegħek huma salvati fuq dan l-apparat u jintbagħtu meta terġa’ tkun online.",
   "syncWrongKey": "Bidliet minn apparat ieħor li ma setgħux jiġu dekriptati: {count}. Iċċekkja li l-apparati kollha juru l-istess marka tas-swaba’ taċ-ċavetta.",
   "syncStorageFull": "L-ispazju tas-sinkronizzazzjoni tal-kont tiegħek huwa mimli.",
-  "syncServerError": "Is-sinkronizzazzjoni falliet. Se terġa’ tipprova dalwaqt."
+  "syncServerError": "Is-sinkronizzazzjoni falliet. Se terġa’ tipprova dalwaqt.",
+  "privacyHeadline": "Id-data tiegħek hija tiegħek",
+  "privacyOfflineTitle": "Jaħdem offline",
+  "privacyOfflineText": "L-app kollha taħdem fuq l-apparat tiegħek. Ippjana l-ġurnata, editja l-għanijiet u irċievi tfakkiriet mingħajr konnessjoni; il-bidliet jiġu sinkronizzati meta terġa’ tkun online.",
+  "privacySyncTitle": "Jissinkronizza b’mod privat",
+  "privacySyncText": "It-telefon, il-kompjuter u l-browser tiegħek jaqsmu l-istess pjanijiet, ikkriptati minn tarf sa tarf b’ċavetta li għandhom biss l-apparati tiegħek. Is-server tagħna jaħżen data li ma jistax jaqra.",
+  "privacyKeyTitle": "Iċ-ċavetta tal-IA tiegħek qatt ma titlaq mill-apparat tiegħek",
+  "privacyKeyText": "Uża ċ-ċavetta tal-IA tiegħek: tibqa’ fil-ħażna sigura tal-apparat tiegħek u tmur biss għand il-fornitur tal-IA tiegħek, qatt fuq is-server tagħna u qatt fis-sinkronizzazzjoni."
 }

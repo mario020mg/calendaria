@@ -2174,4 +2174,29 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get syncServerError =>
       'Sincronizzazione non riuscita. Verrà ritentata a breve.';
+
+  @override
+  String get privacyHeadline => 'I tuoi dati restano tuoi';
+
+  @override
+  String get privacyOfflineTitle => 'Funziona offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Tutta l’app gira sul tuo dispositivo. Pianifica la giornata, modifica gli obiettivi e ricevi i promemoria senza connessione; le modifiche si sincronizzano quando torni online.';
+
+  @override
+  String get privacySyncTitle => 'Sincronizza in privato';
+
+  @override
+  String get privacySyncText =>
+      'Telefono, computer e browser condividono gli stessi piani, con crittografia end-to-end e una chiave che hanno solo i tuoi dispositivi. Il nostro server conserva dati che non può leggere.';
+
+  @override
+  String get privacyKeyTitle =>
+      'La tua chiave IA non lascia mai il tuo dispositivo';
+
+  @override
+  String get privacyKeyText =>
+      'Usa la tua chiave IA: resta nell’archivio sicuro del tuo dispositivo e va solo al tuo fornitore di IA, mai al nostro server né nella sincronizzazione.';
 }

@@ -596,5 +596,12 @@
   "syncOffline": "Offline. Le modifiche sono salvate su questo dispositivo e verranno inviate quando tornerai online.",
   "syncWrongKey": "Modifiche da un altro dispositivo che non è stato possibile decifrare: {count}. Controlla che tutti i dispositivi mostrino la stessa impronta della chiave.",
   "syncStorageFull": "Lo spazio di sincronizzazione del tuo account è pieno.",
-  "syncServerError": "Sincronizzazione non riuscita. Verrà ritentata a breve."
+  "syncServerError": "Sincronizzazione non riuscita. Verrà ritentata a breve.",
+  "privacyHeadline": "I tuoi dati restano tuoi",
+  "privacyOfflineTitle": "Funziona offline",
+  "privacyOfflineText": "Tutta l’app gira sul tuo dispositivo. Pianifica la giornata, modifica gli obiettivi e ricevi i promemoria senza connessione; le modifiche si sincronizzano quando torni online.",
+  "privacySyncTitle": "Sincronizza in privato",
+  "privacySyncText": "Telefono, computer e browser condividono gli stessi piani, con crittografia end-to-end e una chiave che hanno solo i tuoi dispositivi. Il nostro server conserva dati che non può leggere.",
+  "privacyKeyTitle": "La tua chiave IA non lascia mai il tuo dispositivo",
+  "privacyKeyText": "Usa la tua chiave IA: resta nell’archivio sicuro del tuo dispositivo e va solo al tuo fornitore di IA, mai al nostro server né nella sincronizzazione."
 }

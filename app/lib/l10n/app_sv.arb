@@ -596,5 +596,12 @@
   "syncOffline": "Offline. Dina ändringar sparas på den här enheten och skickas när du är online igen.",
   "syncWrongKey": "Ändringar från en annan enhet som inte kunde dekrypteras: {count}. Kontrollera att alla enheter visar samma nyckelfingeravtryck.",
   "syncStorageFull": "Ditt kontos synkroniseringsutrymme är fullt.",
-  "syncServerError": "Synkroniseringen misslyckades. Den försöker igen strax."
+  "syncServerError": "Synkroniseringen misslyckades. Den försöker igen strax.",
+  "privacyHeadline": "Dina data är dina",
+  "privacyOfflineTitle": "Fungerar offline",
+  "privacyOfflineText": "Hela appen körs på din enhet. Planera dagen, redigera mål och få påminnelser utan anslutning; ändringar synkas när du är online igen.",
+  "privacySyncTitle": "Synkar privat",
+  "privacySyncText": "Din telefon, dator och webbläsare delar samma planer, end-to-end-krypterade med en nyckel som bara dina enheter har. Vår server lagrar data som den inte kan läsa.",
+  "privacyKeyTitle": "Din AI-nyckel lämnar aldrig din enhet",
+  "privacyKeyText": "Använd din egen AI-nyckel: den ligger i enhetens säkra lagring och går bara till din AI-leverantör, aldrig till vår server och aldrig med i synkningen."
 }

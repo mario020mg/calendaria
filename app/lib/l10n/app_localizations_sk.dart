@@ -2174,4 +2174,29 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get syncServerError =>
       'Synchronizácia zlyhala. Čoskoro sa skúsi znova.';
+
+  @override
+  String get privacyHeadline => 'Tvoje údaje patria tebe';
+
+  @override
+  String get privacyOfflineTitle => 'Funguje offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Celá aplikácia beží v tvojom zariadení. Plánuj deň, upravuj ciele a dostávaj pripomienky bez pripojenia; zmeny sa zosynchronizujú, keď budeš znova online.';
+
+  @override
+  String get privacySyncTitle => 'Synchronizuje súkromne';
+
+  @override
+  String get privacySyncText =>
+      'Telefón, počítač aj prehliadač zdieľajú rovnaké plány, šifrované end-to-end kľúčom, ktorý majú len tvoje zariadenia. Náš server ukladá údaje, ktoré nedokáže prečítať.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Tvoj kľúč k AI nikdy neopustí tvoje zariadenie';
+
+  @override
+  String get privacyKeyText =>
+      'Použi vlastný kľúč k AI: zostáva v zabezpečenom úložisku tvojho zariadenia a ide len k tvojmu poskytovateľovi AI, nikdy na náš server ani do synchronizácie.';
 }

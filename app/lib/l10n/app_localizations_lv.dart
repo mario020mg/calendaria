@@ -2161,4 +2161,28 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get syncServerError =>
       'Sinhronizācija neizdevās. Drīz tiks mēģināts vēlreiz.';
+
+  @override
+  String get privacyHeadline => 'Tavi dati pieder tev';
+
+  @override
+  String get privacyOfflineTitle => 'Darbojas bezsaistē';
+
+  @override
+  String get privacyOfflineText =>
+      'Visa lietotne darbojas tavā ierīcē. Plāno dienu, labo mērķus un saņem atgādinājumus bez savienojuma; izmaiņas sinhronizējas, kad atkal esi tiešsaistē.';
+
+  @override
+  String get privacySyncTitle => 'Sinhronizē privāti';
+
+  @override
+  String get privacySyncText =>
+      'Tavs tālrunis, dators un pārlūks kopīgo tos pašus plānus, šifrētus no gala līdz galam ar atslēgu, kas ir tikai tavām ierīcēm. Mūsu serveris glabā datus, kurus tas nevar izlasīt.';
+
+  @override
+  String get privacyKeyTitle => 'Tava MI atslēga nekad nepamet tavu ierīci';
+
+  @override
+  String get privacyKeyText =>
+      'Izmanto savu MI atslēgu: tā paliek tavas ierīces drošajā krātuvē un tiek sūtīta tikai tavam MI pakalpojumu sniedzējam, nekad mūsu serverim un nekad sinhronizācijā.';
 }

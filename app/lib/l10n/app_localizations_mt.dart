@@ -2173,4 +2173,29 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get syncServerError =>
       'Is-sinkronizzazzjoni falliet. Se terġa’ tipprova dalwaqt.';
+
+  @override
+  String get privacyHeadline => 'Id-data tiegħek hija tiegħek';
+
+  @override
+  String get privacyOfflineTitle => 'Jaħdem offline';
+
+  @override
+  String get privacyOfflineText =>
+      'L-app kollha taħdem fuq l-apparat tiegħek. Ippjana l-ġurnata, editja l-għanijiet u irċievi tfakkiriet mingħajr konnessjoni; il-bidliet jiġu sinkronizzati meta terġa’ tkun online.';
+
+  @override
+  String get privacySyncTitle => 'Jissinkronizza b’mod privat';
+
+  @override
+  String get privacySyncText =>
+      'It-telefon, il-kompjuter u l-browser tiegħek jaqsmu l-istess pjanijiet, ikkriptati minn tarf sa tarf b’ċavetta li għandhom biss l-apparati tiegħek. Is-server tagħna jaħżen data li ma jistax jaqra.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Iċ-ċavetta tal-IA tiegħek qatt ma titlaq mill-apparat tiegħek';
+
+  @override
+  String get privacyKeyText =>
+      'Uża ċ-ċavetta tal-IA tiegħek: tibqa’ fil-ħażna sigura tal-apparat tiegħek u tmur biss għand il-fornitur tal-IA tiegħek, qatt fuq is-server tagħna u qatt fis-sinkronizzazzjoni.';
 }

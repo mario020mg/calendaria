@@ -2174,4 +2174,28 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get syncServerError =>
       'Synchronisatie mislukt. Er wordt zo opnieuw geprobeerd.';
+
+  @override
+  String get privacyHeadline => 'Jouw gegevens blijven van jou';
+
+  @override
+  String get privacyOfflineTitle => 'Werkt offline';
+
+  @override
+  String get privacyOfflineText =>
+      'De hele app draait op je apparaat. Plan je dag, bewerk doelen en krijg herinneringen zonder verbinding; wijzigingen worden gesynchroniseerd zodra je weer online bent.';
+
+  @override
+  String get privacySyncTitle => 'Synchroniseert privé';
+
+  @override
+  String get privacySyncText =>
+      'Je telefoon, computer en browser delen dezelfde plannen, end-to-end versleuteld met een sleutel die alleen je apparaten hebben. Onze server bewaart gegevens die hij niet kan lezen.';
+
+  @override
+  String get privacyKeyTitle => 'Je AI-sleutel verlaat nooit je apparaat';
+
+  @override
+  String get privacyKeyText =>
+      'Gebruik je eigen AI-sleutel: die blijft in de beveiligde opslag van je apparaat en gaat alleen naar je AI-aanbieder, nooit naar onze server en nooit mee in de synchronisatie.';
 }

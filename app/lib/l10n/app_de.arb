@@ -596,5 +596,12 @@
   "syncOffline": "Offline. Deine Änderungen sind auf diesem Gerät gespeichert und werden gesendet, sobald du wieder online bist.",
   "syncWrongKey": "Änderungen von einem anderen Gerät, die nicht entschlüsselt werden konnten: {count}. Prüfe, ob alle Geräte denselben Schlüssel-Fingerabdruck zeigen.",
   "syncStorageFull": "Der Sync-Speicher deines Kontos ist voll.",
-  "syncServerError": "Synchronisierung fehlgeschlagen. Sie wird gleich erneut versucht."
+  "syncServerError": "Synchronisierung fehlgeschlagen. Sie wird gleich erneut versucht.",
+  "privacyHeadline": "Deine Daten gehören dir",
+  "privacyOfflineTitle": "Funktioniert offline",
+  "privacyOfflineText": "Die ganze App läuft auf deinem Gerät. Plane deinen Tag, bearbeite Ziele und erhalte Erinnerungen ohne Verbindung; Änderungen werden synchronisiert, sobald du wieder online bist.",
+  "privacySyncTitle": "Synchronisiert privat",
+  "privacySyncText": "Handy, Computer und Browser teilen dieselben Pläne, Ende-zu-Ende-verschlüsselt mit einem Schlüssel, den nur deine Geräte haben. Unser Server speichert Daten, die er nicht lesen kann.",
+  "privacyKeyTitle": "Dein KI-Schlüssel verlässt nie dein Gerät",
+  "privacyKeyText": "Nutze deinen eigenen KI-Schlüssel: Er liegt im sicheren Speicher deines Geräts und geht nur an deinen KI-Anbieter, nie an unseren Server und nie in die Synchronisierung."
 }

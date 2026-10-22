@@ -9,6 +9,7 @@ import '../services/starters.dart';
 import '../theme/app_theme.dart';
 import '../utils/duration_format.dart';
 import '../widgets/guide_insight_sheets.dart';
+import '../widgets/privacy_claims.dart';
 import 'settings_screen.dart' show validateUsableWindow;
 import 'template_form_screen.dart';
 
@@ -165,6 +166,9 @@ class _IntroHoursPageState extends State<IntroHoursPage> {
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: AppColors.error)),
           ),
+        const SizedBox(height: 24),
+        // What happens to what the user enters from here on.
+        const PrivacyClaims(),
         const SizedBox(height: 16),
       ],
     );

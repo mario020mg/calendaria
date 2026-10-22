@@ -2165,4 +2165,29 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get syncServerError =>
       'Синхронизацията не успя. Скоро ще бъде опитана отново.';
+
+  @override
+  String get privacyHeadline => 'Данните ти са си твои';
+
+  @override
+  String get privacyOfflineTitle => 'Работи офлайн';
+
+  @override
+  String get privacyOfflineText =>
+      'Цялото приложение работи на твоето устройство. Планирай деня си, редактирай целите си и получавай напомняния без връзка; промените се синхронизират, щом отново си онлайн.';
+
+  @override
+  String get privacySyncTitle => 'Синхронизира поверително';
+
+  @override
+  String get privacySyncText =>
+      'Телефонът, компютърът и браузърът ти споделят едни и същи планове, шифровани от край до край с ключ, който имат само твоите устройства. Нашият сървър пази данни, които не може да прочете.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Твоят ключ за ИИ никога не напуска устройството ти';
+
+  @override
+  String get privacyKeyText =>
+      'Използвай собствен ключ за ИИ: той остава в защитеното хранилище на устройството ти и отива само при доставчика ти на ИИ, никога към нашия сървър и никога в синхронизацията.';
 }

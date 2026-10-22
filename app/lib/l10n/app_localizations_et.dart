@@ -2160,4 +2160,29 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get syncServerError =>
       'Sünkroonimine ebaõnnestus. Seda proovitakse peagi uuesti.';
+
+  @override
+  String get privacyHeadline => 'Sinu andmed on sinu omad';
+
+  @override
+  String get privacyOfflineTitle => 'Töötab võrguta';
+
+  @override
+  String get privacyOfflineText =>
+      'Kogu rakendus töötab sinu seadmes. Planeeri päeva, muuda eesmärke ja saa meeldetuletusi ilma ühenduseta; muudatused sünkroonitakse, kui oled jälle võrgus.';
+
+  @override
+  String get privacySyncTitle => 'Sünkroonib privaatselt';
+
+  @override
+  String get privacySyncText =>
+      'Sinu telefon, arvuti ja brauser jagavad samu plaane, otsast lõpuni krüpteerituna võtmega, mis on ainult sinu seadmetel. Meie server hoiab andmeid, mida ta lugeda ei saa.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Sinu tehisintellekti võti ei lahku kunagi sinu seadmest';
+
+  @override
+  String get privacyKeyText =>
+      'Kasuta oma tehisintellekti võtit: see jääb sinu seadme turvalisse hoidlasse ja läheb ainult sinu tehisintellekti teenusepakkujale, mitte kunagi meie serverisse ega sünkrooni.';
 }
