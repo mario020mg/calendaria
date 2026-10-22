@@ -15,6 +15,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get errorFallback => 'Något gick fel. Försök igen.';
 
   @override
+  String get offlineBadge => 'Offline · dina data är sparade på den här enheten';
+
+  @override
   String get activationRecovery => 'Återhämtningsdag';
 
   @override
@@ -2064,4 +2067,143 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rekommenderas';
+
+  @override
+  String get syncKeyTitle => 'Kryptering av synkronisering';
+
+  @override
+  String get syncKeySignedOut =>
+      'Logga in för att aktivera end-to-end-krypterad synkronisering mellan dina enheter.';
+
+  @override
+  String get syncKeyNone =>
+      'Dina data krypteras på den här enheten innan de synkroniseras, med en nyckel som bara dina enheter har. Skapa nyckeln på din första enhet och ange samma på de andra.';
+
+  @override
+  String get syncKeyCreate => 'Skapa nyckel';
+
+  @override
+  String get syncKeyEnter => 'Jag har redan en nyckel';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Nyckel inställd på den här enheten · fingeravtryck $fingerprint. Alla enheter med samma nyckel visar samma fingeravtryck.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Den här enheten kunde inte spara nyckeln säkert. Ange den igen när du har startat om appen.';
+
+  @override
+  String get syncKeyRemove => 'Ta bort nyckeln från den här enheten';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synkroniseringen stoppas på den här enheten tills du anger nyckeln igen. Dina data här raderas inte.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Det här är din återställningskod. Skriv ner den eller spara den i en lösenordshanterare: du behöver den på dina andra enheter, och ingen, inte ens vi, kan återställa den. Du kan byta ut den mot en egen lösenfras på minst $count tecken.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Ange återställningskoden eller lösenfrasen som du skapade på din första enhet.';
+
+  @override
+  String get syncKeyField => 'Återställningskod eller lösenfras';
+
+  @override
+  String get syncKeyCopy => 'Kopiera';
+
+  @override
+  String get syncKeyCopied => 'Kopierad';
+
+  @override
+  String get syncKeySavedCheck => 'Jag har sparat den på ett säkert ställe';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Använd minst $count tecken.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Skapar nyckeln…';
+
+  @override
+  String get syncKeyError => 'Det gick inte att skapa nyckeln. Försök igen.';
+
+  @override
+  String get syncTitle => 'Synkronisering';
+
+  @override
+  String get syncSwitchHint =>
+      'Kryptera dina planer, mål, händelser och inställningar på den här enheten och synka dem med dina andra enheter.';
+
+  @override
+  String get syncNever => 'Inte synkat än';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Senast synkat: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synkar…';
+
+  @override
+  String get syncNow => 'Synka nu';
+
+  @override
+  String syncPending(Object count) {
+    return 'Ändringar som väntar på att skickas: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Logga in för att synka mellan dina enheter.';
+
+  @override
+  String get syncNeedsKey =>
+      'Skapa synkroniseringsnyckeln nedan för att komma igång.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Dina ändringar sparas på den här enheten och skickas när du är online igen.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Ändringar från en annan enhet som inte kunde dekrypteras: $count. Kontrollera att alla enheter visar samma nyckelfingeravtryck.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Ditt kontos synkroniseringsutrymme är fullt.';
+
+  @override
+  String get syncServerError =>
+      'Synkroniseringen misslyckades. Den försöker igen strax.';
+
+  @override
+  String get privacyHeadline => 'Dina data är dina';
+
+  @override
+  String get privacyOfflineTitle => 'Fungerar offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Hela appen körs på din enhet. Planera dagen, redigera mål och få påminnelser utan anslutning; ändringar synkas när du är online igen.';
+
+  @override
+  String get privacySyncTitle => 'Synkar privat';
+
+  @override
+  String get privacySyncText =>
+      'Din telefon, dator och webbläsare delar samma planer, end-to-end-krypterade med en nyckel som bara dina enheter har. Vår server lagrar data som den inte kan läsa.';
+
+  @override
+  String get privacyKeyTitle => 'Din AI-nyckel lämnar aldrig din enhet';
+
+  @override
+  String get privacyKeyText =>
+      'Använd din egen AI-nyckel: den ligger i enhetens säkra lagring och går bara till din AI-leverantör, aldrig till vår server och aldrig med i synkningen.';
 }

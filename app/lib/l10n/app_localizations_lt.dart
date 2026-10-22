@@ -15,6 +15,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get errorFallback => 'Kažkas nepavyko. Bandyk dar kartą.';
 
   @override
+  String get offlineBadge =>
+      'Neprisijungta · tavo duomenys išsaugoti šiame įrenginyje';
+
+  @override
   String get activationRecovery => 'Atsigavimo diena';
 
   @override
@@ -2073,4 +2077,145 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rekomenduojama';
+
+  @override
+  String get syncKeyTitle => 'Sinchronizavimo šifravimas';
+
+  @override
+  String get syncKeySignedOut =>
+      'Prisijunk, kad nustatytum visapusiškai šifruotą sinchronizavimą tarp savo įrenginių.';
+
+  @override
+  String get syncKeyNone =>
+      'Tavo duomenys šiame įrenginyje užšifruojami prieš sinchronizuojant, raktu, kurį turi tik tavo įrenginiai. Sukurk raktą pirmajame įrenginyje, tada įvesk tą patį kituose.';
+
+  @override
+  String get syncKeyCreate => 'Sukurti raktą';
+
+  @override
+  String get syncKeyEnter => 'Jau turiu raktą';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Raktas nustatytas šiame įrenginyje · kontrolinis kodas $fingerprint. Visi įrenginiai su tuo pačiu raktu rodo tą patį kontrolinį kodą.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Šis įrenginys negalėjo saugiai išsaugoti rakto. Įvesk jį dar kartą iš naujo paleidęs programėlę.';
+
+  @override
+  String get syncKeyRemove => 'Pašalinti raktą iš šio įrenginio';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sinchronizavimas šiame įrenginyje sustoja, kol vėl įvesi raktą. Tavo duomenys čia neištrinami.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Tai tavo atkūrimo kodas. Užsirašyk jį arba laikyk slaptažodžių tvarkyklėje: jo reikės kituose tavo įrenginiuose, ir niekas, net mes, negali jo atkurti. Gali jį pakeisti savo slaptafraze, turinčia bent $count simbolių.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Įvesk atkūrimo kodą arba slaptafrazę, kurią sukūrei pirmajame įrenginyje.';
+
+  @override
+  String get syncKeyField => 'Atkūrimo kodas arba slaptafrazė';
+
+  @override
+  String get syncKeyCopy => 'Kopijuoti';
+
+  @override
+  String get syncKeyCopied => 'Nukopijuota';
+
+  @override
+  String get syncKeySavedCheck => 'Išsaugojau jį saugioje vietoje';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Naudok bent $count simbolių.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Kuriamas raktas…';
+
+  @override
+  String get syncKeyError => 'Nepavyko sukurti rakto. Bandyk dar kartą.';
+
+  @override
+  String get syncTitle => 'Sinchronizavimas';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifruok savo planus, tikslus, įvykius ir nustatymus šiame įrenginyje ir sinchronizuok juos su kitais savo įrenginiais.';
+
+  @override
+  String get syncNever => 'Dar nesinchronizuota';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Paskutinį kartą sinchronizuota: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sinchronizuojama…';
+
+  @override
+  String get syncNow => 'Sinchronizuoti dabar';
+
+  @override
+  String syncPending(Object count) {
+    return 'Išsiųsti laukiantys pakeitimai: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Prisijunk, kad galėtum sinchronizuoti savo įrenginius.';
+
+  @override
+  String get syncNeedsKey =>
+      'Kad pradėtum, žemiau nustatyk sinchronizavimo raktą.';
+
+  @override
+  String get syncOffline =>
+      'Neprisijungta. Pakeitimai išsaugoti šiame įrenginyje ir bus išsiųsti, kai vėl prisijungsi.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Pakeitimai iš kito įrenginio, kurių nepavyko iššifruoti: $count. Patikrink, ar visi įrenginiai rodo tą patį rakto kontrolinį kodą.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Tavo paskyros sinchronizavimo saugykla pilna.';
+
+  @override
+  String get syncServerError =>
+      'Sinchronizuoti nepavyko. Netrukus bus bandoma dar kartą.';
+
+  @override
+  String get privacyHeadline => 'Tavo duomenys priklauso tau';
+
+  @override
+  String get privacyOfflineTitle => 'Veikia be interneto';
+
+  @override
+  String get privacyOfflineText =>
+      'Visa programėlė veikia tavo įrenginyje. Planuok dieną, redaguok tikslus ir gauk priminimus be ryšio; pakeitimai sinchronizuojami, kai vėl prisijungi.';
+
+  @override
+  String get privacySyncTitle => 'Sinchronizuoja privačiai';
+
+  @override
+  String get privacySyncText =>
+      'Telefonas, kompiuteris ir naršyklė dalijasi tais pačiais planais, užšifruotais nuo galo iki galo raktu, kurį turi tik tavo įrenginiai. Mūsų serveris saugo duomenis, kurių negali perskaityti.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Tavo DI raktas niekada nepalieka tavo įrenginio';
+
+  @override
+  String get privacyKeyText =>
+      'Naudok savo DI raktą: jis lieka saugioje tavo įrenginio saugykloje ir siunčiamas tik tavo DI paslaugų teikėjui, niekada mūsų serveriui ir niekada į sinchronizavimą.';
 }

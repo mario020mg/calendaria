@@ -27,8 +27,10 @@ Node.js + Express backend for Calendaria Duastella. It:
 - `src/events.js` — event suggestions: AI web search for real, dated events.
 - `src/ai.js` — DuaStella AI: the app's AI calls with the server's key (Premium).
 - `src/linkCheck.js` — checks that each suggested event's link answers.
+- `src/sync.js` — end-to-end encrypted sync between a person's devices: stores
+  and returns ciphertext only.
 - `src/db.js` — SQLite storage (`customers`, `subscriptions`, `event_searches`,
-  `accounts`, `login_codes`, `sessions`).
+  `accounts`, `login_codes`, `sessions`, `demo_uses`, `sync_records`).
 - `test/` — `npm test` (Node's built-in test runner).
 - `.env.example` — every supported environment variable, documented.
 
@@ -83,6 +85,8 @@ automatically if it exists (it is git-ignored). See `.env.example`:
 | `EVENTS_LINK_CONCURRENCY` | `5`                   | How many event links are checked at once.  |
 | `EVENTS_SEARCH_LIMIT`   | `10`                    | Event searches allowed per Premium user per period. |
 | `EVENTS_SEARCH_PERIOD_DAYS` | `7`                 | Length of the rolling quota period, in days. |
+| `SYNC_MAX_ACCOUNT_MB`   | `50`                    | Encrypted sync data stored per account, in MB. |
+| `SYNC_REQUESTS_PER_MINUTE` | `120`                | Sync push/pull requests per account per minute. |
 
 Without `STRIPE_SECRET_KEY` the server still runs, but `POST /api/checkout`
 and the webhook answer `503`. Without an AI key, `POST /api/events/suggest`
@@ -112,6 +116,8 @@ then answers `503`.
 | `POST` | `/api/events/suggest`        | Bearer token; body `{ objectives, city?, onlineOnly?, language? }` → `{ events, from, to, quota }`. Premium only. |
 | `POST` | `/api/ai/demo`               | The free demo. Bearer token; body `{ objective, language? }` → `{ demo: { objective, summary, metrics, steps, weeks, events } }`. One successful call per email: `409` after that. `401` signed out, `503` no AI key, `429`/`502` the AI call failed (not counted). |
 | `POST` | `/api/ai`                    | DuaStella AI. Bearer token; body `{ system, prompt, maxTokens?, images?: [{ mediaType, data }] }` (base64, up to 4, 12 MB body) → `{ text }`. `401` signed out, `403` not Premium, `503` no AI key, `429`/`502` the AI call failed. |
+| `POST` | `/api/sync/push`             | Bearer token; body `{ records: [{ id, updatedAt, deviceId, nonce, ciphertext }] }` (up to 500, 4 MB body) → `{ accepted, skipped, cursor }`. `400` invalid record, `401` signed out, `413` storage limit, `429` too many requests. |
+| `GET`  | `/api/sync/pull?since=&limit=` | Bearer token → `{ records: [{ id, updatedAt, deviceId, nonce, ciphertext }], cursor, more }`: the records stored after cursor `since` (default `0`), oldest first. |
 
 ### Accounts
 
@@ -138,7 +144,47 @@ Google; the website with Google or email and password.
 
 `DELETE /api/auth/account` (the app stores require it) cancels a running
 Stripe subscription first, then deletes the account, its sessions,
-subscription, customer row and search history.
+subscription, customer row, search history and encrypted sync records.
+
+### Encrypted sync
+
+The app syncs a person's data between their phone, desktop and web app
+end to end encrypted. Each device encrypts every change record with a key
+derived on the device from the person's passphrase; the server never gets
+the passphrase or the key, so it can't read anything it stores. Sync needs
+a signed-in account (`Authorization: Bearer <token>`; `401` otherwise) and
+is free.
+
+A record is `{ id, updatedAt, deviceId, nonce, ciphertext }`:
+
+- `id` — opaque record id chosen by the app (1–128 of `A-Z a-z 0-9 . _ : -`).
+  It should not reveal the table or contents (e.g. a keyed hash of them).
+- `updatedAt` — when the change was made, epoch milliseconds; at most a day
+  ahead of the server's clock.
+- `deviceId` — the device that made it (same characters as `id`).
+- `nonce`, `ciphertext` — base64 (8–64 and up to 131072 characters). Table
+  name, fields and the deleted flag all live inside the ciphertext.
+
+The `sync_records` table stores exactly these, plus the account id, a
+`seq` cursor and the time received. It has no plaintext columns.
+
+`POST /api/sync/push` keeps one record per `(account, id)`: a record
+replaces the stored one only if its `updatedAt` is newer (equal times: the
+larger `deviceId` wins), the same last-writer-wins rule the app applies.
+Older ones are counted in `skipped`. A stored record gets a new, higher
+cursor; the response's `cursor` is the account's highest. The whole push is
+saved in one transaction.
+
+`GET /api/sync/pull?since=<cursor>` returns the records whose cursor is
+above `since`, oldest first: up to `limit` (default 500, max 1000) and about
+4 MB of ciphertext per page. Keep the returned `cursor` and call again
+while `more` is `true`. A device also gets its own pushed records back and
+can skip those with its `deviceId`.
+
+Limits: 500 records and 4 MB per push, `SYNC_MAX_ACCOUNT_MB` of ciphertext
+per account (a push that would go over is rejected whole with `413`), and
+`SYNC_REQUESTS_PER_MINUTE` push and pull requests per account (`429` with
+`Retry-After`). Deleting the account deletes its sync records.
 
 ### Free demo
 

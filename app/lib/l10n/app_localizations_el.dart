@@ -15,6 +15,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get errorFallback => 'Κάτι πήγε στραβά. Δοκίμασε ξανά.';
 
   @override
+  String get offlineBadge =>
+      'Εκτός σύνδεσης · τα δεδομένα σου είναι αποθηκευμένα σε αυτή τη συσκευή';
+
+  @override
   String get activationRecovery => 'Ημέρα αποκατάστασης';
 
   @override
@@ -2087,4 +2091,146 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Προτεινόμενη';
+
+  @override
+  String get syncKeyTitle => 'Κρυπτογράφηση συγχρονισμού';
+
+  @override
+  String get syncKeySignedOut =>
+      'Συνδέσου για να ρυθμίσεις συγχρονισμό με κρυπτογράφηση από άκρο σε άκρο ανάμεσα στις συσκευές σου.';
+
+  @override
+  String get syncKeyNone =>
+      'Τα δεδομένα σου κρυπτογραφούνται σε αυτή τη συσκευή πριν συγχρονιστούν, με ένα κλειδί που έχουν μόνο οι συσκευές σου. Δημιούργησε το κλειδί στην πρώτη σου συσκευή και μετά εισάγαγε το ίδιο στις άλλες.';
+
+  @override
+  String get syncKeyCreate => 'Δημιουργία κλειδιού';
+
+  @override
+  String get syncKeyEnter => 'Έχω ήδη κλειδί';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Το κλειδί ορίστηκε σε αυτή τη συσκευή · αποτύπωμα $fingerprint. Κάθε συσκευή με το ίδιο κλειδί δείχνει το ίδιο αποτύπωμα.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Αυτή η συσκευή δεν μπόρεσε να αποθηκεύσει το κλειδί με ασφάλεια. Εισάγαγέ το ξανά μετά την επανεκκίνηση της εφαρμογής.';
+
+  @override
+  String get syncKeyRemove => 'Αφαίρεση κλειδιού από αυτή τη συσκευή';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Ο συγχρονισμός σταματά σε αυτή τη συσκευή μέχρι να εισαγάγεις ξανά το κλειδί. Τα δεδομένα σου εδώ δεν διαγράφονται.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Αυτός είναι ο κωδικός ανάκτησής σου. Σημείωσέ τον ή κράτησέ τον σε έναν διαχειριστή κωδικών: θα τον χρειαστείς στις άλλες συσκευές σου και κανείς, ούτε εμείς, δεν μπορεί να τον ανακτήσει. Μπορείς να τον αντικαταστήσεις με δική σου φράση πρόσβασης τουλάχιστον $count χαρακτήρων.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Εισάγαγε τον κωδικό ανάκτησης ή τη φράση πρόσβασης που δημιούργησες στην πρώτη σου συσκευή.';
+
+  @override
+  String get syncKeyField => 'Κωδικός ανάκτησης ή φράση πρόσβασης';
+
+  @override
+  String get syncKeyCopy => 'Αντιγραφή';
+
+  @override
+  String get syncKeyCopied => 'Αντιγράφηκε';
+
+  @override
+  String get syncKeySavedCheck => 'Τον αποθήκευσα σε ασφαλές μέρος';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Χρησιμοποίησε τουλάχιστον $count χαρακτήρες.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Δημιουργία κλειδιού…';
+
+  @override
+  String get syncKeyError =>
+      'Δεν ήταν δυνατή η δημιουργία του κλειδιού. Δοκίμασε ξανά.';
+
+  @override
+  String get syncTitle => 'Συγχρονισμός';
+
+  @override
+  String get syncSwitchHint =>
+      'Κρυπτογράφησε τα πλάνα, τους στόχους, τα γεγονότα και τις ρυθμίσεις σου σε αυτή τη συσκευή και συγχρόνισέ τα με τις άλλες συσκευές σου.';
+
+  @override
+  String get syncNever => 'Δεν έχει συγχρονιστεί ακόμα';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Τελευταίος συγχρονισμός: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Συγχρονισμός…';
+
+  @override
+  String get syncNow => 'Συγχρονισμός τώρα';
+
+  @override
+  String syncPending(Object count) {
+    return 'Αλλαγές που περιμένουν αποστολή: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Συνδέσου για συγχρονισμό μεταξύ των συσκευών σου.';
+
+  @override
+  String get syncNeedsKey =>
+      'Όρισε παρακάτω το κλειδί συγχρονισμού για να ξεκινήσεις.';
+
+  @override
+  String get syncOffline =>
+      'Εκτός σύνδεσης. Οι αλλαγές σου αποθηκεύονται σε αυτή τη συσκευή και θα σταλούν όταν συνδεθείς ξανά.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Αλλαγές από άλλη συσκευή που δεν αποκρυπτογραφήθηκαν: $count. Έλεγξε ότι όλες οι συσκευές δείχνουν το ίδιο αποτύπωμα κλειδιού.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Ο χώρος συγχρονισμού του λογαριασμού σου είναι πλήρης.';
+
+  @override
+  String get syncServerError =>
+      'Ο συγχρονισμός απέτυχε. Θα γίνει νέα προσπάθεια σύντομα.';
+
+  @override
+  String get privacyHeadline => 'Τα δεδομένα σου είναι δικά σου';
+
+  @override
+  String get privacyOfflineTitle => 'Λειτουργεί εκτός σύνδεσης';
+
+  @override
+  String get privacyOfflineText =>
+      'Όλη η εφαρμογή τρέχει στη συσκευή σου. Σχεδίασε τη μέρα σου, επεξεργάσου στόχους και λάβε υπενθυμίσεις χωρίς σύνδεση· οι αλλαγές συγχρονίζονται μόλις συνδεθείς ξανά.';
+
+  @override
+  String get privacySyncTitle => 'Συγχρονίζει ιδιωτικά';
+
+  @override
+  String get privacySyncText =>
+      'Το κινητό, ο υπολογιστής και ο browser σου μοιράζονται τα ίδια πλάνα, με κρυπτογράφηση από άκρο σε άκρο και κλειδί που έχουν μόνο οι συσκευές σου. Ο διακομιστής μας αποθηκεύει δεδομένα που δεν μπορεί να διαβάσει.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Το κλειδί ΤΝ σου δεν φεύγει ποτέ από τη συσκευή σου';
+
+  @override
+  String get privacyKeyText =>
+      'Χρησιμοποίησε το δικό σου κλειδί ΤΝ: μένει στον ασφαλή χώρο αποθήκευσης της συσκευής σου και πηγαίνει μόνο στον πάροχο ΤΝ σου, ποτέ στον διακομιστή μας και ποτέ στον συγχρονισμό.';
 }

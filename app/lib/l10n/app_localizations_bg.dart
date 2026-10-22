@@ -15,6 +15,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get errorFallback => 'Нещо се обърка. Опитай отново.';
 
   @override
+  String get offlineBadge =>
+      'Офлайн · данните ви са запазени на това устройство';
+
+  @override
   String get activationRecovery => 'Ден за възстановяване';
 
   @override
@@ -2067,4 +2071,145 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Препоръчано';
+
+  @override
+  String get syncKeyTitle => 'Шифроване на синхронизацията';
+
+  @override
+  String get syncKeySignedOut =>
+      'Влез в профила си, за да настроиш синхронизация с шифроване от край до край между устройствата си.';
+
+  @override
+  String get syncKeyNone =>
+      'Данните ти се шифроват на това устройство преди синхронизиране, с ключ, който имат само твоите устройства. Създай ключа на първото си устройство, после въведи същия на другите.';
+
+  @override
+  String get syncKeyCreate => 'Създай ключ';
+
+  @override
+  String get syncKeyEnter => 'Вече имам ключ';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Ключът е зададен на това устройство · отпечатък $fingerprint. Всяко устройство със същия ключ показва същия отпечатък.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Това устройство не успя да запази ключа сигурно. Въведи го отново след рестартиране на приложението.';
+
+  @override
+  String get syncKeyRemove => 'Премахни ключа от това устройство';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Синхронизацията на това устройство спира, докато не въведеш ключа отново. Данните ти тук не се изтриват.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Това е кодът ти за възстановяване. Запиши го или го пази в мениджър на пароли: ще ти трябва на другите устройства и никой, дори ние, не може да го възстанови. Можеш да го замениш със своя парола фраза от поне $count знака.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Въведи кода за възстановяване или паролата фраза, които създаде на първото си устройство.';
+
+  @override
+  String get syncKeyField => 'Код за възстановяване или парола фраза';
+
+  @override
+  String get syncKeyCopy => 'Копирай';
+
+  @override
+  String get syncKeyCopied => 'Копирано';
+
+  @override
+  String get syncKeySavedCheck => 'Запазих го на сигурно място';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Използвай поне $count знака.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Създаване на ключа…';
+
+  @override
+  String get syncKeyError => 'Ключът не можа да бъде създаден. Опитай отново.';
+
+  @override
+  String get syncTitle => 'Синхронизация';
+
+  @override
+  String get syncSwitchHint =>
+      'Шифровай плановете, целите, събитията и настройките си на това устройство и ги синхронизирай с другите си устройства.';
+
+  @override
+  String get syncNever => 'Още не е синхронизирано';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Последна синхронизация: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Синхронизиране…';
+
+  @override
+  String get syncNow => 'Синхронизирай сега';
+
+  @override
+  String syncPending(Object count) {
+    return 'Промени, чакащи изпращане: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Влез, за да синхронизираш между устройствата си.';
+
+  @override
+  String get syncNeedsKey =>
+      'Настрой ключа за синхронизация по-долу, за да започнеш.';
+
+  @override
+  String get syncOffline =>
+      'Офлайн. Промените са запазени на това устройство и ще бъдат изпратени, когато отново си онлайн.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Промени от друго устройство, които не можаха да бъдат дешифрирани: $count. Провери дали всички устройства показват един и същ отпечатък на ключа.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Хранилището за синхронизация на профила ти е пълно.';
+
+  @override
+  String get syncServerError =>
+      'Синхронизацията не успя. Скоро ще бъде опитана отново.';
+
+  @override
+  String get privacyHeadline => 'Данните ти са си твои';
+
+  @override
+  String get privacyOfflineTitle => 'Работи офлайн';
+
+  @override
+  String get privacyOfflineText =>
+      'Цялото приложение работи на твоето устройство. Планирай деня си, редактирай целите си и получавай напомняния без връзка; промените се синхронизират, щом отново си онлайн.';
+
+  @override
+  String get privacySyncTitle => 'Синхронизира поверително';
+
+  @override
+  String get privacySyncText =>
+      'Телефонът, компютърът и браузърът ти споделят едни и същи планове, шифровани от край до край с ключ, който имат само твоите устройства. Нашият сървър пази данни, които не може да прочете.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Твоят ключ за ИИ никога не напуска устройството ти';
+
+  @override
+  String get privacyKeyText =>
+      'Използвай собствен ключ за ИИ: той остава в защитеното хранилище на устройството ти и отива само при доставчика ти на ИИ, никога към нашия сървър и никога в синхронизацията.';
 }

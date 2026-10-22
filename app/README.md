@@ -52,6 +52,14 @@ flutter pub get   # also generates AppLocalizations from lib/l10n/*.arb
 flutter run
 ```
 
+The same code runs on Android, iOS, Windows, macOS, Linux and web
+(`flutter run -d linux`, `-d chrome`, ...). The local database is SQLite
+everywhere (see [`lib/db/README.md`](lib/db/README.md)); for web, run
+`dart run sqflite_common_ffi_web:setup` once to put `sqlite3.wasm` and
+`sqflite_sw.js` in `web/`. Plan reminders and device-calendar sync are
+Android/iOS only, and Google Play Billing Android only
+(`lib/utils/platform_support.dart`); elsewhere they are simply off.
+
 The Premium screen talks to the server in [`../server`](../server/README.md).
 Point the app at it with
 `flutter run --dart-define=CALENDARIA_SERVER_URL=http://<host>:3000`

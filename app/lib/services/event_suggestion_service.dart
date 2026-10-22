@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/models.dart';
 import 'billing_service.dart';
+import 'server_status.dart';
 
 /// One real event the server found with the AI's web search
 /// (`POST /api/events/suggest`). [date] is a full date, year included.
@@ -139,14 +140,14 @@ class EventSuggestionService {
 
     final http.Response res;
     try {
-      res = await _client
+      res = await ServerStatus.instance.track(_client
           .post(
             Uri.parse('$base/api/events/suggest'),
             headers: {'Content-Type': 'application/json', ...auth},
             body: jsonEncode(body),
           )
           // The server runs web searches and checks every link.
-          .timeout(const Duration(minutes: 3));
+          .timeout(const Duration(minutes: 3)));
     } catch (e) {
       throw EventSuggestionException(0, '$e');
     }

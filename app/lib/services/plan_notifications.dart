@@ -10,6 +10,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../utils/platform_support.dart';
 
 /// "Time to …" reminders: one local notification when each block of a saved
 /// day plan starts, so the phone says when to do what.
@@ -63,8 +64,10 @@ class PlanNotifications {
   final ValueNotifier<bool> coachMode = ValueNotifier(false);
 
   /// Sets up the plugin and the local time zone. Safe to call once at start.
+  /// Does nothing on desktop and web ([PlatformSupport.notifications]), so
+  /// reminders stay off there.
   Future<void> init() async {
-    if (_ready) return;
+    if (_ready || !PlatformSupport.notifications) return;
     try {
       tzdata.initializeTimeZones();
       final local = await FlutterTimezone.getLocalTimezone();

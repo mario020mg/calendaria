@@ -2,6 +2,7 @@
   "@@locale": "en",
   "appTitle": "Calendaria Duastella",
   "errorFallback": "Something went wrong. Please try again.",
+  "offlineBadge": "Offline · your data is saved on this device",
   "activationRecovery": "Recovery day",
   "activationSoft": "Easy pace",
   "activationNormal": "Normal day",
@@ -872,6 +873,86 @@
   "todayExternalEventBusy": "Busy",
   "settingsCoachMode": "Gentle coach",
   "settingsCoachModeHint": "For when getting started is hard: a heads-up 5 minutes before each block and a \"still on it?\" check when it ends.",
+  "syncKeyTitle": "Sync encryption",
+  "syncKeySignedOut": "Sign in to set up end-to-end encrypted sync between your devices.",
+  "syncKeyNone": "Your data is encrypted on this device before it’s synced, with a key only your devices hold. Create the key on your first device, then enter the same one on the others.",
+  "syncKeyCreate": "Create key",
+  "syncKeyEnter": "I already have a key",
+  "syncKeyActive": "Key set on this device · fingerprint {fingerprint}. Every device with the same key shows the same fingerprint.",
+  "@syncKeyActive": {
+    "placeholders": {
+      "fingerprint": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncKeyMemoryOnly": "This device couldn’t store the key securely. Enter it again after restarting the app.",
+  "syncKeyRemove": "Remove key from this device",
+  "syncKeyRemoveConfirm": "Sync stops on this device until you enter the key again. Your data here isn’t deleted.",
+  "syncKeyCreateIntro": "This is your recovery code. Write it down or keep it in a password manager: you’ll need it on your other devices, and nobody, not even we, can recover it. You can replace it with your own passphrase of at least {count} characters.",
+  "@syncKeyCreateIntro": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncKeyEnterIntro": "Enter the recovery code or passphrase you created on your first device.",
+  "syncKeyField": "Recovery code or passphrase",
+  "syncKeyCopy": "Copy",
+  "syncKeyCopied": "Copied",
+  "syncKeySavedCheck": "I’ve saved it somewhere safe",
+  "syncKeyTooShort": "Use at least {count} characters.",
+  "@syncKeyTooShort": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncKeyDeriving": "Creating the key…",
+  "syncKeyError": "Couldn’t create the key. Try again.",
+  "syncTitle": "Sync",
+  "syncSwitchHint": "Encrypt your plans, objectives, events and settings on this device and sync them with your other devices.",
+  "syncNever": "Not synced yet",
+  "syncLastSync": "Last synced {time}",
+  "@syncLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncSyncing": "Syncing…",
+  "syncNow": "Sync now",
+  "syncPending": "Changes waiting to be sent: {count}",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncSignedOut": "Sign in to sync between your devices.",
+  "syncNeedsKey": "Set up the sync key below to start syncing.",
+  "syncOffline": "Offline. Your changes are saved on this device and will be sent when you’re back online.",
+  "syncWrongKey": "Changes from another device that couldn’t be decrypted: {count}. Check that every device shows the same key fingerprint.",
+  "@syncWrongKey": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncStorageFull": "Your account’s sync storage is full.",
+  "syncServerError": "Sync failed. It will try again shortly.",
+  "privacyHeadline": "Your data stays yours",
+  "privacyOfflineTitle": "Works offline",
+  "privacyOfflineText": "The whole app runs on your device. Plan your day, edit goals and get reminders with no connection; changes sync when you’re back online.",
+  "privacySyncTitle": "Syncs privately",
+  "privacySyncText": "Your phone, computer and browser share the same plans, end-to-end encrypted with a key only your devices hold. Our server stores data it cannot read.",
+  "privacyKeyTitle": "Your AI key never leaves your device",
+  "privacyKeyText": "Bring your own AI key: it stays in your device’s secure storage and goes only to your AI provider, never to our server and never into sync.",
   "signInTitle": "Sign in or create account",
   "signInAccountIntro": "Creating an account and signing in are the same step: the first time, your account is created. Your plans stay on this phone.",
   "signInWithGoogle": "Continue with Google",

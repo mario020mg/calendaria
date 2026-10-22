@@ -154,6 +154,12 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get errorFallback;
 
+  /// No description provided for @offlineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · your data is saved on this device'**
+  String get offlineBadge;
+
   /// No description provided for @activationRecovery.
   ///
   /// In en, this message translates to:
@@ -2566,6 +2572,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For when getting started is hard: a heads-up 5 minutes before each block and a \"still on it?\" check when it ends.'**
   String get settingsCoachModeHint;
+
+  /// No description provided for @syncKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync encryption'**
+  String get syncKeyTitle;
+
+  /// No description provided for @syncKeySignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to set up end-to-end encrypted sync between your devices.'**
+  String get syncKeySignedOut;
+
+  /// No description provided for @syncKeyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is encrypted on this device before it’s synced, with a key only your devices hold. Create the key on your first device, then enter the same one on the others.'**
+  String get syncKeyNone;
+
+  /// No description provided for @syncKeyCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create key'**
+  String get syncKeyCreate;
+
+  /// No description provided for @syncKeyEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have a key'**
+  String get syncKeyEnter;
+
+  /// No description provided for @syncKeyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Key set on this device · fingerprint {fingerprint}. Every device with the same key shows the same fingerprint.'**
+  String syncKeyActive(Object fingerprint);
+
+  /// No description provided for @syncKeyMemoryOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This device couldn’t store the key securely. Enter it again after restarting the app.'**
+  String get syncKeyMemoryOnly;
+
+  /// No description provided for @syncKeyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove key from this device'**
+  String get syncKeyRemove;
+
+  /// No description provided for @syncKeyRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync stops on this device until you enter the key again. Your data here isn’t deleted.'**
+  String get syncKeyRemoveConfirm;
+
+  /// No description provided for @syncKeyCreateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your recovery code. Write it down or keep it in a password manager: you’ll need it on your other devices, and nobody, not even we, can recover it. You can replace it with your own passphrase of at least {count} characters.'**
+  String syncKeyCreateIntro(Object count);
+
+  /// No description provided for @syncKeyEnterIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the recovery code or passphrase you created on your first device.'**
+  String get syncKeyEnterIntro;
+
+  /// No description provided for @syncKeyField.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery code or passphrase'**
+  String get syncKeyField;
+
+  /// No description provided for @syncKeyCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get syncKeyCopy;
+
+  /// No description provided for @syncKeyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get syncKeyCopied;
+
+  /// No description provided for @syncKeySavedCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ve saved it somewhere safe'**
+  String get syncKeySavedCheck;
+
+  /// No description provided for @syncKeyTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {count} characters.'**
+  String syncKeyTooShort(Object count);
+
+  /// No description provided for @syncKeyDeriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating the key…'**
+  String get syncKeyDeriving;
+
+  /// No description provided for @syncKeyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the key. Try again.'**
+  String get syncKeyError;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get syncTitle;
+
+  /// No description provided for @syncSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt your plans, objectives, events and settings on this device and sync them with your other devices.'**
+  String get syncSwitchHint;
+
+  /// No description provided for @syncNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get syncNever;
+
+  /// No description provided for @syncLastSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String syncLastSync(Object time);
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncSyncing;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes waiting to be sent: {count}'**
+  String syncPending(Object count);
+
+  /// No description provided for @syncSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync between your devices.'**
+  String get syncSignedOut;
+
+  /// No description provided for @syncNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the sync key below to start syncing.'**
+  String get syncNeedsKey;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Your changes are saved on this device and will be sent when you’re back online.'**
+  String get syncOffline;
+
+  /// No description provided for @syncWrongKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes from another device that couldn’t be decrypted: {count}. Check that every device shows the same key fingerprint.'**
+  String syncWrongKey(Object count);
+
+  /// No description provided for @syncStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account’s sync storage is full.'**
+  String get syncStorageFull;
+
+  /// No description provided for @syncServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed. It will try again shortly.'**
+  String get syncServerError;
+
+  /// No description provided for @privacyHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays yours'**
+  String get privacyHeadline;
+
+  /// No description provided for @privacyOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline'**
+  String get privacyOfflineTitle;
+
+  /// No description provided for @privacyOfflineText.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole app runs on your device. Plan your day, edit goals and get reminders with no connection; changes sync when you’re back online.'**
+  String get privacyOfflineText;
+
+  /// No description provided for @privacySyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncs privately'**
+  String get privacySyncTitle;
+
+  /// No description provided for @privacySyncText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone, computer and browser share the same plans, end-to-end encrypted with a key only your devices hold. Our server stores data it cannot read.'**
+  String get privacySyncText;
+
+  /// No description provided for @privacyKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI key never leaves your device'**
+  String get privacyKeyTitle;
+
+  /// No description provided for @privacyKeyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your own AI key: it stays in your device’s secure storage and goes only to your AI provider, never to our server and never into sync.'**
+  String get privacyKeyText;
 
   /// No description provided for @signInTitle.
   ///

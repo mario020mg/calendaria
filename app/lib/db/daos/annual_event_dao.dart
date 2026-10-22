@@ -1,5 +1,6 @@
 import '../../models/models.dart';
 import '../app_database.dart';
+import '../change_tracker.dart';
 
 class AnnualEventDao {
   AnnualEventDao(this._appDb);
@@ -7,12 +8,12 @@ class AnnualEventDao {
 
   Future<List<AnnualEvent>> getEvents() async {
     final d = await _appDb.db;
-    final rows = await d.query('annual_events');
+    final rows = await d.query('annual_events', where: 'deleted = 0');
     final events = <AnnualEvent>[];
     for (final row in rows) {
       final e = AnnualEvent.fromMap(row);
       final actions = await d.query('post_event_actions',
-          where: 'event_id = ?', whereArgs: [e.id]);
+          where: 'event_id = ? AND deleted = 0', whereArgs: [e.id]);
       events.add(AnnualEvent(
         id: e.id,
         name: e.name,
@@ -36,17 +37,19 @@ class AnnualEventDao {
   // event row with only some of its post-actions written).
   Future<AnnualEvent> insertEvent(AnnualEvent e) async {
     final d = await _appDb.db;
+    final tracker = await ChangeTracker.instance.ready(d);
     final id = await d.transaction((txn) async {
-      final id = await txn.insert('annual_events', e.toMap());
+      final s = tracker.next();
+      final id = await txn.insert('annual_events', s.insert(e.toMap()));
       for (final p in e.postActions) {
         await txn.insert(
             'post_event_actions',
-            PostEventAction(
+            s.insert(PostEventAction(
                     eventId: id,
                     description: p.description,
                     deadlineHours: p.deadlineHours,
                     actionType: p.actionType)
-                .toMap());
+                .toMap()));
       }
       return id;
     });
@@ -69,28 +72,39 @@ class AnnualEventDao {
   // kill mid-loop could leave the DB with the old post_event_actions
   // deleted and only some of the new ones written. Wrapping it in
   // `db.transaction` makes the whole replace-post-actions operation atomic.
+  // The old post-actions become tombstones (v10).
   Future<void> updateEvent(AnnualEvent e) async {
     final d = await _appDb.db;
+    final tracker = await ChangeTracker.instance.ready(d);
     await d.transaction((txn) async {
-      await txn.update('annual_events', e.toMap(),
+      final s = tracker.next();
+      await txn.update('annual_events', s.update(e.toMap()),
           where: 'id = ?', whereArgs: [e.id]);
-      await txn.delete('post_event_actions',
-          where: 'event_id = ?', whereArgs: [e.id]);
+      await txn.update('post_event_actions', s.tombstone,
+          where: 'event_id = ? AND deleted = 0', whereArgs: [e.id]);
       for (final p in e.postActions) {
         await txn.insert(
             'post_event_actions',
-            PostEventAction(
+            s.insert(PostEventAction(
                     eventId: e.id!,
                     description: p.description,
                     deadlineHours: p.deadlineHours,
                     actionType: p.actionType)
-                .toMap());
+                .toMap()));
       }
     });
   }
 
+  /// Tombstones the event and its post-actions.
   Future<void> deleteEvent(int id) async {
     final d = await _appDb.db;
-    await d.delete('annual_events', where: 'id = ?', whereArgs: [id]);
+    final tracker = await ChangeTracker.instance.ready(d);
+    await d.transaction((txn) async {
+      final s = tracker.next();
+      await txn.update('post_event_actions', s.tombstone,
+          where: 'event_id = ? AND deleted = 0', whereArgs: [id]);
+      await txn.update('annual_events', s.tombstone,
+          where: 'id = ?', whereArgs: [id]);
+    });
   }
 }

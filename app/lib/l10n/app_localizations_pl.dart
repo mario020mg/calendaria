@@ -15,6 +15,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get errorFallback => 'Coś poszło nie tak. Spróbuj ponownie.';
 
   @override
+  String get offlineBadge =>
+      'Offline · Twoje dane są zapisane na tym urządzeniu';
+
+  @override
   String get activationRecovery => 'Dzień regeneracji';
 
   @override
@@ -2087,4 +2091,144 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Polecana';
+
+  @override
+  String get syncKeyTitle => 'Szyfrowanie synchronizacji';
+
+  @override
+  String get syncKeySignedOut =>
+      'Zaloguj się, aby skonfigurować szyfrowaną end-to-end synchronizację między twoimi urządzeniami.';
+
+  @override
+  String get syncKeyNone =>
+      'Twoje dane są szyfrowane na tym urządzeniu przed synchronizacją, kluczem, który mają tylko twoje urządzenia. Utwórz klucz na pierwszym urządzeniu, a potem wpisz ten sam na pozostałych.';
+
+  @override
+  String get syncKeyCreate => 'Utwórz klucz';
+
+  @override
+  String get syncKeyEnter => 'Mam już klucz';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Klucz ustawiony na tym urządzeniu · odcisk $fingerprint. Każde urządzenie z tym samym kluczem pokazuje ten sam odcisk.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'To urządzenie nie mogło bezpiecznie zapisać klucza. Wpisz go ponownie po ponownym uruchomieniu aplikacji.';
+
+  @override
+  String get syncKeyRemove => 'Usuń klucz z tego urządzenia';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synchronizacja na tym urządzeniu zostanie wstrzymana, dopóki ponownie nie wpiszesz klucza. Twoje dane tutaj nie zostaną usunięte.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'To twój kod odzyskiwania. Zapisz go lub przechowuj w menedżerze haseł: będzie ci potrzebny na innych urządzeniach i nikt, nawet my, nie może go odzyskać. Możesz zastąpić go własnym hasłem o długości co najmniej $count znaków.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Wpisz kod odzyskiwania lub hasło utworzone na pierwszym urządzeniu.';
+
+  @override
+  String get syncKeyField => 'Kod odzyskiwania lub hasło';
+
+  @override
+  String get syncKeyCopy => 'Kopiuj';
+
+  @override
+  String get syncKeyCopied => 'Skopiowano';
+
+  @override
+  String get syncKeySavedCheck => 'Zapisałem go w bezpiecznym miejscu';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Użyj co najmniej $count znaków.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Tworzenie klucza…';
+
+  @override
+  String get syncKeyError => 'Nie udało się utworzyć klucza. Spróbuj ponownie.';
+
+  @override
+  String get syncTitle => 'Synchronizacja';
+
+  @override
+  String get syncSwitchHint =>
+      'Szyfruj plany, cele, wydarzenia i ustawienia na tym urządzeniu i synchronizuj je z innymi urządzeniami.';
+
+  @override
+  String get syncNever => 'Jeszcze nie zsynchronizowano';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Ostatnia synchronizacja: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synchronizowanie…';
+
+  @override
+  String get syncNow => 'Synchronizuj teraz';
+
+  @override
+  String syncPending(Object count) {
+    return 'Zmiany czekające na wysłanie: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Zaloguj się, aby synchronizować urządzenia.';
+
+  @override
+  String get syncNeedsKey =>
+      'Skonfiguruj poniżej klucz synchronizacji, aby zacząć.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Zmiany są zapisane na tym urządzeniu i zostaną wysłane, gdy wrócisz do sieci.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Zmiany z innego urządzenia, których nie udało się odszyfrować: $count. Sprawdź, czy wszystkie urządzenia pokazują ten sam odcisk klucza.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Miejsce na synchronizację na Twoim koncie jest pełne.';
+
+  @override
+  String get syncServerError =>
+      'Synchronizacja nie powiodła się. Wkrótce nastąpi kolejna próba.';
+
+  @override
+  String get privacyHeadline => 'Twoje dane należą do Ciebie';
+
+  @override
+  String get privacyOfflineTitle => 'Działa offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Cała aplikacja działa na Twoim urządzeniu. Planuj dzień, edytuj cele i dostawaj przypomnienia bez połączenia; zmiany zsynchronizują się, gdy wrócisz do sieci.';
+
+  @override
+  String get privacySyncTitle => 'Synchronizuje prywatnie';
+
+  @override
+  String get privacySyncText =>
+      'Telefon, komputer i przeglądarka mają te same plany, szyfrowane end-to-end kluczem, który mają tylko Twoje urządzenia. Nasz serwer przechowuje dane, których nie potrafi odczytać.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Twój klucz AI nigdy nie opuszcza Twojego urządzenia';
+
+  @override
+  String get privacyKeyText =>
+      'Używaj własnego klucza AI: zostaje w bezpiecznym magazynie Twojego urządzenia i trafia tylko do Twojego dostawcy AI, nigdy na nasz serwer ani do synchronizacji.';
 }

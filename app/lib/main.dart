@@ -1,6 +1,7 @@
 import 'package:ai_calendar/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'l10n/l10n.dart';
+import 'db/app_database.dart';
 import 'db/repository.dart';
 import 'screens/home_screen.dart';
 import 'services/plan_notifications.dart';
@@ -8,10 +9,16 @@ import 'screens/onboarding_screen.dart';
 import 'services/auth_service.dart';
 import 'services/billing_service.dart';
 import 'services/play_billing.dart';
+import 'services/sync_service.dart';
+import 'utils/platform_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   installGlobalErrorHandling();
+  // The platform's SQLite (mobile plugin, desktop FFI or web WASM) before
+  // any screen touches the database.
+  AppDatabase.initFactory();
   await initializeDateFormatting();
   runApp(const AiCalendarApp());
   _syncPremium();
@@ -19,8 +26,9 @@ void main() async {
 }
 
 /// Sets up plan reminders and (re)schedules today's, e.g. after the app was
-/// updated or its reminders were cleared.
+/// updated or its reminders were cleared. Android/iOS only.
 Future<void> _initNotifications() async {
+  if (!PlatformSupport.notifications) return;
   await PlanNotifications.instance.init();
   try {
     final plan =
@@ -33,13 +41,17 @@ Future<void> _initNotifications() async {
 
 /// Loads the saved session and the cached premium flag, starts listening to
 /// Google Play purchases (once the session is there to verify them), then
-/// re-checks the flag with the server in the background (offline is fine:
-/// the cached value stays).
+/// re-checks the flag with the server in the background. Not awaited, so
+/// startup never waits on the network; offline the cached value stays and
+/// `ServerStatus` shows the offline badge.
 Future<void> _syncPremium() async {
   try {
     await AuthService.instance.load();
+    // Encrypted multi-device sync: loads the sync key and, if the user
+    // turned sync on, syncs in the background (not awaited).
+    SyncService.instance.start();
     await BillingService.instance.load();
-    PlayBilling.instance.start();
+    if (PlayBilling.supported) PlayBilling.instance.start();
     await BillingService.instance.refreshStatus();
   } catch (e) {
     debugPrint('Premium status sync failed: $e');

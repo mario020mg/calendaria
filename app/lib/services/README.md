@@ -56,6 +56,20 @@
   `PurchaseOwnedElsewhereException`); the status also carries `store`
   (`google`/`stripe`), cached like the plan. `playSubscriptionsUrl(plan)`
   is Google Play's page to manage the subscription.
+- `server_status.dart` — `ServerStatus` (singleton), whether our server
+  answered the last call. Every request to `server/` (`BillingService`,
+  `AuthService`, `EventSuggestionService.search`, `ObjectiveDemoService.run`,
+  `DuaStellaProvider`) is wrapped in `ServerStatus.instance.track(...)`,
+  each with its own timeout: any HTTP answer sets `offline` to false, a
+  thrown error (no network, DNS, TLS, timeout) sets it to true. `HomeScreen`
+  shows an "offline" strip above the bottom bar while it's true, with a
+  retry (`recheck()` → `GET /api/health`, then `refreshStatus`); it also
+  rechecks when the app comes back to the foreground. Nothing waits on the
+  server: startup's `_syncPremium` isn't awaited, `refreshStatus` throws
+  `BillingOfflineException` and keeps the cached Premium flag, and every
+  screen catches these errors. Plans ("Generar" → `buildLocalPlan`) and all
+  CRUD are local. Direct calls to Anthropic/OpenAI with the user's key are
+  not tracked (they aren't our server).
 - `play_billing.dart` — `PlayBilling` (singleton), Premium on Android via
   `in_app_purchase` (Google Play Billing). `start()` (from `main.dart`)
   listens to Google Play's purchase updates; each purchased or restored
@@ -206,6 +220,77 @@
   subscription, deletes the account on the server) both end with
   `clearLocal()`, which also drops the premium flag. Failures throw
   `AuthException` with an `AuthError` for the screen's message.
+- `sync_crypto.dart` — `SyncCrypto` (singleton `instance`), end-to-end
+  encryption for sync (package `cryptography`). The key is derived on the
+  device from a recovery code (`newRecoveryCode()`: 28 Crockford base32
+  characters, 140 bits) or the user's own passphrase (≥ `minPassphrase` = 12
+  characters) with PBKDF2-HMAC-SHA256, 600 000 rounds, salted with
+  `duastella-sync-v1:<account id>`, in a `compute` isolate. `normalize`
+  lets a recovery code be typed back in any case, with or without dashes.
+  The 32-byte master key is saved only in `flutter_secure_storage`
+  (`sync_key_v1`: `{v, account, key}`). Where the secure store can't write
+  (web outside a secure context, Linux without a keyring) the key is kept in
+  memory only, and `SyncKeyInfo.persisted` is false. HKDF-SHA256 derives
+  three subkeys from the master key: an AES-256-GCM key for records, an HMAC
+  key for record ids, and an 8-hex fingerprint (`ABCD-1234`) that Settings
+  shows so the user can compare devices.
+  `encrypt(SyncChange)` → `EncryptedRecord` (`id`, `updatedAt`, `deviceId`,
+  base64 `nonce` and `ciphertext` + 16-byte tag), which is exactly what
+  `POST /api/sync/push` takes. The id is `HMAC(table:uid)` (32 hex), so the
+  server can't tell which table a record is from. The id, `updatedAt` and
+  `deviceId` are the associated data, so the record can't be moved or
+  re-dated. `decrypt` reverses it and checks those values against the
+  plaintext. A bad tag, base64 or JSON, or a mismatch, throws
+  `SyncKeyException(SyncKeyError.wrongKey)`. With no key, both throw
+  `.noKey`. `load(accountId)` reads the stored key and ignores a key saved
+  for another account. `forget()` deletes it.
+  The `key` `ValueNotifier` (`SyncKeyInfo?`) drives the
+  Settings card `widgets/sync_key_card.dart`. The passphrase and keys are
+  never sent anywhere or written to the database or `shared_preferences`.
+- `sync_service.dart` — `SyncService` (singleton `instance`), multi-device
+  sync. It runs only while someone is signed in, this device has the sync
+  key, and the user turned sync on in Settings (`setEnabled`, saved as
+  `sync_enabled`, off by default). One run (`syncNow`) is:
+  - **pull:** `GET /api/sync/pull?since=<pull cursor>` page by page. Records
+    from this device are skipped. The rest are decrypted with
+    `SyncCrypto.decrypt` and merged with `Repository.applyRemoteChanges`.
+  - **push:** `Repository.changesSince(<push cursor>, localOnly: true)`,
+    encrypted with `SyncCrypto.encrypt` and sent to `POST /api/sync/push`
+    in batches of 200. A batch never splits changes that share an
+    `updatedAt`, because the cursor is exclusive. The push cursor moves to
+    the batch's last `updatedAt` once the server accepts it.
+
+  Runs start from `main.dart` (`start()`, right after `AuthService.load()`,
+  not awaited; it also loads the stored key with `SyncCrypto.load`), and
+  then whenever one of these happens:
+  - a DAO save (`Repository.localWrites`, debounced 3 s);
+  - the account or the key changes;
+  - `ServerStatus.offline` turns false after an offline failure;
+  - the app comes back to the foreground;
+  - the user taps "Sync now".
+
+  Only one run at a time; a trigger during a run queues one more run.
+
+  Offline, nothing is lost: what to push is always re-read from the
+  database after the push cursor, so changes made offline go out on the
+  next run. A network failure (`SyncProblem.offline`) or a server error
+  retries by itself after 1, 2, 4… minutes (at most 15). Other outcomes:
+  - `401`: signs out locally (`signedOut`);
+  - `413`: `storageFull`, with no automatic retry;
+  - a record that doesn't decrypt is skipped and counted (`wrongKey`, with
+    `undecryptable`), so one device with another key doesn't block sync.
+
+  The cursors (`sync_push_cursor_`, `sync_pull_cursor_`), the last sync time
+  (`sync_last_at_`) and the undecryptable count (`sync_undecryptable_`) are
+  in `shared_preferences`, keyed by `<account id>_<key fingerprint>`. A new
+  key or another account therefore uploads this device's data again and
+  re-reads the server from the start.
+
+  `status` (`SyncStatus`: `enabled`, `syncing`, `lastSync`, `pending`,
+  `undecryptable`, `problem`) drives Settings' "Sync" card
+  (`widgets/sync_card.dart`). Screens aren't refreshed after remote changes
+  are applied, and those changes don't schedule reminders or write to the
+  device calendar.
 - `event_suggestion_service.dart` — `EventSuggestionService` (singleton
   `instance`), the client for `POST /api/events/suggest`. It uses
   `BillingService`'s server URL and the session's Bearer token (signed out:
@@ -226,8 +311,16 @@
   prompts from the context `calendar_engine/` assembles, calls the
   configured provider (`AnthropicProvider` or `OpenAiProvider`, both
   implementing `AiProvider`), parses the response back into a `DayPlan`,
-  and validates it. API keys are stored via `shared_preferences`
-  (`ApiKeyStore`). Exposes `generatePlan`, `adjustPlan`, and
+  and validates it. The user's own API key is kept by `SecureKeyStore`
+  (`ApiKeyStore`) in the OS secure store via `flutter_secure_storage`
+  (Keychain, Keystore-backed encrypted prefs, DPAPI, libsecret, and
+  WebCrypto-encrypted storage on web); a key left in `shared_preferences` by
+  older installs is moved there on first load and the old entry deleted. The
+  key is never written to the database or `shared_preferences`, so sync
+  (which only reads DB records) can't carry it; the only requests that send
+  it are `AnthropicProvider`/`OpenAiProvider` and `checkApiKey`, straight to
+  api.anthropic.com / api.openai.com (`DuaStellaProvider` gets an empty
+  key). Exposes `generatePlan`, `adjustPlan`, and
   `generateIndicators`. Validation (`_validatePlan`) checks context-switch
   counts and active-minute bounds. `_parseResponse` also runs
   `_restoreFixedBlocks` (cycle #13, made self-enforcing in cycle #23) against

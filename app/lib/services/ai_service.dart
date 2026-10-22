@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,6 +16,7 @@ import '../utils/step_deadlines.dart';
 import './auth_service.dart';
 import './billing_service.dart';
 import './calendar_engine/calendar_engine.dart';
+import './server_status.dart';
 
 // ── Exceptions ─────────────────────────────────────────────────────────────────
 
@@ -262,7 +264,7 @@ final class DuaStellaProvider implements AiProvider {
       throw const DuaStellaAiException(DuaStellaAiError.signedOut);
     }
     final base = await BillingService.instance.getBaseUrl();
-    final response = await _client.post(
+    final response = await ServerStatus.instance.track(_client.post(
       Uri.parse('$base/api/ai'),
       headers: {
         HttpHeaders.contentTypeHeader: 'application/json',
@@ -277,7 +279,7 @@ final class DuaStellaProvider implements AiProvider {
             {'mediaType': i.mediaType, 'data': i.base64Data},
         ],
       }),
-    );
+    ));
 
     if (response.statusCode == 401) {
       throw const DuaStellaAiException(DuaStellaAiError.signedOut);
@@ -307,25 +309,50 @@ abstract interface class ApiKeyStore {
   Future<void> delete(AIProvider provider);
 }
 
-final class SharedPrefsKeyStore implements ApiKeyStore {
-  static String _prefKey(AIProvider p) => '${p.name}_api_key';
+/// Keeps the user's own Anthropic/OpenAI key in the OS secure store
+/// (Keychain on iOS/macOS, Keystore-backed encrypted prefs on Android, DPAPI
+/// on Windows, libsecret on Linux, WebCrypto-encrypted storage on web). The
+/// key never goes in the database or `shared_preferences`, so sync never
+/// sees it; it is only sent to api.anthropic.com / api.openai.com.
+///
+/// Installs from before this kept the key in plain `shared_preferences`
+/// under the same name: the first [load] moves it here and deletes the old
+/// entry.
+final class SecureKeyStore implements ApiKeyStore {
+  static const _storage = FlutterSecureStorage(
+    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+  );
+
+  static String _keyName(AIProvider p) => '${p.name}_api_key';
 
   @override
   Future<void> save(AIProvider provider, String key) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_prefKey(provider), key);
+    await _storage.write(key: _keyName(provider), value: key);
+    await _removeLegacy(provider);
   }
 
   @override
   Future<String?> load(AIProvider provider) async {
+    final name = _keyName(provider);
+    final stored = await _storage.read(key: name);
+    if (stored != null) return stored;
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_prefKey(provider));
+    final legacy = prefs.getString(name);
+    if (legacy == null) return null;
+    await _storage.write(key: name, value: legacy);
+    await prefs.remove(name);
+    return legacy;
   }
 
   @override
   Future<void> delete(AIProvider provider) async {
+    await _storage.delete(key: _keyName(provider));
+    await _removeLegacy(provider);
+  }
+
+  static Future<void> _removeLegacy(AIProvider provider) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_prefKey(provider));
+    await prefs.remove(_keyName(provider));
   }
 }
 
@@ -456,7 +483,7 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
     AuthService? auth,
     int maxTokens = 2048,
     Duration timeout = const Duration(seconds: 60),
-  })  : _keyStore = keyStore ?? SharedPrefsKeyStore(),
+  })  : _keyStore = keyStore ?? SecureKeyStore(),
         _client = httpClient ?? http.Client(),
         _authOverride = auth,
         _maxTokens = maxTokens,

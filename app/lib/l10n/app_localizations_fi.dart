@@ -15,6 +15,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get errorFallback => 'Jokin meni pieleen. Yritä uudelleen.';
 
   @override
+  String get offlineBadge =>
+      'Ei yhteyttä · tietosi on tallennettu tälle laitteelle';
+
+  @override
   String get activationRecovery => 'Palautumispäivä';
 
   @override
@@ -2073,4 +2077,143 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Suositeltu';
+
+  @override
+  String get syncKeyTitle => 'Synkronoinnin salaus';
+
+  @override
+  String get syncKeySignedOut =>
+      'Kirjaudu sisään ottaaksesi käyttöön päästä päähän salatun synkronoinnin laitteidesi välillä.';
+
+  @override
+  String get syncKeyNone =>
+      'Tietosi salataan tällä laitteella ennen synkronointia avaimella, joka on vain laitteillasi. Luo avain ensimmäisellä laitteellasi ja syötä sama avain muilla.';
+
+  @override
+  String get syncKeyCreate => 'Luo avain';
+
+  @override
+  String get syncKeyEnter => 'Minulla on jo avain';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Avain asetettu tälle laitteelle · sormenjälki $fingerprint. Jokainen laite, jolla on sama avain, näyttää saman sormenjäljen.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Tämä laite ei voinut tallentaa avainta turvallisesti. Syötä se uudelleen, kun olet käynnistänyt sovelluksen uudelleen.';
+
+  @override
+  String get syncKeyRemove => 'Poista avain tältä laitteelta';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synkronointi pysähtyy tällä laitteella, kunnes syötät avaimen uudelleen. Tietojasi täällä ei poisteta.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Tämä on palautuskoodisi. Kirjoita se muistiin tai tallenna se salasanojen hallintaan: tarvitset sitä muilla laitteillasi, eikä kukaan, emme mekään, voi palauttaa sitä. Voit korvata sen omalla vähintään $count merkin salalauseella.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Syötä palautuskoodi tai salalause, jonka loit ensimmäisellä laitteellasi.';
+
+  @override
+  String get syncKeyField => 'Palautuskoodi tai salalause';
+
+  @override
+  String get syncKeyCopy => 'Kopioi';
+
+  @override
+  String get syncKeyCopied => 'Kopioitu';
+
+  @override
+  String get syncKeySavedCheck => 'Olen tallentanut sen turvalliseen paikkaan';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Käytä vähintään $count merkkiä.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Luodaan avainta…';
+
+  @override
+  String get syncKeyError => 'Avaimen luominen epäonnistui. Yritä uudelleen.';
+
+  @override
+  String get syncTitle => 'Synkronointi';
+
+  @override
+  String get syncSwitchHint =>
+      'Salaa suunnitelmasi, tavoitteesi, tapahtumasi ja asetuksesi tällä laitteella ja synkronoi ne muiden laitteidesi kanssa.';
+
+  @override
+  String get syncNever => 'Ei vielä synkronoitu';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Viimeksi synkronoitu: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synkronoidaan…';
+
+  @override
+  String get syncNow => 'Synkronoi nyt';
+
+  @override
+  String syncPending(Object count) {
+    return 'Lähetystä odottavat muutokset: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Kirjaudu sisään synkronoidaksesi laitteidesi välillä.';
+
+  @override
+  String get syncNeedsKey => 'Aloita määrittämällä synkronointiavain alla.';
+
+  @override
+  String get syncOffline =>
+      'Offline-tilassa. Muutoksesi on tallennettu tälle laitteelle, ja ne lähetetään, kun olet taas verkossa.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Toiselta laitteelta tulleet muutokset, joita ei voitu purkaa: $count. Tarkista, että kaikki laitteet näyttävät saman avaimen sormenjäljen.';
+  }
+
+  @override
+  String get syncStorageFull => 'Tilisi synkronointitila on täynnä.';
+
+  @override
+  String get syncServerError =>
+      'Synkronointi epäonnistui. Sitä yritetään pian uudelleen.';
+
+  @override
+  String get privacyHeadline => 'Tietosi ovat sinun';
+
+  @override
+  String get privacyOfflineTitle => 'Toimii ilman verkkoa';
+
+  @override
+  String get privacyOfflineText =>
+      'Koko sovellus toimii laitteellasi. Suunnittele päiväsi, muokkaa tavoitteita ja saa muistutuksia ilman yhteyttä; muutokset synkronoidaan, kun olet taas verkossa.';
+
+  @override
+  String get privacySyncTitle => 'Synkronoi yksityisesti';
+
+  @override
+  String get privacySyncText =>
+      'Puhelimesi, tietokoneesi ja selaimesi jakavat samat suunnitelmat päästä päähän salattuina avaimella, joka on vain laitteillasi. Palvelimemme tallentaa tietoja, joita se ei pysty lukemaan.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Tekoälyavaimesi ei koskaan poistu laitteeltasi';
+
+  @override
+  String get privacyKeyText =>
+      'Käytä omaa tekoälyavaintasi: se pysyy laitteesi suojatussa tallennustilassa ja menee vain tekoälypalvelullesi, ei koskaan palvelimellemme eikä synkronointiin.';
 }

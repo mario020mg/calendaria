@@ -15,6 +15,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get errorFallback => 'Ceva n-a mers bine. Încearcă din nou.';
 
   @override
+  String get offlineBadge =>
+      'Offline · datele tale sunt salvate pe acest dispozitiv';
+
+  @override
   String get activationRecovery => 'Zi de recuperare';
 
   @override
@@ -2085,4 +2089,145 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Recomandată';
+
+  @override
+  String get syncKeyTitle => 'Criptarea sincronizării';
+
+  @override
+  String get syncKeySignedOut =>
+      'Conectează-te ca să configurezi sincronizarea criptată end-to-end între dispozitivele tale.';
+
+  @override
+  String get syncKeyNone =>
+      'Datele tale sunt criptate pe acest dispozitiv înainte de sincronizare, cu o cheie pe care o au doar dispozitivele tale. Creează cheia pe primul dispozitiv, apoi introdu aceeași cheie pe celelalte.';
+
+  @override
+  String get syncKeyCreate => 'Creează cheia';
+
+  @override
+  String get syncKeyEnter => 'Am deja o cheie';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Cheie setată pe acest dispozitiv · amprentă $fingerprint. Toate dispozitivele cu aceeași cheie arată aceeași amprentă.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Acest dispozitiv nu a putut salva cheia în siguranță. Introdu-o din nou după repornirea aplicației.';
+
+  @override
+  String get syncKeyRemove => 'Elimină cheia de pe acest dispozitiv';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sincronizarea se oprește pe acest dispozitiv până când introduci din nou cheia. Datele tale de aici nu sunt șterse.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Acesta este codul tău de recuperare. Notează-l sau păstrează-l într-un manager de parole: vei avea nevoie de el pe celelalte dispozitive și nimeni, nici măcar noi, nu îl poate recupera. Îl poți înlocui cu propria frază de acces de cel puțin $count caractere.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Introdu codul de recuperare sau fraza de acces creată pe primul dispozitiv.';
+
+  @override
+  String get syncKeyField => 'Cod de recuperare sau frază de acces';
+
+  @override
+  String get syncKeyCopy => 'Copiază';
+
+  @override
+  String get syncKeyCopied => 'Copiat';
+
+  @override
+  String get syncKeySavedCheck => 'L-am salvat într-un loc sigur';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Folosește cel puțin $count caractere.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Se creează cheia…';
+
+  @override
+  String get syncKeyError => 'Cheia nu a putut fi creată. Încearcă din nou.';
+
+  @override
+  String get syncTitle => 'Sincronizare';
+
+  @override
+  String get syncSwitchHint =>
+      'Criptează planurile, obiectivele, evenimentele și setările pe acest dispozitiv și sincronizează-le cu celelalte dispozitive.';
+
+  @override
+  String get syncNever => 'Încă nesincronizat';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Ultima sincronizare: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Se sincronizează…';
+
+  @override
+  String get syncNow => 'Sincronizează acum';
+
+  @override
+  String syncPending(Object count) {
+    return 'Modificări care așteaptă să fie trimise: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Conectează-te pentru a sincroniza între dispozitive.';
+
+  @override
+  String get syncNeedsKey =>
+      'Configurează mai jos cheia de sincronizare pentru a începe.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Modificările sunt salvate pe acest dispozitiv și vor fi trimise când revii online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Modificări de pe alt dispozitiv care nu au putut fi decriptate: $count. Verifică dacă toate dispozitivele arată aceeași amprentă a cheii.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Spațiul de sincronizare al contului tău este plin.';
+
+  @override
+  String get syncServerError =>
+      'Sincronizarea a eșuat. Se va reîncerca în curând.';
+
+  @override
+  String get privacyHeadline => 'Datele tale rămân ale tale';
+
+  @override
+  String get privacyOfflineTitle => 'Funcționează offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Toată aplicația rulează pe dispozitivul tău. Planifică-ți ziua, editează obiectivele și primește mementouri fără conexiune; modificările se sincronizează când revii online.';
+
+  @override
+  String get privacySyncTitle => 'Se sincronizează privat';
+
+  @override
+  String get privacySyncText =>
+      'Telefonul, computerul și browserul tău au aceleași planuri, criptate end-to-end cu o cheie pe care o au doar dispozitivele tale. Serverul nostru stochează date pe care nu le poate citi.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Cheia ta de IA nu părăsește niciodată dispozitivul tău';
+
+  @override
+  String get privacyKeyText =>
+      'Folosește-ți propria cheie de IA: rămâne în stocarea securizată a dispozitivului tău și ajunge doar la furnizorul tău de IA, niciodată la serverul nostru și niciodată în sincronizare.';
 }

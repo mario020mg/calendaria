@@ -15,6 +15,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get errorFallback => 'Nešto je pošlo po zlu. Pokušaj ponovno.';
 
   @override
+  String get offlineBadge =>
+      'Izvan mreže · tvoji su podaci spremljeni na ovom uređaju';
+
+  @override
   String get activationRecovery => 'Dan oporavka';
 
   @override
@@ -2069,4 +2073,143 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Preporučeno';
+
+  @override
+  String get syncKeyTitle => 'Šifriranje sinkronizacije';
+
+  @override
+  String get syncKeySignedOut =>
+      'Prijavi se kako bi postavio sinkronizaciju između svojih uređaja s potpunim šifriranjem.';
+
+  @override
+  String get syncKeyNone =>
+      'Tvoji se podaci šifriraju na ovom uređaju prije sinkronizacije, ključem koji imaju samo tvoji uređaji. Izradi ključ na prvom uređaju, a zatim unesi isti na ostalima.';
+
+  @override
+  String get syncKeyCreate => 'Izradi ključ';
+
+  @override
+  String get syncKeyEnter => 'Već imam ključ';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Ključ postavljen na ovom uređaju · otisak $fingerprint. Svaki uređaj s istim ključem pokazuje isti otisak.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Ovaj uređaj nije mogao sigurno spremiti ključ. Unesi ga ponovno nakon ponovnog pokretanja aplikacije.';
+
+  @override
+  String get syncKeyRemove => 'Ukloni ključ s ovog uređaja';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sinkronizacija na ovom uređaju staje dok ponovno ne uneseš ključ. Tvoji podaci ovdje se ne brišu.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Ovo je tvoj kod za oporavak. Zapiši ga ili ga spremi u upravitelj lozinki: trebat će ti na ostalim uređajima i nitko, pa ni mi, ne može ga vratiti. Možeš ga zamijeniti vlastitom lozinkom od najmanje $count znakova.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Unesi kod za oporavak ili lozinku koju si izradio na prvom uređaju.';
+
+  @override
+  String get syncKeyField => 'Kod za oporavak ili lozinka';
+
+  @override
+  String get syncKeyCopy => 'Kopiraj';
+
+  @override
+  String get syncKeyCopied => 'Kopirano';
+
+  @override
+  String get syncKeySavedCheck => 'Spremio sam ga na sigurno mjesto';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Upotrijebi najmanje $count znakova.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Izrada ključa…';
+
+  @override
+  String get syncKeyError => 'Ključ nije moguće izraditi. Pokušaj ponovno.';
+
+  @override
+  String get syncTitle => 'Sinkronizacija';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifriraj planove, ciljeve, događaje i postavke na ovom uređaju i sinkroniziraj ih s ostalim uređajima.';
+
+  @override
+  String get syncNever => 'Još nije sinkronizirano';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Zadnja sinkronizacija: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sinkronizacija…';
+
+  @override
+  String get syncNow => 'Sinkroniziraj sada';
+
+  @override
+  String syncPending(Object count) {
+    return 'Promjene koje čekaju slanje: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Prijavi se za sinkronizaciju između uređaja.';
+
+  @override
+  String get syncNeedsKey =>
+      'Za početak postavi ključ za sinkronizaciju u nastavku.';
+
+  @override
+  String get syncOffline =>
+      'Izvan mreže. Promjene su spremljene na ovom uređaju i bit će poslane kad ponovno budeš na mreži.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Promjene s drugog uređaja koje se nisu mogle dešifrirati: $count. Provjeri prikazuju li svi uređaji isti otisak ključa.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Prostor za sinkronizaciju tvog računa je pun.';
+
+  @override
+  String get syncServerError =>
+      'Sinkronizacija nije uspjela. Uskoro će se pokušati ponovno.';
+
+  @override
+  String get privacyHeadline => 'Tvoji podaci su tvoji';
+
+  @override
+  String get privacyOfflineTitle => 'Radi bez interneta';
+
+  @override
+  String get privacyOfflineText =>
+      'Cijela aplikacija radi na tvom uređaju. Planiraj dan, uređuj ciljeve i primaj podsjetnike bez veze; promjene se sinkroniziraju čim si ponovno na mreži.';
+
+  @override
+  String get privacySyncTitle => 'Sinkronizira privatno';
+
+  @override
+  String get privacySyncText =>
+      'Mobitel, računalo i preglednik dijele iste planove, šifrirane s kraja na kraj ključem koji imaju samo tvoji uređaji. Naš poslužitelj sprema podatke koje ne može pročitati.';
+
+  @override
+  String get privacyKeyTitle => 'Tvoj ključ za AI nikad ne napušta tvoj uređaj';
+
+  @override
+  String get privacyKeyText =>
+      'Koristi vlastiti ključ za AI: ostaje u sigurnoj pohrani tvog uređaja i ide samo tvom pružatelju AI-ja, nikad na naš poslužitelj ni u sinkronizaciju.';
 }

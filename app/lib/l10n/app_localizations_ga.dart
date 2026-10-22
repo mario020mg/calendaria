@@ -15,6 +15,10 @@ class AppLocalizationsGa extends AppLocalizations {
   String get errorFallback => 'Tharla earráid. Bain triail eile as.';
 
   @override
+  String get offlineBadge =>
+      'As líne · tá do chuid sonraí sábháilte ar an ngléas seo';
+
+  @override
   String get activationRecovery => 'Lá téarnaimh';
 
   @override
@@ -2085,4 +2089,144 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Molta';
+
+  @override
+  String get syncKeyTitle => 'Criptiú an tsioncronaithe';
+
+  @override
+  String get syncKeySignedOut =>
+      'Sínigh isteach chun sioncronú criptithe ó cheann ceann a shocrú idir do ghléasanna.';
+
+  @override
+  String get syncKeyNone =>
+      'Criptítear do shonraí ar an ngléas seo sula sioncrónaítear iad, le heochair nach bhfuil ach ag do ghléasanna. Cruthaigh an eochair ar do chéad ghléas, ansin cuir an eochair chéanna isteach ar na cinn eile.';
+
+  @override
+  String get syncKeyCreate => 'Cruthaigh eochair';
+
+  @override
+  String get syncKeyEnter => 'Tá eochair agam cheana';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Eochair socraithe ar an ngléas seo · méarlorg $fingerprint. Taispeánann gach gléas leis an eochair chéanna an méarlorg céanna.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Níorbh fhéidir leis an ngléas seo an eochair a stóráil go slán. Cuir isteach arís í tar éis duit an aip a atosú.';
+
+  @override
+  String get syncKeyRemove => 'Bain an eochair den ghléas seo';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Stopann an sioncronú ar an ngléas seo go dtí go gcuireann tú an eochair isteach arís. Ní scriostar do shonraí anseo.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Seo é do chód athshlánaithe. Scríobh síos é nó coinnigh i mbainisteoir pasfhocal é: beidh sé de dhíth ort ar do ghléasanna eile, agus ní féidir le haon duine, fiú muidne, é a aisghabháil. Is féidir leat do phasfhrása féin de $count carachtar ar a laghad a chur ina áit.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Cuir isteach an cód athshlánaithe nó an pasfhrása a chruthaigh tú ar do chéad ghléas.';
+
+  @override
+  String get syncKeyField => 'Cód athshlánaithe nó pasfhrása';
+
+  @override
+  String get syncKeyCopy => 'Cóipeáil';
+
+  @override
+  String get syncKeyCopied => 'Cóipeáilte';
+
+  @override
+  String get syncKeySavedCheck => 'Shábháil mé é in áit shábháilte';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Úsáid $count carachtar ar a laghad.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Ag cruthú na heochrach…';
+
+  @override
+  String get syncKeyError =>
+      'Níorbh fhéidir an eochair a chruthú. Bain triail eile as.';
+
+  @override
+  String get syncTitle => 'Sioncronú';
+
+  @override
+  String get syncSwitchHint =>
+      'Criptigh do phleananna, do chuspóirí, d’imeachtaí agus do shocruithe ar an ngléas seo agus sioncronaigh iad le do ghléasanna eile.';
+
+  @override
+  String get syncNever => 'Gan sioncronú fós';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Sioncronaithe go deireanach: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Á shioncronú…';
+
+  @override
+  String get syncNow => 'Sioncronaigh anois';
+
+  @override
+  String syncPending(Object count) {
+    return 'Athruithe ag fanacht le seoladh: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Sínigh isteach chun sioncronú idir do ghléasanna.';
+
+  @override
+  String get syncNeedsKey =>
+      'Socraigh an eochair sioncronaithe thíos chun tosú.';
+
+  @override
+  String get syncOffline =>
+      'As líne. Tá d’athruithe sábháilte ar an ngléas seo agus seolfar iad nuair a bheidh tú ar líne arís.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Athruithe ó ghléas eile nárbh fhéidir a dhíchriptiú: $count. Seiceáil go dtaispeánann gach gléas an méarlorg eochrach céanna.';
+  }
+
+  @override
+  String get syncStorageFull => 'Tá stóras sioncronaithe do chuntais lán.';
+
+  @override
+  String get syncServerError =>
+      'Theip ar an sioncronú. Déanfar iarracht arís go luath.';
+
+  @override
+  String get privacyHeadline => 'Is leatsa do shonraí';
+
+  @override
+  String get privacyOfflineTitle => 'Oibríonn sé as líne';
+
+  @override
+  String get privacyOfflineText =>
+      'Ritheann an aip ar fad ar do ghléas. Pleanáil do lá, cuir spriocanna in eagar agus faigh meabhrúcháin gan cheangal; sioncronaítear athruithe nuair a bhíonn tú ar líne arís.';
+
+  @override
+  String get privacySyncTitle => 'Sioncronaíonn sé go príobháideach';
+
+  @override
+  String get privacySyncText =>
+      'Roinneann do ghuthán, do ríomhaire agus do bhrabhsálaí na pleananna céanna, criptithe ó cheann ceann le heochair nach bhfuil ach ag do ghléasanna. Stórálann ár bhfreastalaí sonraí nach féidir leis a léamh.';
+
+  @override
+  String get privacyKeyTitle => 'Ní fhágann d’eochair IS do ghléas riamh';
+
+  @override
+  String get privacyKeyText =>
+      'Úsáid d’eochair IS féin: fanann sí i stóras slán do ghléis agus ní théann sí ach chuig do sholáthraí IS, ní chuig ár bhfreastalaí ná isteach sa sioncronú.';
 }

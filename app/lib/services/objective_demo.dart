@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/models.dart';
 import 'auth_service.dart';
 import 'billing_service.dart';
+import 'server_status.dart';
 
 /// One metric of the demo: what one rep is and how many until the deadline.
 class DemoMetric {
@@ -135,13 +136,13 @@ class ObjectiveDemoService {
     final base = await BillingService.instance.getBaseUrl();
     final http.Response res;
     try {
-      res = await _client
+      res = await ServerStatus.instance.track(_client
           .post(
             Uri.parse('$base/api/ai/demo'),
             headers: {'Content-Type': 'application/json', ...headers},
             body: jsonEncode({'objective': objective, 'language': language}),
           )
-          .timeout(const Duration(seconds: 90));
+          .timeout(const Duration(seconds: 90)));
     } catch (e) {
       debugPrint('ObjectiveDemoService.run failed: $e');
       throw const DemoException(DemoError.network);

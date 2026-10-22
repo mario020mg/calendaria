@@ -15,6 +15,10 @@ class AppLocalizationsMt extends AppLocalizations {
   String get errorFallback => 'Xi ħaġa marret ħażin. Erġa\' pprova.';
 
   @override
+  String get offlineBadge =>
+      'Offline · id-data tiegħek hija salvata fuq dan l-apparat';
+
+  @override
   String get activationRecovery => 'Jum ta\' rkupru';
 
   @override
@@ -2073,4 +2077,145 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get aiRecommended => 'Rakkomandata';
+
+  @override
+  String get syncKeyTitle => 'Kriptaġġ tas-sinkronizzazzjoni';
+
+  @override
+  String get syncKeySignedOut =>
+      'Idħol biex twaqqaf sinkronizzazzjoni kriptata minn tarf għal tarf bejn l-apparati tiegħek.';
+
+  @override
+  String get syncKeyNone =>
+      'Id-data tiegħek tiġi kriptata fuq dan l-apparat qabel ma tiġi sinkronizzata, b’ċavetta li għandhom biss l-apparati tiegħek. Oħloq iċ-ċavetta fuq l-ewwel apparat tiegħek, imbagħad daħħal l-istess waħda fuq l-oħrajn.';
+
+  @override
+  String get syncKeyCreate => 'Oħloq ċavetta';
+
+  @override
+  String get syncKeyEnter => 'Diġà għandi ċavetta';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Ċavetta mwaqqfa fuq dan l-apparat · marka $fingerprint. Kull apparat bl-istess ċavetta juri l-istess marka.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Dan l-apparat ma setax jaħżen iċ-ċavetta b’mod sigur. Erġa’ daħħalha wara li terġa’ tibda l-app.';
+
+  @override
+  String get syncKeyRemove => 'Neħħi ċ-ċavetta minn dan l-apparat';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Is-sinkronizzazzjoni tieqaf fuq dan l-apparat sakemm terġa’ ddaħħal iċ-ċavetta. Id-data tiegħek hawn ma titħassarx.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Dan hu l-kodiċi ta’ rkupru tiegħek. Iktbu jew żommu f’maniġer tal-passwords: ser ikollok bżonnu fuq l-apparati l-oħra tiegħek, u ħadd, lanqas aħna, ma jista’ jirkupraħ. Tista’ tibdlu b’frażi sigrieta tiegħek ta’ mill-inqas $count karattru.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Daħħal il-kodiċi ta’ rkupru jew il-frażi sigrieta li ħloqt fuq l-ewwel apparat tiegħek.';
+
+  @override
+  String get syncKeyField => 'Kodiċi ta’ rkupru jew frażi sigrieta';
+
+  @override
+  String get syncKeyCopy => 'Ikkopja';
+
+  @override
+  String get syncKeyCopied => 'Ikkupjat';
+
+  @override
+  String get syncKeySavedCheck => 'Ħżintu f’post sigur';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Uża mill-inqas $count karattru.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Qed tinħoloq iċ-ċavetta…';
+
+  @override
+  String get syncKeyError => 'Iċ-ċavetta ma setgħetx tinħoloq. Erġa’ pprova.';
+
+  @override
+  String get syncTitle => 'Sinkronizzazzjoni';
+
+  @override
+  String get syncSwitchHint =>
+      'Ikkripta l-pjanijiet, l-għanijiet, l-avvenimenti u s-settings tiegħek fuq dan l-apparat u sinkronizzahom mal-apparati l-oħra tiegħek.';
+
+  @override
+  String get syncNever => 'Għadu mhux sinkronizzat';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'L-aħħar sinkronizzazzjoni: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Qed jissinkronizza…';
+
+  @override
+  String get syncNow => 'Issinkronizza issa';
+
+  @override
+  String syncPending(Object count) {
+    return 'Bidliet li qed jistennew jintbagħtu: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Idħol biex tissinkronizza bejn l-apparati tiegħek.';
+
+  @override
+  String get syncNeedsKey =>
+      'Issettja ċ-ċavetta tas-sinkronizzazzjoni hawn taħt biex tibda.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Il-bidliet tiegħek huma salvati fuq dan l-apparat u jintbagħtu meta terġa’ tkun online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Bidliet minn apparat ieħor li ma setgħux jiġu dekriptati: $count. Iċċekkja li l-apparati kollha juru l-istess marka tas-swaba’ taċ-ċavetta.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'L-ispazju tas-sinkronizzazzjoni tal-kont tiegħek huwa mimli.';
+
+  @override
+  String get syncServerError =>
+      'Is-sinkronizzazzjoni falliet. Se terġa’ tipprova dalwaqt.';
+
+  @override
+  String get privacyHeadline => 'Id-data tiegħek hija tiegħek';
+
+  @override
+  String get privacyOfflineTitle => 'Jaħdem offline';
+
+  @override
+  String get privacyOfflineText =>
+      'L-app kollha taħdem fuq l-apparat tiegħek. Ippjana l-ġurnata, editja l-għanijiet u irċievi tfakkiriet mingħajr konnessjoni; il-bidliet jiġu sinkronizzati meta terġa’ tkun online.';
+
+  @override
+  String get privacySyncTitle => 'Jissinkronizza b’mod privat';
+
+  @override
+  String get privacySyncText =>
+      'It-telefon, il-kompjuter u l-browser tiegħek jaqsmu l-istess pjanijiet, ikkriptati minn tarf sa tarf b’ċavetta li għandhom biss l-apparati tiegħek. Is-server tagħna jaħżen data li ma jistax jaqra.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Iċ-ċavetta tal-IA tiegħek qatt ma titlaq mill-apparat tiegħek';
+
+  @override
+  String get privacyKeyText =>
+      'Uża ċ-ċavetta tal-IA tiegħek: tibqa’ fil-ħażna sigura tal-apparat tiegħek u tmur biss għand il-fornitur tal-IA tiegħek, qatt fuq is-server tagħna u qatt fis-sinkronizzazzjoni.';
 }
