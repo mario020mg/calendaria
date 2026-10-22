@@ -2131,4 +2131,54 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Ključa ni bilo mogoče ustvariti. Poskusi znova.';
+
+  @override
+  String get syncTitle => 'Sinhronizacija';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifriraj načrte, cilje, dogodke in nastavitve v tej napravi ter jih sinhroniziraj z drugimi napravami.';
+
+  @override
+  String get syncNever => 'Še ni sinhronizirano';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Zadnja sinhronizacija: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sinhroniziranje…';
+
+  @override
+  String get syncNow => 'Sinhroniziraj zdaj';
+
+  @override
+  String syncPending(Object count) {
+    return 'Spremembe, ki čakajo na pošiljanje: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Prijavi se za sinhronizacijo med napravami.';
+
+  @override
+  String get syncNeedsKey =>
+      'Spodaj nastavi ključ za sinhronizacijo, da začneš.';
+
+  @override
+  String get syncOffline =>
+      'Brez povezave. Spremembe so shranjene v tej napravi in bodo poslane, ko boš spet na spletu.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Spremembe iz druge naprave, ki jih ni bilo mogoče dešifrirati: $count. Preveri, ali vse naprave prikazujejo enak prstni odtis ključa.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Prostor za sinhronizacijo tvojega računa je poln.';
+
+  @override
+  String get syncServerError =>
+      'Sinhronizacija ni uspela. Kmalu bo poskusila znova.';
 }

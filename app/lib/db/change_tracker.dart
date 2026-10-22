@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -91,6 +92,13 @@ class ChangeTracker {
 
   String? _deviceId;
   int? _last;
+  final _writes = StreamController<void>.broadcast();
+
+  /// An event for every local write stamp handed out by [next] (DAO saves,
+  /// and the tombstones `applyRemoteChanges` makes). It fires before the
+  /// transaction commits, so listeners should wait a moment (SyncService
+  /// debounces it) before reading the change back.
+  Stream<void> get writes => _writes.stream;
 
   /// This install's id, made once and kept in `shared_preferences`. Not the
   /// billing install id: that one is sent to the server when signing in.
@@ -126,6 +134,7 @@ class ChangeTracker {
   SyncStamp next() {
     final now = DateTime.now().millisecondsSinceEpoch;
     _last = math.max(now, (_last ?? 0) + 1);
+    if (_writes.hasListener) _writes.add(null);
     return SyncStamp(_last!, _deviceId!);
   }
 

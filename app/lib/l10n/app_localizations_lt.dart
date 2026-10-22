@@ -2120,4 +2120,55 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Nepavyko sukurti rakto. Bandyk dar kartą.';
+
+  @override
+  String get syncTitle => 'Sinchronizavimas';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifruok savo planus, tikslus, įvykius ir nustatymus šiame įrenginyje ir sinchronizuok juos su kitais savo įrenginiais.';
+
+  @override
+  String get syncNever => 'Dar nesinchronizuota';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Paskutinį kartą sinchronizuota: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sinchronizuojama…';
+
+  @override
+  String get syncNow => 'Sinchronizuoti dabar';
+
+  @override
+  String syncPending(Object count) {
+    return 'Išsiųsti laukiantys pakeitimai: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Prisijunk, kad galėtum sinchronizuoti savo įrenginius.';
+
+  @override
+  String get syncNeedsKey =>
+      'Kad pradėtum, žemiau nustatyk sinchronizavimo raktą.';
+
+  @override
+  String get syncOffline =>
+      'Neprisijungta. Pakeitimai išsaugoti šiame įrenginyje ir bus išsiųsti, kai vėl prisijungsi.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Pakeitimai iš kito įrenginio, kurių nepavyko iššifruoti: $count. Patikrink, ar visi įrenginiai rodo tą patį rakto kontrolinį kodą.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Tavo paskyros sinchronizavimo saugykla pilna.';
+
+  @override
+  String get syncServerError =>
+      'Sinchronizuoti nepavyko. Netrukus bus bandoma dar kartą.';
 }

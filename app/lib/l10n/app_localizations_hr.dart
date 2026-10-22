@@ -2116,4 +2116,54 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Ključ nije moguće izraditi. Pokušaj ponovno.';
+
+  @override
+  String get syncTitle => 'Sinkronizacija';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifriraj planove, ciljeve, događaje i postavke na ovom uređaju i sinkroniziraj ih s ostalim uređajima.';
+
+  @override
+  String get syncNever => 'Još nije sinkronizirano';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Zadnja sinkronizacija: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sinkronizacija…';
+
+  @override
+  String get syncNow => 'Sinkroniziraj sada';
+
+  @override
+  String syncPending(Object count) {
+    return 'Promjene koje čekaju slanje: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Prijavi se za sinkronizaciju između uređaja.';
+
+  @override
+  String get syncNeedsKey =>
+      'Za početak postavi ključ za sinkronizaciju u nastavku.';
+
+  @override
+  String get syncOffline =>
+      'Izvan mreže. Promjene su spremljene na ovom uređaju i bit će poslane kad ponovno budeš na mreži.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Promjene s drugog uređaja koje se nisu mogle dešifrirati: $count. Provjeri prikazuju li svi uređaji isti otisak ključa.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Prostor za sinkronizaciju tvog računa je pun.';
+
+  @override
+  String get syncServerError =>
+      'Sinkronizacija nije uspjela. Uskoro će se pokušati ponovno.';
 }

@@ -2132,4 +2132,55 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Cheia nu a putut fi creată. Încearcă din nou.';
+
+  @override
+  String get syncTitle => 'Sincronizare';
+
+  @override
+  String get syncSwitchHint =>
+      'Criptează planurile, obiectivele, evenimentele și setările pe acest dispozitiv și sincronizează-le cu celelalte dispozitive.';
+
+  @override
+  String get syncNever => 'Încă nesincronizat';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Ultima sincronizare: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Se sincronizează…';
+
+  @override
+  String get syncNow => 'Sincronizează acum';
+
+  @override
+  String syncPending(Object count) {
+    return 'Modificări care așteaptă să fie trimise: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Conectează-te pentru a sincroniza între dispozitive.';
+
+  @override
+  String get syncNeedsKey =>
+      'Configurează mai jos cheia de sincronizare pentru a începe.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Modificările sunt salvate pe acest dispozitiv și vor fi trimise când revii online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Modificări de pe alt dispozitiv care nu au putut fi decriptate: $count. Verifică dacă toate dispozitivele arată aceeași amprentă a cheii.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Spațiul de sincronizare al contului tău este plin.';
+
+  @override
+  String get syncServerError =>
+      'Sincronizarea a eșuat. Se va reîncerca în curând.';
 }

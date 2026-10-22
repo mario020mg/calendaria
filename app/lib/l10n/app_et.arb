@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Olen selle turvalisse kohta salvestanud",
   "syncKeyTooShort": "Kasuta vähemalt {count} märki.",
   "syncKeyDeriving": "Võtme loomine…",
-  "syncKeyError": "Võtit ei õnnestunud luua. Proovi uuesti."
+  "syncKeyError": "Võtit ei õnnestunud luua. Proovi uuesti.",
+  "syncTitle": "Sünkroonimine",
+  "syncSwitchHint": "Krüpteeri oma plaanid, eesmärgid, sündmused ja seaded selles seadmes ning sünkrooni need oma teiste seadmetega.",
+  "syncNever": "Pole veel sünkroonitud",
+  "syncLastSync": "Viimati sünkroonitud: {time}",
+  "syncSyncing": "Sünkroonimine…",
+  "syncNow": "Sünkrooni kohe",
+  "syncPending": "Saatmist ootavad muudatused: {count}",
+  "syncSignedOut": "Logi sisse, et seadmete vahel sünkroonida.",
+  "syncNeedsKey": "Alustamiseks seadista allpool sünkroonimisvõti.",
+  "syncOffline": "Võrguühenduseta. Muudatused on selles seadmes salvestatud ja saadetakse, kui oled taas võrgus.",
+  "syncWrongKey": "Teisest seadmest pärit muudatused, mida ei õnnestunud dekrüpteerida: {count}. Kontrolli, et kõik seadmed näitaksid sama võtme sõrmejälge.",
+  "syncStorageFull": "Sinu konto sünkroonimisruum on täis.",
+  "syncServerError": "Sünkroonimine ebaõnnestus. Seda proovitakse peagi uuesti."
 }

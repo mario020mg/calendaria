@@ -2140,4 +2140,54 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get syncKeyError =>
       'Der Schlüssel konnte nicht erstellt werden. Versuch es noch einmal.';
+
+  @override
+  String get syncTitle => 'Synchronisierung';
+
+  @override
+  String get syncSwitchHint =>
+      'Verschlüssle deine Pläne, Ziele, Termine und Einstellungen auf diesem Gerät und synchronisiere sie mit deinen anderen Geräten.';
+
+  @override
+  String get syncNever => 'Noch nicht synchronisiert';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Zuletzt synchronisiert: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Wird synchronisiert…';
+
+  @override
+  String get syncNow => 'Jetzt synchronisieren';
+
+  @override
+  String syncPending(Object count) {
+    return 'Noch zu sendende Änderungen: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Melde dich an, um zwischen deinen Geräten zu synchronisieren.';
+
+  @override
+  String get syncNeedsKey =>
+      'Richte unten den Sync-Schlüssel ein, um mit der Synchronisierung zu beginnen.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Deine Änderungen sind auf diesem Gerät gespeichert und werden gesendet, sobald du wieder online bist.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Änderungen von einem anderen Gerät, die nicht entschlüsselt werden konnten: $count. Prüfe, ob alle Geräte denselben Schlüssel-Fingerabdruck zeigen.';
+  }
+
+  @override
+  String get syncStorageFull => 'Der Sync-Speicher deines Kontos ist voll.';
+
+  @override
+  String get syncServerError =>
+      'Synchronisierung fehlgeschlagen. Sie wird gleich erneut versucht.';
 }

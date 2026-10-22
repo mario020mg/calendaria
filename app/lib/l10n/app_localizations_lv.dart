@@ -2110,4 +2110,55 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Neizdevās izveidot atslēgu. Mēģini vēlreiz.';
+
+  @override
+  String get syncTitle => 'Sinhronizācija';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifrē savus plānus, mērķus, notikumus un iestatījumus šajā ierīcē un sinhronizē tos ar citām savām ierīcēm.';
+
+  @override
+  String get syncNever => 'Vēl nav sinhronizēts';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Pēdējā sinhronizācija: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sinhronizē…';
+
+  @override
+  String get syncNow => 'Sinhronizēt tagad';
+
+  @override
+  String syncPending(Object count) {
+    return 'Izmaiņas, kas gaida nosūtīšanu: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Pieraksties, lai sinhronizētu starp savām ierīcēm.';
+
+  @override
+  String get syncNeedsKey =>
+      'Lai sāktu, zemāk iestati sinhronizācijas atslēgu.';
+
+  @override
+  String get syncOffline =>
+      'Bezsaistē. Izmaiņas ir saglabātas šajā ierīcē un tiks nosūtītas, kad atkal būsi tiešsaistē.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Izmaiņas no citas ierīces, kuras neizdevās atšifrēt: $count. Pārbaudi, vai visas ierīces rāda vienādu atslēgas pirkstu nospiedumu.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Tava konta sinhronizācijas krātuve ir pilna.';
+
+  @override
+  String get syncServerError =>
+      'Sinhronizācija neizdevās. Drīz tiks mēģināts vēlreiz.';
 }

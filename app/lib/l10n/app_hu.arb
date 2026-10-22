@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Biztonságos helyre mentettem",
   "syncKeyTooShort": "Használj legalább {count} karaktert.",
   "syncKeyDeriving": "Kulcs létrehozása…",
-  "syncKeyError": "Nem sikerült létrehozni a kulcsot. Próbáld újra."
+  "syncKeyError": "Nem sikerült létrehozni a kulcsot. Próbáld újra.",
+  "syncTitle": "Szinkronizálás",
+  "syncSwitchHint": "Titkosítsd a terveidet, céljaidat, eseményeidet és beállításaidat ezen az eszközön, és szinkronizáld őket a többi eszközöddel.",
+  "syncNever": "Még nincs szinkronizálva",
+  "syncLastSync": "Utolsó szinkronizálás: {time}",
+  "syncSyncing": "Szinkronizálás…",
+  "syncNow": "Szinkronizálás most",
+  "syncPending": "Küldésre váró módosítások: {count}",
+  "syncSignedOut": "Jelentkezz be az eszközeid közötti szinkronizáláshoz.",
+  "syncNeedsKey": "A kezdéshez állítsd be lent a szinkronizálási kulcsot.",
+  "syncOffline": "Offline. A módosítások ezen az eszközön vannak mentve, és elküldjük őket, amint újra online leszel.",
+  "syncWrongKey": "Egy másik eszközről érkezett, vissza nem fejthető módosítások: {count}. Ellenőrizd, hogy minden eszköz ugyanazt a kulcsujjlenyomatot mutatja-e.",
+  "syncStorageFull": "A fiókod szinkronizálási tárhelye megtelt.",
+  "syncServerError": "A szinkronizálás nem sikerült. Hamarosan újrapróbáljuk."
 }

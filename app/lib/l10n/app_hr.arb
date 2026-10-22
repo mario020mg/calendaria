@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Spremio sam ga na sigurno mjesto",
   "syncKeyTooShort": "Upotrijebi najmanje {count} znakova.",
   "syncKeyDeriving": "Izrada ključa…",
-  "syncKeyError": "Ključ nije moguće izraditi. Pokušaj ponovno."
+  "syncKeyError": "Ključ nije moguće izraditi. Pokušaj ponovno.",
+  "syncTitle": "Sinkronizacija",
+  "syncSwitchHint": "Šifriraj planove, ciljeve, događaje i postavke na ovom uređaju i sinkroniziraj ih s ostalim uređajima.",
+  "syncNever": "Još nije sinkronizirano",
+  "syncLastSync": "Zadnja sinkronizacija: {time}",
+  "syncSyncing": "Sinkronizacija…",
+  "syncNow": "Sinkroniziraj sada",
+  "syncPending": "Promjene koje čekaju slanje: {count}",
+  "syncSignedOut": "Prijavi se za sinkronizaciju između uređaja.",
+  "syncNeedsKey": "Za početak postavi ključ za sinkronizaciju u nastavku.",
+  "syncOffline": "Izvan mreže. Promjene su spremljene na ovom uređaju i bit će poslane kad ponovno budeš na mreži.",
+  "syncWrongKey": "Promjene s drugog uređaja koje se nisu mogle dešifrirati: {count}. Provjeri prikazuju li svi uređaji isti otisak ključa.",
+  "syncStorageFull": "Prostor za sinkronizaciju tvog računa je pun.",
+  "syncServerError": "Sinkronizacija nije uspjela. Uskoro će se pokušati ponovno."
 }

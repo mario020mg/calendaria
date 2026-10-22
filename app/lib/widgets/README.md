@@ -32,6 +32,13 @@ via constructor parameters.
   "I already have a key" (enter the code or passphrase from the first
   device). With a key: its fingerprint, a warning if it's only kept in
   memory, and "Remove key from this device".
+- `sync_card.dart` — `SyncCard`, Settings' "Sync" card (`SyncService`),
+  above the key card. A switch turns sync on or off for this device. While
+  on, it shows "Syncing…" or the last sync time, how many changes are
+  still waiting to be sent, and what's wrong if anything is (signed out,
+  no key yet, offline, records that didn't decrypt, storage full, server
+  error), plus "Sync now" (disabled while signed out, without a key, or
+  while a sync is running).
 - `starter_chips.dart` — `StarterChips`, the "Empieza con una plantilla"
   heading, its hint and a row of `ActionChip`s, one per starter. Used by
   the usable-hours card, the Semana and Objetivos empty states.

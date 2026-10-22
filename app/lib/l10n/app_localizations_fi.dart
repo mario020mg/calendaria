@@ -2120,4 +2120,53 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Avaimen luominen epäonnistui. Yritä uudelleen.';
+
+  @override
+  String get syncTitle => 'Synkronointi';
+
+  @override
+  String get syncSwitchHint =>
+      'Salaa suunnitelmasi, tavoitteesi, tapahtumasi ja asetuksesi tällä laitteella ja synkronoi ne muiden laitteidesi kanssa.';
+
+  @override
+  String get syncNever => 'Ei vielä synkronoitu';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Viimeksi synkronoitu: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synkronoidaan…';
+
+  @override
+  String get syncNow => 'Synkronoi nyt';
+
+  @override
+  String syncPending(Object count) {
+    return 'Lähetystä odottavat muutokset: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Kirjaudu sisään synkronoidaksesi laitteidesi välillä.';
+
+  @override
+  String get syncNeedsKey => 'Aloita määrittämällä synkronointiavain alla.';
+
+  @override
+  String get syncOffline =>
+      'Offline-tilassa. Muutoksesi on tallennettu tälle laitteelle, ja ne lähetetään, kun olet taas verkossa.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Toiselta laitteelta tulleet muutokset, joita ei voitu purkaa: $count. Tarkista, että kaikki laitteet näyttävät saman avaimen sormenjäljen.';
+  }
+
+  @override
+  String get syncStorageFull => 'Tilisi synkronointitila on täynnä.';
+
+  @override
+  String get syncServerError =>
+      'Synkronointi epäonnistui. Sitä yritetään pian uudelleen.';
 }

@@ -2135,4 +2135,55 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get syncKeyError =>
       'Δεν ήταν δυνατή η δημιουργία του κλειδιού. Δοκίμασε ξανά.';
+
+  @override
+  String get syncTitle => 'Συγχρονισμός';
+
+  @override
+  String get syncSwitchHint =>
+      'Κρυπτογράφησε τα πλάνα, τους στόχους, τα γεγονότα και τις ρυθμίσεις σου σε αυτή τη συσκευή και συγχρόνισέ τα με τις άλλες συσκευές σου.';
+
+  @override
+  String get syncNever => 'Δεν έχει συγχρονιστεί ακόμα';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Τελευταίος συγχρονισμός: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Συγχρονισμός…';
+
+  @override
+  String get syncNow => 'Συγχρονισμός τώρα';
+
+  @override
+  String syncPending(Object count) {
+    return 'Αλλαγές που περιμένουν αποστολή: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Συνδέσου για συγχρονισμό μεταξύ των συσκευών σου.';
+
+  @override
+  String get syncNeedsKey =>
+      'Όρισε παρακάτω το κλειδί συγχρονισμού για να ξεκινήσεις.';
+
+  @override
+  String get syncOffline =>
+      'Εκτός σύνδεσης. Οι αλλαγές σου αποθηκεύονται σε αυτή τη συσκευή και θα σταλούν όταν συνδεθείς ξανά.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Αλλαγές από άλλη συσκευή που δεν αποκρυπτογραφήθηκαν: $count. Έλεγξε ότι όλες οι συσκευές δείχνουν το ίδιο αποτύπωμα κλειδιού.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Ο χώρος συγχρονισμού του λογαριασμού σου είναι πλήρης.';
+
+  @override
+  String get syncServerError =>
+      'Ο συγχρονισμός απέτυχε. Θα γίνει νέα προσπάθεια σύντομα.';
 }

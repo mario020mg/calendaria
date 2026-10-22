@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Uložil jsem ho na bezpečné místo",
   "syncKeyTooShort": "Použij aspoň {count} znaků.",
   "syncKeyDeriving": "Vytváření klíče…",
-  "syncKeyError": "Klíč se nepodařilo vytvořit. Zkus to znovu."
+  "syncKeyError": "Klíč se nepodařilo vytvořit. Zkus to znovu.",
+  "syncTitle": "Synchronizace",
+  "syncSwitchHint": "Šifruj plány, cíle, události a nastavení na tomto zařízení a synchronizuj je s ostatními zařízeními.",
+  "syncNever": "Zatím nesynchronizováno",
+  "syncLastSync": "Naposledy synchronizováno: {time}",
+  "syncSyncing": "Synchronizace…",
+  "syncNow": "Synchronizovat nyní",
+  "syncPending": "Změny čekající na odeslání: {count}",
+  "syncSignedOut": "Pro synchronizaci mezi zařízeními se přihlas.",
+  "syncNeedsKey": "Pro zahájení synchronizace nastav níže synchronizační klíč.",
+  "syncOffline": "Offline. Změny jsou uložené v tomto zařízení a odešlou se, až budeš znovu online.",
+  "syncWrongKey": "Změny z jiného zařízení, které nešlo dešifrovat: {count}. Zkontroluj, že všechna zařízení ukazují stejný otisk klíče.",
+  "syncStorageFull": "Úložiště synchronizace tvého účtu je plné.",
+  "syncServerError": "Synchronizace selhala. Brzy se zkusí znovu."
 }

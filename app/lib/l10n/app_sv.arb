@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Jag har sparat den på ett säkert ställe",
   "syncKeyTooShort": "Använd minst {count} tecken.",
   "syncKeyDeriving": "Skapar nyckeln…",
-  "syncKeyError": "Det gick inte att skapa nyckeln. Försök igen."
+  "syncKeyError": "Det gick inte att skapa nyckeln. Försök igen.",
+  "syncTitle": "Synkronisering",
+  "syncSwitchHint": "Kryptera dina planer, mål, händelser och inställningar på den här enheten och synka dem med dina andra enheter.",
+  "syncNever": "Inte synkat än",
+  "syncLastSync": "Senast synkat: {time}",
+  "syncSyncing": "Synkar…",
+  "syncNow": "Synka nu",
+  "syncPending": "Ändringar som väntar på att skickas: {count}",
+  "syncSignedOut": "Logga in för att synka mellan dina enheter.",
+  "syncNeedsKey": "Skapa synkroniseringsnyckeln nedan för att komma igång.",
+  "syncOffline": "Offline. Dina ändringar sparas på den här enheten och skickas när du är online igen.",
+  "syncWrongKey": "Ändringar från en annan enhet som inte kunde dekrypteras: {count}. Kontrollera att alla enheter visar samma nyckelfingeravtryck.",
+  "syncStorageFull": "Ditt kontos synkroniseringsutrymme är fullt.",
+  "syncServerError": "Synkroniseringen misslyckades. Den försöker igen strax."
 }

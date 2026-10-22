@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Išsaugojau jį saugioje vietoje",
   "syncKeyTooShort": "Naudok bent {count} simbolių.",
   "syncKeyDeriving": "Kuriamas raktas…",
-  "syncKeyError": "Nepavyko sukurti rakto. Bandyk dar kartą."
+  "syncKeyError": "Nepavyko sukurti rakto. Bandyk dar kartą.",
+  "syncTitle": "Sinchronizavimas",
+  "syncSwitchHint": "Šifruok savo planus, tikslus, įvykius ir nustatymus šiame įrenginyje ir sinchronizuok juos su kitais savo įrenginiais.",
+  "syncNever": "Dar nesinchronizuota",
+  "syncLastSync": "Paskutinį kartą sinchronizuota: {time}",
+  "syncSyncing": "Sinchronizuojama…",
+  "syncNow": "Sinchronizuoti dabar",
+  "syncPending": "Išsiųsti laukiantys pakeitimai: {count}",
+  "syncSignedOut": "Prisijunk, kad galėtum sinchronizuoti savo įrenginius.",
+  "syncNeedsKey": "Kad pradėtum, žemiau nustatyk sinchronizavimo raktą.",
+  "syncOffline": "Neprisijungta. Pakeitimai išsaugoti šiame įrenginyje ir bus išsiųsti, kai vėl prisijungsi.",
+  "syncWrongKey": "Pakeitimai iš kito įrenginio, kurių nepavyko iššifruoti: {count}. Patikrink, ar visi įrenginiai rodo tą patį rakto kontrolinį kodą.",
+  "syncStorageFull": "Tavo paskyros sinchronizavimo saugykla pilna.",
+  "syncServerError": "Sinchronizuoti nepavyko. Netrukus bus bandoma dar kartą."
 }

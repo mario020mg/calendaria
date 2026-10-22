@@ -2124,4 +2124,54 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Impossibile creare la chiave. Riprova.';
+
+  @override
+  String get syncTitle => 'Sincronizzazione';
+
+  @override
+  String get syncSwitchHint =>
+      'Cifra piani, obiettivi, eventi e impostazioni su questo dispositivo e sincronizzali con gli altri tuoi dispositivi.';
+
+  @override
+  String get syncNever => 'Non ancora sincronizzato';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Ultima sincronizzazione: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sincronizzazione…';
+
+  @override
+  String get syncNow => 'Sincronizza ora';
+
+  @override
+  String syncPending(Object count) {
+    return 'Modifiche in attesa di invio: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Accedi per sincronizzare i tuoi dispositivi.';
+
+  @override
+  String get syncNeedsKey =>
+      'Configura la chiave di sincronizzazione qui sotto per iniziare.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Le modifiche sono salvate su questo dispositivo e verranno inviate quando tornerai online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Modifiche da un altro dispositivo che non è stato possibile decifrare: $count. Controlla che tutti i dispositivi mostrino la stessa impronta della chiave.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Lo spazio di sincronizzazione del tuo account è pieno.';
+
+  @override
+  String get syncServerError =>
+      'Sincronizzazione non riuscita. Verrà ritentata a breve.';
 }

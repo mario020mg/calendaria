@@ -910,6 +910,40 @@
   },
   "syncKeyDeriving": "Creating the key…",
   "syncKeyError": "Couldn’t create the key. Try again.",
+  "syncTitle": "Sync",
+  "syncSwitchHint": "Encrypt your plans, objectives, events and settings on this device and sync them with your other devices.",
+  "syncNever": "Not synced yet",
+  "syncLastSync": "Last synced {time}",
+  "@syncLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncSyncing": "Syncing…",
+  "syncNow": "Sync now",
+  "syncPending": "Changes waiting to be sent: {count}",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncSignedOut": "Sign in to sync between your devices.",
+  "syncNeedsKey": "Set up the sync key below to start syncing.",
+  "syncOffline": "Offline. Your changes are saved on this device and will be sent when you’re back online.",
+  "syncWrongKey": "Changes from another device that couldn’t be decrypted: {count}. Check that every device shows the same key fingerprint.",
+  "@syncWrongKey": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncStorageFull": "Your account’s sync storage is full.",
+  "syncServerError": "Sync failed. It will try again shortly.",
   "signInTitle":"Sign in or create account",
   "signInAccountIntro": "Creating an account and signing in are the same step: the first time, your account is created. Your plans stay on this phone.",
   "signInWithGoogle": "Continue with Google",

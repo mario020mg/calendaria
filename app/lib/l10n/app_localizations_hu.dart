@@ -2118,4 +2118,54 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Nem sikerült létrehozni a kulcsot. Próbáld újra.';
+
+  @override
+  String get syncTitle => 'Szinkronizálás';
+
+  @override
+  String get syncSwitchHint =>
+      'Titkosítsd a terveidet, céljaidat, eseményeidet és beállításaidat ezen az eszközön, és szinkronizáld őket a többi eszközöddel.';
+
+  @override
+  String get syncNever => 'Még nincs szinkronizálva';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Utolsó szinkronizálás: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Szinkronizálás…';
+
+  @override
+  String get syncNow => 'Szinkronizálás most';
+
+  @override
+  String syncPending(Object count) {
+    return 'Küldésre váró módosítások: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Jelentkezz be az eszközeid közötti szinkronizáláshoz.';
+
+  @override
+  String get syncNeedsKey =>
+      'A kezdéshez állítsd be lent a szinkronizálási kulcsot.';
+
+  @override
+  String get syncOffline =>
+      'Offline. A módosítások ezen az eszközön vannak mentve, és elküldjük őket, amint újra online leszel.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Egy másik eszközről érkezett, vissza nem fejthető módosítások: $count. Ellenőrizd, hogy minden eszköz ugyanazt a kulcsujjlenyomatot mutatja-e.';
+  }
+
+  @override
+  String get syncStorageFull => 'A fiókod szinkronizálási tárhelye megtelt.';
+
+  @override
+  String get syncServerError =>
+      'A szinkronizálás nem sikerült. Hamarosan újrapróbáljuk.';
 }

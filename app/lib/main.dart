@@ -9,6 +9,7 @@ import 'screens/onboarding_screen.dart';
 import 'services/auth_service.dart';
 import 'services/billing_service.dart';
 import 'services/play_billing.dart';
+import 'services/sync_service.dart';
 import 'utils/platform_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -46,6 +47,9 @@ Future<void> _initNotifications() async {
 Future<void> _syncPremium() async {
   try {
     await AuthService.instance.load();
+    // Encrypted multi-device sync: loads the sync key and, if the user
+    // turned sync on, syncs in the background (not awaited).
+    SyncService.instance.start();
     await BillingService.instance.load();
     if (PlayBilling.supported) PlayBilling.instance.start();
     await BillingService.instance.refreshStatus();

@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "L’ho conservato in un posto sicuro",
   "syncKeyTooShort": "Usa almeno {count} caratteri.",
   "syncKeyDeriving": "Creazione della chiave…",
-  "syncKeyError": "Impossibile creare la chiave. Riprova."
+  "syncKeyError": "Impossibile creare la chiave. Riprova.",
+  "syncTitle": "Sincronizzazione",
+  "syncSwitchHint": "Cifra piani, obiettivi, eventi e impostazioni su questo dispositivo e sincronizzali con gli altri tuoi dispositivi.",
+  "syncNever": "Non ancora sincronizzato",
+  "syncLastSync": "Ultima sincronizzazione: {time}",
+  "syncSyncing": "Sincronizzazione…",
+  "syncNow": "Sincronizza ora",
+  "syncPending": "Modifiche in attesa di invio: {count}",
+  "syncSignedOut": "Accedi per sincronizzare i tuoi dispositivi.",
+  "syncNeedsKey": "Configura la chiave di sincronizzazione qui sotto per iniziare.",
+  "syncOffline": "Offline. Le modifiche sono salvate su questo dispositivo e verranno inviate quando tornerai online.",
+  "syncWrongKey": "Modifiche da un altro dispositivo che non è stato possibile decifrare: {count}. Controlla che tutti i dispositivi mostrino la stessa impronta della chiave.",
+  "syncStorageFull": "Lo spazio di sincronizzazione del tuo account è pieno.",
+  "syncServerError": "Sincronizzazione non riuscita. Verrà ritentata a breve."
 }

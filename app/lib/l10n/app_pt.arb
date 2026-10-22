@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Guardei-o num local seguro",
   "syncKeyTooShort": "Usa pelo menos {count} caracteres.",
   "syncKeyDeriving": "A criar a chave…",
-  "syncKeyError": "Não foi possível criar a chave. Tenta novamente."
+  "syncKeyError": "Não foi possível criar a chave. Tenta novamente.",
+  "syncTitle": "Sincronização",
+  "syncSwitchHint": "Encripta os teus planos, objetivos, eventos e definições neste dispositivo e sincroniza-os com os teus outros dispositivos.",
+  "syncNever": "Ainda não sincronizado",
+  "syncLastSync": "Última sincronização: {time}",
+  "syncSyncing": "A sincronizar…",
+  "syncNow": "Sincronizar agora",
+  "syncPending": "Alterações à espera de envio: {count}",
+  "syncSignedOut": "Inicia sessão para sincronizar entre os teus dispositivos.",
+  "syncNeedsKey": "Configura a chave de sincronização abaixo para começar.",
+  "syncOffline": "Sem ligação. As tuas alterações ficam guardadas neste dispositivo e serão enviadas quando voltares a estar online.",
+  "syncWrongKey": "Alterações de outro dispositivo que não foi possível desencriptar: {count}. Verifica se todos os dispositivos mostram a mesma impressão digital da chave.",
+  "syncStorageFull": "O armazenamento de sincronização da tua conta está cheio.",
+  "syncServerError": "A sincronização falhou. Será tentada de novo em breve."
 }

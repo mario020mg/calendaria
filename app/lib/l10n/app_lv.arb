@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Esmu to saglabājis drošā vietā",
   "syncKeyTooShort": "Izmanto vismaz {count} rakstzīmes.",
   "syncKeyDeriving": "Veido atslēgu…",
-  "syncKeyError": "Neizdevās izveidot atslēgu. Mēģini vēlreiz."
+  "syncKeyError": "Neizdevās izveidot atslēgu. Mēģini vēlreiz.",
+  "syncTitle": "Sinhronizācija",
+  "syncSwitchHint": "Šifrē savus plānus, mērķus, notikumus un iestatījumus šajā ierīcē un sinhronizē tos ar citām savām ierīcēm.",
+  "syncNever": "Vēl nav sinhronizēts",
+  "syncLastSync": "Pēdējā sinhronizācija: {time}",
+  "syncSyncing": "Sinhronizē…",
+  "syncNow": "Sinhronizēt tagad",
+  "syncPending": "Izmaiņas, kas gaida nosūtīšanu: {count}",
+  "syncSignedOut": "Pieraksties, lai sinhronizētu starp savām ierīcēm.",
+  "syncNeedsKey": "Lai sāktu, zemāk iestati sinhronizācijas atslēgu.",
+  "syncOffline": "Bezsaistē. Izmaiņas ir saglabātas šajā ierīcē un tiks nosūtītas, kad atkal būsi tiešsaistē.",
+  "syncWrongKey": "Izmaiņas no citas ierīces, kuras neizdevās atšifrēt: {count}. Pārbaudi, vai visas ierīces rāda vienādu atslēgas pirkstu nospiedumu.",
+  "syncStorageFull": "Tava konta sinhronizācijas krātuve ir pilna.",
+  "syncServerError": "Sinhronizācija neizdevās. Drīz tiks mēģināts vēlreiz."
 }

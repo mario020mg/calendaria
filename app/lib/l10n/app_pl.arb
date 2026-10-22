@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Zapisałem go w bezpiecznym miejscu",
   "syncKeyTooShort": "Użyj co najmniej {count} znaków.",
   "syncKeyDeriving": "Tworzenie klucza…",
-  "syncKeyError": "Nie udało się utworzyć klucza. Spróbuj ponownie."
+  "syncKeyError": "Nie udało się utworzyć klucza. Spróbuj ponownie.",
+  "syncTitle": "Synchronizacja",
+  "syncSwitchHint": "Szyfruj plany, cele, wydarzenia i ustawienia na tym urządzeniu i synchronizuj je z innymi urządzeniami.",
+  "syncNever": "Jeszcze nie zsynchronizowano",
+  "syncLastSync": "Ostatnia synchronizacja: {time}",
+  "syncSyncing": "Synchronizowanie…",
+  "syncNow": "Synchronizuj teraz",
+  "syncPending": "Zmiany czekające na wysłanie: {count}",
+  "syncSignedOut": "Zaloguj się, aby synchronizować urządzenia.",
+  "syncNeedsKey": "Skonfiguruj poniżej klucz synchronizacji, aby zacząć.",
+  "syncOffline": "Offline. Zmiany są zapisane na tym urządzeniu i zostaną wysłane, gdy wrócisz do sieci.",
+  "syncWrongKey": "Zmiany z innego urządzenia, których nie udało się odszyfrować: {count}. Sprawdź, czy wszystkie urządzenia pokazują ten sam odcisk klucza.",
+  "syncStorageFull": "Miejsce na synchronizację na Twoim koncie jest pełne.",
+  "syncServerError": "Synchronizacja nie powiodła się. Wkrótce nastąpi kolejna próba."
 }

@@ -2115,4 +2115,52 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Klíč se nepodařilo vytvořit. Zkus to znovu.';
+
+  @override
+  String get syncTitle => 'Synchronizace';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifruj plány, cíle, události a nastavení na tomto zařízení a synchronizuj je s ostatními zařízeními.';
+
+  @override
+  String get syncNever => 'Zatím nesynchronizováno';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Naposledy synchronizováno: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synchronizace…';
+
+  @override
+  String get syncNow => 'Synchronizovat nyní';
+
+  @override
+  String syncPending(Object count) {
+    return 'Změny čekající na odeslání: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Pro synchronizaci mezi zařízeními se přihlas.';
+
+  @override
+  String get syncNeedsKey =>
+      'Pro zahájení synchronizace nastav níže synchronizační klíč.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Změny jsou uložené v tomto zařízení a odešlou se, až budeš znovu online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Změny z jiného zařízení, které nešlo dešifrovat: $count. Zkontroluj, že všechna zařízení ukazují stejný otisk klíče.';
+  }
+
+  @override
+  String get syncStorageFull => 'Úložiště synchronizace tvého účtu je plné.';
+
+  @override
+  String get syncServerError => 'Synchronizace selhala. Brzy se zkusí znovu.';
 }

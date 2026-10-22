@@ -2110,4 +2110,54 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Nøglen kunne ikke oprettes. Prøv igen.';
+
+  @override
+  String get syncTitle => 'Synkronisering';
+
+  @override
+  String get syncSwitchHint =>
+      'Kryptér dine planer, mål, begivenheder og indstillinger på denne enhed, og synkroniser dem med dine andre enheder.';
+
+  @override
+  String get syncNever => 'Ikke synkroniseret endnu';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Senest synkroniseret: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synkroniserer…';
+
+  @override
+  String get syncNow => 'Synkroniser nu';
+
+  @override
+  String syncPending(Object count) {
+    return 'Ændringer, der venter på at blive sendt: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Log ind for at synkronisere mellem dine enheder.';
+
+  @override
+  String get syncNeedsKey =>
+      'Opret synkroniseringsnøglen nedenfor for at komme i gang.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Dine ændringer er gemt på denne enhed og sendes, når du er online igen.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Ændringer fra en anden enhed, der ikke kunne dekrypteres: $count. Tjek, at alle enheder viser det samme nøglefingeraftryk.';
+  }
+
+  @override
+  String get syncStorageFull => 'Din kontos synkroniseringslager er fuldt.';
+
+  @override
+  String get syncServerError =>
+      'Synkroniseringen mislykkedes. Den prøver igen om lidt.';
 }

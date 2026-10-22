@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Shranil sem jo na varno mesto",
   "syncKeyTooShort": "Uporabi vsaj {count} znakov.",
   "syncKeyDeriving": "Ustvarjanje ključa…",
-  "syncKeyError": "Ključa ni bilo mogoče ustvariti. Poskusi znova."
+  "syncKeyError": "Ključa ni bilo mogoče ustvariti. Poskusi znova.",
+  "syncTitle": "Sinhronizacija",
+  "syncSwitchHint": "Šifriraj načrte, cilje, dogodke in nastavitve v tej napravi ter jih sinhroniziraj z drugimi napravami.",
+  "syncNever": "Še ni sinhronizirano",
+  "syncLastSync": "Zadnja sinhronizacija: {time}",
+  "syncSyncing": "Sinhroniziranje…",
+  "syncNow": "Sinhroniziraj zdaj",
+  "syncPending": "Spremembe, ki čakajo na pošiljanje: {count}",
+  "syncSignedOut": "Prijavi se za sinhronizacijo med napravami.",
+  "syncNeedsKey": "Spodaj nastavi ključ za sinhronizacijo, da začneš.",
+  "syncOffline": "Brez povezave. Spremembe so shranjene v tej napravi in bodo poslane, ko boš spet na spletu.",
+  "syncWrongKey": "Spremembe iz druge naprave, ki jih ni bilo mogoče dešifrirati: {count}. Preveri, ali vse naprave prikazujejo enak prstni odtis ključa.",
+  "syncStorageFull": "Prostor za sinhronizacijo tvojega računa je poln.",
+  "syncServerError": "Sinhronizacija ni uspela. Kmalu bo poskusila znova."
 }

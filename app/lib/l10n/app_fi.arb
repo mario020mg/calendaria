@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Olen tallentanut sen turvalliseen paikkaan",
   "syncKeyTooShort": "Käytä vähintään {count} merkkiä.",
   "syncKeyDeriving": "Luodaan avainta…",
-  "syncKeyError": "Avaimen luominen epäonnistui. Yritä uudelleen."
+  "syncKeyError": "Avaimen luominen epäonnistui. Yritä uudelleen.",
+  "syncTitle": "Synkronointi",
+  "syncSwitchHint": "Salaa suunnitelmasi, tavoitteesi, tapahtumasi ja asetuksesi tällä laitteella ja synkronoi ne muiden laitteidesi kanssa.",
+  "syncNever": "Ei vielä synkronoitu",
+  "syncLastSync": "Viimeksi synkronoitu: {time}",
+  "syncSyncing": "Synkronoidaan…",
+  "syncNow": "Synkronoi nyt",
+  "syncPending": "Lähetystä odottavat muutokset: {count}",
+  "syncSignedOut": "Kirjaudu sisään synkronoidaksesi laitteidesi välillä.",
+  "syncNeedsKey": "Aloita määrittämällä synkronointiavain alla.",
+  "syncOffline": "Offline-tilassa. Muutoksesi on tallennettu tälle laitteelle, ja ne lähetetään, kun olet taas verkossa.",
+  "syncWrongKey": "Toiselta laitteelta tulleet muutokset, joita ei voitu purkaa: {count}. Tarkista, että kaikki laitteet näyttävät saman avaimen sormenjäljen.",
+  "syncStorageFull": "Tilisi synkronointitila on täynnä.",
+  "syncServerError": "Synkronointi epäonnistui. Sitä yritetään pian uudelleen."
 }

@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Ik heb hem veilig bewaard",
   "syncKeyTooShort": "Gebruik minstens {count} tekens.",
   "syncKeyDeriving": "Sleutel wordt gemaakt…",
-  "syncKeyError": "De sleutel kon niet worden gemaakt. Probeer het opnieuw."
+  "syncKeyError": "De sleutel kon niet worden gemaakt. Probeer het opnieuw.",
+  "syncTitle": "Synchronisatie",
+  "syncSwitchHint": "Versleutel je plannen, doelen, afspraken en instellingen op dit apparaat en synchroniseer ze met je andere apparaten.",
+  "syncNever": "Nog niet gesynchroniseerd",
+  "syncLastSync": "Laatst gesynchroniseerd: {time}",
+  "syncSyncing": "Synchroniseren…",
+  "syncNow": "Nu synchroniseren",
+  "syncPending": "Wijzigingen die nog verzonden moeten worden: {count}",
+  "syncSignedOut": "Log in om tussen je apparaten te synchroniseren.",
+  "syncNeedsKey": "Stel hieronder de synchronisatiesleutel in om te beginnen.",
+  "syncOffline": "Offline. Je wijzigingen zijn op dit apparaat opgeslagen en worden verzonden zodra je weer online bent.",
+  "syncWrongKey": "Wijzigingen van een ander apparaat die niet ontsleuteld konden worden: {count}. Controleer of alle apparaten dezelfde sleutelvingerafdruk tonen.",
+  "syncStorageFull": "De synchronisatieopslag van je account is vol.",
+  "syncServerError": "Synchronisatie mislukt. Er wordt zo opnieuw geprobeerd."
 }

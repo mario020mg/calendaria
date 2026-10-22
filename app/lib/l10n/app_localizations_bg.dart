@@ -2114,4 +2114,55 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Ключът не можа да бъде създаден. Опитай отново.';
+
+  @override
+  String get syncTitle => 'Синхронизация';
+
+  @override
+  String get syncSwitchHint =>
+      'Шифровай плановете, целите, събитията и настройките си на това устройство и ги синхронизирай с другите си устройства.';
+
+  @override
+  String get syncNever => 'Още не е синхронизирано';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Последна синхронизация: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Синхронизиране…';
+
+  @override
+  String get syncNow => 'Синхронизирай сега';
+
+  @override
+  String syncPending(Object count) {
+    return 'Промени, чакащи изпращане: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Влез, за да синхронизираш между устройствата си.';
+
+  @override
+  String get syncNeedsKey =>
+      'Настрой ключа за синхронизация по-долу, за да започнеш.';
+
+  @override
+  String get syncOffline =>
+      'Офлайн. Промените са запазени на това устройство и ще бъдат изпратени, когато отново си онлайн.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Промени от друго устройство, които не можаха да бъдат дешифрирани: $count. Провери дали всички устройства показват един и същ отпечатък на ключа.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Хранилището за синхронизация на профила ти е пълно.';
+
+  @override
+  String get syncServerError =>
+      'Синхронизацията не успя. Скоро ще бъде опитана отново.';
 }

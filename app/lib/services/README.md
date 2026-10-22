@@ -205,6 +205,50 @@
   The `key` `ValueNotifier` (`SyncKeyInfo?`) drives the
   Settings card `widgets/sync_key_card.dart`. The passphrase and keys are
   never sent anywhere or written to the database or `shared_preferences`.
+- `sync_service.dart` — `SyncService` (singleton `instance`), multi-device
+  sync. It runs only while someone is signed in, this device has the sync
+  key, and the user turned sync on in Settings (`setEnabled`, saved as
+  `sync_enabled`, off by default). One run (`syncNow`) is:
+  - **pull:** `GET /api/sync/pull?since=<pull cursor>` page by page. Records
+    from this device are skipped. The rest are decrypted with
+    `SyncCrypto.decrypt` and merged with `Repository.applyRemoteChanges`.
+  - **push:** `Repository.changesSince(<push cursor>, localOnly: true)`,
+    encrypted with `SyncCrypto.encrypt` and sent to `POST /api/sync/push`
+    in batches of 200. A batch never splits changes that share an
+    `updatedAt`, because the cursor is exclusive. The push cursor moves to
+    the batch's last `updatedAt` once the server accepts it.
+
+  Runs start from `main.dart` (`start()`, right after `AuthService.load()`,
+  not awaited; it also loads the stored key with `SyncCrypto.load`), and
+  then whenever one of these happens:
+  - a DAO save (`Repository.localWrites`, debounced 3 s);
+  - the account or the key changes;
+  - `ServerStatus.offline` turns false after an offline failure;
+  - the app comes back to the foreground;
+  - the user taps "Sync now".
+
+  Only one run at a time; a trigger during a run queues one more run.
+
+  Offline, nothing is lost: what to push is always re-read from the
+  database after the push cursor, so changes made offline go out on the
+  next run. A network failure (`SyncProblem.offline`) or a server error
+  retries by itself after 1, 2, 4… minutes (at most 15). Other outcomes:
+  - `401`: signs out locally (`signedOut`);
+  - `413`: `storageFull`, with no automatic retry;
+  - a record that doesn't decrypt is skipped and counted (`wrongKey`, with
+    `undecryptable`), so one device with another key doesn't block sync.
+
+  The cursors (`sync_push_cursor_`, `sync_pull_cursor_`), the last sync time
+  (`sync_last_at_`) and the undecryptable count (`sync_undecryptable_`) are
+  in `shared_preferences`, keyed by `<account id>_<key fingerprint>`. A new
+  key or another account therefore uploads this device's data again and
+  re-reads the server from the start.
+
+  `status` (`SyncStatus`: `enabled`, `syncing`, `lastSync`, `pending`,
+  `undecryptable`, `problem`) drives Settings' "Sync" card
+  (`widgets/sync_card.dart`). Screens aren't refreshed after remote changes
+  are applied, and those changes don't schedule reminders or write to the
+  device calendar.
 - `event_suggestion_service.dart` — `EventSuggestionService` (singleton
   `instance`), the client for `POST /api/events/suggest`. It uses
   `BillingService`'s server URL and the session's Bearer token (signed out:

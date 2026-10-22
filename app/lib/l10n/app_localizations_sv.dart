@@ -2110,4 +2110,54 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Det gick inte att skapa nyckeln. Försök igen.';
+
+  @override
+  String get syncTitle => 'Synkronisering';
+
+  @override
+  String get syncSwitchHint =>
+      'Kryptera dina planer, mål, händelser och inställningar på den här enheten och synka dem med dina andra enheter.';
+
+  @override
+  String get syncNever => 'Inte synkat än';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Senast synkat: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synkar…';
+
+  @override
+  String get syncNow => 'Synka nu';
+
+  @override
+  String syncPending(Object count) {
+    return 'Ändringar som väntar på att skickas: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Logga in för att synka mellan dina enheter.';
+
+  @override
+  String get syncNeedsKey =>
+      'Skapa synkroniseringsnyckeln nedan för att komma igång.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Dina ändringar sparas på den här enheten och skickas när du är online igen.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Ändringar från en annan enhet som inte kunde dekrypteras: $count. Kontrollera att alla enheter visar samma nyckelfingeravtryck.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Ditt kontos synkroniseringsutrymme är fullt.';
+
+  @override
+  String get syncServerError =>
+      'Synkroniseringen misslyckades. Den försöker igen strax.';
 }

@@ -125,6 +125,10 @@ Every table in `syncedTables` has `uid` (globally unique, UNIQUE index),
   new row clashing on a UNIQUE key (template name, plan date, the settings
   row) replaces the local one only if newer — the local row takes its uid
   and its children become tombstones.
+- **`Repository.localWrites`** (`ChangeTracker.writes`) fires for every
+  `next()` stamp, i.e. every DAO save and the tombstones a clash creates.
+  It fires before the transaction commits; `SyncService` waits a few
+  seconds (debounce) before pushing.
 
 ## Adding a new entity
 

@@ -2112,4 +2112,52 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Võtit ei õnnestunud luua. Proovi uuesti.';
+
+  @override
+  String get syncTitle => 'Sünkroonimine';
+
+  @override
+  String get syncSwitchHint =>
+      'Krüpteeri oma plaanid, eesmärgid, sündmused ja seaded selles seadmes ning sünkrooni need oma teiste seadmetega.';
+
+  @override
+  String get syncNever => 'Pole veel sünkroonitud';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Viimati sünkroonitud: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sünkroonimine…';
+
+  @override
+  String get syncNow => 'Sünkrooni kohe';
+
+  @override
+  String syncPending(Object count) {
+    return 'Saatmist ootavad muudatused: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Logi sisse, et seadmete vahel sünkroonida.';
+
+  @override
+  String get syncNeedsKey => 'Alustamiseks seadista allpool sünkroonimisvõti.';
+
+  @override
+  String get syncOffline =>
+      'Võrguühenduseta. Muudatused on selles seadmes salvestatud ja saadetakse, kui oled taas võrgus.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Teisest seadmest pärit muudatused, mida ei õnnestunud dekrüpteerida: $count. Kontrolli, et kõik seadmed näitaksid sama võtme sõrmejälge.';
+  }
+
+  @override
+  String get syncStorageFull => 'Sinu konto sünkroonimisruum on täis.';
+
+  @override
+  String get syncServerError =>
+      'Sünkroonimine ebaõnnestus. Seda proovitakse peagi uuesti.';
 }

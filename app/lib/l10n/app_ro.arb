@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "L-am salvat într-un loc sigur",
   "syncKeyTooShort": "Folosește cel puțin {count} caractere.",
   "syncKeyDeriving": "Se creează cheia…",
-  "syncKeyError": "Cheia nu a putut fi creată. Încearcă din nou."
+  "syncKeyError": "Cheia nu a putut fi creată. Încearcă din nou.",
+  "syncTitle": "Sincronizare",
+  "syncSwitchHint": "Criptează planurile, obiectivele, evenimentele și setările pe acest dispozitiv și sincronizează-le cu celelalte dispozitive.",
+  "syncNever": "Încă nesincronizat",
+  "syncLastSync": "Ultima sincronizare: {time}",
+  "syncSyncing": "Se sincronizează…",
+  "syncNow": "Sincronizează acum",
+  "syncPending": "Modificări care așteaptă să fie trimise: {count}",
+  "syncSignedOut": "Conectează-te pentru a sincroniza între dispozitive.",
+  "syncNeedsKey": "Configurează mai jos cheia de sincronizare pentru a începe.",
+  "syncOffline": "Offline. Modificările sunt salvate pe acest dispozitiv și vor fi trimise când revii online.",
+  "syncWrongKey": "Modificări de pe alt dispozitiv care nu au putut fi decriptate: {count}. Verifică dacă toate dispozitivele arată aceeași amprentă a cheii.",
+  "syncStorageFull": "Spațiul de sincronizare al contului tău este plin.",
+  "syncServerError": "Sincronizarea a eșuat. Se va reîncerca în curând."
 }

@@ -2133,4 +2133,54 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get syncKeyError =>
       'Níorbh fhéidir an eochair a chruthú. Bain triail eile as.';
+
+  @override
+  String get syncTitle => 'Sioncronú';
+
+  @override
+  String get syncSwitchHint =>
+      'Criptigh do phleananna, do chuspóirí, d’imeachtaí agus do shocruithe ar an ngléas seo agus sioncronaigh iad le do ghléasanna eile.';
+
+  @override
+  String get syncNever => 'Gan sioncronú fós';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Sioncronaithe go deireanach: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Á shioncronú…';
+
+  @override
+  String get syncNow => 'Sioncronaigh anois';
+
+  @override
+  String syncPending(Object count) {
+    return 'Athruithe ag fanacht le seoladh: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Sínigh isteach chun sioncronú idir do ghléasanna.';
+
+  @override
+  String get syncNeedsKey =>
+      'Socraigh an eochair sioncronaithe thíos chun tosú.';
+
+  @override
+  String get syncOffline =>
+      'As líne. Tá d’athruithe sábháilte ar an ngléas seo agus seolfar iad nuair a bheidh tú ar líne arís.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Athruithe ó ghléas eile nárbh fhéidir a dhíchriptiú: $count. Seiceáil go dtaispeánann gach gléas an méarlorg eochrach céanna.';
+  }
+
+  @override
+  String get syncStorageFull => 'Tá stóras sioncronaithe do chuntais lán.';
+
+  @override
+  String get syncServerError =>
+      'Theip ar an sioncronú. Déanfar iarracht arís go luath.';
 }

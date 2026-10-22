@@ -18,6 +18,7 @@ import '../theme/app_theme.dart';
 import '../utils/unsaved_changes.dart';
 import '../widgets/activation_chips.dart';
 import '../widgets/starter_chips.dart';
+import '../widgets/sync_card.dart';
 import '../widgets/sync_key_card.dart';
 import 'ai_settings_screen.dart';
 import 'onboarding_screen.dart';
@@ -693,6 +694,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SizedBox(height: 12),
 
         _accountCard(),
+        const SizedBox(height: 12),
+
+        // Multi-device sync: switch, last sync, "Sync now", status
+        // (services/sync_service.dart).
+        const SyncCard(),
         const SizedBox(height: 12),
 
         // End-to-end encryption key for sync (services/sync_crypto.dart).

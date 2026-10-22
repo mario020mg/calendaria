@@ -2122,4 +2122,55 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Iċ-ċavetta ma setgħetx tinħoloq. Erġa’ pprova.';
+
+  @override
+  String get syncTitle => 'Sinkronizzazzjoni';
+
+  @override
+  String get syncSwitchHint =>
+      'Ikkripta l-pjanijiet, l-għanijiet, l-avvenimenti u s-settings tiegħek fuq dan l-apparat u sinkronizzahom mal-apparati l-oħra tiegħek.';
+
+  @override
+  String get syncNever => 'Għadu mhux sinkronizzat';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'L-aħħar sinkronizzazzjoni: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Qed jissinkronizza…';
+
+  @override
+  String get syncNow => 'Issinkronizza issa';
+
+  @override
+  String syncPending(Object count) {
+    return 'Bidliet li qed jistennew jintbagħtu: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Idħol biex tissinkronizza bejn l-apparati tiegħek.';
+
+  @override
+  String get syncNeedsKey =>
+      'Issettja ċ-ċavetta tas-sinkronizzazzjoni hawn taħt biex tibda.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Il-bidliet tiegħek huma salvati fuq dan l-apparat u jintbagħtu meta terġa’ tkun online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Bidliet minn apparat ieħor li ma setgħux jiġu dekriptati: $count. Iċċekkja li l-apparati kollha juru l-istess marka tas-swaba’ taċ-ċavetta.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'L-ispazju tas-sinkronizzazzjoni tal-kont tiegħek huwa mimli.';
+
+  @override
+  String get syncServerError =>
+      'Is-sinkronizzazzjoni falliet. Se terġa’ tipprova dalwaqt.';
 }

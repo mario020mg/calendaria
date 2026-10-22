@@ -2669,6 +2669,84 @@ abstract class AppLocalizations {
   /// **'Couldn’t create the key. Try again.'**
   String get syncKeyError;
 
+  /// No description provided for @syncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get syncTitle;
+
+  /// No description provided for @syncSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt your plans, objectives, events and settings on this device and sync them with your other devices.'**
+  String get syncSwitchHint;
+
+  /// No description provided for @syncNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get syncNever;
+
+  /// No description provided for @syncLastSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String syncLastSync(Object time);
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncSyncing;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes waiting to be sent: {count}'**
+  String syncPending(Object count);
+
+  /// No description provided for @syncSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync between your devices.'**
+  String get syncSignedOut;
+
+  /// No description provided for @syncNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the sync key below to start syncing.'**
+  String get syncNeedsKey;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Your changes are saved on this device and will be sent when you’re back online.'**
+  String get syncOffline;
+
+  /// No description provided for @syncWrongKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes from another device that couldn’t be decrypted: {count}. Check that every device shows the same key fingerprint.'**
+  String syncWrongKey(Object count);
+
+  /// No description provided for @syncStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account’s sync storage is full.'**
+  String get syncStorageFull;
+
+  /// No description provided for @syncServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed. It will try again shortly.'**
+  String get syncServerError;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:

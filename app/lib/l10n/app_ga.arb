@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Shábháil mé é in áit shábháilte",
   "syncKeyTooShort": "Úsáid {count} carachtar ar a laghad.",
   "syncKeyDeriving": "Ag cruthú na heochrach…",
-  "syncKeyError": "Níorbh fhéidir an eochair a chruthú. Bain triail eile as."
+  "syncKeyError": "Níorbh fhéidir an eochair a chruthú. Bain triail eile as.",
+  "syncTitle": "Sioncronú",
+  "syncSwitchHint": "Criptigh do phleananna, do chuspóirí, d’imeachtaí agus do shocruithe ar an ngléas seo agus sioncronaigh iad le do ghléasanna eile.",
+  "syncNever": "Gan sioncronú fós",
+  "syncLastSync": "Sioncronaithe go deireanach: {time}",
+  "syncSyncing": "Á shioncronú…",
+  "syncNow": "Sioncronaigh anois",
+  "syncPending": "Athruithe ag fanacht le seoladh: {count}",
+  "syncSignedOut": "Sínigh isteach chun sioncronú idir do ghléasanna.",
+  "syncNeedsKey": "Socraigh an eochair sioncronaithe thíos chun tosú.",
+  "syncOffline": "As líne. Tá d’athruithe sábháilte ar an ngléas seo agus seolfar iad nuair a bheidh tú ar líne arís.",
+  "syncWrongKey": "Athruithe ó ghléas eile nárbh fhéidir a dhíchriptiú: {count}. Seiceáil go dtaispeánann gach gléas an méarlorg eochrach céanna.",
+  "syncStorageFull": "Tá stóras sioncronaithe do chuntais lán.",
+  "syncServerError": "Theip ar an sioncronú. Déanfar iarracht arís go luath."
 }

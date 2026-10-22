@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Ħżintu f’post sigur",
   "syncKeyTooShort": "Uża mill-inqas {count} karattru.",
   "syncKeyDeriving": "Qed tinħoloq iċ-ċavetta…",
-  "syncKeyError": "Iċ-ċavetta ma setgħetx tinħoloq. Erġa’ pprova."
+  "syncKeyError": "Iċ-ċavetta ma setgħetx tinħoloq. Erġa’ pprova.",
+  "syncTitle": "Sinkronizzazzjoni",
+  "syncSwitchHint": "Ikkripta l-pjanijiet, l-għanijiet, l-avvenimenti u s-settings tiegħek fuq dan l-apparat u sinkronizzahom mal-apparati l-oħra tiegħek.",
+  "syncNever": "Għadu mhux sinkronizzat",
+  "syncLastSync": "L-aħħar sinkronizzazzjoni: {time}",
+  "syncSyncing": "Qed jissinkronizza…",
+  "syncNow": "Issinkronizza issa",
+  "syncPending": "Bidliet li qed jistennew jintbagħtu: {count}",
+  "syncSignedOut": "Idħol biex tissinkronizza bejn l-apparati tiegħek.",
+  "syncNeedsKey": "Issettja ċ-ċavetta tas-sinkronizzazzjoni hawn taħt biex tibda.",
+  "syncOffline": "Offline. Il-bidliet tiegħek huma salvati fuq dan l-apparat u jintbagħtu meta terġa’ tkun online.",
+  "syncWrongKey": "Bidliet minn apparat ieħor li ma setgħux jiġu dekriptati: {count}. Iċċekkja li l-apparati kollha juru l-istess marka tas-swaba’ taċ-ċavetta.",
+  "syncStorageFull": "L-ispazju tas-sinkronizzazzjoni tal-kont tiegħek huwa mimli.",
+  "syncServerError": "Is-sinkronizzazzjoni falliet. Se terġa’ tipprova dalwaqt."
 }

@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Je l’ai gardé en lieu sûr",
   "syncKeyTooShort": "Utilise au moins {count} caractères.",
   "syncKeyDeriving": "Création de la clé…",
-  "syncKeyError": "Impossible de créer la clé. Réessaie."
+  "syncKeyError": "Impossible de créer la clé. Réessaie.",
+  "syncTitle": "Synchronisation",
+  "syncSwitchHint": "Chiffre tes plans, objectifs, événements et réglages sur cet appareil et synchronise-les avec tes autres appareils.",
+  "syncNever": "Pas encore synchronisé",
+  "syncLastSync": "Dernière synchronisation : {time}",
+  "syncSyncing": "Synchronisation…",
+  "syncNow": "Synchroniser maintenant",
+  "syncPending": "Modifications en attente d’envoi : {count}",
+  "syncSignedOut": "Connecte-toi pour synchroniser tes appareils.",
+  "syncNeedsKey": "Configure la clé de synchronisation ci-dessous pour commencer.",
+  "syncOffline": "Hors ligne. Tes modifications sont enregistrées sur cet appareil et seront envoyées dès que tu seras de nouveau en ligne.",
+  "syncWrongKey": "Modifications d’un autre appareil impossibles à déchiffrer : {count}. Vérifie que tous les appareils affichent la même empreinte de clé.",
+  "syncStorageFull": "L’espace de synchronisation de ton compte est plein.",
+  "syncServerError": "La synchronisation a échoué. Nouvel essai sous peu."
 }

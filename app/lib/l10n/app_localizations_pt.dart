@@ -2121,4 +2121,55 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Não foi possível criar a chave. Tenta novamente.';
+
+  @override
+  String get syncTitle => 'Sincronização';
+
+  @override
+  String get syncSwitchHint =>
+      'Encripta os teus planos, objetivos, eventos e definições neste dispositivo e sincroniza-os com os teus outros dispositivos.';
+
+  @override
+  String get syncNever => 'Ainda não sincronizado';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Última sincronização: $time';
+  }
+
+  @override
+  String get syncSyncing => 'A sincronizar…';
+
+  @override
+  String get syncNow => 'Sincronizar agora';
+
+  @override
+  String syncPending(Object count) {
+    return 'Alterações à espera de envio: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Inicia sessão para sincronizar entre os teus dispositivos.';
+
+  @override
+  String get syncNeedsKey =>
+      'Configura a chave de sincronização abaixo para começar.';
+
+  @override
+  String get syncOffline =>
+      'Sem ligação. As tuas alterações ficam guardadas neste dispositivo e serão enviadas quando voltares a estar online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Alterações de outro dispositivo que não foi possível desencriptar: $count. Verifica se todos os dispositivos mostram a mesma impressão digital da chave.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'O armazenamento de sincronização da tua conta está cheio.';
+
+  @override
+  String get syncServerError =>
+      'A sincronização falhou. Será tentada de novo em breve.';
 }

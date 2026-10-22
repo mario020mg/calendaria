@@ -2123,4 +2123,55 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get syncKeyError =>
       'De sleutel kon niet worden gemaakt. Probeer het opnieuw.';
+
+  @override
+  String get syncTitle => 'Synchronisatie';
+
+  @override
+  String get syncSwitchHint =>
+      'Versleutel je plannen, doelen, afspraken en instellingen op dit apparaat en synchroniseer ze met je andere apparaten.';
+
+  @override
+  String get syncNever => 'Nog niet gesynchroniseerd';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Laatst gesynchroniseerd: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synchroniseren…';
+
+  @override
+  String get syncNow => 'Nu synchroniseren';
+
+  @override
+  String syncPending(Object count) {
+    return 'Wijzigingen die nog verzonden moeten worden: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Log in om tussen je apparaten te synchroniseren.';
+
+  @override
+  String get syncNeedsKey =>
+      'Stel hieronder de synchronisatiesleutel in om te beginnen.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Je wijzigingen zijn op dit apparaat opgeslagen en worden verzonden zodra je weer online bent.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Wijzigingen van een ander apparaat die niet ontsleuteld konden worden: $count. Controleer of alle apparaten dezelfde sleutelvingerafdruk tonen.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'De synchronisatieopslag van je account is vol.';
+
+  @override
+  String get syncServerError =>
+      'Synchronisatie mislukt. Er wordt zo opnieuw geprobeerd.';
 }

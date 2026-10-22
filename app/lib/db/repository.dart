@@ -1,4 +1,5 @@
 import 'app_database.dart';
+import 'change_tracker.dart';
 import 'daos/annual_event_dao.dart';
 import 'daos/calendar_sync_event_dao.dart';
 import 'daos/day_plan_dao.dart';
@@ -33,6 +34,12 @@ class Repository {
   final DayPlanDao dayPlan;
   final CalendarSyncEventDao calendarSyncEvents;
   final SyncDao _sync;
+
+  /// Fires after every local write to a synced table (each DAO save stamps
+  /// its rows through `ChangeTracker.next`). `SyncService` listens to push
+  /// the change; the event comes before the write commits, so wait a moment
+  /// before reading it.
+  Stream<void> get localWrites => ChangeTracker.instance.writes;
 
   /// Every synced row (tombstones included) written after [cursor] (epoch
   /// ms), oldest first; the last one's `updatedAt` is the next cursor. With

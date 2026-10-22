@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Lo he guardado en un lugar seguro",
   "syncKeyTooShort": "Usa al menos {count} caracteres.",
   "syncKeyDeriving": "Creando la clave…",
-  "syncKeyError": "No se pudo crear la clave. Inténtalo de nuevo."
+  "syncKeyError": "No se pudo crear la clave. Inténtalo de nuevo.",
+  "syncTitle": "Sincronización",
+  "syncSwitchHint": "Cifra tus planes, objetivos, eventos y ajustes en este dispositivo y sincronízalos con tus otros dispositivos.",
+  "syncNever": "Aún no sincronizado",
+  "syncLastSync": "Última sincronización: {time}",
+  "syncSyncing": "Sincronizando…",
+  "syncNow": "Sincronizar ahora",
+  "syncPending": "Cambios pendientes de enviar: {count}",
+  "syncSignedOut": "Inicia sesión para sincronizar entre tus dispositivos.",
+  "syncNeedsKey": "Configura la clave de sincronización más abajo para empezar a sincronizar.",
+  "syncOffline": "Sin conexión. Tus cambios se guardan en este dispositivo y se enviarán cuando vuelvas a estar en línea.",
+  "syncWrongKey": "Cambios de otro dispositivo que no se pudieron descifrar: {count}. Comprueba que todos los dispositivos muestran la misma huella de la clave.",
+  "syncStorageFull": "El almacenamiento de sincronización de tu cuenta está lleno.",
+  "syncServerError": "La sincronización falló. Se volverá a intentar en breve."
 }

@@ -2137,4 +2137,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Impossible de créer la clé. Réessaie.';
+
+  @override
+  String get syncTitle => 'Synchronisation';
+
+  @override
+  String get syncSwitchHint =>
+      'Chiffre tes plans, objectifs, événements et réglages sur cet appareil et synchronise-les avec tes autres appareils.';
+
+  @override
+  String get syncNever => 'Pas encore synchronisé';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Dernière synchronisation : $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synchronisation…';
+
+  @override
+  String get syncNow => 'Synchroniser maintenant';
+
+  @override
+  String syncPending(Object count) {
+    return 'Modifications en attente d’envoi : $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Connecte-toi pour synchroniser tes appareils.';
+
+  @override
+  String get syncNeedsKey =>
+      'Configure la clé de synchronisation ci-dessous pour commencer.';
+
+  @override
+  String get syncOffline =>
+      'Hors ligne. Tes modifications sont enregistrées sur cet appareil et seront envoyées dès que tu seras de nouveau en ligne.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Modifications d’un autre appareil impossibles à déchiffrer : $count. Vérifie que tous les appareils affichent la même empreinte de clé.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'L’espace de synchronisation de ton compte est plein.';
+
+  @override
+  String get syncServerError =>
+      'La synchronisation a échoué. Nouvel essai sous peu.';
 }

@@ -2109,4 +2109,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncKeyError => 'Couldn’t create the key. Try again.';
+
+  @override
+  String get syncTitle => 'Sync';
+
+  @override
+  String get syncSwitchHint =>
+      'Encrypt your plans, objectives, events and settings on this device and sync them with your other devices.';
+
+  @override
+  String get syncNever => 'Not synced yet';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get syncSyncing => 'Syncing…';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncPending(Object count) {
+    return 'Changes waiting to be sent: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Sign in to sync between your devices.';
+
+  @override
+  String get syncNeedsKey => 'Set up the sync key below to start syncing.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Your changes are saved on this device and will be sent when you’re back online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Changes from another device that couldn’t be decrypted: $count. Check that every device shows the same key fingerprint.';
+  }
+
+  @override
+  String get syncStorageFull => 'Your account’s sync storage is full.';
+
+  @override
+  String get syncServerError => 'Sync failed. It will try again shortly.';
 }

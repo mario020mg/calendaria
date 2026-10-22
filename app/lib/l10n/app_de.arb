@@ -583,5 +583,18 @@
   "syncKeySavedCheck": "Ich habe ihn sicher aufbewahrt",
   "syncKeyTooShort": "Verwende mindestens {count} Zeichen.",
   "syncKeyDeriving": "Schlüssel wird erstellt…",
-  "syncKeyError": "Der Schlüssel konnte nicht erstellt werden. Versuch es noch einmal."
+  "syncKeyError": "Der Schlüssel konnte nicht erstellt werden. Versuch es noch einmal.",
+  "syncTitle": "Synchronisierung",
+  "syncSwitchHint": "Verschlüssle deine Pläne, Ziele, Termine und Einstellungen auf diesem Gerät und synchronisiere sie mit deinen anderen Geräten.",
+  "syncNever": "Noch nicht synchronisiert",
+  "syncLastSync": "Zuletzt synchronisiert: {time}",
+  "syncSyncing": "Wird synchronisiert…",
+  "syncNow": "Jetzt synchronisieren",
+  "syncPending": "Noch zu sendende Änderungen: {count}",
+  "syncSignedOut": "Melde dich an, um zwischen deinen Geräten zu synchronisieren.",
+  "syncNeedsKey": "Richte unten den Sync-Schlüssel ein, um mit der Synchronisierung zu beginnen.",
+  "syncOffline": "Offline. Deine Änderungen sind auf diesem Gerät gespeichert und werden gesendet, sobald du wieder online bist.",
+  "syncWrongKey": "Änderungen von einem anderen Gerät, die nicht entschlüsselt werden konnten: {count}. Prüfe, ob alle Geräte denselben Schlüssel-Fingerabdruck zeigen.",
+  "syncStorageFull": "Der Sync-Speicher deines Kontos ist voll.",
+  "syncServerError": "Synchronisierung fehlgeschlagen. Sie wird gleich erneut versucht."
 }
