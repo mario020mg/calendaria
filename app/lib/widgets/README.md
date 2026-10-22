@@ -25,6 +25,13 @@ via constructor parameters.
 - `ai_mode_tile.dart` — `AiModeTile`, one of the three `AiMode` choices
   as a selectable card (name and what it means). Shared by the
   introduction's AI page and `ai_settings_screen.dart`.
+- `sync_key_card.dart` — `SyncKeyCard`, Settings' "Sync encryption" card
+  (`SyncCrypto`). Signed out: a hint to sign in. No key: "Create key"
+  (the dialog starts with a new recovery code, which the user can replace
+  with their own passphrase, and must tick "I've saved it" first) or
+  "I already have a key" (enter the code or passphrase from the first
+  device). With a key: its fingerprint, a warning if it's only kept in
+  memory, and "Remove key from this device".
 - `starter_chips.dart` — `StarterChips`, the "Empieza con una plantilla"
   heading, its hint and a row of `ActionChip`s, one per starter. Used by
   the usable-hours card, the Semana and Objetivos empty states.

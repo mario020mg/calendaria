@@ -178,6 +178,33 @@
   subscription, deletes the account on the server) both end with
   `clearLocal()`, which also drops the premium flag. Failures throw
   `AuthException` with an `AuthError` for the screen's message.
+- `sync_crypto.dart` — `SyncCrypto` (singleton `instance`), end-to-end
+  encryption for sync (package `cryptography`). The key is derived on the
+  device from a recovery code (`newRecoveryCode()`: 28 Crockford base32
+  characters, 140 bits) or the user's own passphrase (≥ `minPassphrase` = 12
+  characters) with PBKDF2-HMAC-SHA256, 600 000 rounds, salted with
+  `duastella-sync-v1:<account id>`, in a `compute` isolate. `normalize`
+  lets a recovery code be typed back in any case, with or without dashes.
+  The 32-byte master key is saved only in `flutter_secure_storage`
+  (`sync_key_v1`: `{v, account, key}`). Where the secure store can't write
+  (web outside a secure context, Linux without a keyring) the key is kept in
+  memory only, and `SyncKeyInfo.persisted` is false. HKDF-SHA256 derives
+  three subkeys from the master key: an AES-256-GCM key for records, an HMAC
+  key for record ids, and an 8-hex fingerprint (`ABCD-1234`) that Settings
+  shows so the user can compare devices.
+  `encrypt(SyncChange)` → `EncryptedRecord` (`id`, `updatedAt`, `deviceId`,
+  base64 `nonce` and `ciphertext` + 16-byte tag), which is exactly what
+  `POST /api/sync/push` takes. The id is `HMAC(table:uid)` (32 hex), so the
+  server can't tell which table a record is from. The id, `updatedAt` and
+  `deviceId` are the associated data, so the record can't be moved or
+  re-dated. `decrypt` reverses it and checks those values against the
+  plaintext. A bad tag, base64 or JSON, or a mismatch, throws
+  `SyncKeyException(SyncKeyError.wrongKey)`. With no key, both throw
+  `.noKey`. `load(accountId)` reads the stored key and ignores a key saved
+  for another account. `forget()` deletes it.
+  The `key` `ValueNotifier` (`SyncKeyInfo?`) drives the
+  Settings card `widgets/sync_key_card.dart`. The passphrase and keys are
+  never sent anywhere or written to the database or `shared_preferences`.
 - `event_suggestion_service.dart` — `EventSuggestionService` (singleton
   `instance`), the client for `POST /api/events/suggest`. It uses
   `BillingService`'s server URL and the session's Bearer token (signed out:
