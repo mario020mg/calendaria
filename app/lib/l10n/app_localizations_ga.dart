@@ -2183,4 +2183,28 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get syncServerError =>
       'Theip ar an sioncronú. Déanfar iarracht arís go luath.';
+
+  @override
+  String get privacyHeadline => 'Is leatsa do shonraí';
+
+  @override
+  String get privacyOfflineTitle => 'Oibríonn sé as líne';
+
+  @override
+  String get privacyOfflineText =>
+      'Ritheann an aip ar fad ar do ghléas. Pleanáil do lá, cuir spriocanna in eagar agus faigh meabhrúcháin gan cheangal; sioncronaítear athruithe nuair a bhíonn tú ar líne arís.';
+
+  @override
+  String get privacySyncTitle => 'Sioncronaíonn sé go príobháideach';
+
+  @override
+  String get privacySyncText =>
+      'Roinneann do ghuthán, do ríomhaire agus do bhrabhsálaí na pleananna céanna, criptithe ó cheann ceann le heochair nach bhfuil ach ag do ghléasanna. Stórálann ár bhfreastalaí sonraí nach féidir leis a léamh.';
+
+  @override
+  String get privacyKeyTitle => 'Ní fhágann d’eochair IS do ghléas riamh';
+
+  @override
+  String get privacyKeyText =>
+      'Úsáid d’eochair IS féin: fanann sí i stóras slán do ghléis agus ní théann sí ach chuig do sholáthraí IS, ní chuig ár bhfreastalaí ná isteach sa sioncronú.';
 }

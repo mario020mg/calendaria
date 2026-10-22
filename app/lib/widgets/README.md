@@ -39,6 +39,10 @@ via constructor parameters.
   no key yet, offline, records that didn't decrypt, storage full, server
   error), plus "Sync now" (disabled while signed out, without a key, or
   while a sync is running).
+- `privacy_claims.dart` — `PrivacyClaims`, the card with the app's three
+  privacy promises (works offline, syncs privately, your AI key never leaves
+  your device), the same ones as the website's `#privacy` section. Shown on
+  `PremiumScreen` and on the introduction's hours page (`privacy*` strings).
 - `starter_chips.dart` — `StarterChips`, the "Empieza con una plantilla"
   heading, its hint and a row of `ActionChip`s, one per starter. Used by
   the usable-hours card, the Semana and Objetivos empty states.

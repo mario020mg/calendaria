@@ -43,7 +43,11 @@ Don't edit the generated files by hand. The images (`img/og.png`,
 
 ## Layout
 
-- `src/index.html`: the landing page template. It has a hero, features, how it
+- `src/index.html`: the landing page template. It has a hero, features, a
+  **privacy** section (`#privacy`: "Works offline. Syncs privately. Your AI key
+  never leaves your device.", with a comparison table against
+  cloud-dependent planners, `privacy.*` and `compare.*` keys; the app shows
+  the same three claims in `app/lib/widgets/privacy_claims.dart`), how it
   works, a **pricing** section with the three plans (Free, Monthly, Yearly), app-download
   links and an FAQ that starts with a plain "What is Calendaria Duastella?"
   answer, the kind AI assistants quote.

@@ -596,5 +596,12 @@
   "syncOffline": "As líne. Tá d’athruithe sábháilte ar an ngléas seo agus seolfar iad nuair a bheidh tú ar líne arís.",
   "syncWrongKey": "Athruithe ó ghléas eile nárbh fhéidir a dhíchriptiú: {count}. Seiceáil go dtaispeánann gach gléas an méarlorg eochrach céanna.",
   "syncStorageFull": "Tá stóras sioncronaithe do chuntais lán.",
-  "syncServerError": "Theip ar an sioncronú. Déanfar iarracht arís go luath."
+  "syncServerError": "Theip ar an sioncronú. Déanfar iarracht arís go luath.",
+  "privacyHeadline": "Is leatsa do shonraí",
+  "privacyOfflineTitle": "Oibríonn sé as líne",
+  "privacyOfflineText": "Ritheann an aip ar fad ar do ghléas. Pleanáil do lá, cuir spriocanna in eagar agus faigh meabhrúcháin gan cheangal; sioncronaítear athruithe nuair a bhíonn tú ar líne arís.",
+  "privacySyncTitle": "Sioncronaíonn sé go príobháideach",
+  "privacySyncText": "Roinneann do ghuthán, do ríomhaire agus do bhrabhsálaí na pleananna céanna, criptithe ó cheann ceann le heochair nach bhfuil ach ag do ghléasanna. Stórálann ár bhfreastalaí sonraí nach féidir leis a léamh.",
+  "privacyKeyTitle": "Ní fhágann d’eochair IS do ghléas riamh",
+  "privacyKeyText": "Úsáid d’eochair IS féin: fanann sí i stóras slán do ghléis agus ní théann sí ach chuig do sholáthraí IS, ní chuig ár bhfreastalaí ná isteach sa sioncronú."
 }
