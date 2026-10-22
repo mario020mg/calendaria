@@ -2057,4 +2057,70 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Bezet';
+
+  @override
+  String get syncKeyTitle => 'Versleuteling van synchronisatie';
+
+  @override
+  String get syncKeySignedOut =>
+      'Log in om end-to-end versleutelde synchronisatie tussen je apparaten in te stellen.';
+
+  @override
+  String get syncKeyNone =>
+      'Je gegevens worden op dit apparaat versleuteld voordat ze worden gesynchroniseerd, met een sleutel die alleen je apparaten hebben. Maak de sleutel op je eerste apparaat en voer dezelfde in op de andere.';
+
+  @override
+  String get syncKeyCreate => 'Sleutel maken';
+
+  @override
+  String get syncKeyEnter => 'Ik heb al een sleutel';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Sleutel ingesteld op dit apparaat · vingerafdruk $fingerprint. Elk apparaat met dezelfde sleutel toont dezelfde vingerafdruk.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Dit apparaat kon de sleutel niet veilig opslaan. Voer hem opnieuw in nadat je de app opnieuw hebt gestart.';
+
+  @override
+  String get syncKeyRemove => 'Sleutel van dit apparaat verwijderen';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synchronisatie stopt op dit apparaat tot je de sleutel opnieuw invoert. Je gegevens hier worden niet verwijderd.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Dit is je herstelcode. Schrijf hem op of bewaar hem in een wachtwoordmanager: je hebt hem nodig op je andere apparaten, en niemand, ook wij niet, kan hem herstellen. Je kunt hem vervangen door een eigen wachtzin van minstens $count tekens.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Voer de herstelcode of wachtzin in die je op je eerste apparaat hebt gemaakt.';
+
+  @override
+  String get syncKeyField => 'Herstelcode of wachtzin';
+
+  @override
+  String get syncKeyCopy => 'Kopiëren';
+
+  @override
+  String get syncKeyCopied => 'Gekopieerd';
+
+  @override
+  String get syncKeySavedCheck => 'Ik heb hem veilig bewaard';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Gebruik minstens $count tekens.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Sleutel wordt gemaakt…';
+
+  @override
+  String get syncKeyError =>
+      'De sleutel kon niet worden gemaakt. Probeer het opnieuw.';
 }

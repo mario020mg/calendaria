@@ -2072,4 +2072,69 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Occupé';
+
+  @override
+  String get syncKeyTitle => 'Chiffrement de la synchronisation';
+
+  @override
+  String get syncKeySignedOut =>
+      'Connecte-toi pour activer la synchronisation chiffrée de bout en bout entre tes appareils.';
+
+  @override
+  String get syncKeyNone =>
+      'Tes données sont chiffrées sur cet appareil avant d’être synchronisées, avec une clé que seuls tes appareils possèdent. Crée la clé sur ton premier appareil, puis saisis la même sur les autres.';
+
+  @override
+  String get syncKeyCreate => 'Créer une clé';
+
+  @override
+  String get syncKeyEnter => 'J’ai déjà une clé';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Clé configurée sur cet appareil · empreinte $fingerprint. Tous les appareils avec la même clé affichent la même empreinte.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Cet appareil n’a pas pu enregistrer la clé de façon sécurisée. Saisis-la à nouveau après avoir redémarré l’app.';
+
+  @override
+  String get syncKeyRemove => 'Retirer la clé de cet appareil';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'La synchronisation s’arrête sur cet appareil jusqu’à ce que tu saisisses à nouveau la clé. Tes données ici ne sont pas supprimées.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Voici ton code de récupération. Note-le ou garde-le dans un gestionnaire de mots de passe : tu en auras besoin sur tes autres appareils, et personne, pas même nous, ne peut le récupérer. Tu peux le remplacer par ta propre phrase secrète d’au moins $count caractères.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Saisis le code de récupération ou la phrase secrète que tu as créé sur ton premier appareil.';
+
+  @override
+  String get syncKeyField => 'Code de récupération ou phrase secrète';
+
+  @override
+  String get syncKeyCopy => 'Copier';
+
+  @override
+  String get syncKeyCopied => 'Copié';
+
+  @override
+  String get syncKeySavedCheck => 'Je l’ai gardé en lieu sûr';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Utilise au moins $count caractères.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Création de la clé…';
+
+  @override
+  String get syncKeyError => 'Impossible de créer la clé. Réessaie.';
 }

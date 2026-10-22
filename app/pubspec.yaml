@@ -31,6 +31,9 @@ dependencies:
   # API key del usuario en el almacén seguro del sistema (SecureKeyStore).
   # Linux necesita libsecret-1-dev para compilar.
   flutter_secure_storage: ^9.2.4
+  # Sync end-to-end encryption (services/sync_crypto.dart): PBKDF2, HKDF,
+  # AES-GCM. Pure Dart on native, WebCrypto on web.
+  cryptography: ^2.7.0
 
   # Utilidades
   intl: ^0.20.2

@@ -2051,4 +2051,69 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Zauzeto';
+
+  @override
+  String get syncKeyTitle => 'Šifriranje sinkronizacije';
+
+  @override
+  String get syncKeySignedOut =>
+      'Prijavi se kako bi postavio sinkronizaciju između svojih uređaja s potpunim šifriranjem.';
+
+  @override
+  String get syncKeyNone =>
+      'Tvoji se podaci šifriraju na ovom uređaju prije sinkronizacije, ključem koji imaju samo tvoji uređaji. Izradi ključ na prvom uređaju, a zatim unesi isti na ostalima.';
+
+  @override
+  String get syncKeyCreate => 'Izradi ključ';
+
+  @override
+  String get syncKeyEnter => 'Već imam ključ';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Ključ postavljen na ovom uređaju · otisak $fingerprint. Svaki uređaj s istim ključem pokazuje isti otisak.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Ovaj uređaj nije mogao sigurno spremiti ključ. Unesi ga ponovno nakon ponovnog pokretanja aplikacije.';
+
+  @override
+  String get syncKeyRemove => 'Ukloni ključ s ovog uređaja';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sinkronizacija na ovom uređaju staje dok ponovno ne uneseš ključ. Tvoji podaci ovdje se ne brišu.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Ovo je tvoj kod za oporavak. Zapiši ga ili ga spremi u upravitelj lozinki: trebat će ti na ostalim uređajima i nitko, pa ni mi, ne može ga vratiti. Možeš ga zamijeniti vlastitom lozinkom od najmanje $count znakova.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Unesi kod za oporavak ili lozinku koju si izradio na prvom uređaju.';
+
+  @override
+  String get syncKeyField => 'Kod za oporavak ili lozinka';
+
+  @override
+  String get syncKeyCopy => 'Kopiraj';
+
+  @override
+  String get syncKeyCopied => 'Kopirano';
+
+  @override
+  String get syncKeySavedCheck => 'Spremio sam ga na sigurno mjesto';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Upotrijebi najmanje $count znakova.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Izrada ključa…';
+
+  @override
+  String get syncKeyError => 'Ključ nije moguće izraditi. Pokušaj ponovno.';
 }

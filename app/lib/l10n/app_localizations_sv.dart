@@ -2045,4 +2045,69 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Upptagen';
+
+  @override
+  String get syncKeyTitle => 'Kryptering av synkronisering';
+
+  @override
+  String get syncKeySignedOut =>
+      'Logga in för att aktivera end-to-end-krypterad synkronisering mellan dina enheter.';
+
+  @override
+  String get syncKeyNone =>
+      'Dina data krypteras på den här enheten innan de synkroniseras, med en nyckel som bara dina enheter har. Skapa nyckeln på din första enhet och ange samma på de andra.';
+
+  @override
+  String get syncKeyCreate => 'Skapa nyckel';
+
+  @override
+  String get syncKeyEnter => 'Jag har redan en nyckel';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Nyckel inställd på den här enheten · fingeravtryck $fingerprint. Alla enheter med samma nyckel visar samma fingeravtryck.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Den här enheten kunde inte spara nyckeln säkert. Ange den igen när du har startat om appen.';
+
+  @override
+  String get syncKeyRemove => 'Ta bort nyckeln från den här enheten';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synkroniseringen stoppas på den här enheten tills du anger nyckeln igen. Dina data här raderas inte.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Det här är din återställningskod. Skriv ner den eller spara den i en lösenordshanterare: du behöver den på dina andra enheter, och ingen, inte ens vi, kan återställa den. Du kan byta ut den mot en egen lösenfras på minst $count tecken.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Ange återställningskoden eller lösenfrasen som du skapade på din första enhet.';
+
+  @override
+  String get syncKeyField => 'Återställningskod eller lösenfras';
+
+  @override
+  String get syncKeyCopy => 'Kopiera';
+
+  @override
+  String get syncKeyCopied => 'Kopierad';
+
+  @override
+  String get syncKeySavedCheck => 'Jag har sparat den på ett säkert ställe';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Använd minst $count tecken.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Skapar nyckeln…';
+
+  @override
+  String get syncKeyError => 'Det gick inte att skapa nyckeln. Försök igen.';
 }

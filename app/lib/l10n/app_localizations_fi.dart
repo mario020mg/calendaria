@@ -2055,4 +2055,69 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Varattu';
+
+  @override
+  String get syncKeyTitle => 'Synkronoinnin salaus';
+
+  @override
+  String get syncKeySignedOut =>
+      'Kirjaudu sisään ottaaksesi käyttöön päästä päähän salatun synkronoinnin laitteidesi välillä.';
+
+  @override
+  String get syncKeyNone =>
+      'Tietosi salataan tällä laitteella ennen synkronointia avaimella, joka on vain laitteillasi. Luo avain ensimmäisellä laitteellasi ja syötä sama avain muilla.';
+
+  @override
+  String get syncKeyCreate => 'Luo avain';
+
+  @override
+  String get syncKeyEnter => 'Minulla on jo avain';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Avain asetettu tälle laitteelle · sormenjälki $fingerprint. Jokainen laite, jolla on sama avain, näyttää saman sormenjäljen.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Tämä laite ei voinut tallentaa avainta turvallisesti. Syötä se uudelleen, kun olet käynnistänyt sovelluksen uudelleen.';
+
+  @override
+  String get syncKeyRemove => 'Poista avain tältä laitteelta';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synkronointi pysähtyy tällä laitteella, kunnes syötät avaimen uudelleen. Tietojasi täällä ei poisteta.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Tämä on palautuskoodisi. Kirjoita se muistiin tai tallenna se salasanojen hallintaan: tarvitset sitä muilla laitteillasi, eikä kukaan, emme mekään, voi palauttaa sitä. Voit korvata sen omalla vähintään $count merkin salalauseella.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Syötä palautuskoodi tai salalause, jonka loit ensimmäisellä laitteellasi.';
+
+  @override
+  String get syncKeyField => 'Palautuskoodi tai salalause';
+
+  @override
+  String get syncKeyCopy => 'Kopioi';
+
+  @override
+  String get syncKeyCopied => 'Kopioitu';
+
+  @override
+  String get syncKeySavedCheck => 'Olen tallentanut sen turvalliseen paikkaan';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Käytä vähintään $count merkkiä.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Luodaan avainta…';
+
+  @override
+  String get syncKeyError => 'Avaimen luominen epäonnistui. Yritä uudelleen.';
 }

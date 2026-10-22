@@ -2044,4 +2044,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Busy';
+
+  @override
+  String get syncKeyTitle => 'Sync encryption';
+
+  @override
+  String get syncKeySignedOut =>
+      'Sign in to set up end-to-end encrypted sync between your devices.';
+
+  @override
+  String get syncKeyNone =>
+      'Your data is encrypted on this device before it’s synced, with a key only your devices hold. Create the key on your first device, then enter the same one on the others.';
+
+  @override
+  String get syncKeyCreate => 'Create key';
+
+  @override
+  String get syncKeyEnter => 'I already have a key';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Key set on this device · fingerprint $fingerprint. Every device with the same key shows the same fingerprint.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'This device couldn’t store the key securely. Enter it again after restarting the app.';
+
+  @override
+  String get syncKeyRemove => 'Remove key from this device';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sync stops on this device until you enter the key again. Your data here isn’t deleted.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'This is your recovery code. Write it down or keep it in a password manager: you’ll need it on your other devices, and nobody, not even we, can recover it. You can replace it with your own passphrase of at least $count characters.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Enter the recovery code or passphrase you created on your first device.';
+
+  @override
+  String get syncKeyField => 'Recovery code or passphrase';
+
+  @override
+  String get syncKeyCopy => 'Copy';
+
+  @override
+  String get syncKeyCopied => 'Copied';
+
+  @override
+  String get syncKeySavedCheck => 'I’ve saved it somewhere safe';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Use at least $count characters.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Creating the key…';
+
+  @override
+  String get syncKeyError => 'Couldn’t create the key. Try again.';
 }

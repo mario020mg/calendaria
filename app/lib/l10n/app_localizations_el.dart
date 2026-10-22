@@ -2069,4 +2069,70 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Απασχολημένος';
+
+  @override
+  String get syncKeyTitle => 'Κρυπτογράφηση συγχρονισμού';
+
+  @override
+  String get syncKeySignedOut =>
+      'Συνδέσου για να ρυθμίσεις συγχρονισμό με κρυπτογράφηση από άκρο σε άκρο ανάμεσα στις συσκευές σου.';
+
+  @override
+  String get syncKeyNone =>
+      'Τα δεδομένα σου κρυπτογραφούνται σε αυτή τη συσκευή πριν συγχρονιστούν, με ένα κλειδί που έχουν μόνο οι συσκευές σου. Δημιούργησε το κλειδί στην πρώτη σου συσκευή και μετά εισάγαγε το ίδιο στις άλλες.';
+
+  @override
+  String get syncKeyCreate => 'Δημιουργία κλειδιού';
+
+  @override
+  String get syncKeyEnter => 'Έχω ήδη κλειδί';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Το κλειδί ορίστηκε σε αυτή τη συσκευή · αποτύπωμα $fingerprint. Κάθε συσκευή με το ίδιο κλειδί δείχνει το ίδιο αποτύπωμα.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Αυτή η συσκευή δεν μπόρεσε να αποθηκεύσει το κλειδί με ασφάλεια. Εισάγαγέ το ξανά μετά την επανεκκίνηση της εφαρμογής.';
+
+  @override
+  String get syncKeyRemove => 'Αφαίρεση κλειδιού από αυτή τη συσκευή';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Ο συγχρονισμός σταματά σε αυτή τη συσκευή μέχρι να εισαγάγεις ξανά το κλειδί. Τα δεδομένα σου εδώ δεν διαγράφονται.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Αυτός είναι ο κωδικός ανάκτησής σου. Σημείωσέ τον ή κράτησέ τον σε έναν διαχειριστή κωδικών: θα τον χρειαστείς στις άλλες συσκευές σου και κανείς, ούτε εμείς, δεν μπορεί να τον ανακτήσει. Μπορείς να τον αντικαταστήσεις με δική σου φράση πρόσβασης τουλάχιστον $count χαρακτήρων.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Εισάγαγε τον κωδικό ανάκτησης ή τη φράση πρόσβασης που δημιούργησες στην πρώτη σου συσκευή.';
+
+  @override
+  String get syncKeyField => 'Κωδικός ανάκτησης ή φράση πρόσβασης';
+
+  @override
+  String get syncKeyCopy => 'Αντιγραφή';
+
+  @override
+  String get syncKeyCopied => 'Αντιγράφηκε';
+
+  @override
+  String get syncKeySavedCheck => 'Τον αποθήκευσα σε ασφαλές μέρος';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Χρησιμοποίησε τουλάχιστον $count χαρακτήρες.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Δημιουργία κλειδιού…';
+
+  @override
+  String get syncKeyError =>
+      'Δεν ήταν δυνατή η δημιουργία του κλειδιού. Δοκίμασε ξανά.';
 }

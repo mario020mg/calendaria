@@ -2050,4 +2050,69 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Obsazeno';
+
+  @override
+  String get syncKeyTitle => 'Šifrování synchronizace';
+
+  @override
+  String get syncKeySignedOut =>
+      'Přihlas se a nastav synchronizaci mezi svými zařízeními šifrovanou end-to-end.';
+
+  @override
+  String get syncKeyNone =>
+      'Tvoje data se před synchronizací šifrují na tomto zařízení klíčem, který mají jen tvoje zařízení. Vytvoř klíč na prvním zařízení a na ostatních zadej ten stejný.';
+
+  @override
+  String get syncKeyCreate => 'Vytvořit klíč';
+
+  @override
+  String get syncKeyEnter => 'Už mám klíč';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Klíč nastaven na tomto zařízení · otisk $fingerprint. Každé zařízení se stejným klíčem ukazuje stejný otisk.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Toto zařízení nemohlo klíč bezpečně uložit. Po restartu aplikace ho zadej znovu.';
+
+  @override
+  String get syncKeyRemove => 'Odebrat klíč z tohoto zařízení';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synchronizace se na tomto zařízení zastaví, dokud klíč znovu nezadáš. Tvoje data tady se nesmažou.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Toto je tvůj kód pro obnovení. Zapiš si ho nebo ho ulož do správce hesel: budeš ho potřebovat na ostatních zařízeních a nikdo, ani my, ho nedokáže obnovit. Můžeš ho nahradit vlastní heslovou frází o délce aspoň $count znaků.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Zadej kód pro obnovení nebo heslovou frázi, kterou jsi vytvořil na prvním zařízení.';
+
+  @override
+  String get syncKeyField => 'Kód pro obnovení nebo heslová fráze';
+
+  @override
+  String get syncKeyCopy => 'Kopírovat';
+
+  @override
+  String get syncKeyCopied => 'Zkopírováno';
+
+  @override
+  String get syncKeySavedCheck => 'Uložil jsem ho na bezpečné místo';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Použij aspoň $count znaků.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Vytváření klíče…';
+
+  @override
+  String get syncKeyError => 'Klíč se nepodařilo vytvořit. Zkus to znovu.';
 }

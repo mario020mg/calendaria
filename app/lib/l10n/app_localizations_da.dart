@@ -2045,4 +2045,69 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Optaget';
+
+  @override
+  String get syncKeyTitle => 'Kryptering af synkronisering';
+
+  @override
+  String get syncKeySignedOut =>
+      'Log ind for at slå end-to-end-krypteret synkronisering mellem dine enheder til.';
+
+  @override
+  String get syncKeyNone =>
+      'Dine data krypteres på denne enhed, før de synkroniseres, med en nøgle som kun dine enheder har. Opret nøglen på din første enhed, og indtast den samme på de andre.';
+
+  @override
+  String get syncKeyCreate => 'Opret nøgle';
+
+  @override
+  String get syncKeyEnter => 'Jeg har allerede en nøgle';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Nøgle sat op på denne enhed · fingeraftryk $fingerprint. Alle enheder med samme nøgle viser samme fingeraftryk.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Denne enhed kunne ikke gemme nøglen sikkert. Indtast den igen, når du har genstartet appen.';
+
+  @override
+  String get syncKeyRemove => 'Fjern nøglen fra denne enhed';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synkroniseringen stopper på denne enhed, indtil du indtaster nøglen igen. Dine data her slettes ikke.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Dette er din gendannelseskode. Skriv den ned, eller gem den i en adgangskodeadministrator: du får brug for den på dine andre enheder, og ingen, heller ikke vi, kan gendanne den. Du kan erstatte den med din egen adgangssætning på mindst $count tegn.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Indtast den gendannelseskode eller adgangssætning, du oprettede på din første enhed.';
+
+  @override
+  String get syncKeyField => 'Gendannelseskode eller adgangssætning';
+
+  @override
+  String get syncKeyCopy => 'Kopiér';
+
+  @override
+  String get syncKeyCopied => 'Kopieret';
+
+  @override
+  String get syncKeySavedCheck => 'Jeg har gemt den et sikkert sted';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Brug mindst $count tegn.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Opretter nøglen…';
+
+  @override
+  String get syncKeyError => 'Nøglen kunne ikke oprettes. Prøv igen.';
 }

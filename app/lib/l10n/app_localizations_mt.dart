@@ -2057,4 +2057,69 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Okkupat';
+
+  @override
+  String get syncKeyTitle => 'Kriptaġġ tas-sinkronizzazzjoni';
+
+  @override
+  String get syncKeySignedOut =>
+      'Idħol biex twaqqaf sinkronizzazzjoni kriptata minn tarf għal tarf bejn l-apparati tiegħek.';
+
+  @override
+  String get syncKeyNone =>
+      'Id-data tiegħek tiġi kriptata fuq dan l-apparat qabel ma tiġi sinkronizzata, b’ċavetta li għandhom biss l-apparati tiegħek. Oħloq iċ-ċavetta fuq l-ewwel apparat tiegħek, imbagħad daħħal l-istess waħda fuq l-oħrajn.';
+
+  @override
+  String get syncKeyCreate => 'Oħloq ċavetta';
+
+  @override
+  String get syncKeyEnter => 'Diġà għandi ċavetta';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Ċavetta mwaqqfa fuq dan l-apparat · marka $fingerprint. Kull apparat bl-istess ċavetta juri l-istess marka.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Dan l-apparat ma setax jaħżen iċ-ċavetta b’mod sigur. Erġa’ daħħalha wara li terġa’ tibda l-app.';
+
+  @override
+  String get syncKeyRemove => 'Neħħi ċ-ċavetta minn dan l-apparat';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Is-sinkronizzazzjoni tieqaf fuq dan l-apparat sakemm terġa’ ddaħħal iċ-ċavetta. Id-data tiegħek hawn ma titħassarx.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Dan hu l-kodiċi ta’ rkupru tiegħek. Iktbu jew żommu f’maniġer tal-passwords: ser ikollok bżonnu fuq l-apparati l-oħra tiegħek, u ħadd, lanqas aħna, ma jista’ jirkupraħ. Tista’ tibdlu b’frażi sigrieta tiegħek ta’ mill-inqas $count karattru.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Daħħal il-kodiċi ta’ rkupru jew il-frażi sigrieta li ħloqt fuq l-ewwel apparat tiegħek.';
+
+  @override
+  String get syncKeyField => 'Kodiċi ta’ rkupru jew frażi sigrieta';
+
+  @override
+  String get syncKeyCopy => 'Ikkopja';
+
+  @override
+  String get syncKeyCopied => 'Ikkupjat';
+
+  @override
+  String get syncKeySavedCheck => 'Ħżintu f’post sigur';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Uża mill-inqas $count karattru.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Qed tinħoloq iċ-ċavetta…';
+
+  @override
+  String get syncKeyError => 'Iċ-ċavetta ma setgħetx tinħoloq. Erġa’ pprova.';
 }

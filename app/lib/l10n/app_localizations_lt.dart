@@ -2055,4 +2055,69 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Užimta';
+
+  @override
+  String get syncKeyTitle => 'Sinchronizavimo šifravimas';
+
+  @override
+  String get syncKeySignedOut =>
+      'Prisijunk, kad nustatytum visapusiškai šifruotą sinchronizavimą tarp savo įrenginių.';
+
+  @override
+  String get syncKeyNone =>
+      'Tavo duomenys šiame įrenginyje užšifruojami prieš sinchronizuojant, raktu, kurį turi tik tavo įrenginiai. Sukurk raktą pirmajame įrenginyje, tada įvesk tą patį kituose.';
+
+  @override
+  String get syncKeyCreate => 'Sukurti raktą';
+
+  @override
+  String get syncKeyEnter => 'Jau turiu raktą';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Raktas nustatytas šiame įrenginyje · kontrolinis kodas $fingerprint. Visi įrenginiai su tuo pačiu raktu rodo tą patį kontrolinį kodą.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Šis įrenginys negalėjo saugiai išsaugoti rakto. Įvesk jį dar kartą iš naujo paleidęs programėlę.';
+
+  @override
+  String get syncKeyRemove => 'Pašalinti raktą iš šio įrenginio';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sinchronizavimas šiame įrenginyje sustoja, kol vėl įvesi raktą. Tavo duomenys čia neištrinami.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Tai tavo atkūrimo kodas. Užsirašyk jį arba laikyk slaptažodžių tvarkyklėje: jo reikės kituose tavo įrenginiuose, ir niekas, net mes, negali jo atkurti. Gali jį pakeisti savo slaptafraze, turinčia bent $count simbolių.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Įvesk atkūrimo kodą arba slaptafrazę, kurią sukūrei pirmajame įrenginyje.';
+
+  @override
+  String get syncKeyField => 'Atkūrimo kodas arba slaptafrazė';
+
+  @override
+  String get syncKeyCopy => 'Kopijuoti';
+
+  @override
+  String get syncKeyCopied => 'Nukopijuota';
+
+  @override
+  String get syncKeySavedCheck => 'Išsaugojau jį saugioje vietoje';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Naudok bent $count simbolių.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Kuriamas raktas…';
+
+  @override
+  String get syncKeyError => 'Nepavyko sukurti rakto. Bandyk dar kartą.';
 }

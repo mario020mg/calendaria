@@ -2067,4 +2067,70 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Gafa';
+
+  @override
+  String get syncKeyTitle => 'Criptiú an tsioncronaithe';
+
+  @override
+  String get syncKeySignedOut =>
+      'Sínigh isteach chun sioncronú criptithe ó cheann ceann a shocrú idir do ghléasanna.';
+
+  @override
+  String get syncKeyNone =>
+      'Criptítear do shonraí ar an ngléas seo sula sioncrónaítear iad, le heochair nach bhfuil ach ag do ghléasanna. Cruthaigh an eochair ar do chéad ghléas, ansin cuir an eochair chéanna isteach ar na cinn eile.';
+
+  @override
+  String get syncKeyCreate => 'Cruthaigh eochair';
+
+  @override
+  String get syncKeyEnter => 'Tá eochair agam cheana';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Eochair socraithe ar an ngléas seo · méarlorg $fingerprint. Taispeánann gach gléas leis an eochair chéanna an méarlorg céanna.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Níorbh fhéidir leis an ngléas seo an eochair a stóráil go slán. Cuir isteach arís í tar éis duit an aip a atosú.';
+
+  @override
+  String get syncKeyRemove => 'Bain an eochair den ghléas seo';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Stopann an sioncronú ar an ngléas seo go dtí go gcuireann tú an eochair isteach arís. Ní scriostar do shonraí anseo.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Seo é do chód athshlánaithe. Scríobh síos é nó coinnigh i mbainisteoir pasfhocal é: beidh sé de dhíth ort ar do ghléasanna eile, agus ní féidir le haon duine, fiú muidne, é a aisghabháil. Is féidir leat do phasfhrása féin de $count carachtar ar a laghad a chur ina áit.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Cuir isteach an cód athshlánaithe nó an pasfhrása a chruthaigh tú ar do chéad ghléas.';
+
+  @override
+  String get syncKeyField => 'Cód athshlánaithe nó pasfhrása';
+
+  @override
+  String get syncKeyCopy => 'Cóipeáil';
+
+  @override
+  String get syncKeyCopied => 'Cóipeáilte';
+
+  @override
+  String get syncKeySavedCheck => 'Shábháil mé é in áit shábháilte';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Úsáid $count carachtar ar a laghad.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Ag cruthú na heochrach…';
+
+  @override
+  String get syncKeyError =>
+      'Níorbh fhéidir an eochair a chruthú. Bain triail eile as.';
 }

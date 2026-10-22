@@ -2067,4 +2067,69 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Ocupat';
+
+  @override
+  String get syncKeyTitle => 'Criptarea sincronizării';
+
+  @override
+  String get syncKeySignedOut =>
+      'Conectează-te ca să configurezi sincronizarea criptată end-to-end între dispozitivele tale.';
+
+  @override
+  String get syncKeyNone =>
+      'Datele tale sunt criptate pe acest dispozitiv înainte de sincronizare, cu o cheie pe care o au doar dispozitivele tale. Creează cheia pe primul dispozitiv, apoi introdu aceeași cheie pe celelalte.';
+
+  @override
+  String get syncKeyCreate => 'Creează cheia';
+
+  @override
+  String get syncKeyEnter => 'Am deja o cheie';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Cheie setată pe acest dispozitiv · amprentă $fingerprint. Toate dispozitivele cu aceeași cheie arată aceeași amprentă.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Acest dispozitiv nu a putut salva cheia în siguranță. Introdu-o din nou după repornirea aplicației.';
+
+  @override
+  String get syncKeyRemove => 'Elimină cheia de pe acest dispozitiv';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sincronizarea se oprește pe acest dispozitiv până când introduci din nou cheia. Datele tale de aici nu sunt șterse.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Acesta este codul tău de recuperare. Notează-l sau păstrează-l într-un manager de parole: vei avea nevoie de el pe celelalte dispozitive și nimeni, nici măcar noi, nu îl poate recupera. Îl poți înlocui cu propria frază de acces de cel puțin $count caractere.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Introdu codul de recuperare sau fraza de acces creată pe primul dispozitiv.';
+
+  @override
+  String get syncKeyField => 'Cod de recuperare sau frază de acces';
+
+  @override
+  String get syncKeyCopy => 'Copiază';
+
+  @override
+  String get syncKeyCopied => 'Copiat';
+
+  @override
+  String get syncKeySavedCheck => 'L-am salvat într-un loc sigur';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Folosește cel puțin $count caractere.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Se creează cheia…';
+
+  @override
+  String get syncKeyError => 'Cheia nu a putut fi creată. Încearcă din nou.';
 }

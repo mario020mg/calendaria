@@ -2053,4 +2053,69 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Foglalt';
+
+  @override
+  String get syncKeyTitle => 'Szinkronizálás titkosítása';
+
+  @override
+  String get syncKeySignedOut =>
+      'Jelentkezz be, hogy beállítsd a végpontok közötti titkosítású szinkronizálást az eszközeid között.';
+
+  @override
+  String get syncKeyNone =>
+      'Az adataidat ez az eszköz titkosítja a szinkronizálás előtt, egy olyan kulccsal, amely csak az eszközeidnél van meg. Hozd létre a kulcsot az első eszközödön, majd add meg ugyanazt a többin.';
+
+  @override
+  String get syncKeyCreate => 'Kulcs létrehozása';
+
+  @override
+  String get syncKeyEnter => 'Már van kulcsom';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Kulcs beállítva ezen az eszközön · ujjlenyomat: $fingerprint. Minden azonos kulcsú eszköz ugyanazt az ujjlenyomatot mutatja.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Ez az eszköz nem tudta biztonságosan menteni a kulcsot. Az alkalmazás újraindítása után add meg újra.';
+
+  @override
+  String get syncKeyRemove => 'Kulcs eltávolítása erről az eszközről';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'A szinkronizálás leáll ezen az eszközön, amíg újra meg nem adod a kulcsot. Az itteni adataid nem törlődnek.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Ez a helyreállítási kódod. Írd le, vagy tárold jelszókezelőben: szükséged lesz rá a többi eszközödön, és senki, még mi sem tudjuk visszaállítani. Lecserélheted egy legalább $count karakteres saját jelmondatra.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Add meg a helyreállítási kódot vagy jelmondatot, amelyet az első eszközödön hoztál létre.';
+
+  @override
+  String get syncKeyField => 'Helyreállítási kód vagy jelmondat';
+
+  @override
+  String get syncKeyCopy => 'Másolás';
+
+  @override
+  String get syncKeyCopied => 'Másolva';
+
+  @override
+  String get syncKeySavedCheck => 'Biztonságos helyre mentettem';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Használj legalább $count karaktert.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Kulcs létrehozása…';
+
+  @override
+  String get syncKeyError => 'Nem sikerült létrehozni a kulcsot. Próbáld újra.';
 }

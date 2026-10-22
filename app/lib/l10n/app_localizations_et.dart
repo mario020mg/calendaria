@@ -2047,4 +2047,69 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Hõivatud';
+
+  @override
+  String get syncKeyTitle => 'Sünkroonimise krüpteerimine';
+
+  @override
+  String get syncKeySignedOut =>
+      'Logi sisse, et seadistada otspunktkrüpteeritud sünkroonimine oma seadmete vahel.';
+
+  @override
+  String get syncKeyNone =>
+      'Sinu andmed krüpteeritakse selles seadmes enne sünkroonimist võtmega, mis on ainult sinu seadmetel. Loo võti oma esimeses seadmes ja sisesta sama võti teistes.';
+
+  @override
+  String get syncKeyCreate => 'Loo võti';
+
+  @override
+  String get syncKeyEnter => 'Mul on juba võti';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Võti on selles seadmes seadistatud · sõrmejälg $fingerprint. Iga sama võtmega seade näitab sama sõrmejälge.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'See seade ei saanud võtit turvaliselt salvestada. Sisesta see pärast rakenduse taaskäivitamist uuesti.';
+
+  @override
+  String get syncKeyRemove => 'Eemalda võti sellest seadmest';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sünkroonimine peatub selles seadmes, kuni sisestad võtme uuesti. Sinu andmeid siin ei kustutata.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'See on sinu taastekood. Kirjuta see üles või hoia seda paroolihalduris: vajad seda oma teistes seadmetes ja keegi, isegi mitte meie, ei saa seda taastada. Võid selle asendada oma paroolifraasiga, milles on vähemalt $count märki.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Sisesta taastekood või paroolifraas, mille lõid oma esimeses seadmes.';
+
+  @override
+  String get syncKeyField => 'Taastekood või paroolifraas';
+
+  @override
+  String get syncKeyCopy => 'Kopeeri';
+
+  @override
+  String get syncKeyCopied => 'Kopeeritud';
+
+  @override
+  String get syncKeySavedCheck => 'Olen selle turvalisse kohta salvestanud';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Kasuta vähemalt $count märki.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Võtme loomine…';
+
+  @override
+  String get syncKeyError => 'Võtit ei õnnestunud luua. Proovi uuesti.';
 }

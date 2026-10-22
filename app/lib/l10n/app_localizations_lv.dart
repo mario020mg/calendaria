@@ -2045,4 +2045,69 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Aizņemts';
+
+  @override
+  String get syncKeyTitle => 'Sinhronizācijas šifrēšana';
+
+  @override
+  String get syncKeySignedOut =>
+      'Pieslēdzies, lai iestatītu pilnībā šifrētu sinhronizāciju starp savām ierīcēm.';
+
+  @override
+  String get syncKeyNone =>
+      'Tavi dati tiek šifrēti šajā ierīcē pirms sinhronizācijas ar atslēgu, kas ir tikai tavām ierīcēm. Izveido atslēgu savā pirmajā ierīcē un ievadi to pašu pārējās.';
+
+  @override
+  String get syncKeyCreate => 'Izveidot atslēgu';
+
+  @override
+  String get syncKeyEnter => 'Man jau ir atslēga';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Atslēga iestatīta šajā ierīcē · nospiedums $fingerprint. Katra ierīce ar to pašu atslēgu rāda to pašu nospiedumu.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Šī ierīce nevarēja droši saglabāt atslēgu. Ievadi to vēlreiz pēc lietotnes restartēšanas.';
+
+  @override
+  String get syncKeyRemove => 'Noņemt atslēgu no šīs ierīces';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sinhronizācija šajā ierīcē apstājas, līdz tu atkal ievadi atslēgu. Tavi dati šeit netiek dzēsti.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Šis ir tavs atkopšanas kods. Pieraksti to vai glabā paroļu pārvaldniekā: tas būs vajadzīgs tavās citās ierīcēs, un neviens, pat ne mēs, to nevar atjaunot. Vari to aizstāt ar savu ieejas frāzi ar vismaz $count rakstzīmēm.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Ievadi atkopšanas kodu vai ieejas frāzi, ko izveidoji savā pirmajā ierīcē.';
+
+  @override
+  String get syncKeyField => 'Atkopšanas kods vai ieejas frāze';
+
+  @override
+  String get syncKeyCopy => 'Kopēt';
+
+  @override
+  String get syncKeyCopied => 'Nokopēts';
+
+  @override
+  String get syncKeySavedCheck => 'Esmu to saglabājis drošā vietā';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Izmanto vismaz $count rakstzīmes.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Veido atslēgu…';
+
+  @override
+  String get syncKeyError => 'Neizdevās izveidot atslēgu. Mēģini vēlreiz.';
 }

@@ -2069,4 +2069,69 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Zajęty';
+
+  @override
+  String get syncKeyTitle => 'Szyfrowanie synchronizacji';
+
+  @override
+  String get syncKeySignedOut =>
+      'Zaloguj się, aby skonfigurować szyfrowaną end-to-end synchronizację między twoimi urządzeniami.';
+
+  @override
+  String get syncKeyNone =>
+      'Twoje dane są szyfrowane na tym urządzeniu przed synchronizacją, kluczem, który mają tylko twoje urządzenia. Utwórz klucz na pierwszym urządzeniu, a potem wpisz ten sam na pozostałych.';
+
+  @override
+  String get syncKeyCreate => 'Utwórz klucz';
+
+  @override
+  String get syncKeyEnter => 'Mam już klucz';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Klucz ustawiony na tym urządzeniu · odcisk $fingerprint. Każde urządzenie z tym samym kluczem pokazuje ten sam odcisk.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'To urządzenie nie mogło bezpiecznie zapisać klucza. Wpisz go ponownie po ponownym uruchomieniu aplikacji.';
+
+  @override
+  String get syncKeyRemove => 'Usuń klucz z tego urządzenia';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synchronizacja na tym urządzeniu zostanie wstrzymana, dopóki ponownie nie wpiszesz klucza. Twoje dane tutaj nie zostaną usunięte.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'To twój kod odzyskiwania. Zapisz go lub przechowuj w menedżerze haseł: będzie ci potrzebny na innych urządzeniach i nikt, nawet my, nie może go odzyskać. Możesz zastąpić go własnym hasłem o długości co najmniej $count znaków.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Wpisz kod odzyskiwania lub hasło utworzone na pierwszym urządzeniu.';
+
+  @override
+  String get syncKeyField => 'Kod odzyskiwania lub hasło';
+
+  @override
+  String get syncKeyCopy => 'Kopiuj';
+
+  @override
+  String get syncKeyCopied => 'Skopiowano';
+
+  @override
+  String get syncKeySavedCheck => 'Zapisałem go w bezpiecznym miejscu';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Użyj co najmniej $count znaków.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Tworzenie klucza…';
+
+  @override
+  String get syncKeyError => 'Nie udało się utworzyć klucza. Spróbuj ponownie.';
 }

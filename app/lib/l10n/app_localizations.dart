@@ -2561,6 +2561,114 @@ abstract class AppLocalizations {
   /// **'Busy'**
   String get todayExternalEventBusy;
 
+  /// No description provided for @syncKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync encryption'**
+  String get syncKeyTitle;
+
+  /// No description provided for @syncKeySignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to set up end-to-end encrypted sync between your devices.'**
+  String get syncKeySignedOut;
+
+  /// No description provided for @syncKeyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is encrypted on this device before it’s synced, with a key only your devices hold. Create the key on your first device, then enter the same one on the others.'**
+  String get syncKeyNone;
+
+  /// No description provided for @syncKeyCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create key'**
+  String get syncKeyCreate;
+
+  /// No description provided for @syncKeyEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have a key'**
+  String get syncKeyEnter;
+
+  /// No description provided for @syncKeyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Key set on this device · fingerprint {fingerprint}. Every device with the same key shows the same fingerprint.'**
+  String syncKeyActive(Object fingerprint);
+
+  /// No description provided for @syncKeyMemoryOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This device couldn’t store the key securely. Enter it again after restarting the app.'**
+  String get syncKeyMemoryOnly;
+
+  /// No description provided for @syncKeyRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove key from this device'**
+  String get syncKeyRemove;
+
+  /// No description provided for @syncKeyRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync stops on this device until you enter the key again. Your data here isn’t deleted.'**
+  String get syncKeyRemoveConfirm;
+
+  /// No description provided for @syncKeyCreateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your recovery code. Write it down or keep it in a password manager: you’ll need it on your other devices, and nobody, not even we, can recover it. You can replace it with your own passphrase of at least {count} characters.'**
+  String syncKeyCreateIntro(Object count);
+
+  /// No description provided for @syncKeyEnterIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the recovery code or passphrase you created on your first device.'**
+  String get syncKeyEnterIntro;
+
+  /// No description provided for @syncKeyField.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery code or passphrase'**
+  String get syncKeyField;
+
+  /// No description provided for @syncKeyCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get syncKeyCopy;
+
+  /// No description provided for @syncKeyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get syncKeyCopied;
+
+  /// No description provided for @syncKeySavedCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'I’ve saved it somewhere safe'**
+  String get syncKeySavedCheck;
+
+  /// No description provided for @syncKeyTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {count} characters.'**
+  String syncKeyTooShort(Object count);
+
+  /// No description provided for @syncKeyDeriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating the key…'**
+  String get syncKeyDeriving;
+
+  /// No description provided for @syncKeyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the key. Try again.'**
+  String get syncKeyError;
+
   /// No description provided for @signInTitle.
   ///
   /// In en, this message translates to:

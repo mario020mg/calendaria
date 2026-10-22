@@ -2059,4 +2059,69 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get todayExternalEventBusy => 'Obsadené';
+
+  @override
+  String get syncKeyTitle => 'Šifrovanie synchronizácie';
+
+  @override
+  String get syncKeySignedOut =>
+      'Prihlás sa a nastav synchronizáciu medzi svojimi zariadeniami šifrovanú end-to-end.';
+
+  @override
+  String get syncKeyNone =>
+      'Tvoje údaje sa pred synchronizáciou šifrujú na tomto zariadení kľúčom, ktorý majú len tvoje zariadenia. Vytvor kľúč na prvom zariadení a na ostatných zadaj ten istý.';
+
+  @override
+  String get syncKeyCreate => 'Vytvoriť kľúč';
+
+  @override
+  String get syncKeyEnter => 'Už mám kľúč';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Kľúč nastavený na tomto zariadení · odtlačok $fingerprint. Každé zariadenie s rovnakým kľúčom ukazuje rovnaký odtlačok.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Toto zariadenie nemohlo kľúč bezpečne uložiť. Po reštarte aplikácie ho zadaj znova.';
+
+  @override
+  String get syncKeyRemove => 'Odstrániť kľúč z tohto zariadenia';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synchronizácia sa na tomto zariadení zastaví, kým kľúč znova nezadáš. Tvoje údaje tu sa nevymažú.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Toto je tvoj kód na obnovenie. Zapíš si ho alebo ho ulož do správcu hesiel: budeš ho potrebovať na ostatných zariadeniach a nikto, ani my, ho nedokáže obnoviť. Môžeš ho nahradiť vlastnou heslovou frázou s aspoň $count znakmi.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Zadaj kód na obnovenie alebo heslovú frázu, ktorú si vytvoril na prvom zariadení.';
+
+  @override
+  String get syncKeyField => 'Kód na obnovenie alebo heslová fráza';
+
+  @override
+  String get syncKeyCopy => 'Kopírovať';
+
+  @override
+  String get syncKeyCopied => 'Skopírované';
+
+  @override
+  String get syncKeySavedCheck => 'Uložil som ho na bezpečné miesto';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Použi aspoň $count znakov.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Vytvára sa kľúč…';
+
+  @override
+  String get syncKeyError => 'Kľúč sa nepodarilo vytvoriť. Skús to znova.';
 }
