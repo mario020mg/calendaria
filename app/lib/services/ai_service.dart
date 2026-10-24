@@ -629,7 +629,10 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
     }
 
     DayBlock copy(DayBlock b,
-            {int? start, int? end, String? description, double? reps,
+            {int? start,
+            int? end,
+            String? description,
+            double? reps,
             bool done = false}) =>
         DayBlock(
           start: start == null ? b.start : _fromMinutes(start),
@@ -681,9 +684,8 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
     };
     final placed = <DayBlock>[];
     for (final b in order) {
-      final earliest = identical(b, moved)
-          ? cursor
-          : math.max(cursor, _minutesOf(b.start));
+      final earliest =
+          identical(b, moved) ? cursor : math.max(cursor, _minutesOf(b.start));
       final gaps = _gaps([...kept, ...placed], earliest, windowEnd, buffer);
       final duration = b.durationMinutes;
       final reps = b.reps;
@@ -782,26 +784,126 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
   // ── Indicator generation ───────────────────────────────────────────────────
 
   /// How metrics are made, shared by [_metricSystemPrompt] and
-  /// [_objectivesSystemPrompt] (and, worded the same, the free demo's prompt
-  /// in `server/src/ai.js`): first who has already reached the goal, then
-  /// the repeatable action that builds each of their attributes. Metrics
-  /// decide whether the user reaches the goal or loses their time.
+  /// [_objectivesSystemPrompt] (the free demo's prompt in `server/src/ai.js`
+  /// keeps a shorter version, without start, dose or checkpoint): where the
+  /// user starts, who has already reached the goal, how much practice that
+  /// takes, then the repeatable actions that deliver it. Metrics decide
+  /// whether the user reaches the goal or loses their time.
   static const _metricMethod = '''
-Build the metrics in two steps:
-1. Picture someone who has ALREADY reached this goal. List their attributes:
-   the skills, habits, capacity and results that make them different from
-   the user today. Write them in "profile".
-2. For each key attribute, give the repeatable action that builds it. Each
-   metric must be:
-   - one concrete action, the same every time, that the user can start
-     without thinking ("Run 5 km at an easy pace", not "Improve endurance";
-     "Learn 20 new words with flashcards", not "Study vocabulary");
+The metrics are the whole plan: if the user does every repetition, they must
+reach the goal. Do everything in your hand to make that true; never settle
+for a token effort. Build them in four steps:
+1. Starting point: where the user is today, from what they said (a current
+   value, their level, their experience). If they didn't say, assume a
+   beginner. Write it in "start".
+2. Profile: picture someone who has ALREADY reached this goal. List their
+   attributes: the skills, habits, capacity and results that make them
+   different from the user today. Write them in "profile".
+3. Dose: how much deliberate practice closing that gap typically takes,
+   from well-known benchmarks (e.g. hours of study per language level,
+   weekly mileage of a race training plan, study hours per exam). Say it in
+   one sentence with its numbers in "dose", and the total hours in
+   "dose_hours". The metrics' targets × minutes must add up to that dose.
+   If it doesn't fit in the time the user has before the deadline, keep the
+   dose anyway and say so in "warning" (e.g. which deadline would work);
+   never shrink the work to make it look easy. Otherwise "warning" is "".
+4. Metrics: every profile attribute is built by at least one metric, and
+   each metric must be:
+   - one concrete action that the user can start without thinking ("Run 5
+     km at an easy pace", not "Improve endurance"; "Learn 20 new words with
+     flashcards", not "Study vocabulary"), using the methods that work best
+     for this kind of goal (spaced repetition, progressive overload, past
+     exam papers, deliberate practice on weak points, real use of the
+     skill...);
+   - progressive: when it should get harder over time, the action says how
+     ("add 1 km every 2 weeks", "move to B1 texts after lesson 40");
    - countable: one repetition is one unit, and the target says how many
      until the deadline;
-   - realistic in time per repetition and in total for the deadline;
    - directly causal: doing every repetition makes the goal very likely. No
-     vague, decorative or "track your progress" metrics.
+     vague, decorative, "track your progress", "think about" or "review
+     your goals" metrics.
+   Include exactly one checkpoint metric ("checkpoint": true) that tests
+   the goal itself at regular intervals (a mock exam, a timed run, a real
+   conversation, a weigh-in), so a plan that isn't working shows up early.
+learning_rate: how much quicker a repetition gets with practice, as the
+exponent b of the power law of practice (repetition n takes
+minutes_per_unit × n^-b; minutes_per_unit is the FIRST repetition's time).
+0 when the time is fixed by nature (timed sessions such as "run 30 min",
+habits, sleep) or the action gets harder on purpose as it progresses; 0.1–0.2
+for varied tasks of one kind (new lessons, new texts); 0.2–0.4 for the same
+task repeated (the same kind of problem, drill or form). Count the faster
+repetitions when you size the targets for the dose.
 ''';
+
+  /// What the AI knows about the user for metrics: where they start, the
+  /// time they have and the goals already planned.
+  static String _metricContext({
+    String? startingPoint,
+    int? spareMinutesPerDay,
+    List<String> otherGoals = const [],
+  }) {
+    final start = startingPoint?.trim() ?? '';
+    return [
+      if (start.isNotEmpty) 'Starting point: $start',
+      if (spareMinutesPerDay != null)
+        'Time the user has for this: about $spareMinutesPerDay minutes a '
+            'day, after their fixed schedule, events and other goals.',
+      if (otherGoals.isNotEmpty)
+        'Goals already planned (do not repeat their metrics): '
+            '${otherGoals.join('; ')}',
+    ].join('\n');
+  }
+
+  /// Holds the AI to its own dose (see [_metricMethod]): a daily habit's
+  /// target becomes the days until the deadline, and when the other
+  /// metrics add up to less than 80% of `dose_hours`, their targets
+  /// (not the checkpoint's) grow until they reach it. Work is counted on
+  /// the practice curve (`learning_rate`, see [Metric.learningRate]), which
+  /// is also clamped here to 0–0.5.
+  @visibleForTesting
+  static void applyDose(
+      List<Map<String, dynamic>> metrics, Object? doseHours, int daysLeft) {
+    for (final m in metrics) {
+      final b = (m['learning_rate'] as num?)?.toDouble() ?? 0;
+      m['learning_rate'] = b.clamp(0.0, 0.5);
+    }
+    double targetOf(Map m) => ((m['target'] as num?) ?? 0).toDouble();
+    double workOf(Map m) => Metric(
+          ObjectiveId: 0,
+          name: '',
+          unit: '',
+          actionDescription: '',
+          target: targetOf(m),
+          startDate: DateTime(2000),
+          deadline: DateTime(2000),
+          timePerAction: ((m['minutes_per_unit'] as num?) ?? 30).toDouble(),
+          learningRate: m['learning_rate'] as double,
+        ).minutesForReps(0, targetOf(m));
+    for (final m in metrics) {
+      if (m['once_per_day'] == true && daysLeft > 0) m['target'] = daysLeft;
+    }
+    final dose = doseHours is num ? doseHours * 60.0 : 0.0;
+    final scalable = [
+      for (final m in metrics)
+        if (m['once_per_day'] != true &&
+            m['checkpoint'] != true &&
+            targetOf(m) > 0)
+          m,
+    ];
+    final need = dose -
+        metrics
+            .where((m) => !scalable.contains(m))
+            .fold(0.0, (s, m) => s + workOf(m));
+    double have() => scalable.fold(0.0, (s, m) => s + workOf(m));
+    if (scalable.isEmpty || need <= 0 || have() >= 0.8 * need) return;
+    // Faster reps make the work grow slower than the targets: a few rounds.
+    for (var round = 0; round < 8 && have() < need - 1; round++) {
+      final factor = need / have();
+      for (final m in scalable) {
+        m['target'] = (targetOf(m) * factor).ceil();
+      }
+    }
+  }
 
   static const _metricSystemPrompt = '''
 You are a life-coach assistant. Given a life goal, suggest 2–5 metrics that
@@ -814,7 +916,11 @@ true and list them in that order. Otherwise set it to false.
 
 Return ONLY valid JSON, no markdown:
 {
+  "start": "Where the user starts",
   "profile": ["Attribute of someone who already reached it", "..."],
+  "dose": "Going from A to B usually takes about N hours of ...",
+  "dose_hours": 120,
+  "warning": "",
   "sequential": false,
   "metrics": [
     {
@@ -825,7 +931,9 @@ Return ONLY valid JSON, no markdown:
       "action_type": "work|exercise|learning|creative|personal|admin",
       "action_description": "What exactly the person does in a session",
       "minutes_per_unit": 3,
-      "once_per_day": false
+      "once_per_day": false,
+      "checkpoint": false,
+      "learning_rate": 0.3
     }
   ]
 }
@@ -835,9 +943,9 @@ minutes_per_unit is how many minutes of focused work yield one unit of progress.
 once_per_day: true when doing it more than once on the same day makes no
 sense (a daily habit such as "drink 2 l of water", "take the vitamins",
 "sleep 8 hours"); its target is then the number of days.
-Keep targets realistic for the deadline given.
-Write name, unit and action_description in the language the user prompt's
-LANGUAGE line names; keep JSON keys and action_type values in English.
+Write start, profile, dose, warning, name, unit and action_description in
+the language the user prompt's LANGUAGE line names; keep JSON keys and
+action_type values in English.
 ''';
 
   /// Returns raw metric maps with keys:
@@ -944,6 +1052,10 @@ creative, rest, free, commute, personal.
     required UserConfig cfg,
     // The app's active locale; the metrics come back in its language.
     Locale? locale,
+    // See _metricContext.
+    String? startingPoint,
+    int? spareMinutesPerDay,
+    List<String> otherGoals = const [],
   }) async {
     final daysUntil = objectiveDeadline.difference(DateTime.now()).inDays;
     final prompt = '''
@@ -951,15 +1063,16 @@ Goal: $objectiveName
 Description: ${objectiveDescription.isEmpty ? 'None provided' : objectiveDescription}
 Target: $objectiveGoal $objectiveUnit
 Deadline: ${objectiveDeadline.toIso8601String().substring(0, 10)} ($daysUntil days from now)
+${_metricContext(startingPoint: startingPoint, spareMinutesPerDay: spareMinutesPerDay, otherGoals: otherGoals)}
 
 Suggest metrics that make this goal inevitable.
 
 ${aiLanguageInstruction(aiLanguage(locale))}
 ''';
 
-    // Room for the profile written before the metrics.
+    // Room for the start, profile and dose written before the metrics.
     final raw = await _callWithRetry(cfg, prompt,
-        systemPrompt: _metricSystemPrompt, maxTokens: 3000);
+        systemPrompt: _metricSystemPrompt, maxTokens: 4096);
     final clean = _stripMarkdownFences(raw);
     final Map<String, dynamic> data;
     try {
@@ -971,12 +1084,20 @@ ${aiLanguageInstruction(aiLanguage(locale))}
       throw AiParseException('"metrics" missing or not a list', raw);
     }
     final sequential = data['sequential'] == true;
-    return (data['metrics'] as List).asMap().entries.map((e) {
-      final m = _parseMetric(e.value, index: e.key, raw: raw);
-      return _splitLongRepMap(m
-        ..['sequential'] = sequential
-        ..['max_reps_per_day'] = m['once_per_day'] == true ? 1.0 : null);
-    }).toList();
+    final metrics = [
+      for (final (i, m) in (data['metrics'] as List).indexed)
+        _parseMetric(m, index: i, raw: raw),
+    ];
+    applyDose(metrics, data['dose_hours'], daysUntil);
+    return [
+      for (final m in metrics)
+        _splitLongRepMap(m
+          ..['sequential'] = sequential
+          ..['max_reps_per_day'] = m['once_per_day'] == true ? 1.0 : null
+          // Why these metrics are enough, shown with them.
+          ..['dose'] = data['dose']?.toString().trim() ?? ''
+          ..['warning'] = data['warning']?.toString().trim() ?? ''),
+    ];
   }
 
   /// A suggested metric whose rep is over 2 hours, split into more, shorter
@@ -1036,6 +1157,8 @@ For each objective:
 - deadline: "YYYY-MM-DD". Use the user's date if they gave one; otherwise
   pick a realistic one after today.
 - 2–5 metrics that make the goal inevitable, made with the method below.
+  When there are several goals, the time the user has is shared by all of
+  them.
 - sequential: true only if the metrics can only be done in order (each needs
   the previous one finished first); then list them in that order.
 
@@ -1044,12 +1167,16 @@ Return ONLY valid JSON, no markdown:
 {
   "objectives": [
     {
+      "start": "Where the user starts",
       "profile": ["Attribute of someone who already reached it", "..."],
       "name": "...",
       "description": "Why it matters, one sentence",
       "unit": "kg",
       "goal": 10,
       "deadline": "YYYY-MM-DD",
+      "dose": "Going from A to B usually takes about N hours of ...",
+      "dose_hours": 120,
+      "warning": "",
       "sequential": false,
       "metrics": [
         {
@@ -1059,7 +1186,9 @@ Return ONLY valid JSON, no markdown:
           "target": 60,
           "action_description": "What exactly the person does in a session",
           "minutes_per_unit": 45,
-          "once_per_day": false
+          "once_per_day": false,
+          "checkpoint": false,
+          "learning_rate": 0
         }
       ]
     }
@@ -1071,8 +1200,8 @@ progress.
 once_per_day: true when doing the metric more than once on the same day makes
 no sense (a daily habit such as "drink 2 l of water", "take the vitamins",
 "sleep 8 hours"); its target is then the number of days.
-Write every text (name, description, unit, metric names and
-action_description) in the language the user prompt's LANGUAGE line names;
+Write every text (start, profile, name, description, unit, dose, warning,
+metric names and action_description) in the language the user prompt's LANGUAGE line names;
 keep JSON keys in English.
 ''';
 
@@ -1088,13 +1217,19 @@ keep JSON keys in English.
     DateTime? now,
     // The app's active locale; the objectives come back in its language.
     Locale? locale,
+    // See _metricContext.
+    int? spareMinutesPerDay,
+    List<String> otherGoals = const [],
   }) async {
     final today = now ?? DateTime.now();
+    final context = _metricContext(
+        spareMinutesPerDay: spareMinutesPerDay, otherGoals: otherGoals);
     final prompt = 'Today is ${today.toIso8601String().substring(0, 10)}.\n\n'
         'My goals:\n$text\n\n'
+        '${context.isEmpty ? '' : '$context\n\n'}'
         '${aiLanguageInstruction(aiLanguage(locale))}';
     final raw = await _callWithRetry(cfg, prompt,
-        systemPrompt: _objectivesSystemPrompt, maxTokens: 4096);
+        systemPrompt: _objectivesSystemPrompt, maxTokens: 8192);
 
     final Map<String, dynamic> data;
     try {
@@ -1121,9 +1256,13 @@ keep JSON keys in English.
       }
 
       final rawMetrics = o['metrics'] is List ? o['metrics'] as List : const [];
+      final maps = [
+        for (final (j, m) in rawMetrics.indexed)
+          _parseMetric(m, index: j, raw: raw),
+      ];
+      applyDose(maps, o['dose_hours'], deadline.difference(day).inDays);
       final metrics = <Metric>[];
-      for (final (j, m) in rawMetrics.indexed) {
-        final map = _parseMetric(m, index: j, raw: raw);
+      for (final map in maps) {
         final name = map['name']?.toString().trim() ?? '';
         final target = (map['target'] as num?)?.toDouble() ?? 0;
         if (name.isEmpty || target <= 0) continue;
@@ -1139,6 +1278,7 @@ keep JSON keys in English.
           deadline: deadline,
           timePerAction: minutes > 0 ? minutes : 30,
           maxRepsPerDay: map['once_per_day'] == true ? 1 : null,
+          learningRate: (map['learning_rate'] as num?)?.toDouble() ?? 0,
         )));
       }
       if (metrics.isEmpty) continue;
@@ -1147,7 +1287,7 @@ keep JSON keys in English.
       final stepped = sequential
           ? () {
               final deadlines = splitStepDeadlines(today, deadline!, [
-                for (final m in metrics) m.target * m.timePerAction,
+                for (final m in metrics) m.minutesForReps(0, m.target),
               ]);
               return [
                 for (var k = 0; k < metrics.length; k++)
@@ -1157,9 +1297,18 @@ keep JSON keys in English.
           : metrics;
 
       final goal = (o['goal'] as num?)?.toDouble();
+      // Why these metrics are enough (and whether the deadline is too
+      // tight) stays with the objective, for the user to read.
+      final description = [
+        for (final key in ['description', 'dose'])
+          if ((o[key]?.toString().trim() ?? '').isNotEmpty)
+            o[key].toString().trim(),
+        if ((o['warning']?.toString().trim() ?? '').isNotEmpty)
+          '⚠️ ${o['warning'].toString().trim()}',
+      ].join('\n\n');
       result.add(Objective(
         name: o['name'].toString().trim(),
-        description: o['description']?.toString().trim() ?? '',
+        description: description,
         unit: o['unit']?.toString().trim() ?? '',
         goal: goal != null && goal > 0 ? goal : 1,
         deadline: deadline,
@@ -1672,8 +1821,97 @@ keep JSON keys in English.
   /// kept outside usable_start–usable_end, and every indicator block holds
   /// whole reps: only a session's very last piece may be a fraction, when
   /// the session itself ends in one (see ObjectivePacing.repsNeededToday).
+  /// Then the time still free gets the sessions' extra reps
+  /// ([_fillFreeTime]).
   static (List<DayBlock>, List<String>, List<UnplacedReps>)
       _enforceIndicatorSessions(
+    List<DayBlock> blocks,
+    Map<String, dynamic> ctx,
+  ) =>
+          _fillFreeTime(blocks, ctx, _placeSessions(blocks, ctx));
+
+  /// Fills the time [placed] left free with the `extra_reps` of indicators
+  /// without a daily limit (or below it): a goal of 200 lessons isn't one
+  /// lesson a day when the day is free. Each such indicator gets an equal
+  /// share of the free time, and the plan is placed again with those reps
+  /// on top. Extra reps that don't fit are just left out (they're never
+  /// "No caben hoy"), and when they'd crowd out reps due today the shares
+  /// are halved, down to keeping [placed] as it was.
+  static (List<DayBlock>, List<String>, List<UnplacedReps>) _fillFreeTime(
+    List<DayBlock> blocks,
+    Map<String, dynamic> ctx,
+    (List<DayBlock>, List<String>, List<UnplacedReps>) placed,
+  ) {
+    final raw = ctx['indicator_sessions'];
+    if (raw is! List) return placed;
+    final sessions = raw.cast<Map>();
+    double extraOf(Map r) => (r['extra_reps'] as num?)?.toDouble() ?? 0;
+    final fillable = sessions
+        .where((r) =>
+            r['metric_id'] is int &&
+            extraOf(r) > 0 &&
+            ((r['minutes_per_rep'] as num?) ?? 0) > 0)
+        .length;
+    if (fillable == 0) return placed;
+
+    final (windowStart, windowEnd, buffer) = _windowOf(ctx);
+    final meetings = [
+      for (final (start, end) in _busyRanges(ctx))
+        DayBlock(
+          start: _fromMinutes(start),
+          end: _fromMinutes(end),
+          action: ActionType.personal,
+          priority: 1,
+        ),
+    ];
+    var free = 0;
+    for (final (start, end)
+        in _gaps([...placed.$1, ...meetings], windowStart, windowEnd, buffer)) {
+      free += end - start;
+    }
+
+    double missedMinutes(List<UnplacedReps> u) =>
+        u.fold(0.0, (sum, r) => sum + r.reps * r.minutesPerRep);
+    final missedBefore = missedMinutes(placed.$3);
+
+    for (var share = free / fillable; share >= 1; share /= 2) {
+      final filled = _placeSessions(blocks, {
+        ...ctx,
+        'indicator_sessions': [
+          for (final r in sessions)
+            if (extraOf(r) <= 0 || r['metric_id'] is! int)
+              r
+            else
+              {
+                ...r,
+                'required_reps': r['reps_today'],
+                'reps_today': (r['reps_today'] as num).toDouble() +
+                    math.min(extraOf(r),
+                        (share / (r['minutes_per_rep'] as num)).ceilToDouble()),
+              },
+        ],
+      });
+      if (missedMinutes(filled.$3) <= missedBefore + 1e-6) return filled;
+    }
+    return placed;
+  }
+
+  /// The minutes `[start, end)` new blocks may use (for today, from the next
+  /// 5-minute mark on) and the transition buffer around blocks.
+  static (int, int, int) _windowOf(Map<String, dynamic> ctx) {
+    final buffer = (ctx['transition_buffer'] as num?)?.toInt() ?? 0;
+    var windowStart = _tryMinutes(ctx['usable_start']) ?? 0;
+    final windowEnd = _tryMinutes(ctx['usable_end']) ?? 24 * 60;
+    final now =
+        ctx['is_today'] == true ? _tryMinutes(ctx['current_time']) : null;
+    if (now != null && now > windowStart) {
+      windowStart = ((now + 4) ~/ 5) * 5; // next 5-minute mark
+    }
+    return (windowStart, windowEnd, buffer);
+  }
+
+  /// [_enforceIndicatorSessions] for exactly `reps_today` of each session.
+  static (List<DayBlock>, List<String>, List<UnplacedReps>) _placeSessions(
     List<DayBlock> blocks,
     Map<String, dynamic> ctx,
   ) {
@@ -1700,15 +1938,10 @@ keep JSON keys in English.
 
     // The time window and, for today, the moment before which nothing new
     // may start.
-    final buffer = (ctx['transition_buffer'] as num?)?.toInt() ?? 0;
+    final (windowStart, windowEnd, buffer) = _windowOf(ctx);
     final usableStart = _tryMinutes(ctx['usable_start']) ?? 0;
-    var windowStart = usableStart;
-    final windowEnd = _tryMinutes(ctx['usable_end']) ?? 24 * 60;
     final now =
         ctx['is_today'] == true ? _tryMinutes(ctx['current_time']) : null;
-    if (now != null && now > windowStart) {
-      windowStart = ((now + 4) ~/ 5) * 5; // next 5-minute mark
-    }
 
     final kept = <DayBlock>[];
     bool fits(DayBlock b) {
@@ -2087,7 +2320,8 @@ keep JSON keys in English.
       final placed = kept
           .where((b) => b.metricId == s.metricId && !b.isDone)
           .fold(0.0, (sum, b) => sum + (b.reps ?? 0));
-      final left = s.reps - placed;
+      // Extra reps that didn't fit are no loss (see _fillFreeTime).
+      final left = s.requiredReps - placed;
       if (left * s.minutesPerRep >= 1) {
         unplaced.add(UnplacedReps(
           metricId: s.metricId,
@@ -2392,6 +2626,10 @@ class _SessionSpec {
   final String label;
   final String unit;
   final double reps;
+
+  /// The part of [reps] due today; the rest are extra reps filling free
+  /// time (see AiService._fillFreeTime).
+  final double requiredReps;
   final double minutesPerRep;
 
   _SessionSpec.fromJson(Map r)
@@ -2403,5 +2641,7 @@ class _SessionSpec {
             : r['name']?.toString() ?? '',
         unit = r['unit']?.toString() ?? '',
         reps = (r['reps_today'] as num).toDouble(),
+        requiredReps =
+            ((r['required_reps'] ?? r['reps_today']) as num).toDouble(),
         minutesPerRep = (r['minutes_per_rep'] as num).toDouble();
 }

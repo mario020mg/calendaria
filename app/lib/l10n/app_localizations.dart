@@ -3802,6 +3802,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recommended'**
   String get aiRecommended;
+
+  /// No description provided for @recapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday\'s progress'**
+  String get recapTitle;
+
+  /// No description provided for @recapIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s what you did yesterday and how much closer it brought you:'**
+  String get recapIntro;
+
+  /// No description provided for @recapReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} yesterday · now {progress}'**
+  String recapReps(String done, String progress);
+
+  /// No description provided for @recapValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} · goal {goal}'**
+  String recapValue(String change, String goal);
+
+  /// No description provided for @recapCloser.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% closer to the goal'**
+  String recapCloser(String percent);
+
+  /// No description provided for @recapContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get recapContinue;
+
+  /// No description provided for @reviewChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicators done · how did it go?'**
+  String get reviewChip;
+
+  /// No description provided for @reviewAchievedChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved'**
+  String get reviewAchievedChip;
+
+  /// No description provided for @reviewMissedChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reached'**
+  String get reviewMissedChip;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All indicators done 🎉'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you reach “{goal}”?'**
+  String reviewQuestion(String goal);
+
+  /// No description provided for @reviewYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I reached it'**
+  String get reviewYes;
+
+  /// No description provided for @reviewNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite'**
+  String get reviewNo;
+
+  /// No description provided for @reviewWhatWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get reviewWhatWrong;
+
+  /// No description provided for @reviewWhatWrongHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. I did every lesson but still can\'t hold a conversation'**
+  String get reviewWhatWrongHint;
+
+  /// No description provided for @reviewNewWithAi.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal with AI'**
+  String get reviewNewWithAi;
+
+  /// No description provided for @reviewRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again myself'**
+  String get reviewRetry;
+
+  /// No description provided for @reviewJustSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Just save'**
+  String get reviewJustSave;
+
+  /// No description provided for @reviewCongrats.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations! Goal achieved.'**
+  String get reviewCongrats;
+
+  /// No description provided for @reviewAiPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My goal was “{goal}”. I finished all its indicators but didn\'t reach it. What went wrong: {note}. Make me a new goal that fixes that.'**
+  String reviewAiPrompt(String goal, String note);
+
+  /// No description provided for @getsFasterWithPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Gets faster with practice'**
+  String get getsFasterWithPractice;
+
+  /// No description provided for @getsFasterWithPracticeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each rep takes a bit less time than the last (down to half), so more fit in a day'**
+  String get getsFasterWithPracticeHint;
 }
 
 class _AppLocalizationsDelegate

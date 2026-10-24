@@ -1459,6 +1459,142 @@ class AppLocalizationsEn extends AppLocalizations {
       'For when getting started is hard: a heads-up 5 minutes before each block and a \"still on it?\" check when it ends.';
 
   @override
+  String get syncKeyTitle => 'Sync encryption';
+
+  @override
+  String get syncKeySignedOut =>
+      'Sign in to set up end-to-end encrypted sync between your devices.';
+
+  @override
+  String get syncKeyNone =>
+      'Your data is encrypted on this device before it’s synced, with a key only your devices hold. Create the key on your first device, then enter the same one on the others.';
+
+  @override
+  String get syncKeyCreate => 'Create key';
+
+  @override
+  String get syncKeyEnter => 'I already have a key';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Key set on this device · fingerprint $fingerprint. Every device with the same key shows the same fingerprint.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'This device couldn’t store the key securely. Enter it again after restarting the app.';
+
+  @override
+  String get syncKeyRemove => 'Remove key from this device';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sync stops on this device until you enter the key again. Your data here isn’t deleted.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'This is your recovery code. Write it down or keep it in a password manager: you’ll need it on your other devices, and nobody, not even we, can recover it. You can replace it with your own passphrase of at least $count characters.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Enter the recovery code or passphrase you created on your first device.';
+
+  @override
+  String get syncKeyField => 'Recovery code or passphrase';
+
+  @override
+  String get syncKeyCopy => 'Copy';
+
+  @override
+  String get syncKeyCopied => 'Copied';
+
+  @override
+  String get syncKeySavedCheck => 'I’ve saved it somewhere safe';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Use at least $count characters.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Creating the key…';
+
+  @override
+  String get syncKeyError => 'Couldn’t create the key. Try again.';
+
+  @override
+  String get syncTitle => 'Sync';
+
+  @override
+  String get syncSwitchHint =>
+      'Encrypt your plans, objectives, events and settings on this device and sync them with your other devices.';
+
+  @override
+  String get syncNever => 'Not synced yet';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get syncSyncing => 'Syncing…';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncPending(Object count) {
+    return 'Changes waiting to be sent: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Sign in to sync between your devices.';
+
+  @override
+  String get syncNeedsKey => 'Set up the sync key below to start syncing.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Your changes are saved on this device and will be sent when you’re back online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Changes from another device that couldn’t be decrypted: $count. Check that every device shows the same key fingerprint.';
+  }
+
+  @override
+  String get syncStorageFull => 'Your account’s sync storage is full.';
+
+  @override
+  String get syncServerError => 'Sync failed. It will try again shortly.';
+
+  @override
+  String get privacyHeadline => 'Your data stays yours';
+
+  @override
+  String get privacyOfflineTitle => 'Works offline';
+
+  @override
+  String get privacyOfflineText =>
+      'The whole app runs on your device. Plan your day, edit goals and get reminders with no connection; changes sync when you’re back online.';
+
+  @override
+  String get privacySyncTitle => 'Syncs privately';
+
+  @override
+  String get privacySyncText =>
+      'Your phone, computer and browser share the same plans, end-to-end encrypted with a key only your devices hold. Our server stores data it cannot read.';
+
+  @override
+  String get privacyKeyTitle => 'Your AI key never leaves your device';
+
+  @override
+  String get privacyKeyText =>
+      'Bring your own AI key: it stays in your device’s secure storage and goes only to your AI provider, never to our server and never into sync.';
+
+  @override
   String get signInTitle => 'Sign in or create account';
 
   @override
@@ -2068,138 +2204,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiRecommended => 'Recommended';
 
   @override
-  String get syncKeyTitle => 'Sync encryption';
+  String get recapTitle => 'Yesterday\'s progress';
 
   @override
-  String get syncKeySignedOut =>
-      'Sign in to set up end-to-end encrypted sync between your devices.';
+  String get recapIntro =>
+      'Here\'s what you did yesterday and how much closer it brought you:';
 
   @override
-  String get syncKeyNone =>
-      'Your data is encrypted on this device before it’s synced, with a key only your devices hold. Create the key on your first device, then enter the same one on the others.';
-
-  @override
-  String get syncKeyCreate => 'Create key';
-
-  @override
-  String get syncKeyEnter => 'I already have a key';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Key set on this device · fingerprint $fingerprint. Every device with the same key shows the same fingerprint.';
+  String recapReps(String done, String progress) {
+    return '$done yesterday · now $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'This device couldn’t store the key securely. Enter it again after restarting the app.';
-
-  @override
-  String get syncKeyRemove => 'Remove key from this device';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'Sync stops on this device until you enter the key again. Your data here isn’t deleted.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'This is your recovery code. Write it down or keep it in a password manager: you’ll need it on your other devices, and nobody, not even we, can recover it. You can replace it with your own passphrase of at least $count characters.';
+  String recapValue(String change, String goal) {
+    return '$change · goal $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Enter the recovery code or passphrase you created on your first device.';
-
-  @override
-  String get syncKeyField => 'Recovery code or passphrase';
-
-  @override
-  String get syncKeyCopy => 'Copy';
-
-  @override
-  String get syncKeyCopied => 'Copied';
-
-  @override
-  String get syncKeySavedCheck => 'I’ve saved it somewhere safe';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Use at least $count characters.';
+  String recapCloser(String percent) {
+    return '$percent% closer to the goal';
   }
 
   @override
-  String get syncKeyDeriving => 'Creating the key…';
+  String get recapContinue => 'Let\'s go';
 
   @override
-  String get syncKeyError => 'Couldn’t create the key. Try again.';
+  String get reviewChip => 'Indicators done · how did it go?';
 
   @override
-  String get syncTitle => 'Sync';
+  String get reviewAchievedChip => 'Achieved';
 
   @override
-  String get syncSwitchHint =>
-      'Encrypt your plans, objectives, events and settings on this device and sync them with your other devices.';
+  String get reviewMissedChip => 'Not reached';
 
   @override
-  String get syncNever => 'Not synced yet';
+  String get reviewTitle => 'All indicators done 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Last synced $time';
+  String reviewQuestion(String goal) {
+    return 'Did you reach “$goal”?';
   }
 
   @override
-  String get syncSyncing => 'Syncing…';
+  String get reviewYes => 'Yes, I reached it';
 
   @override
-  String get syncNow => 'Sync now';
+  String get reviewNo => 'Not quite';
 
   @override
-  String syncPending(Object count) {
-    return 'Changes waiting to be sent: $count';
+  String get reviewWhatWrong => 'What went wrong?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'E.g. I did every lesson but still can\'t hold a conversation';
+
+  @override
+  String get reviewNewWithAi => 'New goal with AI';
+
+  @override
+  String get reviewRetry => 'Try again myself';
+
+  @override
+  String get reviewJustSave => 'Just save';
+
+  @override
+  String get reviewCongrats => 'Congratulations! Goal achieved.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'My goal was “$goal”. I finished all its indicators but didn\'t reach it. What went wrong: $note. Make me a new goal that fixes that.';
   }
 
   @override
-  String get syncSignedOut => 'Sign in to sync between your devices.';
+  String get getsFasterWithPractice => 'Gets faster with practice';
 
   @override
-  String get syncNeedsKey => 'Set up the sync key below to start syncing.';
-
-  @override
-  String get syncOffline =>
-      'Offline. Your changes are saved on this device and will be sent when you’re back online.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Changes from another device that couldn’t be decrypted: $count. Check that every device shows the same key fingerprint.';
-  }
-
-  @override
-  String get syncStorageFull => 'Your account’s sync storage is full.';
-
-  @override
-  String get syncServerError => 'Sync failed. It will try again shortly.';
-
-  @override
-  String get privacyHeadline => 'Your data stays yours';
-
-  @override
-  String get privacyOfflineTitle => 'Works offline';
-
-  @override
-  String get privacyOfflineText =>
-      'The whole app runs on your device. Plan your day, edit goals and get reminders with no connection; changes sync when you’re back online.';
-
-  @override
-  String get privacySyncTitle => 'Syncs privately';
-
-  @override
-  String get privacySyncText =>
-      'Your phone, computer and browser share the same plans, end-to-end encrypted with a key only your devices hold. Our server stores data it cannot read.';
-
-  @override
-  String get privacyKeyTitle => 'Your AI key never leaves your device';
-
-  @override
-  String get privacyKeyText =>
-      'Bring your own AI key: it stays in your device’s secure storage and goes only to your AI provider, never to our server and never into sync.';
+  String get getsFasterWithPracticeHint =>
+      'Each rep takes a bit less time than the last (down to half), so more fit in a day';
 }

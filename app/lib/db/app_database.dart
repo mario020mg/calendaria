@@ -25,7 +25,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 10,
+      version: 13,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -79,6 +79,23 @@ class AppDatabase {
     if (oldVersion < 10) {
       // v10: change tracking for sync (see ChangeTracker).
       await _addSyncColumns(db);
+    }
+    if (oldVersion < 11) {
+      // v11: whether a finished objective reached its goal (see
+      // Objective.outcome).
+      await db.execute('ALTER TABLE Objectives ADD COLUMN outcome TEXT');
+      await db.execute('ALTER TABLE Objectives ADD COLUMN outcome_note TEXT');
+    }
+    if (oldVersion < 12) {
+      // v12: reps get quicker with practice (see Metric.learningRate).
+      await db.execute('ALTER TABLE metrics '
+          'ADD COLUMN learning_rate REAL NOT NULL DEFAULT 0');
+    }
+    if (oldVersion < 13) {
+      // v13: practice level, which fades on days without practice (see
+      // Metric.practice). Null until the first rep is logged = current.
+      await db.execute('ALTER TABLE metrics ADD COLUMN practice REAL');
+      await db.execute('ALTER TABLE metrics ADD COLUMN last_practiced TEXT');
     }
   }
 
@@ -194,7 +211,9 @@ class AppDatabase {
         unit TEXT NOT NULL,
         goal REAL NOT NULL,
         deadline TEXT NOT NULL,
-        sequential INTEGER NOT NULL DEFAULT 0
+        sequential INTEGER NOT NULL DEFAULT 0,
+        outcome TEXT,
+        outcome_note TEXT
       )
     ''');
 
@@ -252,6 +271,9 @@ class AppDatabase {
         deadline TEXT NOT NULL,
         timePerAction REAL NOT NULL,
         max_reps_per_day REAL,
+        learning_rate REAL NOT NULL DEFAULT 0,
+        practice REAL,
+        last_practiced TEXT,
         FOREIGN KEY (Objective_id) REFERENCES Objectives(id) ON DELETE CASCADE
       )
     ''');

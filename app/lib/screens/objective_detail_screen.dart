@@ -170,7 +170,10 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen> {
     }
     setState(() => _isSaving = true);
     try {
-      await _dao.updateIndicator(ind.copyWith(current: newVal));
+      // Reps added by hand count as practice today (see Metric.practised).
+      await _dao.updateIndicator(ind
+          .practised(newVal - ind.current, DateTime.now())
+          .copyWith(current: newVal));
       await _reload();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

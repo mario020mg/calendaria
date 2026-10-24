@@ -1350,5 +1350,71 @@
         "type": "String"
       }
     }
-  }
+  },
+  "recapTitle": "Yesterday's progress",
+  "recapIntro": "Here's what you did yesterday and how much closer it brought you:",
+  "recapReps": "{done} yesterday · now {progress}",
+  "recapValue": "{change} · goal {goal}",
+  "recapCloser": "{percent}% closer to the goal",
+  "recapContinue": "Let's go",
+  "@recapReps": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapValue": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "@recapCloser": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewChip": "Indicators done · how did it go?",
+  "reviewAchievedChip": "Achieved",
+  "reviewMissedChip": "Not reached",
+  "reviewTitle": "All indicators done 🎉",
+  "reviewQuestion": "Did you reach “{goal}”?",
+  "reviewYes": "Yes, I reached it",
+  "reviewNo": "Not quite",
+  "reviewWhatWrong": "What went wrong?",
+  "reviewWhatWrongHint": "E.g. I did every lesson but still can't hold a conversation",
+  "reviewNewWithAi": "New goal with AI",
+  "reviewRetry": "Try again myself",
+  "reviewJustSave": "Just save",
+  "reviewCongrats": "Congratulations! Goal achieved.",
+  "reviewAiPrompt": "My goal was “{goal}”. I finished all its indicators but didn't reach it. What went wrong: {note}. Make me a new goal that fixes that.",
+  "@reviewQuestion": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "@reviewAiPrompt": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "getsFasterWithPractice": "Gets faster with practice",
+  "getsFasterWithPracticeHint": "Each rep takes a bit less time than the last (down to half), so more fit in a day"
 }

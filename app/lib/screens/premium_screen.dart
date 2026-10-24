@@ -7,6 +7,7 @@ import '../services/auth_service.dart';
 import '../services/billing_service.dart';
 import '../services/play_billing.dart';
 import '../theme/app_theme.dart';
+import '../widgets/fit_page.dart';
 import '../widgets/privacy_claims.dart';
 import 'sign_in_screen.dart';
 
@@ -360,74 +361,81 @@ class _PremiumScreenState extends State<PremiumScreen>
           title: Text(widget.picker ? l.onboardingPlansTitle : l.premiumTitle)),
       body: ValueListenableBuilder<bool>(
         valueListenable: _billing.premium,
-        builder: (context, isPremium, _) =>
-            ListView(padding: const EdgeInsets.all(16), children: [
-          if (isPremium) ...[
-            _activeCard(),
-            const SizedBox(height: 16),
-          ],
-          Text(l.premiumHeadline,
-              style:
-                  const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 12),
-          for (final b in benefits)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
+        builder: (context, isPremium, _) => FitPage(
+          padding: const EdgeInsets.all(16),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (isPremium) ...[
+              _activeCard(),
+              const SizedBox(height: 16),
+            ],
+            Text(l.premiumHeadline,
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 12),
+            for (final b in benefits)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(children: [
+                  const Icon(Icons.check, color: AppColors.success, size: 18),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(b)),
+                ]),
+              ),
+            const SizedBox(height: 12),
+            // The free promise, in both the Premium screen and the picker.
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.teal),
+                borderRadius: BorderRadius.circular(8),
+              ),
               child: Row(children: [
-                const Icon(Icons.check, color: AppColors.success, size: 18),
+                const Icon(Icons.favorite_outline,
+                    color: AppColors.teal, size: 18),
                 const SizedBox(width: 8),
-                Expanded(child: Text(b)),
+                Expanded(child: Text(l.premiumFreePromise)),
               ]),
             ),
-          const SizedBox(height: 12),
-          // The free promise, in both the Premium screen and the picker.
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.teal),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(children: [
-              const Icon(Icons.favorite_outline,
-                  color: AppColors.teal, size: 18),
-              const SizedBox(width: 8),
-              Expanded(child: Text(l.premiumFreePromise)),
-            ]),
-          ),
-          const SizedBox(height: 12),
-          const PrivacyClaims(),
-          if (!isPremium) ...[
-            const SizedBox(height: 16),
-            for (final plan in _plans) _planCard(plan),
-            const SizedBox(height: 16),
-            ValueListenableBuilder<Account?>(
-              valueListenable: _auth.account,
-              builder: (context, account, _) => account != null
-                  ? const SizedBox.shrink()
-                  : Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Row(children: [
-                        const Icon(Icons.person_outline,
-                            color: AppColors.onSurface, size: 18),
-                        const SizedBox(width: 8),
-                        Expanded(
-                            child: Text(l.premiumSignInNeeded,
-                                style: const TextStyle(
-                                    color: AppColors.onSurface))),
-                      ]),
-                    ),
-            ),
-            ElevatedButton(
-              onPressed: _purchasing ? null : _continue,
-              child: Text(_purchasing ? l.processing : l.continueLabel),
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: _checking ? null : _alreadyPaid,
-              child: Text(_checking ? l.checking : l.premiumAlreadyPaid),
-            ),
-          ],
-        ]),
+            // The introduction's hours page showed these a moment before: the
+            // picker leaves them out so the plans fit on one screen.
+            if (!widget.picker) ...[
+              const SizedBox(height: 12),
+              const PrivacyClaims(),
+            ],
+            if (!isPremium) ...[
+              const SizedBox(height: 16),
+              for (final plan in _plans) _planCard(plan),
+              const SizedBox(height: 16),
+              ValueListenableBuilder<Account?>(
+                valueListenable: _auth.account,
+                builder: (context, account, _) => account != null
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Row(children: [
+                          const Icon(Icons.person_outline,
+                              color: AppColors.onSurface, size: 18),
+                          const SizedBox(width: 8),
+                          Expanded(
+                              child: Text(l.premiumSignInNeeded,
+                                  style: const TextStyle(
+                                      color: AppColors.onSurface))),
+                        ]),
+                      ),
+              ),
+              ElevatedButton(
+                onPressed: _purchasing ? null : _continue,
+                child: Text(_purchasing ? l.processing : l.continueLabel),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: _checking ? null : _alreadyPaid,
+                child: Text(_checking ? l.checking : l.premiumAlreadyPaid),
+              ),
+            ],
+          ]),
+        ),
       ),
     );
   }

@@ -120,6 +120,13 @@ class AiCalendarApp extends StatelessWidget {
       localizationsDelegates: kLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: (locales, _) => resolveAppLocale(locales),
+      // Android draws edge to edge: without this, the system's back/home/
+      // recents buttons cover the bottom of every screen, sheet and dialog.
+      // The strip behind them matches the bottom bar (AppColors.surface).
+      builder: (context, child) => ColoredBox(
+        color: AppColors.surface,
+        child: SafeArea(top: false, child: child ?? const SizedBox.shrink()),
+      ),
       home: const _StartGate(),
     );
   }

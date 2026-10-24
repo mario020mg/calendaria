@@ -1461,6 +1461,144 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kui alustamine on raske: meeldetuletus 5 minutit enne iga plokki ja „Ikka veel sellega?“, kui see lõpeb.';
 
   @override
+  String get syncKeyTitle => 'Sünkroonimise krüpteerimine';
+
+  @override
+  String get syncKeySignedOut =>
+      'Logi sisse, et seadistada otspunktkrüpteeritud sünkroonimine oma seadmete vahel.';
+
+  @override
+  String get syncKeyNone =>
+      'Sinu andmed krüpteeritakse selles seadmes enne sünkroonimist võtmega, mis on ainult sinu seadmetel. Loo võti oma esimeses seadmes ja sisesta sama võti teistes.';
+
+  @override
+  String get syncKeyCreate => 'Loo võti';
+
+  @override
+  String get syncKeyEnter => 'Mul on juba võti';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Võti on selles seadmes seadistatud · sõrmejälg $fingerprint. Iga sama võtmega seade näitab sama sõrmejälge.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'See seade ei saanud võtit turvaliselt salvestada. Sisesta see pärast rakenduse taaskäivitamist uuesti.';
+
+  @override
+  String get syncKeyRemove => 'Eemalda võti sellest seadmest';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sünkroonimine peatub selles seadmes, kuni sisestad võtme uuesti. Sinu andmeid siin ei kustutata.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'See on sinu taastekood. Kirjuta see üles või hoia seda paroolihalduris: vajad seda oma teistes seadmetes ja keegi, isegi mitte meie, ei saa seda taastada. Võid selle asendada oma paroolifraasiga, milles on vähemalt $count märki.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Sisesta taastekood või paroolifraas, mille lõid oma esimeses seadmes.';
+
+  @override
+  String get syncKeyField => 'Taastekood või paroolifraas';
+
+  @override
+  String get syncKeyCopy => 'Kopeeri';
+
+  @override
+  String get syncKeyCopied => 'Kopeeritud';
+
+  @override
+  String get syncKeySavedCheck => 'Olen selle turvalisse kohta salvestanud';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Kasuta vähemalt $count märki.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Võtme loomine…';
+
+  @override
+  String get syncKeyError => 'Võtit ei õnnestunud luua. Proovi uuesti.';
+
+  @override
+  String get syncTitle => 'Sünkroonimine';
+
+  @override
+  String get syncSwitchHint =>
+      'Krüpteeri oma plaanid, eesmärgid, sündmused ja seaded selles seadmes ning sünkrooni need oma teiste seadmetega.';
+
+  @override
+  String get syncNever => 'Pole veel sünkroonitud';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Viimati sünkroonitud: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sünkroonimine…';
+
+  @override
+  String get syncNow => 'Sünkrooni kohe';
+
+  @override
+  String syncPending(Object count) {
+    return 'Saatmist ootavad muudatused: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Logi sisse, et seadmete vahel sünkroonida.';
+
+  @override
+  String get syncNeedsKey => 'Alustamiseks seadista allpool sünkroonimisvõti.';
+
+  @override
+  String get syncOffline =>
+      'Võrguühenduseta. Muudatused on selles seadmes salvestatud ja saadetakse, kui oled taas võrgus.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Teisest seadmest pärit muudatused, mida ei õnnestunud dekrüpteerida: $count. Kontrolli, et kõik seadmed näitaksid sama võtme sõrmejälge.';
+  }
+
+  @override
+  String get syncStorageFull => 'Sinu konto sünkroonimisruum on täis.';
+
+  @override
+  String get syncServerError =>
+      'Sünkroonimine ebaõnnestus. Seda proovitakse peagi uuesti.';
+
+  @override
+  String get privacyHeadline => 'Sinu andmed on sinu omad';
+
+  @override
+  String get privacyOfflineTitle => 'Töötab võrguta';
+
+  @override
+  String get privacyOfflineText =>
+      'Kogu rakendus töötab sinu seadmes. Planeeri päeva, muuda eesmärke ja saa meeldetuletusi ilma ühenduseta; muudatused sünkroonitakse, kui oled jälle võrgus.';
+
+  @override
+  String get privacySyncTitle => 'Sünkroonib privaatselt';
+
+  @override
+  String get privacySyncText =>
+      'Sinu telefon, arvuti ja brauser jagavad samu plaane, otsast lõpuni krüpteerituna võtmega, mis on ainult sinu seadmetel. Meie server hoiab andmeid, mida ta lugeda ei saa.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Sinu tehisintellekti võti ei lahku kunagi sinu seadmest';
+
+  @override
+  String get privacyKeyText =>
+      'Kasuta oma tehisintellekti võtit: see jääb sinu seadme turvalisse hoidlasse ja läheb ainult sinu tehisintellekti teenusepakkujale, mitte kunagi meie serverisse ega sünkrooni.';
+
+  @override
   String get signInTitle => 'Logi sisse või loo konto';
 
   @override
@@ -2071,140 +2209,81 @@ class AppLocalizationsEt extends AppLocalizations {
   String get aiRecommended => 'Soovitatud';
 
   @override
-  String get syncKeyTitle => 'Sünkroonimise krüpteerimine';
+  String get recapTitle => 'Eilne edasiminek';
 
   @override
-  String get syncKeySignedOut =>
-      'Logi sisse, et seadistada otspunktkrüpteeritud sünkroonimine oma seadmete vahel.';
+  String get recapIntro =>
+      'Seda tegid eile ja nii palju lähemale see sind viis:';
 
   @override
-  String get syncKeyNone =>
-      'Sinu andmed krüpteeritakse selles seadmes enne sünkroonimist võtmega, mis on ainult sinu seadmetel. Loo võti oma esimeses seadmes ja sisesta sama võti teistes.';
-
-  @override
-  String get syncKeyCreate => 'Loo võti';
-
-  @override
-  String get syncKeyEnter => 'Mul on juba võti';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Võti on selles seadmes seadistatud · sõrmejälg $fingerprint. Iga sama võtmega seade näitab sama sõrmejälge.';
+  String recapReps(String done, String progress) {
+    return '$done eile · nüüd $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'See seade ei saanud võtit turvaliselt salvestada. Sisesta see pärast rakenduse taaskäivitamist uuesti.';
-
-  @override
-  String get syncKeyRemove => 'Eemalda võti sellest seadmest';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'Sünkroonimine peatub selles seadmes, kuni sisestad võtme uuesti. Sinu andmeid siin ei kustutata.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'See on sinu taastekood. Kirjuta see üles või hoia seda paroolihalduris: vajad seda oma teistes seadmetes ja keegi, isegi mitte meie, ei saa seda taastada. Võid selle asendada oma paroolifraasiga, milles on vähemalt $count märki.';
+  String recapValue(String change, String goal) {
+    return '$change · eesmärk $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Sisesta taastekood või paroolifraas, mille lõid oma esimeses seadmes.';
-
-  @override
-  String get syncKeyField => 'Taastekood või paroolifraas';
-
-  @override
-  String get syncKeyCopy => 'Kopeeri';
-
-  @override
-  String get syncKeyCopied => 'Kopeeritud';
-
-  @override
-  String get syncKeySavedCheck => 'Olen selle turvalisse kohta salvestanud';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Kasuta vähemalt $count märki.';
+  String recapCloser(String percent) {
+    return '$percent% eesmärgile lähemal';
   }
 
   @override
-  String get syncKeyDeriving => 'Võtme loomine…';
+  String get recapContinue => 'Läheme';
 
   @override
-  String get syncKeyError => 'Võtit ei õnnestunud luua. Proovi uuesti.';
+  String get reviewChip => 'Näitajad tehtud · kuidas läks?';
 
   @override
-  String get syncTitle => 'Sünkroonimine';
+  String get reviewAchievedChip => 'Saavutatud';
 
   @override
-  String get syncSwitchHint =>
-      'Krüpteeri oma plaanid, eesmärgid, sündmused ja seaded selles seadmes ning sünkrooni need oma teiste seadmetega.';
+  String get reviewMissedChip => 'Saavutamata';
 
   @override
-  String get syncNever => 'Pole veel sünkroonitud';
+  String get reviewTitle => 'Kõik näitajad tehtud 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Viimati sünkroonitud: $time';
+  String reviewQuestion(String goal) {
+    return 'Kas saavutasid eesmärgi „$goal“?';
   }
 
   @override
-  String get syncSyncing => 'Sünkroonimine…';
+  String get reviewYes => 'Jah, saavutasin';
 
   @override
-  String get syncNow => 'Sünkrooni kohe';
+  String get reviewNo => 'Mitte päris';
 
   @override
-  String syncPending(Object count) {
-    return 'Saatmist ootavad muudatused: $count';
+  String get reviewWhatWrong => 'Mis läks valesti?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'Nt tegin kõik tunnid läbi, aga ei suuda ikka vestlust pidada';
+
+  @override
+  String get reviewNewWithAi => 'Uus eesmärk AI-ga';
+
+  @override
+  String get reviewRetry => 'Proovin ise uuesti';
+
+  @override
+  String get reviewJustSave => 'Lihtsalt salvesta';
+
+  @override
+  String get reviewCongrats => 'Palju õnne! Eesmärk saavutatud.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'Minu eesmärk oli „$goal“. Tegin kõik näitajad ära, aga ei saavutanud seda. Mis läks valesti: $note. Koosta mulle uus eesmärk, mis selle parandab.';
   }
 
   @override
-  String get syncSignedOut => 'Logi sisse, et seadmete vahel sünkroonida.';
+  String get getsFasterWithPractice => 'Harjutades läheb kiiremini';
 
   @override
-  String get syncNeedsKey => 'Alustamiseks seadista allpool sünkroonimisvõti.';
-
-  @override
-  String get syncOffline =>
-      'Võrguühenduseta. Muudatused on selles seadmes salvestatud ja saadetakse, kui oled taas võrgus.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Teisest seadmest pärit muudatused, mida ei õnnestunud dekrüpteerida: $count. Kontrolli, et kõik seadmed näitaksid sama võtme sõrmejälge.';
-  }
-
-  @override
-  String get syncStorageFull => 'Sinu konto sünkroonimisruum on täis.';
-
-  @override
-  String get syncServerError =>
-      'Sünkroonimine ebaõnnestus. Seda proovitakse peagi uuesti.';
-
-  @override
-  String get privacyHeadline => 'Sinu andmed on sinu omad';
-
-  @override
-  String get privacyOfflineTitle => 'Töötab võrguta';
-
-  @override
-  String get privacyOfflineText =>
-      'Kogu rakendus töötab sinu seadmes. Planeeri päeva, muuda eesmärke ja saa meeldetuletusi ilma ühenduseta; muudatused sünkroonitakse, kui oled jälle võrgus.';
-
-  @override
-  String get privacySyncTitle => 'Sünkroonib privaatselt';
-
-  @override
-  String get privacySyncText =>
-      'Sinu telefon, arvuti ja brauser jagavad samu plaane, otsast lõpuni krüpteerituna võtmega, mis on ainult sinu seadmetel. Meie server hoiab andmeid, mida ta lugeda ei saa.';
-
-  @override
-  String get privacyKeyTitle =>
-      'Sinu tehisintellekti võti ei lahku kunagi sinu seadmest';
-
-  @override
-  String get privacyKeyText =>
-      'Kasuta oma tehisintellekti võtit: see jääb sinu seadme turvalisse hoidlasse ja läheb ainult sinu tehisintellekti teenusepakkujale, mitte kunagi meie serverisse ega sünkrooni.';
+  String get getsFasterWithPracticeHint =>
+      'Iga kordus võtab veidi vähem aega kui eelmine (kuni poole), nii mahub päeva rohkem';
 }

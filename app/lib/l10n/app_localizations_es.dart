@@ -1469,6 +1469,146 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para cuando cuesta empezar: un aviso 5 minutos antes de cada bloque y un \"¿sigues con ello?\" al terminar.';
 
   @override
+  String get syncKeyTitle => 'Cifrado de la sincronización';
+
+  @override
+  String get syncKeySignedOut =>
+      'Inicia sesión para activar la sincronización cifrada de extremo a extremo entre tus dispositivos.';
+
+  @override
+  String get syncKeyNone =>
+      'Tus datos se cifran en este dispositivo antes de sincronizarse, con una clave que solo tienen tus dispositivos. Crea la clave en tu primer dispositivo y luego introduce la misma en los demás.';
+
+  @override
+  String get syncKeyCreate => 'Crear clave';
+
+  @override
+  String get syncKeyEnter => 'Ya tengo una clave';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Clave configurada en este dispositivo · huella $fingerprint. Todos los dispositivos con la misma clave muestran la misma huella.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Este dispositivo no pudo guardar la clave de forma segura. Vuelve a introducirla después de reiniciar la app.';
+
+  @override
+  String get syncKeyRemove => 'Quitar la clave de este dispositivo';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'La sincronización se detiene en este dispositivo hasta que vuelvas a introducir la clave. Tus datos aquí no se borran.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Este es tu código de recuperación. Apúntalo o guárdalo en un gestor de contraseñas: lo necesitarás en tus otros dispositivos y nadie, ni siquiera nosotros, puede recuperarlo. Puedes sustituirlo por tu propia frase de contraseña de al menos $count caracteres.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Introduce el código de recuperación o la frase de contraseña que creaste en tu primer dispositivo.';
+
+  @override
+  String get syncKeyField => 'Código de recuperación o frase de contraseña';
+
+  @override
+  String get syncKeyCopy => 'Copiar';
+
+  @override
+  String get syncKeyCopied => 'Copiado';
+
+  @override
+  String get syncKeySavedCheck => 'Lo he guardado en un lugar seguro';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Usa al menos $count caracteres.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Creando la clave…';
+
+  @override
+  String get syncKeyError => 'No se pudo crear la clave. Inténtalo de nuevo.';
+
+  @override
+  String get syncTitle => 'Sincronización';
+
+  @override
+  String get syncSwitchHint =>
+      'Cifra tus planes, objetivos, eventos y ajustes en este dispositivo y sincronízalos con tus otros dispositivos.';
+
+  @override
+  String get syncNever => 'Aún no sincronizado';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Última sincronización: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sincronizando…';
+
+  @override
+  String get syncNow => 'Sincronizar ahora';
+
+  @override
+  String syncPending(Object count) {
+    return 'Cambios pendientes de enviar: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Inicia sesión para sincronizar entre tus dispositivos.';
+
+  @override
+  String get syncNeedsKey =>
+      'Configura la clave de sincronización más abajo para empezar a sincronizar.';
+
+  @override
+  String get syncOffline =>
+      'Sin conexión. Tus cambios se guardan en este dispositivo y se enviarán cuando vuelvas a estar en línea.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Cambios de otro dispositivo que no se pudieron descifrar: $count. Comprueba que todos los dispositivos muestran la misma huella de la clave.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'El almacenamiento de sincronización de tu cuenta está lleno.';
+
+  @override
+  String get syncServerError =>
+      'La sincronización falló. Se volverá a intentar en breve.';
+
+  @override
+  String get privacyHeadline => 'Tus datos son tuyos';
+
+  @override
+  String get privacyOfflineTitle => 'Funciona sin conexión';
+
+  @override
+  String get privacyOfflineText =>
+      'Toda la app funciona en tu dispositivo. Planifica tu día, edita tus metas y recibe recordatorios sin conexión; los cambios se sincronizan cuando vuelves a estar en línea.';
+
+  @override
+  String get privacySyncTitle => 'Sincroniza en privado';
+
+  @override
+  String get privacySyncText =>
+      'Tu móvil, tu ordenador y tu navegador comparten los mismos planes, con cifrado de extremo a extremo y una clave que solo tienen tus dispositivos. Nuestro servidor guarda datos que no puede leer.';
+
+  @override
+  String get privacyKeyTitle => 'Tu clave de IA nunca sale de tu dispositivo';
+
+  @override
+  String get privacyKeyText =>
+      'Usa tu propia clave de IA: se guarda en el almacenamiento seguro de tu dispositivo y solo va a tu proveedor de IA, nunca a nuestro servidor ni a la sincronización.';
+
+  @override
   String get signInTitle => 'Iniciar sesión o crear cuenta';
 
   @override
@@ -2080,142 +2220,80 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aiRecommended => 'Recomendada';
 
   @override
-  String get syncKeyTitle => 'Cifrado de la sincronización';
+  String get recapTitle => 'Tu progreso de ayer';
 
   @override
-  String get syncKeySignedOut =>
-      'Inicia sesión para activar la sincronización cifrada de extremo a extremo entre tus dispositivos.';
+  String get recapIntro => 'Esto es lo que hiciste ayer y cuánto te acercó:';
 
   @override
-  String get syncKeyNone =>
-      'Tus datos se cifran en este dispositivo antes de sincronizarse, con una clave que solo tienen tus dispositivos. Crea la clave en tu primer dispositivo y luego introduce la misma en los demás.';
-
-  @override
-  String get syncKeyCreate => 'Crear clave';
-
-  @override
-  String get syncKeyEnter => 'Ya tengo una clave';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Clave configurada en este dispositivo · huella $fingerprint. Todos los dispositivos con la misma clave muestran la misma huella.';
+  String recapReps(String done, String progress) {
+    return '$done ayer · ahora $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'Este dispositivo no pudo guardar la clave de forma segura. Vuelve a introducirla después de reiniciar la app.';
-
-  @override
-  String get syncKeyRemove => 'Quitar la clave de este dispositivo';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'La sincronización se detiene en este dispositivo hasta que vuelvas a introducir la clave. Tus datos aquí no se borran.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'Este es tu código de recuperación. Apúntalo o guárdalo en un gestor de contraseñas: lo necesitarás en tus otros dispositivos y nadie, ni siquiera nosotros, puede recuperarlo. Puedes sustituirlo por tu propia frase de contraseña de al menos $count caracteres.';
+  String recapValue(String change, String goal) {
+    return '$change · meta $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Introduce el código de recuperación o la frase de contraseña que creaste en tu primer dispositivo.';
-
-  @override
-  String get syncKeyField => 'Código de recuperación o frase de contraseña';
-
-  @override
-  String get syncKeyCopy => 'Copiar';
-
-  @override
-  String get syncKeyCopied => 'Copiado';
-
-  @override
-  String get syncKeySavedCheck => 'Lo he guardado en un lugar seguro';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Usa al menos $count caracteres.';
+  String recapCloser(String percent) {
+    return '$percent% más cerca de la meta';
   }
 
   @override
-  String get syncKeyDeriving => 'Creando la clave…';
+  String get recapContinue => '¡Vamos!';
 
   @override
-  String get syncKeyError => 'No se pudo crear la clave. Inténtalo de nuevo.';
+  String get reviewChip => 'Indicadores hechos · ¿cómo fue?';
 
   @override
-  String get syncTitle => 'Sincronización';
+  String get reviewAchievedChip => 'Conseguido';
 
   @override
-  String get syncSwitchHint =>
-      'Cifra tus planes, objetivos, eventos y ajustes en este dispositivo y sincronízalos con tus otros dispositivos.';
+  String get reviewMissedChip => 'No conseguido';
 
   @override
-  String get syncNever => 'Aún no sincronizado';
+  String get reviewTitle => 'Todos los indicadores hechos 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Última sincronización: $time';
+  String reviewQuestion(String goal) {
+    return '¿Has conseguido «$goal»?';
   }
 
   @override
-  String get syncSyncing => 'Sincronizando…';
+  String get reviewYes => 'Sí, lo conseguí';
 
   @override
-  String get syncNow => 'Sincronizar ahora';
+  String get reviewNo => 'No del todo';
 
   @override
-  String syncPending(Object count) {
-    return 'Cambios pendientes de enviar: $count';
+  String get reviewWhatWrong => '¿Qué falló?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'Ej.: hice todas las lecciones pero aún no puedo mantener una conversación';
+
+  @override
+  String get reviewNewWithAi => 'Nuevo objetivo con IA';
+
+  @override
+  String get reviewRetry => 'Intentarlo de nuevo yo';
+
+  @override
+  String get reviewJustSave => 'Solo guardar';
+
+  @override
+  String get reviewCongrats => '¡Enhorabuena! Objetivo conseguido.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'Mi objetivo era «$goal». Terminé todos sus indicadores pero no lo conseguí. Qué falló: $note. Hazme un objetivo nuevo que lo corrija.';
   }
 
   @override
-  String get syncSignedOut =>
-      'Inicia sesión para sincronizar entre tus dispositivos.';
+  String get getsFasterWithPractice => 'Se hace más rápido con la práctica';
 
   @override
-  String get syncNeedsKey =>
-      'Configura la clave de sincronización más abajo para empezar a sincronizar.';
-
-  @override
-  String get syncOffline =>
-      'Sin conexión. Tus cambios se guardan en este dispositivo y se enviarán cuando vuelvas a estar en línea.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Cambios de otro dispositivo que no se pudieron descifrar: $count. Comprueba que todos los dispositivos muestran la misma huella de la clave.';
-  }
-
-  @override
-  String get syncStorageFull =>
-      'El almacenamiento de sincronización de tu cuenta está lleno.';
-
-  @override
-  String get syncServerError =>
-      'La sincronización falló. Se volverá a intentar en breve.';
-
-  @override
-  String get privacyHeadline => 'Tus datos son tuyos';
-
-  @override
-  String get privacyOfflineTitle => 'Funciona sin conexión';
-
-  @override
-  String get privacyOfflineText =>
-      'Toda la app funciona en tu dispositivo. Planifica tu día, edita tus metas y recibe recordatorios sin conexión; los cambios se sincronizan cuando vuelves a estar en línea.';
-
-  @override
-  String get privacySyncTitle => 'Sincroniza en privado';
-
-  @override
-  String get privacySyncText =>
-      'Tu móvil, tu ordenador y tu navegador comparten los mismos planes, con cifrado de extremo a extremo y una clave que solo tienen tus dispositivos. Nuestro servidor guarda datos que no puede leer.';
-
-  @override
-  String get privacyKeyTitle => 'Tu clave de IA nunca sale de tu dispositivo';
-
-  @override
-  String get privacyKeyText =>
-      'Usa tu propia clave de IA: se guarda en el almacenamiento seguro de tu dispositivo y solo va a tu proveedor de IA, nunca a nuestro servidor ni a la sincronización.';
+  String get getsFasterWithPracticeHint =>
+      'Cada repetición lleva algo menos de tiempo que la anterior (hasta la mitad), así caben más al día';
 }

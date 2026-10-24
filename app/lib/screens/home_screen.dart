@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../services/ai_service.dart';
 import '../services/billing_service.dart';
@@ -39,10 +38,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final _objectivesOpened = ValueNotifier<int>(0);
 
   final _guide = SetupGuide.instance;
-  // Whether the guide's current step already has something written, polled
-  // while the guide runs (the tabs save straight to the database).
-  bool _stepDone = false;
-  Timer? _poll;
 
   @override
   void initState() {
@@ -83,7 +78,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _coach.removeListener(_onCoachRequest);
     _guide.removeListener(_onGuideChanged);
-    _poll?.cancel();
     _objectivesOpened.dispose();
     super.dispose();
   }
@@ -129,8 +123,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       color: AppColors.onSurface, fontSize: 12)),
             ),
             TextButton(
-              style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact),
+              style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
               onPressed: _retryServer,
               child: Text(l.retry),
             ),
@@ -148,40 +141,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         null => null,
       };
 
-  /// A new guide step opens its tab and starts watching for its first entry.
+  /// A new guide step opens its tab.
   void _onGuideChanged() {
     final tab = _tabFor(_guide.step);
-    _poll?.cancel();
     setState(() {
-      _stepDone = false;
       if (tab != null) _select(tab);
     });
-    if (_guide.step != null) {
-      _checkStep();
-      _poll = Timer.periodic(const Duration(seconds: 2), (_) => _checkStep());
-    }
-  }
-
-  Future<void> _checkStep() async {
-    final repo = Repository.instance;
-    bool done;
-    try {
-      done = switch (_guide.step) {
-        // Every objective has a deadline (it is required); only count the
-        // ones that also have a metric to work on.
-        GuideStep.objectives => (await repo.objective.getObjectives())
-            .any((o) => o.metrics.isNotEmpty),
-        GuideStep.events => (await repo.annualEvent.getEvents()).isNotEmpty,
-        GuideStep.today => await repo.dayPlan
-                .getPlanForDate(DateUtils.dateOnly(DateTime.now())) !=
-            null,
-        null => true,
-      };
-    } catch (e) {
-      debugPrint('HomeScreen._checkStep failed: $e');
-      done = false;
-    }
-    if (mounted && done != _stepDone) setState(() => _stepDone = done);
   }
 
   void _select(int i) {
@@ -212,16 +177,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     };
     // The last step (Today) ends the guide with "Done".
     final last = step == GuideStep.values.last;
-    // The first time, only events can be skipped and the guide can't be
-    // closed; a replay lifts both restrictions.
+    // "Next" never waits for the step to be done: the user can go through
+    // the guide first and fill things in later. The first time, the guide
+    // can't be closed; a replay can.
     final firstRun = _guide.firstRun;
-    final canSkip = !firstRun || step == GuideStep.events;
-    final waiting = switch (step) {
-      // The step's text already says it.
-      GuideStep.today => null,
-      GuideStep.objectives => l.guideObjectivesWaiting,
-      _ => l.guideWaiting,
-    };
     return Material(
       color: AppColors.violetDim,
       child: SafeArea(
@@ -260,25 +219,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onPressed: step.index > 0 ? _guide.back : null,
                   child: Text(l.back),
                 ),
-                if (!_stepDone && waiting != null)
-                  Expanded(
-                    child: Text(waiting,
-                        style: const TextStyle(
-                            color: AppColors.onSurface, fontSize: 12)),
-                  )
-                else
-                  const Spacer(),
-                if (canSkip)
-                  TextButton(
-                    onPressed: _guide.next,
-                    child: Text(l.guideSkipStep),
-                  ),
+                const Spacer(),
                 FilledButton(
                   // The theme's full-width minimum can't be laid out in a
                   // Row: the button would get no size and never show.
                   style:
                       FilledButton.styleFrom(minimumSize: const Size(96, 44)),
-                  onPressed: _stepDone ? _next : null,
+                  onPressed: _next,
                   child: Text(last ? l.guideDone : l.onboardingNext),
                 ),
               ]),

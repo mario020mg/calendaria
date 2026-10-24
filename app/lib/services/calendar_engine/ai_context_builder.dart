@@ -171,16 +171,18 @@ class AiContextBuilder {
       maxActiveMinutes: TimeUtils.usableMinutes(cfg),
       indicators: [
         for (final s in sessions)
-          BreakdownIndicator(
-            name: s.metric.name,
-            unit: s.metric.unit,
-            repsToday: s.reps,
-            remaining: s.metric.remaining,
-            deadline: _dateOnly(s.metric.deadline),
-            daysLeft:
-                _dateOnly(s.metric.deadline).difference(_dateOnly(date)).inDays,
-            minutes: s.minutes,
-          ),
+          if (s.minutes > 0) // not only extra reps
+            BreakdownIndicator(
+              name: s.metric.name,
+              unit: s.metric.unit,
+              repsToday: s.reps,
+              remaining: s.metric.remaining,
+              deadline: _dateOnly(s.metric.deadline),
+              daysLeft: _dateOnly(s.metric.deadline)
+                  .difference(_dateOnly(date))
+                  .inDays,
+              minutes: s.minutes,
+            ),
       ],
       events: [
         for (final e in todayEvents)
@@ -356,10 +358,17 @@ class AiContextBuilder {
             'unit': s.metric.unit,
             'reps_today': s.reps,
             'whole_reps': s.wholeReps,
-            'minutes_per_rep': s.metric.timePerAction,
+            // Today's reps' average on the practice curve, from how
+            // practised the user is that day (the next rep's time when only
+            // extra reps are left): blocks shrink with steady practice, so
+            // more reps fit in a day, and grow again after days off.
+            'minutes_per_rep': s.metric.minutesPerRepNext(s.reps, date),
             if (s.metric.maxRepsPerDay != null)
               'max_reps_per_day': s.metric.maxRepsPerDay,
             'minutes_today': s.minutes,
+            // More reps the app adds itself into time still free once
+            // every session is placed (see AiService._fillFreeTime).
+            if (s.extraReps > 0) 'extra_reps': s.extraReps,
             'urgency': s.urgency.toStringAsFixed(2),
           },
       ],

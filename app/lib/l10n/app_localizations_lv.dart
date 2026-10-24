@@ -1459,6 +1459,145 @@ class AppLocalizationsLv extends AppLocalizations {
       'Kad ir grūti sākt: atgādinājums 5 minūtes pirms katra bloka un “Vēl joprojām pie tā?”, kad tas beidzas.';
 
   @override
+  String get syncKeyTitle => 'Sinhronizācijas šifrēšana';
+
+  @override
+  String get syncKeySignedOut =>
+      'Pieslēdzies, lai iestatītu pilnībā šifrētu sinhronizāciju starp savām ierīcēm.';
+
+  @override
+  String get syncKeyNone =>
+      'Tavi dati tiek šifrēti šajā ierīcē pirms sinhronizācijas ar atslēgu, kas ir tikai tavām ierīcēm. Izveido atslēgu savā pirmajā ierīcē un ievadi to pašu pārējās.';
+
+  @override
+  String get syncKeyCreate => 'Izveidot atslēgu';
+
+  @override
+  String get syncKeyEnter => 'Man jau ir atslēga';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Atslēga iestatīta šajā ierīcē · nospiedums $fingerprint. Katra ierīce ar to pašu atslēgu rāda to pašu nospiedumu.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Šī ierīce nevarēja droši saglabāt atslēgu. Ievadi to vēlreiz pēc lietotnes restartēšanas.';
+
+  @override
+  String get syncKeyRemove => 'Noņemt atslēgu no šīs ierīces';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sinhronizācija šajā ierīcē apstājas, līdz tu atkal ievadi atslēgu. Tavi dati šeit netiek dzēsti.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Šis ir tavs atkopšanas kods. Pieraksti to vai glabā paroļu pārvaldniekā: tas būs vajadzīgs tavās citās ierīcēs, un neviens, pat ne mēs, to nevar atjaunot. Vari to aizstāt ar savu ieejas frāzi ar vismaz $count rakstzīmēm.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Ievadi atkopšanas kodu vai ieejas frāzi, ko izveidoji savā pirmajā ierīcē.';
+
+  @override
+  String get syncKeyField => 'Atkopšanas kods vai ieejas frāze';
+
+  @override
+  String get syncKeyCopy => 'Kopēt';
+
+  @override
+  String get syncKeyCopied => 'Nokopēts';
+
+  @override
+  String get syncKeySavedCheck => 'Esmu to saglabājis drošā vietā';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Izmanto vismaz $count rakstzīmes.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Veido atslēgu…';
+
+  @override
+  String get syncKeyError => 'Neizdevās izveidot atslēgu. Mēģini vēlreiz.';
+
+  @override
+  String get syncTitle => 'Sinhronizācija';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifrē savus plānus, mērķus, notikumus un iestatījumus šajā ierīcē un sinhronizē tos ar citām savām ierīcēm.';
+
+  @override
+  String get syncNever => 'Vēl nav sinhronizēts';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Pēdējā sinhronizācija: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sinhronizē…';
+
+  @override
+  String get syncNow => 'Sinhronizēt tagad';
+
+  @override
+  String syncPending(Object count) {
+    return 'Izmaiņas, kas gaida nosūtīšanu: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Pieraksties, lai sinhronizētu starp savām ierīcēm.';
+
+  @override
+  String get syncNeedsKey =>
+      'Lai sāktu, zemāk iestati sinhronizācijas atslēgu.';
+
+  @override
+  String get syncOffline =>
+      'Bezsaistē. Izmaiņas ir saglabātas šajā ierīcē un tiks nosūtītas, kad atkal būsi tiešsaistē.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Izmaiņas no citas ierīces, kuras neizdevās atšifrēt: $count. Pārbaudi, vai visas ierīces rāda vienādu atslēgas pirkstu nospiedumu.';
+  }
+
+  @override
+  String get syncStorageFull => 'Tava konta sinhronizācijas krātuve ir pilna.';
+
+  @override
+  String get syncServerError =>
+      'Sinhronizācija neizdevās. Drīz tiks mēģināts vēlreiz.';
+
+  @override
+  String get privacyHeadline => 'Tavi dati pieder tev';
+
+  @override
+  String get privacyOfflineTitle => 'Darbojas bezsaistē';
+
+  @override
+  String get privacyOfflineText =>
+      'Visa lietotne darbojas tavā ierīcē. Plāno dienu, labo mērķus un saņem atgādinājumus bez savienojuma; izmaiņas sinhronizējas, kad atkal esi tiešsaistē.';
+
+  @override
+  String get privacySyncTitle => 'Sinhronizē privāti';
+
+  @override
+  String get privacySyncText =>
+      'Tavs tālrunis, dators un pārlūks kopīgo tos pašus plānus, šifrētus no gala līdz galam ar atslēgu, kas ir tikai tavām ierīcēm. Mūsu serveris glabā datus, kurus tas nevar izlasīt.';
+
+  @override
+  String get privacyKeyTitle => 'Tava MI atslēga nekad nepamet tavu ierīci';
+
+  @override
+  String get privacyKeyText =>
+      'Izmanto savu MI atslēgu: tā paliek tavas ierīces drošajā krātuvē un tiek sūtīta tikai tavam MI pakalpojumu sniedzējam, nekad mūsu serverim un nekad sinhronizācijā.';
+
+  @override
   String get signInTitle => 'Pieteikties vai izveidot kontu';
 
   @override
@@ -2069,142 +2208,81 @@ class AppLocalizationsLv extends AppLocalizations {
   String get aiRecommended => 'Ieteicams';
 
   @override
-  String get syncKeyTitle => 'Sinhronizācijas šifrēšana';
+  String get recapTitle => 'Vakardienas progress';
 
   @override
-  String get syncKeySignedOut =>
-      'Pieslēdzies, lai iestatītu pilnībā šifrētu sinhronizāciju starp savām ierīcēm.';
+  String get recapIntro =>
+      'Lūk, ko jūs vakar paveicāt un cik tuvāk tas jūs pievirzīja:';
 
   @override
-  String get syncKeyNone =>
-      'Tavi dati tiek šifrēti šajā ierīcē pirms sinhronizācijas ar atslēgu, kas ir tikai tavām ierīcēm. Izveido atslēgu savā pirmajā ierīcē un ievadi to pašu pārējās.';
-
-  @override
-  String get syncKeyCreate => 'Izveidot atslēgu';
-
-  @override
-  String get syncKeyEnter => 'Man jau ir atslēga';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Atslēga iestatīta šajā ierīcē · nospiedums $fingerprint. Katra ierīce ar to pašu atslēgu rāda to pašu nospiedumu.';
+  String recapReps(String done, String progress) {
+    return '$done vakar · tagad $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'Šī ierīce nevarēja droši saglabāt atslēgu. Ievadi to vēlreiz pēc lietotnes restartēšanas.';
-
-  @override
-  String get syncKeyRemove => 'Noņemt atslēgu no šīs ierīces';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'Sinhronizācija šajā ierīcē apstājas, līdz tu atkal ievadi atslēgu. Tavi dati šeit netiek dzēsti.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'Šis ir tavs atkopšanas kods. Pieraksti to vai glabā paroļu pārvaldniekā: tas būs vajadzīgs tavās citās ierīcēs, un neviens, pat ne mēs, to nevar atjaunot. Vari to aizstāt ar savu ieejas frāzi ar vismaz $count rakstzīmēm.';
+  String recapValue(String change, String goal) {
+    return '$change · mērķis $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Ievadi atkopšanas kodu vai ieejas frāzi, ko izveidoji savā pirmajā ierīcē.';
-
-  @override
-  String get syncKeyField => 'Atkopšanas kods vai ieejas frāze';
-
-  @override
-  String get syncKeyCopy => 'Kopēt';
-
-  @override
-  String get syncKeyCopied => 'Nokopēts';
-
-  @override
-  String get syncKeySavedCheck => 'Esmu to saglabājis drošā vietā';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Izmanto vismaz $count rakstzīmes.';
+  String recapCloser(String percent) {
+    return 'par $percent% tuvāk mērķim';
   }
 
   @override
-  String get syncKeyDeriving => 'Veido atslēgu…';
+  String get recapContinue => 'Aiziet';
 
   @override
-  String get syncKeyError => 'Neizdevās izveidot atslēgu. Mēģini vēlreiz.';
+  String get reviewChip => 'Rādītāji izpildīti · kā gāja?';
 
   @override
-  String get syncTitle => 'Sinhronizācija';
+  String get reviewAchievedChip => 'Sasniegts';
 
   @override
-  String get syncSwitchHint =>
-      'Šifrē savus plānus, mērķus, notikumus un iestatījumus šajā ierīcē un sinhronizē tos ar citām savām ierīcēm.';
+  String get reviewMissedChip => 'Nav sasniegts';
 
   @override
-  String get syncNever => 'Vēl nav sinhronizēts';
+  String get reviewTitle => 'Visi rādītāji izpildīti 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Pēdējā sinhronizācija: $time';
+  String reviewQuestion(String goal) {
+    return 'Vai sasniedzāt „$goal”?';
   }
 
   @override
-  String get syncSyncing => 'Sinhronizē…';
+  String get reviewYes => 'Jā, sasniedzu';
 
   @override
-  String get syncNow => 'Sinhronizēt tagad';
+  String get reviewNo => 'Ne gluži';
 
   @override
-  String syncPending(Object count) {
-    return 'Izmaiņas, kas gaida nosūtīšanu: $count';
+  String get reviewWhatWrong => 'Kas nogāja greizi?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'Piem., izgāju visas nodarbības, bet joprojām nevaru sarunāties';
+
+  @override
+  String get reviewNewWithAi => 'Jauns mērķis ar MI';
+
+  @override
+  String get reviewRetry => 'Mēģināšu pats vēlreiz';
+
+  @override
+  String get reviewJustSave => 'Tikai saglabāt';
+
+  @override
+  String get reviewCongrats => 'Apsveicam! Mērķis sasniegts.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'Mans mērķis bija „$goal”. Izpildīju visus tā rādītājus, bet to nesasniedzu. Kas nogāja greizi: $note. Izveido man jaunu mērķi, kas to izlabo.';
   }
 
   @override
-  String get syncSignedOut =>
-      'Pieraksties, lai sinhronizētu starp savām ierīcēm.';
+  String get getsFasterWithPractice => 'Ar praksi kļūst ātrāk';
 
   @override
-  String get syncNeedsKey =>
-      'Lai sāktu, zemāk iestati sinhronizācijas atslēgu.';
-
-  @override
-  String get syncOffline =>
-      'Bezsaistē. Izmaiņas ir saglabātas šajā ierīcē un tiks nosūtītas, kad atkal būsi tiešsaistē.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Izmaiņas no citas ierīces, kuras neizdevās atšifrēt: $count. Pārbaudi, vai visas ierīces rāda vienādu atslēgas pirkstu nospiedumu.';
-  }
-
-  @override
-  String get syncStorageFull =>
-      'Tava konta sinhronizācijas krātuve ir pilna.';
-
-  @override
-  String get syncServerError =>
-      'Sinhronizācija neizdevās. Drīz tiks mēģināts vēlreiz.';
-
-  @override
-  String get privacyHeadline => 'Tavi dati pieder tev';
-
-  @override
-  String get privacyOfflineTitle => 'Darbojas bezsaistē';
-
-  @override
-  String get privacyOfflineText =>
-      'Visa lietotne darbojas tavā ierīcē. Plāno dienu, labo mērķus un saņem atgādinājumus bez savienojuma; izmaiņas sinhronizējas, kad atkal esi tiešsaistē.';
-
-  @override
-  String get privacySyncTitle => 'Sinhronizē privāti';
-
-  @override
-  String get privacySyncText =>
-      'Tavs tālrunis, dators un pārlūks kopīgo tos pašus plānus, šifrētus no gala līdz galam ar atslēgu, kas ir tikai tavām ierīcēm. Mūsu serveris glabā datus, kurus tas nevar izlasīt.';
-
-  @override
-  String get privacyKeyTitle => 'Tava MI atslēga nekad nepamet tavu ierīci';
-
-  @override
-  String get privacyKeyText =>
-      'Izmanto savu MI atslēgu: tā paliek tavas ierīces drošajā krātuvē un tiek sūtīta tikai tavam MI pakalpojumu sniedzējam, nekad mūsu serverim un nekad sinhronizācijā.';
+  String get getsFasterWithPracticeHint =>
+      'Katrs atkārtojums aizņem nedaudz mazāk laika nekā iepriekšējais (līdz pusei), tāpēc dienā ietilpst vairāk';
 }

@@ -95,17 +95,34 @@ class ObjectiveDao {
   }
 
   /// Adds [delta] (negative to undo) to a metric's `current`, never going
-  /// below 0 -- used when a day block for that metric is marked (un)done.
-  /// A single UPDATE, so it can't race a stale in-memory copy of the
-  /// metric. Does nothing if the metric no longer exists or is deleted.
-  Future<void> addIndicatorProgress(int metricId, double delta) async {
+  /// below 0 -- used when a day block for that metric is marked (un)done --
+  /// and counts it in the practice level as of [on] (today by default, see
+  /// `Metric.practised`). Read and written in one transaction, so it can't
+  /// race a stale in-memory copy of the metric. Does nothing if the metric
+  /// no longer exists or is deleted.
+  Future<void> addIndicatorProgress(int metricId, double delta,
+      {DateTime? on}) async {
     final d = await _appDb.db;
     final s = (await ChangeTracker.instance.ready(d)).next();
-    await d.rawUpdate(
-      'UPDATE metrics SET current = MAX(0, current + ?), '
-      'updated_at = ?, device_id = ? WHERE id = ? AND deleted = 0',
-      [delta, s.updatedAt, s.deviceId, metricId],
-    );
+    await d.transaction((txn) async {
+      final rows = await txn.query('metrics',
+          where: 'id = ? AND deleted = 0', whereArgs: [metricId], limit: 1);
+      if (rows.isEmpty) return;
+      final m =
+          Metric.fromMap(rows.first).practised(delta, on ?? DateTime.now());
+      await txn.rawUpdate(
+        'UPDATE metrics SET current = MAX(0, current + ?), practice = ?, '
+        'last_practiced = ?, updated_at = ?, device_id = ? WHERE id = ?',
+        [
+          delta,
+          m.practice,
+          m.lastPracticed?.toIso8601String().substring(0, 10),
+          s.updatedAt,
+          s.deviceId,
+          metricId,
+        ],
+      );
+    });
   }
 
   /// Turns every saved rep over 2 hours into more, shorter reps with the
@@ -196,6 +213,9 @@ class ObjectiveDao {
             deadline: m.deadline,
             timePerAction: m.timePerAction,
             maxRepsPerDay: m.maxRepsPerDay,
+            learningRate: m.learningRate,
+            practice: m.practice,
+            lastPracticed: m.lastPracticed,
           ).toMap()),
         );
       }
@@ -260,6 +280,9 @@ class ObjectiveDao {
             deadline: m.deadline,
             timePerAction: m.timePerAction,
             maxRepsPerDay: m.maxRepsPerDay,
+            learningRate: m.learningRate,
+            practice: m.practice,
+            lastPracticed: m.lastPracticed,
           ).toMap()),
         );
       }

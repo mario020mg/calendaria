@@ -20,6 +20,7 @@ import '../services/calendar_sync_service.dart';
 import '../services/calendar_sync_settings.dart';
 import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
+import '../services/yesterday_recap.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
 import '../widgets/external_event_block.dart';
@@ -52,8 +53,7 @@ class TodayScreen extends StatefulWidget {
   State<TodayScreen> createState() => _TodayScreenState();
 }
 
-class _TodayScreenState extends State<TodayScreen>
-    with WidgetsBindingObserver {
+class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   // ── State ──────────────────────────────────────────────────────────────────
   DayPlan? _plan;
   bool _loading = true;
@@ -116,7 +116,10 @@ class _TodayScreenState extends State<TodayScreen>
     WidgetsBinding.instance.addObserver(this);
     PlanNotifications.instance.coachRequest.addListener(_onCoachRequest);
     // A notification that opened the app may have asked already.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _onCoachRequest());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _onCoachRequest();
+      _showYesterdayRecap();
+    });
     // Tick every 30 seconds to keep "now" metric and date fresh.
     _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (mounted) setState(() => _now = DateTime.now());
@@ -714,6 +717,87 @@ class _TodayScreenState extends State<TodayScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && !_generating) _load();
+    if (state == AppLifecycleState.resumed) _showYesterdayRecap();
+  }
+
+  // ── Yesterday's recap ──────────────────────────────────────────────────────
+
+  bool _recapShowing = false;
+
+  /// The first time the app opens each day: what yesterday's work did for
+  /// each goal (see YesterdayRecap). Nothing when yesterday moved no goal.
+  Future<void> _showYesterdayRecap() async {
+    if (_recapShowing) return;
+    _recapShowing = true;
+    try {
+      final today = DateUtils.dateOnly(DateTime.now());
+      final List<RecapItem> items;
+      try {
+        if (!await YesterdayRecap.firstOpenToday(today)) return;
+        items = YesterdayRecap.build(
+          yesterdayPlan: await _dayPlanDao
+              .getPlanForDate(today.subtract(const Duration(days: 1))),
+          objectives: await _objectiveDao.getObjectives(),
+          today: today,
+        );
+      } catch (e) {
+        debugPrint('TodayScreen._showYesterdayRecap failed: $e');
+        return;
+      }
+      if (items.isEmpty || !mounted) return;
+      final l = context.l10n;
+      String n(double v) => NumberFormat.decimalPattern(context.dateLocale)
+          .format(double.parse(v.toStringAsFixed(1)));
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: const Color(0xFF1A1A26),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Text(l.recapTitle),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.recapIntro,
+                    style: const TextStyle(color: Color(0xFF9090A8))),
+                for (final i in items) ...[
+                  const SizedBox(height: 14),
+                  Text(i.name,
+                      style: const TextStyle(fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 2),
+                  Text(
+                    i.before == null
+                        ? l.recapReps('+${n(i.done)} ${i.unit}',
+                            '${n(i.now)} / ${n(i.target)} ${i.unit}')
+                        : l.recapValue(
+                            '${n(i.before!)} → ${n(i.now)} ${i.unit}',
+                            '${n(i.target)} ${i.unit}'),
+                    style: const TextStyle(color: Color(0xFF9090A8)),
+                  ),
+                  Text(l.recapCloser(n(i.closerPct)),
+                      style: const TextStyle(
+                          color: Color(0xFF4ADE80),
+                          fontWeight: FontWeight.w600)),
+                ],
+              ],
+            ),
+          ),
+          actions: [
+            FilledButton(
+              style: FilledButton.styleFrom(
+                  minimumSize: compactButtonSize,
+                  backgroundColor: const Color(0xFF7C6AF7)),
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l.recapContinue),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      _recapShowing = false;
+    }
   }
 
   /// A coach notification's "Move to later" (or a tap on "still on it?")
@@ -1281,7 +1365,8 @@ class _TodayScreenState extends State<TodayScreen>
         if (e.endMinute > cursor) cursor = e.endMinute;
       }
       if (end > cursor) {
-        items.add(_TimelineItem.plan(i, _freePiece(b, cursor, end), cursor, end));
+        items.add(
+            _TimelineItem.plan(i, _freePiece(b, cursor, end), cursor, end));
       }
     }
     for (final e in busy) {
@@ -1339,13 +1424,13 @@ class _TodayScreenState extends State<TodayScreen>
                     context,
                     item.block!,
                     width: tileWidth,
-                    durationHeight: (item.end - item.start) *
-                        _TimelineLayout.minuteHeight,
+                    durationHeight:
+                        (item.end - item.start) * _TimelineLayout.minuteHeight,
                   )
                 : ExternalEventBlock.heightFor(
                     context,
-                    durationHeight: (item.end - item.start) *
-                        _TimelineLayout.minuteHeight,
+                    durationHeight:
+                        (item.end - item.start) * _TimelineLayout.minuteHeight,
                   ),
         ]);
         _timelineLayout = layout;
@@ -1680,8 +1765,8 @@ class _TimelineItem {
   final int start;
   final int end;
 
-  const _TimelineItem.plan(int this.index, DayBlock this.block, this.start,
-      this.end)
+  const _TimelineItem.plan(
+      int this.index, DayBlock this.block, this.start, this.end)
       : meeting = null;
 
   _TimelineItem.meeting(ExternalBusyBlock event)

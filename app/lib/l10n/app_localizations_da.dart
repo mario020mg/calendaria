@@ -1459,6 +1459,145 @@ class AppLocalizationsDa extends AppLocalizations {
       'Når det er svært at komme i gang: en påmindelse 5 minutter før hver blok og et \"stadig i gang?\", når den slutter.';
 
   @override
+  String get syncKeyTitle => 'Kryptering af synkronisering';
+
+  @override
+  String get syncKeySignedOut =>
+      'Log ind for at slå end-to-end-krypteret synkronisering mellem dine enheder til.';
+
+  @override
+  String get syncKeyNone =>
+      'Dine data krypteres på denne enhed, før de synkroniseres, med en nøgle som kun dine enheder har. Opret nøglen på din første enhed, og indtast den samme på de andre.';
+
+  @override
+  String get syncKeyCreate => 'Opret nøgle';
+
+  @override
+  String get syncKeyEnter => 'Jeg har allerede en nøgle';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Nøgle sat op på denne enhed · fingeraftryk $fingerprint. Alle enheder med samme nøgle viser samme fingeraftryk.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Denne enhed kunne ikke gemme nøglen sikkert. Indtast den igen, når du har genstartet appen.';
+
+  @override
+  String get syncKeyRemove => 'Fjern nøglen fra denne enhed';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synkroniseringen stopper på denne enhed, indtil du indtaster nøglen igen. Dine data her slettes ikke.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Dette er din gendannelseskode. Skriv den ned, eller gem den i en adgangskodeadministrator: du får brug for den på dine andre enheder, og ingen, heller ikke vi, kan gendanne den. Du kan erstatte den med din egen adgangssætning på mindst $count tegn.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Indtast den gendannelseskode eller adgangssætning, du oprettede på din første enhed.';
+
+  @override
+  String get syncKeyField => 'Gendannelseskode eller adgangssætning';
+
+  @override
+  String get syncKeyCopy => 'Kopiér';
+
+  @override
+  String get syncKeyCopied => 'Kopieret';
+
+  @override
+  String get syncKeySavedCheck => 'Jeg har gemt den et sikkert sted';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Brug mindst $count tegn.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Opretter nøglen…';
+
+  @override
+  String get syncKeyError => 'Nøglen kunne ikke oprettes. Prøv igen.';
+
+  @override
+  String get syncTitle => 'Synkronisering';
+
+  @override
+  String get syncSwitchHint =>
+      'Kryptér dine planer, mål, begivenheder og indstillinger på denne enhed, og synkroniser dem med dine andre enheder.';
+
+  @override
+  String get syncNever => 'Ikke synkroniseret endnu';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Senest synkroniseret: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synkroniserer…';
+
+  @override
+  String get syncNow => 'Synkroniser nu';
+
+  @override
+  String syncPending(Object count) {
+    return 'Ændringer, der venter på at blive sendt: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Log ind for at synkronisere mellem dine enheder.';
+
+  @override
+  String get syncNeedsKey =>
+      'Opret synkroniseringsnøglen nedenfor for at komme i gang.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Dine ændringer er gemt på denne enhed og sendes, når du er online igen.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Ændringer fra en anden enhed, der ikke kunne dekrypteres: $count. Tjek, at alle enheder viser det samme nøglefingeraftryk.';
+  }
+
+  @override
+  String get syncStorageFull => 'Din kontos synkroniseringslager er fuldt.';
+
+  @override
+  String get syncServerError =>
+      'Synkroniseringen mislykkedes. Den prøver igen om lidt.';
+
+  @override
+  String get privacyHeadline => 'Dine data er dine';
+
+  @override
+  String get privacyOfflineTitle => 'Virker offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Hele appen kører på din enhed. Planlæg din dag, redigér mål og få påmindelser uden forbindelse; ændringer synkroniseres, når du er online igen.';
+
+  @override
+  String get privacySyncTitle => 'Synkroniserer privat';
+
+  @override
+  String get privacySyncText =>
+      'Din telefon, computer og browser deler de samme planer, end-to-end-krypteret med en nøgle, som kun dine enheder har. Vores server gemmer data, den ikke kan læse.';
+
+  @override
+  String get privacyKeyTitle => 'Din AI-nøgle forlader aldrig din enhed';
+
+  @override
+  String get privacyKeyText =>
+      'Brug din egen AI-nøgle: den ligger i din enheds sikre lager og sendes kun til din AI-udbyder, aldrig til vores server og aldrig med i synkroniseringen.';
+
+  @override
   String get signInTitle => 'Log ind eller opret konto';
 
   @override
@@ -2069,141 +2208,81 @@ class AppLocalizationsDa extends AppLocalizations {
   String get aiRecommended => 'Anbefalet';
 
   @override
-  String get syncKeyTitle => 'Kryptering af synkronisering';
+  String get recapTitle => 'Gårsdagens fremskridt';
 
   @override
-  String get syncKeySignedOut =>
-      'Log ind for at slå end-to-end-krypteret synkronisering mellem dine enheder til.';
+  String get recapIntro =>
+      'Det her gjorde du i går, og så meget tættere kom du:';
 
   @override
-  String get syncKeyNone =>
-      'Dine data krypteres på denne enhed, før de synkroniseres, med en nøgle som kun dine enheder har. Opret nøglen på din første enhed, og indtast den samme på de andre.';
-
-  @override
-  String get syncKeyCreate => 'Opret nøgle';
-
-  @override
-  String get syncKeyEnter => 'Jeg har allerede en nøgle';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Nøgle sat op på denne enhed · fingeraftryk $fingerprint. Alle enheder med samme nøgle viser samme fingeraftryk.';
+  String recapReps(String done, String progress) {
+    return '$done i går · nu $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'Denne enhed kunne ikke gemme nøglen sikkert. Indtast den igen, når du har genstartet appen.';
-
-  @override
-  String get syncKeyRemove => 'Fjern nøglen fra denne enhed';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'Synkroniseringen stopper på denne enhed, indtil du indtaster nøglen igen. Dine data her slettes ikke.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'Dette er din gendannelseskode. Skriv den ned, eller gem den i en adgangskodeadministrator: du får brug for den på dine andre enheder, og ingen, heller ikke vi, kan gendanne den. Du kan erstatte den med din egen adgangssætning på mindst $count tegn.';
+  String recapValue(String change, String goal) {
+    return '$change · mål $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Indtast den gendannelseskode eller adgangssætning, du oprettede på din første enhed.';
-
-  @override
-  String get syncKeyField => 'Gendannelseskode eller adgangssætning';
-
-  @override
-  String get syncKeyCopy => 'Kopiér';
-
-  @override
-  String get syncKeyCopied => 'Kopieret';
-
-  @override
-  String get syncKeySavedCheck => 'Jeg har gemt den et sikkert sted';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Brug mindst $count tegn.';
+  String recapCloser(String percent) {
+    return '$percent % tættere på målet';
   }
 
   @override
-  String get syncKeyDeriving => 'Opretter nøglen…';
+  String get recapContinue => 'Kom så';
 
   @override
-  String get syncKeyError => 'Nøglen kunne ikke oprettes. Prøv igen.';
+  String get reviewChip => 'Indikatorer klaret · hvordan gik det?';
 
   @override
-  String get syncTitle => 'Synkronisering';
+  String get reviewAchievedChip => 'Nået';
 
   @override
-  String get syncSwitchHint =>
-      'Kryptér dine planer, mål, begivenheder og indstillinger på denne enhed, og synkroniser dem med dine andre enheder.';
+  String get reviewMissedChip => 'Ikke nået';
 
   @override
-  String get syncNever => 'Ikke synkroniseret endnu';
+  String get reviewTitle => 'Alle indikatorer klaret 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Senest synkroniseret: $time';
+  String reviewQuestion(String goal) {
+    return 'Nåede du „$goal“?';
   }
 
   @override
-  String get syncSyncing => 'Synkroniserer…';
+  String get reviewYes => 'Ja, jeg nåede det';
 
   @override
-  String get syncNow => 'Synkroniser nu';
+  String get reviewNo => 'Ikke helt';
 
   @override
-  String syncPending(Object count) {
-    return 'Ændringer, der venter på at blive sendt: $count';
+  String get reviewWhatWrong => 'Hvad gik galt?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'F.eks. jeg tog alle lektionerne, men kan stadig ikke føre en samtale';
+
+  @override
+  String get reviewNewWithAi => 'Nyt mål med AI';
+
+  @override
+  String get reviewRetry => 'Prøv igen selv';
+
+  @override
+  String get reviewJustSave => 'Gem bare';
+
+  @override
+  String get reviewCongrats => 'Tillykke! Målet er nået.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'Mit mål var „$goal“. Jeg klarede alle indikatorerne, men nåede det ikke. Hvad gik galt: $note. Lav et nyt mål til mig, der retter op på det.';
   }
 
   @override
-  String get syncSignedOut =>
-      'Log ind for at synkronisere mellem dine enheder.';
+  String get getsFasterWithPractice => 'Går hurtigere med øvelse';
 
   @override
-  String get syncNeedsKey =>
-      'Opret synkroniseringsnøglen nedenfor for at komme i gang.';
-
-  @override
-  String get syncOffline =>
-      'Offline. Dine ændringer er gemt på denne enhed og sendes, når du er online igen.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Ændringer fra en anden enhed, der ikke kunne dekrypteres: $count. Tjek, at alle enheder viser det samme nøglefingeraftryk.';
-  }
-
-  @override
-  String get syncStorageFull => 'Din kontos synkroniseringslager er fuldt.';
-
-  @override
-  String get syncServerError =>
-      'Synkroniseringen mislykkedes. Den prøver igen om lidt.';
-
-  @override
-  String get privacyHeadline => 'Dine data er dine';
-
-  @override
-  String get privacyOfflineTitle => 'Virker offline';
-
-  @override
-  String get privacyOfflineText =>
-      'Hele appen kører på din enhed. Planlæg din dag, redigér mål og få påmindelser uden forbindelse; ændringer synkroniseres, når du er online igen.';
-
-  @override
-  String get privacySyncTitle => 'Synkroniserer privat';
-
-  @override
-  String get privacySyncText =>
-      'Din telefon, computer og browser deler de samme planer, end-to-end-krypteret med en nøgle, som kun dine enheder har. Vores server gemmer data, den ikke kan læse.';
-
-  @override
-  String get privacyKeyTitle => 'Din AI-nøgle forlader aldrig din enhed';
-
-  @override
-  String get privacyKeyText =>
-      'Brug din egen AI-nøgle: den ligger i din enheds sikre lager og sendes kun til din AI-udbyder, aldrig til vores server og aldrig med i synkroniseringen.';
+  String get getsFasterWithPracticeHint =>
+      'Hver gentagelse tager lidt kortere tid end den forrige (ned til det halve), så flere kan nås på en dag';
 }

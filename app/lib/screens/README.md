@@ -827,6 +827,15 @@ provider plus the trimmed key and model, and still also disables while
 `_saving`/`_reloadingKey`. Both buttons carry their colour in
 `TextButton.styleFrom(foregroundColor:)` so the disabled state greys out.
 
+Settings saves on its own (supersedes the above for `settings_screen.dart`;
+AI settings keeps its button): no "Guardar" in the app bar. Every change
+calls `_save()` — time pickers, starters, activation chips and the
+online-only switch right away, the sliders on `onChangeEnd`, the city field
+600 ms after typing stops (and on dispose if still pending). Saves are
+chained on `_saveChain` so they land in order. An invalid usable window is
+shown in red under the hours card and not saved: the last saved window
+(`_savedCfg`) is written instead, so other fields still save.
+
 Visible template delete and empty-state buttons (cycle #52, objective 5):
 `templates_screen.dart` no longer wraps cards in a `Dismissible`. Deleting a
 week template now happens in `template_form_screen.dart`'s AppBar, in edit

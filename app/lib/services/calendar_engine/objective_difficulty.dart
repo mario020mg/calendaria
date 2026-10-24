@@ -126,8 +126,8 @@ class ObjectiveDifficulty {
         overdue++;
         deadline = start;
       }
-      workByDeadline[deadline] =
-          (workByDeadline[deadline] ?? 0) + m.remaining * m.timePerAction;
+      workByDeadline[deadline] = (workByDeadline[deadline] ?? 0) +
+          m.minutesForReps(m.levelOn(start), m.remaining);
     }
     final deadlines = workByDeadline.keys.toList()..sort();
     final lastDeadline = deadlines.last;
@@ -176,6 +176,37 @@ class ObjectiveDifficulty {
       tightestDeadline: tightest,
       lastDeadline: lastDeadline,
     );
+  }
+
+  /// Minutes a day a new goal could get until [until]: the average free
+  /// time per day (as [freeMinutesOn] counts it) minus what the existing
+  /// objectives' indicators need a day to stay on pace. Never below 0.
+  static int spareMinutesPerDay({
+    required List<Objective> objectives,
+    required UserConfig cfg,
+    required List<WeekTemplate> templates,
+    required List<AnnualEvent> events,
+    required DateTime today,
+    required DateTime until,
+  }) {
+    final start = _dateOnly(today);
+    final end = _dateOnly(until);
+    var days = 0;
+    var free = 0;
+    for (var d = start;
+        d.isBefore(end) && days < 366;
+        d = DateTime(d.year, d.month, d.day + 1)) {
+      free += freeMinutesOn(d, cfg: cfg, templates: templates, events: events);
+      days++;
+    }
+    if (days == 0) {
+      free =
+          freeMinutesOn(start, cfg: cfg, templates: templates, events: events);
+      days = 1;
+    }
+    final spare = free / days -
+        ObjectivePacing.recommendedMinutesToday(objectives, today);
+    return spare < 0 ? 0 : spare.round();
   }
 
   static DifficultyLevel levelFor(double load) {

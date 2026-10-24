@@ -1465,6 +1465,143 @@ class AppLocalizationsCs extends AppLocalizations {
       'Když je těžké začít: upozornění 5 minut před každým blokem a „Pořád na tom?“, když skončí.';
 
   @override
+  String get syncKeyTitle => 'Šifrování synchronizace';
+
+  @override
+  String get syncKeySignedOut =>
+      'Přihlas se a nastav synchronizaci mezi svými zařízeními šifrovanou end-to-end.';
+
+  @override
+  String get syncKeyNone =>
+      'Tvoje data se před synchronizací šifrují na tomto zařízení klíčem, který mají jen tvoje zařízení. Vytvoř klíč na prvním zařízení a na ostatních zadej ten stejný.';
+
+  @override
+  String get syncKeyCreate => 'Vytvořit klíč';
+
+  @override
+  String get syncKeyEnter => 'Už mám klíč';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Klíč nastaven na tomto zařízení · otisk $fingerprint. Každé zařízení se stejným klíčem ukazuje stejný otisk.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Toto zařízení nemohlo klíč bezpečně uložit. Po restartu aplikace ho zadej znovu.';
+
+  @override
+  String get syncKeyRemove => 'Odebrat klíč z tohoto zařízení';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synchronizace se na tomto zařízení zastaví, dokud klíč znovu nezadáš. Tvoje data tady se nesmažou.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Toto je tvůj kód pro obnovení. Zapiš si ho nebo ho ulož do správce hesel: budeš ho potřebovat na ostatních zařízeních a nikdo, ani my, ho nedokáže obnovit. Můžeš ho nahradit vlastní heslovou frází o délce aspoň $count znaků.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Zadej kód pro obnovení nebo heslovou frázi, kterou jsi vytvořil na prvním zařízení.';
+
+  @override
+  String get syncKeyField => 'Kód pro obnovení nebo heslová fráze';
+
+  @override
+  String get syncKeyCopy => 'Kopírovat';
+
+  @override
+  String get syncKeyCopied => 'Zkopírováno';
+
+  @override
+  String get syncKeySavedCheck => 'Uložil jsem ho na bezpečné místo';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Použij aspoň $count znaků.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Vytváření klíče…';
+
+  @override
+  String get syncKeyError => 'Klíč se nepodařilo vytvořit. Zkus to znovu.';
+
+  @override
+  String get syncTitle => 'Synchronizace';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifruj plány, cíle, události a nastavení na tomto zařízení a synchronizuj je s ostatními zařízeními.';
+
+  @override
+  String get syncNever => 'Zatím nesynchronizováno';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Naposledy synchronizováno: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synchronizace…';
+
+  @override
+  String get syncNow => 'Synchronizovat nyní';
+
+  @override
+  String syncPending(Object count) {
+    return 'Změny čekající na odeslání: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Pro synchronizaci mezi zařízeními se přihlas.';
+
+  @override
+  String get syncNeedsKey =>
+      'Pro zahájení synchronizace nastav níže synchronizační klíč.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Změny jsou uložené v tomto zařízení a odešlou se, až budeš znovu online.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Změny z jiného zařízení, které nešlo dešifrovat: $count. Zkontroluj, že všechna zařízení ukazují stejný otisk klíče.';
+  }
+
+  @override
+  String get syncStorageFull => 'Úložiště synchronizace tvého účtu je plné.';
+
+  @override
+  String get syncServerError => 'Synchronizace selhala. Brzy se zkusí znovu.';
+
+  @override
+  String get privacyHeadline => 'Tvoje data patří tobě';
+
+  @override
+  String get privacyOfflineTitle => 'Funguje offline';
+
+  @override
+  String get privacyOfflineText =>
+      'Celá aplikace běží v tvém zařízení. Plánuj den, upravuj cíle a dostávej připomínky bez připojení; změny se synchronizují, jakmile budeš znovu online.';
+
+  @override
+  String get privacySyncTitle => 'Synchronizuje soukromě';
+
+  @override
+  String get privacySyncText =>
+      'Telefon, počítač i prohlížeč sdílejí stejné plány, šifrované end-to-end klíčem, který mají jen tvoje zařízení. Náš server ukládá data, která nedokáže přečíst.';
+
+  @override
+  String get privacyKeyTitle => 'Tvůj klíč k AI nikdy neopustí tvoje zařízení';
+
+  @override
+  String get privacyKeyText =>
+      'Použij vlastní klíč k AI: zůstává v zabezpečeném úložišti tvého zařízení a jde jen k tvému poskytovateli AI, nikdy na náš server ani do synchronizace.';
+
+  @override
   String get signInTitle => 'Přihlásit se nebo vytvořit účet';
 
   @override
@@ -2074,139 +2211,81 @@ class AppLocalizationsCs extends AppLocalizations {
   String get aiRecommended => 'Doporučeno';
 
   @override
-  String get syncKeyTitle => 'Šifrování synchronizace';
+  String get recapTitle => 'Včerejší pokrok';
 
   @override
-  String get syncKeySignedOut =>
-      'Přihlas se a nastav synchronizaci mezi svými zařízeními šifrovanou end-to-end.';
+  String get recapIntro =>
+      'Tohle jste včera udělali a o kolik blíž vás to posunulo:';
 
   @override
-  String get syncKeyNone =>
-      'Tvoje data se před synchronizací šifrují na tomto zařízení klíčem, který mají jen tvoje zařízení. Vytvoř klíč na prvním zařízení a na ostatních zadej ten stejný.';
-
-  @override
-  String get syncKeyCreate => 'Vytvořit klíč';
-
-  @override
-  String get syncKeyEnter => 'Už mám klíč';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Klíč nastaven na tomto zařízení · otisk $fingerprint. Každé zařízení se stejným klíčem ukazuje stejný otisk.';
+  String recapReps(String done, String progress) {
+    return '$done včera · teď $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'Toto zařízení nemohlo klíč bezpečně uložit. Po restartu aplikace ho zadej znovu.';
-
-  @override
-  String get syncKeyRemove => 'Odebrat klíč z tohoto zařízení';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'Synchronizace se na tomto zařízení zastaví, dokud klíč znovu nezadáš. Tvoje data tady se nesmažou.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'Toto je tvůj kód pro obnovení. Zapiš si ho nebo ho ulož do správce hesel: budeš ho potřebovat na ostatních zařízeních a nikdo, ani my, ho nedokáže obnovit. Můžeš ho nahradit vlastní heslovou frází o délce aspoň $count znaků.';
+  String recapValue(String change, String goal) {
+    return '$change · cíl $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Zadej kód pro obnovení nebo heslovou frázi, kterou jsi vytvořil na prvním zařízení.';
-
-  @override
-  String get syncKeyField => 'Kód pro obnovení nebo heslová fráze';
-
-  @override
-  String get syncKeyCopy => 'Kopírovat';
-
-  @override
-  String get syncKeyCopied => 'Zkopírováno';
-
-  @override
-  String get syncKeySavedCheck => 'Uložil jsem ho na bezpečné místo';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Použij aspoň $count znaků.';
+  String recapCloser(String percent) {
+    return 'o $percent % blíž k cíli';
   }
 
   @override
-  String get syncKeyDeriving => 'Vytváření klíče…';
+  String get recapContinue => 'Jdeme na to';
 
   @override
-  String get syncKeyError => 'Klíč se nepodařilo vytvořit. Zkus to znovu.';
+  String get reviewChip => 'Ukazatele splněny · jak to dopadlo?';
 
   @override
-  String get syncTitle => 'Synchronizace';
+  String get reviewAchievedChip => 'Splněno';
 
   @override
-  String get syncSwitchHint =>
-      'Šifruj plány, cíle, události a nastavení na tomto zařízení a synchronizuj je s ostatními zařízeními.';
+  String get reviewMissedChip => 'Nesplněno';
 
   @override
-  String get syncNever => 'Zatím nesynchronizováno';
+  String get reviewTitle => 'Všechny ukazatele splněny 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Naposledy synchronizováno: $time';
+  String reviewQuestion(String goal) {
+    return 'Dosáhli jste cíle „$goal“?';
   }
 
   @override
-  String get syncSyncing => 'Synchronizace…';
+  String get reviewYes => 'Ano, dosáhl/a jsem ho';
 
   @override
-  String get syncNow => 'Synchronizovat nyní';
+  String get reviewNo => 'Ne tak úplně';
 
   @override
-  String syncPending(Object count) {
-    return 'Změny čekající na odeslání: $count';
+  String get reviewWhatWrong => 'Co se pokazilo?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'Např. udělal/a jsem všechny lekce, ale pořád nezvládnu konverzaci';
+
+  @override
+  String get reviewNewWithAi => 'Nový cíl s AI';
+
+  @override
+  String get reviewRetry => 'Zkusit znovu sám/sama';
+
+  @override
+  String get reviewJustSave => 'Jen uložit';
+
+  @override
+  String get reviewCongrats => 'Gratulujeme! Cíl splněn.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'Můj cíl byl „$goal“. Splnil/a jsem všechny ukazatele, ale cíle jsem nedosáhl/a. Co se pokazilo: $note. Navrhni mi nový cíl, který to napraví.';
   }
 
   @override
-  String get syncSignedOut => 'Pro synchronizaci mezi zařízeními se přihlas.';
+  String get getsFasterWithPractice => 'S praxí jde rychleji';
 
   @override
-  String get syncNeedsKey =>
-      'Pro zahájení synchronizace nastav níže synchronizační klíč.';
-
-  @override
-  String get syncOffline =>
-      'Offline. Změny jsou uložené v tomto zařízení a odešlou se, až budeš znovu online.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Změny z jiného zařízení, které nešlo dešifrovat: $count. Zkontroluj, že všechna zařízení ukazují stejný otisk klíče.';
-  }
-
-  @override
-  String get syncStorageFull => 'Úložiště synchronizace tvého účtu je plné.';
-
-  @override
-  String get syncServerError => 'Synchronizace selhala. Brzy se zkusí znovu.';
-
-  @override
-  String get privacyHeadline => 'Tvoje data patří tobě';
-
-  @override
-  String get privacyOfflineTitle => 'Funguje offline';
-
-  @override
-  String get privacyOfflineText =>
-      'Celá aplikace běží v tvém zařízení. Plánuj den, upravuj cíle a dostávej připomínky bez připojení; změny se synchronizují, jakmile budeš znovu online.';
-
-  @override
-  String get privacySyncTitle => 'Synchronizuje soukromě';
-
-  @override
-  String get privacySyncText =>
-      'Telefon, počítač i prohlížeč sdílejí stejné plány, šifrované end-to-end klíčem, který mají jen tvoje zařízení. Náš server ukládá data, která nedokáže přečíst.';
-
-  @override
-  String get privacyKeyTitle => 'Tvůj klíč k AI nikdy neopustí tvoje zařízení';
-
-  @override
-  String get privacyKeyText =>
-      'Použij vlastní klíč k AI: zůstává v zabezpečeném úložišti tvého zařízení a jde jen k tvému poskytovateli AI, nikdy na náš server ani do synchronizace.';
+  String get getsFasterWithPracticeHint =>
+      'Každé opakování zabere o něco méně času než předchozí (až na polovinu), takže se jich za den vejde víc';
 }

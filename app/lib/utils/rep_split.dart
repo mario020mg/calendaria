@@ -21,9 +21,11 @@ Metric splitLongRep(Metric m) {
   if (!isRepTooLong(m.timePerAction)) return m;
   final parts = repSplitParts(m.timePerAction);
   final maxPerDay = m.maxRepsPerDay;
+  final practice = m.practice;
   return m.copyWith(
     target: m.target * parts,
     current: m.current * parts,
+    practice: practice == null ? null : practice * parts,
     timePerAction: m.timePerAction / parts,
     maxRepsPerDay: maxPerDay == null ? null : maxPerDay * parts,
     unit: '1/$parts ${m.unit}'.trim(),

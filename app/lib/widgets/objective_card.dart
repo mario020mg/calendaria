@@ -147,8 +147,11 @@ class ObjectiveCard extends StatelessWidget {
     // pacing math ObjectiveDetailScreen uses per metric — so this list and
     // the detail screen never disagree about whether an objective is on
     // track.
-    final onTrack =
-        ObjectivePacing.isObjectiveOnTrack(objective, DateTime.now());
+    // A finished objective shows how it ended (or asks) instead.
+    final finished = objective.needsReview || objective.outcome != null;
+    final onTrack = finished
+        ? null
+        : ObjectivePacing.isObjectiveOnTrack(objective, DateTime.now());
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -225,11 +228,12 @@ class ObjectiveCard extends StatelessWidget {
               const SizedBox(height: 6),
 
               // ── Row 3: status chips ────────────────────────────────
-              if (onTrack != null || metricCount > 0)
+              if (onTrack != null || finished || metricCount > 0)
                 Wrap(
                   spacing: 6,
                   runSpacing: 4,
                   children: [
+                    if (finished) _OutcomeChip(objective: objective),
                     if (onTrack != null) _StatusChip(onTrack: onTrack),
                     if (metricCount > 0) _IndicatorBadge(count: metricCount),
                   ],
@@ -365,6 +369,56 @@ class _StatusChip extends StatelessWidget {
           fontWeight: FontWeight.w600,
           color: color,
         ),
+      ),
+    );
+  }
+}
+
+// ── Outcome chip ───────────────────────────────────────────────────────────
+
+/// Every indicator done: "how did it go?" until the user says, then
+/// whether the goal was reached.
+class _OutcomeChip extends StatelessWidget {
+  final Objective objective;
+  const _OutcomeChip({required this.objective});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
+    final (text, icon, color) = switch (objective.outcome) {
+      ObjectiveOutcome.achieved => (
+          l.reviewAchievedChip,
+          Icons.emoji_events_outlined,
+          const Color(0xFF22C55E)
+        ),
+      ObjectiveOutcome.missed => (
+          l.reviewMissedChip,
+          Icons.flag_outlined,
+          cs.onSurfaceVariant
+        ),
+      null => (l.reviewChip, Icons.touch_app_outlined, cs.primary),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 12, color: color),
+          const SizedBox(width: 3),
+          Text(
+            text,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }

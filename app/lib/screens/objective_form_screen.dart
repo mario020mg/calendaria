@@ -2,6 +2,7 @@ import 'package:ai_calendar/db/daos/objective_dao.dart';
 import 'package:ai_calendar/db/daos/user_config_dao.dart';
 import 'package:ai_calendar/db/repository.dart';
 import 'package:ai_calendar/services/ai_service.dart';
+import 'package:ai_calendar/services/goal_context.dart';
 import 'package:ai_calendar/utils/number_input.dart';
 import 'package:ai_calendar/utils/rep_split.dart';
 import 'package:ai_calendar/utils/step_deadlines.dart';
@@ -129,6 +130,11 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
   DateTime _deadline = DateTime.now().add(const Duration(days: 90));
   bool _isSaving = false;
   bool _isGenerating = false;
+
+  /// From the last AI suggestion: how much practice the goal takes, and a
+  /// warning when that doesn't fit before the deadline.
+  String _aiDose = '';
+  String _aiWarning = '';
 
   /// Cycle #48 (objective 5): create mode hides the optional "Descripción"
   /// and "Valor inicial" behind a one-way "Más opciones" button. Edit mode
@@ -316,6 +322,11 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
     final locale = Localizations.localeOf(context);
     try {
       final cfg = await _userConfigDao.getConfig();
+      final current = _isEdit
+          ? widget.objective!.currentValue
+          : parseDecimal(_initCtrl.text);
+      final goalCtx = await loadGoalContext(
+          until: _deadline, excludeId: widget.objective?.id);
       final maps = await widget.aiService.generateIndicators(
         objectiveName: name,
         objectiveDescription: desc,
@@ -324,8 +335,13 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
         objectiveDeadline: _deadline,
         cfg: cfg,
         locale: locale,
+        startingPoint: current == null ? null : 'currently $current $unit',
+        spareMinutesPerDay: goalCtx.spareMinutesPerDay,
+        otherGoals: goalCtx.otherGoals,
       );
       if (!mounted) return;
+      _aiDose = maps.isEmpty ? '' : maps.first['dose'] as String? ?? '';
+      _aiWarning = maps.isEmpty ? '' : maps.first['warning'] as String? ?? '';
 
       final drafts = maps.map((m) {
         final d = _IndicatorDraft();
@@ -338,6 +354,7 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
             (m['minutes_per_unit'] as num?)?.toString() ?? '30';
         d.deadline = _deadline;
         d.maxRepsPerDay = (m['max_reps_per_day'] as num?)?.toDouble();
+        d.learningRate = (m['learning_rate'] as num?)?.toDouble() ?? 0;
         return d;
       }).toList();
 
@@ -449,6 +466,15 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
         deadline: _deadline,
         sequential: _sequential && _metrics.length > 1,
       );
+      // The user's verdict stays while every indicator is still done (not
+      // after raising a target, say).
+      final old = widget.objective;
+      final keepOutcome = old?.outcome != null &&
+          _metrics.isNotEmpty &&
+          _metrics.every((d) => d.toMetric(0).isDone);
+      final saved = keepOutcome
+          ? m.copyWith(outcome: old!.outcome, outcomeNote: old.outcomeNote)
+          : m;
 
       if (!_isEdit) {
         final initVal = parseDecimal(_initCtrl.text);
@@ -463,7 +489,7 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
         );
       } else {
         await _dao.updateObjectiveWithIndicators(
-          m,
+          saved,
           [for (final draft in _metrics) draft.toMetric(m.id!)],
         );
       }
@@ -700,6 +726,36 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
                 child: Center(child: CircularProgressIndicator()),
               ),
 
+            // Why the AI's indicators are enough, and whether the deadline
+            // is too tight for them.
+            if (!_isGenerating && _metrics.isNotEmpty)
+              for (final (text, warn) in [(_aiDose, false), (_aiWarning, true)])
+                if (text.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                            warn
+                                ? Icons.warning_amber_rounded
+                                : Icons.lightbulb_outline,
+                            size: 16,
+                            color: warn
+                                ? theme.colorScheme.error
+                                : theme.colorScheme.primary),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(text,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                  color: warn
+                                      ? theme.colorScheme.error
+                                      : theme.colorScheme.onSurfaceVariant)),
+                        ),
+                      ],
+                    ),
+                  ),
+
             // ── Step by step (only meaningful with 2+ indicators) ───────
             if (_metrics.length > 1)
               SwitchListTile(
@@ -761,6 +817,16 @@ class _IndicatorDraft {
   /// See [Metric.maxRepsPerDay]; set by the "Una vez al día" switch.
   double? maxRepsPerDay;
 
+  /// See [Metric.learningRate]; the AI's value, or [defaultLearningRate]
+  /// from the "gets faster with practice" switch.
+  double learningRate = 0;
+  static const defaultLearningRate = 0.3;
+
+  /// Kept as loaded, so editing an objective doesn't reset how practised
+  /// the user is (see [Metric.practice]).
+  double? practice;
+  DateTime? lastPracticed;
+
   /// The [maxRepsPerDay] that means "once a day": 1, or N when each rep was
   /// split into N shorter ones (unit "1/N ...", see `splitLongRep`).
   double get oneRepPerDay {
@@ -785,6 +851,9 @@ class _IndicatorDraft {
     timePerAction.text = ind.timePerAction.toString();
     deadline = ind.deadline;
     maxRepsPerDay = ind.maxRepsPerDay;
+    learningRate = ind.learningRate;
+    practice = ind.practice;
+    lastPracticed = ind.lastPracticed;
   }
 
   /// This draft's saved values, for the form's unsaved-changes check.
@@ -797,6 +866,7 @@ class _IndicatorDraft {
         timePerAction.text,
         snapshotDate(deadline),
         maxRepsPerDay,
+        learningRate,
       ];
 
   void dispose() {
@@ -817,6 +887,8 @@ class _IndicatorDraft {
     final target = parseDecimal(targetCtrl.text);
     if (target != null) targetCtrl.text = num(target * parts);
     currentCtrl.text = num((parseDecimal(currentCtrl.text) ?? 0) * parts);
+    final level = practice;
+    if (level != null) practice = level * parts;
     timePerAction.text = num(minutes / parts);
     unitCtrl.text = '1/$parts ${unitCtrl.text.trim()}'.trim();
     final maxPerDay = maxRepsPerDay;
@@ -834,6 +906,9 @@ class _IndicatorDraft {
         deadline: deadline,
         timePerAction: parseDecimal(timePerAction.text) ?? 30,
         maxRepsPerDay: maxRepsPerDay,
+        learningRate: learningRate,
+        practice: practice,
+        lastPracticed: lastPracticed,
       );
 }
 
@@ -1075,6 +1150,21 @@ class _IndicatorDraftTileState extends State<_IndicatorDraftTile> {
             onChanged: widget.enabled
                 ? (on) =>
                     setState(() => d.maxRepsPerDay = on ? d.oneRepPerDay : null)
+                : null,
+          ),
+          // The same task repeated gets quicker (power law of practice):
+          // later reps get shorter blocks, so more of them fit in a day.
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            title: Text(l.getsFasterWithPractice,
+                style: const TextStyle(fontSize: 13)),
+            subtitle: Text(l.getsFasterWithPracticeHint,
+                style: const TextStyle(fontSize: 12)),
+            value: d.learningRate > 0,
+            onChanged: widget.enabled
+                ? (on) => setState(() => d.learningRate =
+                    on ? _IndicatorDraft.defaultLearningRate : 0)
                 : null,
           ),
           if (d.showAdvanced)

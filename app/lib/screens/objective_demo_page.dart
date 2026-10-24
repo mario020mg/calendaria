@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../l10n/l10n.dart';
 import '../services/objective_demo.dart';
 import '../theme/app_theme.dart';
+import '../widgets/fit_page.dart';
 import '../widgets/goal_loading.dart';
 
 /// The introduction's first value, right after signing up: the user writes
@@ -110,9 +111,9 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
         ),
       );
     }
-    return ListView(
+    return FitPage(
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const SizedBox(height: 24),
         const Icon(Icons.flag_outlined, size: 48, color: AppColors.violet),
         const SizedBox(height: 20),
@@ -155,16 +156,16 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
             ),
         ],
         const SizedBox(height: 16),
-      ],
+      ]),
     );
   }
 
   Widget _result(ObjectiveDemo demo) {
     final l = context.l10n;
     final date = DateFormat.yMMMd(context.dateLocale);
-    return ListView(
+    return FitPage(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(demo.name,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
@@ -191,7 +192,7 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.teal)),
         const SizedBox(height: 16),
-      ],
+      ]),
     );
   }
 

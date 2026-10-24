@@ -12,6 +12,7 @@ import '../services/objective_demo.dart';
 import '../services/starters.dart';
 import '../widgets/difficulty_card.dart';
 import '../widgets/objective_card.dart';
+import '../widgets/objective_review_sheet.dart';
 import '../widgets/starter_chips.dart';
 import 'objective_builder_screen.dart';
 import 'objective_detail_screen.dart';
@@ -142,6 +143,47 @@ class _ObjectivesScreenState extends State<ObjectivesScreen> {
     _load();
   }
 
+  /// Every indicator of [o] is done: did that reach the goal? When it
+  /// didn't, a new goal can start from what went wrong.
+  Future<void> _review(Objective o) async {
+    final result = await showObjectiveReview(context, objective: o, dao: _dao);
+    if (result == null || !mounted) return;
+    final (saved, next) = result;
+    final l = context.l10n;
+    switch (next) {
+      case ReviewNext.nothing:
+        if (saved.outcome == ObjectiveOutcome.achieved) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l.reviewCongrats)));
+        }
+      case ReviewNext.newWithAi:
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ObjectiveBuilderScreen(
+              aiService: widget.aiService,
+              objectiveDao: _dao,
+              userConfigDao: _userConfigDao,
+              initialText: l.reviewAiPrompt(saved.name,
+                  saved.outcomeNote.isEmpty ? '—' : saved.outcomeNote),
+            ),
+          ),
+        );
+      case ReviewNext.retry:
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ObjectiveFormScreen(
+              aiService: widget.aiService,
+              objectiveDao: _dao,
+              starter: retryObjective(saved),
+            ),
+          ),
+        );
+    }
+    _load();
+  }
+
   // Cycle #46 (objective 5): no long-press "Editar/Eliminar" sheet here any
   // more. Editing and deleting live only in the detail screen's AppBar, and
   // the tap handler below reloads the list when that screen closes.
@@ -229,6 +271,10 @@ class _ObjectivesScreenState extends State<ObjectivesScreen> {
                 final i = difficulty == null ? index : index - 1;
                 return GestureDetector(
                   onTap: () async {
+                    if (_objectives[i].needsReview) {
+                      await _review(_objectives[i]);
+                      return;
+                    }
                     await Navigator.push(
                       context,
                       MaterialPageRoute(

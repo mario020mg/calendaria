@@ -11,6 +11,8 @@ plugins {
 // Upload key for Google Play, from android/key.properties (git-ignored):
 // storeFile, storePassword, keyAlias, keyPassword. Without it, release
 // builds fall back to the debug key (fine for testing, rejected by Play).
+// Google sign-in needs the SHA-1 of this key AND of the Play app signing key
+// (Play Console > App integrity) registered as Android OAuth clients.
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -56,6 +58,14 @@ android {
     }
 
     buildTypes {
+        // Debug builds share the upload key too, so every local install has
+        // one signature: no "signatures do not match" reinstalls, and only one
+        // SHA-1 to register with the Google sign-in Android OAuth client.
+        debug {
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
         release {
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")

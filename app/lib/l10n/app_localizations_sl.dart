@@ -1477,6 +1477,146 @@ class AppLocalizationsSl extends AppLocalizations {
       'Ko je težko začeti: opomnik 5 minut pred vsakim blokom in »Še vedno pri tem?«, ko se konča.';
 
   @override
+  String get syncKeyTitle => 'Šifriranje sinhronizacije';
+
+  @override
+  String get syncKeySignedOut =>
+      'Prijavi se, da nastaviš sinhronizacijo med svojimi napravami s celovitim šifriranjem.';
+
+  @override
+  String get syncKeyNone =>
+      'Tvoji podatki se pred sinhronizacijo šifrirajo na tej napravi s ključem, ki ga imajo samo tvoje naprave. Ustvari ključ na prvi napravi, nato vnesi istega na drugih.';
+
+  @override
+  String get syncKeyCreate => 'Ustvari ključ';
+
+  @override
+  String get syncKeyEnter => 'Ključ že imam';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Ključ nastavljen na tej napravi · prstni odtis $fingerprint. Vsaka naprava z istim ključem pokaže isti prstni odtis.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Ta naprava ključa ni mogla varno shraniti. Po ponovnem zagonu aplikacije ga vnesi znova.';
+
+  @override
+  String get syncKeyRemove => 'Odstrani ključ s te naprave';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Sinhronizacija se na tej napravi ustavi, dokler ključa ne vneseš znova. Tvoji podatki tukaj se ne izbrišejo.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'To je tvoja koda za obnovitev. Zapiši si jo ali jo shrani v upravitelja gesel: potreboval jo boš na drugih napravah in nihče, niti mi, je ne more obnoviti. Lahko jo zamenjaš s svojim geslom z vsaj $count znaki.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Vnesi kodo za obnovitev ali geslo, ki si ga ustvaril na prvi napravi.';
+
+  @override
+  String get syncKeyField => 'Koda za obnovitev ali geslo';
+
+  @override
+  String get syncKeyCopy => 'Kopiraj';
+
+  @override
+  String get syncKeyCopied => 'Kopirano';
+
+  @override
+  String get syncKeySavedCheck => 'Shranil sem jo na varno mesto';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Uporabi vsaj $count znakov.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Ustvarjanje ključa…';
+
+  @override
+  String get syncKeyError => 'Ključa ni bilo mogoče ustvariti. Poskusi znova.';
+
+  @override
+  String get syncTitle => 'Sinhronizacija';
+
+  @override
+  String get syncSwitchHint =>
+      'Šifriraj načrte, cilje, dogodke in nastavitve v tej napravi ter jih sinhroniziraj z drugimi napravami.';
+
+  @override
+  String get syncNever => 'Še ni sinhronizirano';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Zadnja sinhronizacija: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Sinhroniziranje…';
+
+  @override
+  String get syncNow => 'Sinhroniziraj zdaj';
+
+  @override
+  String syncPending(Object count) {
+    return 'Spremembe, ki čakajo na pošiljanje: $count';
+  }
+
+  @override
+  String get syncSignedOut => 'Prijavi se za sinhronizacijo med napravami.';
+
+  @override
+  String get syncNeedsKey =>
+      'Spodaj nastavi ključ za sinhronizacijo, da začneš.';
+
+  @override
+  String get syncOffline =>
+      'Brez povezave. Spremembe so shranjene v tej napravi in bodo poslane, ko boš spet na spletu.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Spremembe iz druge naprave, ki jih ni bilo mogoče dešifrirati: $count. Preveri, ali vse naprave prikazujejo enak prstni odtis ključa.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'Prostor za sinhronizacijo tvojega računa je poln.';
+
+  @override
+  String get syncServerError =>
+      'Sinhronizacija ni uspela. Kmalu bo poskusila znova.';
+
+  @override
+  String get privacyHeadline => 'Tvoji podatki so tvoji';
+
+  @override
+  String get privacyOfflineTitle => 'Deluje brez povezave';
+
+  @override
+  String get privacyOfflineText =>
+      'Celotna aplikacija teče v tvoji napravi. Načrtuj dan, urejaj cilje in prejemaj opomnike brez povezave; spremembe se sinhronizirajo, ko si spet na spletu.';
+
+  @override
+  String get privacySyncTitle => 'Sinhronizira zasebno';
+
+  @override
+  String get privacySyncText =>
+      'Telefon, računalnik in brskalnik si delijo iste načrte, šifrirane od konca do konca s ključem, ki ga imajo samo tvoje naprave. Naš strežnik hrani podatke, ki jih ne more prebrati.';
+
+  @override
+  String get privacyKeyTitle =>
+      'Tvoj ključ za UI nikoli ne zapusti tvoje naprave';
+
+  @override
+  String get privacyKeyText =>
+      'Uporabi svoj ključ za UI: ostane v varni shrambi tvoje naprave in gre samo k tvojemu ponudniku UI, nikoli na naš strežnik in nikoli v sinhronizacijo.';
+
+  @override
   String get signInTitle => 'Prijava ali nov račun';
 
   @override
@@ -2090,142 +2230,81 @@ class AppLocalizationsSl extends AppLocalizations {
   String get aiRecommended => 'Priporočeno';
 
   @override
-  String get syncKeyTitle => 'Šifriranje sinhronizacije';
+  String get recapTitle => 'Včerajšnji napredek';
 
   @override
-  String get syncKeySignedOut =>
-      'Prijavi se, da nastaviš sinhronizacijo med svojimi napravami s celovitim šifriranjem.';
+  String get recapIntro =>
+      'To ste naredili včeraj in toliko bližje vas je pripeljalo:';
 
   @override
-  String get syncKeyNone =>
-      'Tvoji podatki se pred sinhronizacijo šifrirajo na tej napravi s ključem, ki ga imajo samo tvoje naprave. Ustvari ključ na prvi napravi, nato vnesi istega na drugih.';
-
-  @override
-  String get syncKeyCreate => 'Ustvari ključ';
-
-  @override
-  String get syncKeyEnter => 'Ključ že imam';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Ključ nastavljen na tej napravi · prstni odtis $fingerprint. Vsaka naprava z istim ključem pokaže isti prstni odtis.';
+  String recapReps(String done, String progress) {
+    return '$done včeraj · zdaj $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'Ta naprava ključa ni mogla varno shraniti. Po ponovnem zagonu aplikacije ga vnesi znova.';
-
-  @override
-  String get syncKeyRemove => 'Odstrani ključ s te naprave';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'Sinhronizacija se na tej napravi ustavi, dokler ključa ne vneseš znova. Tvoji podatki tukaj se ne izbrišejo.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'To je tvoja koda za obnovitev. Zapiši si jo ali jo shrani v upravitelja gesel: potreboval jo boš na drugih napravah in nihče, niti mi, je ne more obnoviti. Lahko jo zamenjaš s svojim geslom z vsaj $count znaki.';
+  String recapValue(String change, String goal) {
+    return '$change · cilj $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Vnesi kodo za obnovitev ali geslo, ki si ga ustvaril na prvi napravi.';
-
-  @override
-  String get syncKeyField => 'Koda za obnovitev ali geslo';
-
-  @override
-  String get syncKeyCopy => 'Kopiraj';
-
-  @override
-  String get syncKeyCopied => 'Kopirano';
-
-  @override
-  String get syncKeySavedCheck => 'Shranil sem jo na varno mesto';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Uporabi vsaj $count znakov.';
+  String recapCloser(String percent) {
+    return '$percent % bližje cilju';
   }
 
   @override
-  String get syncKeyDeriving => 'Ustvarjanje ključa…';
+  String get recapContinue => 'Gremo';
 
   @override
-  String get syncKeyError => 'Ključa ni bilo mogoče ustvariti. Poskusi znova.';
+  String get reviewChip => 'Kazalniki opravljeni · kako je šlo?';
 
   @override
-  String get syncTitle => 'Sinhronizacija';
+  String get reviewAchievedChip => 'Doseženo';
 
   @override
-  String get syncSwitchHint =>
-      'Šifriraj načrte, cilje, dogodke in nastavitve v tej napravi ter jih sinhroniziraj z drugimi napravami.';
+  String get reviewMissedChip => 'Ni doseženo';
 
   @override
-  String get syncNever => 'Še ni sinhronizirano';
+  String get reviewTitle => 'Vsi kazalniki opravljeni 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Zadnja sinhronizacija: $time';
+  String reviewQuestion(String goal) {
+    return 'Ste dosegli »$goal«?';
   }
 
   @override
-  String get syncSyncing => 'Sinhroniziranje…';
+  String get reviewYes => 'Da, dosegel/la sem';
 
   @override
-  String get syncNow => 'Sinhroniziraj zdaj';
+  String get reviewNo => 'Ne čisto';
 
   @override
-  String syncPending(Object count) {
-    return 'Spremembe, ki čakajo na pošiljanje: $count';
+  String get reviewWhatWrong => 'Kaj je šlo narobe?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'Npr. opravil/a sem vse lekcije, a še vedno ne zmorem pogovora';
+
+  @override
+  String get reviewNewWithAi => 'Nov cilj z UI';
+
+  @override
+  String get reviewRetry => 'Poskusim znova sam/a';
+
+  @override
+  String get reviewJustSave => 'Samo shrani';
+
+  @override
+  String get reviewCongrats => 'Čestitamo! Cilj dosežen.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'Moj cilj je bil »$goal«. Opravil/a sem vse kazalnike, a ga nisem dosegel/la. Kaj je šlo narobe: $note. Pripravi mi nov cilj, ki to popravi.';
   }
 
   @override
-  String get syncSignedOut => 'Prijavi se za sinhronizacijo med napravami.';
+  String get getsFasterWithPractice => 'Z vajo gre hitreje';
 
   @override
-  String get syncNeedsKey =>
-      'Spodaj nastavi ključ za sinhronizacijo, da začneš.';
-
-  @override
-  String get syncOffline =>
-      'Brez povezave. Spremembe so shranjene v tej napravi in bodo poslane, ko boš spet na spletu.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Spremembe iz druge naprave, ki jih ni bilo mogoče dešifrirati: $count. Preveri, ali vse naprave prikazujejo enak prstni odtis ključa.';
-  }
-
-  @override
-  String get syncStorageFull =>
-      'Prostor za sinhronizacijo tvojega računa je poln.';
-
-  @override
-  String get syncServerError =>
-      'Sinhronizacija ni uspela. Kmalu bo poskusila znova.';
-
-  @override
-  String get privacyHeadline => 'Tvoji podatki so tvoji';
-
-  @override
-  String get privacyOfflineTitle => 'Deluje brez povezave';
-
-  @override
-  String get privacyOfflineText =>
-      'Celotna aplikacija teče v tvoji napravi. Načrtuj dan, urejaj cilje in prejemaj opomnike brez povezave; spremembe se sinhronizirajo, ko si spet na spletu.';
-
-  @override
-  String get privacySyncTitle => 'Sinhronizira zasebno';
-
-  @override
-  String get privacySyncText =>
-      'Telefon, računalnik in brskalnik si delijo iste načrte, šifrirane od konca do konca s ključem, ki ga imajo samo tvoje naprave. Naš strežnik hrani podatke, ki jih ne more prebrati.';
-
-  @override
-  String get privacyKeyTitle =>
-      'Tvoj ključ za UI nikoli ne zapusti tvoje naprave';
-
-  @override
-  String get privacyKeyText =>
-      'Uporabi svoj ključ za UI: ostane v varni shrambi tvoje naprave in gre samo k tvojemu ponudniku UI, nikoli na naš strežnik in nikoli v sinhronizacijo.';
+  String get getsFasterWithPracticeHint =>
+      'Vsaka ponovitev traja malo manj kot prejšnja (do polovice), zato jih v dan spravite več';
 }

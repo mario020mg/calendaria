@@ -7,6 +7,7 @@
 // `non_constant_identifier_names` analyzer infos forever, which could mask a
 // genuinely new, unrelated miscased identifier added to this file later.
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -356,6 +357,20 @@ class Metric {
   /// (e.g. drink 2 l of water): the plan never repeats it the same day.
   final double? maxRepsPerDay;
 
+  /// How fast reps get quicker with practice: the exponent b of the power
+  /// law of practice, rep n taking `timePerAction × n^-b` (so
+  /// [timePerAction] is the first rep's time). 0 = always the same time
+  /// (timed reps, habits, reps that get harder on purpose); about 0.2–0.4
+  /// for the same task repeated. Never below [kRepFloor] of the first rep.
+  final double learningRate;
+
+  /// How practised the user is, in reps, as of [lastPracticed]: every rep
+  /// done adds one, and every day without practice since then takes
+  /// [kDailyDecay] of it away (see [levelOn]). Null = [current] (nothing
+  /// tracked yet). Drives the rep time on the practice curve.
+  final double? practice;
+  final DateTime? lastPracticed;
+
   const Metric({
     this.id,
     required this.ObjectiveId,
@@ -368,12 +383,81 @@ class Metric {
     required this.deadline,
     required this.timePerAction,
     this.maxRepsPerDay,
+    this.learningRate = 0,
+    this.practice,
+    this.lastPracticed,
   });
+
+  /// The fastest a rep gets with endless practice, as a share of the first
+  /// one: the curve approaches it but never reaches it.
+  static const kRepFloor = 0.5;
+
+  /// Share of the practice level lost each day without practice (the day
+  /// after practising is free): ~10% after 3 days off, ~80% after a month.
+  static const kDailyDecay = 0.05;
+
+  static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  /// The practice level on [day], after the days without practice since
+  /// [lastPracticed] (see [practice]).
+  double levelOn(DateTime day) {
+    final level = practice ?? current;
+    final last = lastPracticed;
+    if (last == null) return level;
+    final idle = _day(day).difference(_day(last)).inDays - 1;
+    return idle <= 0
+        ? level
+        : level * math.pow(1 - kDailyDecay, idle).toDouble();
+  }
+
+  /// This metric after [reps] were done (negative: undone) on [day]: the
+  /// practice level decays to [day] first, then counts them. Undoing never
+  /// moves [lastPracticed].
+  Metric practised(double reps, DateTime day) {
+    final level = math.max(0.0, levelOn(day) + reps);
+    return copyWith(
+      practice: level,
+      lastPracticed: reps > 0 ? _day(day) : lastPracticed,
+    );
+  }
 
   String get engineId => id?.toString() ?? name;
   bool get isDone => current >= target;
   double get progressPct => target <= 0 ? 0 : (current / target).clamp(0, 1);
   double get remaining => (target - current).clamp(0, double.infinity);
+
+  /// Minutes a rep takes at practice level [n] (1 = the first rep):
+  /// `timePerAction × (floor + (1 - floor) × n^-b)`, the power law of
+  /// practice with a floor ([kRepFloor]); see [learningRate].
+  double repMinutes(double n) {
+    final b = learningRate;
+    if (b <= 0 || n <= 1) return timePerAction;
+    return timePerAction *
+        (kRepFloor + (1 - kRepFloor) * math.pow(n, -b).toDouble());
+  }
+
+  /// Minutes [count] reps take together starting at practice level [from]
+  /// (see [repMinutes]): the area under the curve from `from + 0.5` to
+  /// `from + count + 0.5`.
+  double minutesForReps(double from, double count) {
+    if (count <= 0) return 0;
+    final b = learningRate;
+    if (b <= 0) return count * timePerAction;
+    final start = math.max(from, 0.0) + 0.5;
+    double area(double x) => math.pow(x, 1 - b) / (1 - b);
+    final curve = area(start + count) - area(start);
+    return timePerAction * (kRepFloor * count + (1 - kRepFloor) * curve);
+  }
+
+  /// Average minutes a rep takes over the next [count] reps on [day], from
+  /// the practice level then ([levelOn]); the next rep's time when [count]
+  /// is 0.
+  double minutesPerRepNext(double count, DateTime day) {
+    final level = levelOn(day);
+    return count <= 0
+        ? repMinutes(level + 1)
+        : minutesForReps(level, count) / count;
+  }
 
   Metric copyWith({
     int? id,
@@ -389,6 +473,9 @@ class Metric {
     double? timePerAction,
     double? maxRepsPerDay,
     bool clearMaxRepsPerDay = false,
+    double? learningRate,
+    double? practice,
+    DateTime? lastPracticed,
   }) {
     return Metric(
       id: id ?? this.id,
@@ -401,9 +488,11 @@ class Metric {
       startDate: startDate ?? this.startDate,
       deadline: deadline ?? this.deadline,
       timePerAction: timePerAction ?? this.timePerAction,
-      maxRepsPerDay: clearMaxRepsPerDay
-          ? null
-          : (maxRepsPerDay ?? this.maxRepsPerDay),
+      maxRepsPerDay:
+          clearMaxRepsPerDay ? null : (maxRepsPerDay ?? this.maxRepsPerDay),
+      learningRate: learningRate ?? this.learningRate,
+      practice: practice ?? this.practice,
+      lastPracticed: lastPracticed ?? this.lastPracticed,
     );
   }
 
@@ -419,6 +508,9 @@ class Metric {
         'deadline': deadline.toIso8601String().substring(0, 10),
         'timePerAction': timePerAction,
         'max_reps_per_day': maxRepsPerDay,
+        'learning_rate': learningRate,
+        'practice': practice,
+        'last_practiced': lastPracticed?.toIso8601String().substring(0, 10),
       };
 
   factory Metric.fromMap(Map<String, dynamic> m) {
@@ -434,6 +526,9 @@ class Metric {
       deadline: DateTime.parse(m['deadline']),
       timePerAction: (m['timePerAction'] as num).toDouble(),
       maxRepsPerDay: (m['max_reps_per_day'] as num?)?.toDouble(),
+      learningRate: (m['learning_rate'] as num?)?.toDouble() ?? 0,
+      practice: (m['practice'] as num?)?.toDouble(),
+      lastPracticed: DateTime.tryParse(m['last_practiced'] as String? ?? ''),
     );
   }
 }
@@ -455,6 +550,12 @@ class Objective {
   /// one starts as soon as it's done.
   final bool sequential;
 
+  /// What the user said once every indicator was done: they reached the
+  /// goal, or not (with [outcomeNote] saying what went wrong). Null until
+  /// they say.
+  final ObjectiveOutcome? outcome;
+  final String outcomeNote;
+
   const Objective({
     this.id,
     required this.name,
@@ -465,7 +566,14 @@ class Objective {
     this.history = const [],
     this.metrics = const [],
     this.sequential = false,
+    this.outcome,
+    this.outcomeNote = '',
   });
+
+  /// Every indicator is done but the user hasn't said yet whether that
+  /// reached the goal.
+  bool get needsReview =>
+      outcome == null && metrics.isNotEmpty && metrics.every((m) => m.isDone);
 
   /// The step being worked on now, for a [sequential] objective: the first
   /// metric not done yet. Null when every step is done or the objective
@@ -507,9 +615,20 @@ class Objective {
   }
 
   double? get currentValue => history.isEmpty ? null : history.last.value;
-  double get progressPct => currentValue == null || goal <= 0
-      ? 0
-      : (currentValue! / goal).clamp(0, 1);
+
+  /// 0–1. With indicators, how far they are: each indicator's share of its
+  /// target, averaged. Without, the logged value against [goal]. A goal
+  /// marked reached is 1.
+  double get progressPct {
+    if (outcome == ObjectiveOutcome.achieved) return 1;
+    if (metrics.isNotEmpty) {
+      return metrics.fold(0.0, (sum, m) => sum + m.progressPct) /
+          metrics.length;
+    }
+    return currentValue == null || goal <= 0
+        ? 0
+        : (currentValue! / goal).clamp(0, 1);
+  }
 
   Objective copyWith({
     int? id,
@@ -521,6 +640,8 @@ class Objective {
     List<ObjectiveEntry>? history,
     List<Metric>? metrics,
     bool? sequential,
+    ObjectiveOutcome? outcome,
+    String? outcomeNote,
   }) {
     return Objective(
       id: id ?? this.id,
@@ -532,6 +653,8 @@ class Objective {
       history: history ?? this.history,
       metrics: metrics ?? this.metrics,
       sequential: sequential ?? this.sequential,
+      outcome: outcome ?? this.outcome,
+      outcomeNote: outcomeNote ?? this.outcomeNote,
     );
   }
 
@@ -545,6 +668,8 @@ class Objective {
             .toIso8601String()
             .substring(0, 10), // 🛠️ Formato consistente YYYY-MM-DD
         'sequential': sequential ? 1 : 0,
+        'outcome': outcome?.name,
+        'outcome_note': outcomeNote,
       };
 
   factory Objective.fromMap(Map<String, dynamic> m) {
@@ -558,9 +683,14 @@ class Objective {
       history: const [],
       metrics: const [],
       sequential: m['sequential'] == 1,
+      outcome: ObjectiveOutcome.values.asNameMap()[m['outcome']],
+      outcomeNote: m['outcome_note'] as String? ?? '',
     );
   }
 }
+
+/// See [Objective.outcome].
+enum ObjectiveOutcome { achieved, missed }
 
 // ── DayBlock ───────────────────────────────────────────────────────────────
 

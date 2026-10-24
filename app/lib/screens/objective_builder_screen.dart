@@ -7,6 +7,7 @@ import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
+import '../services/goal_context.dart';
 import '../utils/number_input.dart';
 import '../utils/unsaved_changes.dart';
 
@@ -20,11 +21,15 @@ class ObjectiveBuilderScreen extends StatefulWidget {
   final ObjectiveDao? objectiveDao;
   final UserConfigDao? userConfigDao;
 
+  /// Text to start from (a goal that wasn't reached, and why).
+  final String initialText;
+
   const ObjectiveBuilderScreen({
     super.key,
     required this.aiService,
     this.objectiveDao,
     this.userConfigDao,
+    this.initialText = '',
   });
 
   @override
@@ -46,6 +51,7 @@ class _ObjectiveBuilderScreenState extends State<ObjectiveBuilderScreen> {
     super.initState();
     _dao = widget.objectiveDao ?? Repository.instance.objective;
     _userConfigDao = widget.userConfigDao ?? Repository.instance.userConfig;
+    _textCtrl.text = widget.initialText;
   }
 
   @override
@@ -66,10 +72,16 @@ class _ObjectiveBuilderScreenState extends State<ObjectiveBuilderScreen> {
     final locale = Localizations.localeOf(context);
     final l = context.l10n;
     try {
+      // The time the user has and the goals already planned, over a year
+      // (the deadlines aren't known yet).
+      final goalCtx = await loadGoalContext(
+          until: DateTime.now().add(const Duration(days: 365)));
       final drafts = await widget.aiService.generateObjectives(
         text: text,
         cfg: await _userConfigDao.getConfig(),
         locale: locale,
+        spareMinutesPerDay: goalCtx.spareMinutesPerDay,
+        otherGoals: goalCtx.otherGoals,
       );
       if (!mounted) return;
       if (drafts.isEmpty) {
@@ -252,6 +264,16 @@ class _DraftCard extends StatelessWidget {
                   style: theme.textTheme.bodySmall,
                 ),
               ),
+            // Why it matters, how much practice it takes and, when the
+            // deadline is too tight, a warning (see generateObjectives).
+            if (o.description.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                o.description,
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: cs.onSurfaceVariant),
+              ),
+            ],
           ],
         ),
       ),

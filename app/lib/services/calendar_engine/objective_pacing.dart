@@ -15,8 +15,13 @@ class IndicatorSession {
 
   final bool wholeReps;
 
-  /// `ceil(reps * timePerAction)`.
+  /// The [reps]' minutes on the practice curve, rounded up (see
+  /// [Metric.minutesForReps]).
   final int minutes;
+
+  /// Reps beyond [reps] the day may also hold: the plan fills the free time
+  /// left over with them (see [ObjectivePacing.extraRepsToday]).
+  final double extraReps;
 
   /// Sort key: most behind-pace first (see [ObjectivePacing.urgency]).
   final double urgency;
@@ -27,6 +32,7 @@ class IndicatorSession {
     required this.wholeReps,
     required this.minutes,
     required this.urgency,
+    this.extraReps = 0,
   });
 }
 
@@ -188,7 +194,7 @@ class ObjectivePacing {
     // Overdue: treat as needing a capped, large-but-finite chunk of time
     // rather than infinite weight.
     final reps = _capToDailyLimit(ind, pace.isInfinite ? 3.0 : pace);
-    return reps * ind.timePerAction;
+    return ind.minutesForReps(ind.levelOn(today), reps);
   }
 
   /// Distributes [availableMinutes] across metrics weighted by how many
@@ -300,6 +306,22 @@ class ObjectivePacing {
     return left > 0 ? left : 0;
   }
 
+  /// Reps [ind] could do today on top of [repsNeededToday], to get ahead
+  /// when the day has free time left: the rest of the target, never past
+  /// [Metric.maxRepsPerDay] ("once a day" = none). Whole reps, unless they
+  /// finish the target (its last fraction, like [repsNeededToday]).
+  static double extraRepsToday(Metric ind, DateTime today,
+      {double doneToday = 0}) {
+    final needed = repsNeededToday(ind, today, doneToday: doneToday);
+    final rest = ind.remaining - needed;
+    if (rest <= 1e-9) return 0;
+    final max = ind.maxRepsPerDay;
+    if (max == null || max <= 0) return rest;
+    final room = math.min(rest, max - doneToday - needed);
+    if (room <= 1e-9) return 0;
+    return room >= rest - 1e-9 ? rest : (room + 1e-9).floorToDouble();
+  }
+
   /// [reps] no higher than [Metric.maxRepsPerDay] (null or 0 = no limit).
   static double _capToDailyLimit(Metric ind, double reps) {
     final max = ind.maxRepsPerDay;
@@ -355,7 +377,9 @@ class ObjectivePacing {
   }
 
   /// Today's indicator sessions, most urgent first: each indicator gets
-  /// the full reps its pace needs today ([repsNeededToday]). When they take
+  /// the full reps its pace needs today ([repsNeededToday]), plus the
+  /// [IndicatorSession.extraReps] free time may hold (an indicator already
+  /// on pace today still gets a 0-rep session for those). When they take
   /// longer than the free time, the least urgent reps don't make it into the
   /// plan, which says so (see `AiContextBuilder.buildContext`).
   /// [doneToday] maps [Metric.id] to reps already done today. A
@@ -370,16 +394,25 @@ class ObjectivePacing {
     for (final o in objectives) {
       for (final ind in o.metricsToWorkOn) {
         if (ind.timePerAction <= 0) continue; // no way to size a block
-        final reps =
-            repsNeededToday(ind, today, doneToday: doneToday[ind.id] ?? 0);
-        final minutes = (reps * ind.timePerAction - 1e-9).ceil();
-        if (reps <= 0 || minutes <= 0) continue;
+        final done = doneToday[ind.id] ?? 0;
+        final reps = repsNeededToday(ind, today, doneToday: done);
+        final extra = extraRepsToday(ind, today, doneToday: done);
+        // On the practice curve, from how practised the user is today:
+        // steady practice makes reps quicker, days off make them slower
+        // again (Metric.learningRate, Metric.levelOn).
+        final level = ind.levelOn(today);
+        final minutes =
+            math.max(0, (ind.minutesForReps(level, reps) - 1e-9).ceil());
+        if (minutes <= 0 && ind.minutesForReps(level + reps, extra) < 1) {
+          continue;
+        }
         sessions.add(IndicatorSession(
           metric: ind,
           reps: reps,
           wholeReps: reps >= 1 && _isWhole(reps),
           minutes: minutes,
           urgency: urgency(ind, today, start: o.paceStartOf(ind)),
+          extraReps: extra,
         ));
       }
     }

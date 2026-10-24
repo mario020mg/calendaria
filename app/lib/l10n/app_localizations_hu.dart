@@ -1463,6 +1463,145 @@ class AppLocalizationsHu extends AppLocalizations {
       'Amikor nehéz elkezdeni: figyelmeztetés 5 perccel minden blokk előtt, és egy „Még rajta vagy?” a végén.';
 
   @override
+  String get syncKeyTitle => 'Szinkronizálás titkosítása';
+
+  @override
+  String get syncKeySignedOut =>
+      'Jelentkezz be, hogy beállítsd a végpontok közötti titkosítású szinkronizálást az eszközeid között.';
+
+  @override
+  String get syncKeyNone =>
+      'Az adataidat ez az eszköz titkosítja a szinkronizálás előtt, egy olyan kulccsal, amely csak az eszközeidnél van meg. Hozd létre a kulcsot az első eszközödön, majd add meg ugyanazt a többin.';
+
+  @override
+  String get syncKeyCreate => 'Kulcs létrehozása';
+
+  @override
+  String get syncKeyEnter => 'Már van kulcsom';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Kulcs beállítva ezen az eszközön · ujjlenyomat: $fingerprint. Minden azonos kulcsú eszköz ugyanazt az ujjlenyomatot mutatja.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Ez az eszköz nem tudta biztonságosan menteni a kulcsot. Az alkalmazás újraindítása után add meg újra.';
+
+  @override
+  String get syncKeyRemove => 'Kulcs eltávolítása erről az eszközről';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'A szinkronizálás leáll ezen az eszközön, amíg újra meg nem adod a kulcsot. Az itteni adataid nem törlődnek.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Ez a helyreállítási kódod. Írd le, vagy tárold jelszókezelőben: szükséged lesz rá a többi eszközödön, és senki, még mi sem tudjuk visszaállítani. Lecserélheted egy legalább $count karakteres saját jelmondatra.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Add meg a helyreállítási kódot vagy jelmondatot, amelyet az első eszközödön hoztál létre.';
+
+  @override
+  String get syncKeyField => 'Helyreállítási kód vagy jelmondat';
+
+  @override
+  String get syncKeyCopy => 'Másolás';
+
+  @override
+  String get syncKeyCopied => 'Másolva';
+
+  @override
+  String get syncKeySavedCheck => 'Biztonságos helyre mentettem';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Használj legalább $count karaktert.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Kulcs létrehozása…';
+
+  @override
+  String get syncKeyError => 'Nem sikerült létrehozni a kulcsot. Próbáld újra.';
+
+  @override
+  String get syncTitle => 'Szinkronizálás';
+
+  @override
+  String get syncSwitchHint =>
+      'Titkosítsd a terveidet, céljaidat, eseményeidet és beállításaidat ezen az eszközön, és szinkronizáld őket a többi eszközöddel.';
+
+  @override
+  String get syncNever => 'Még nincs szinkronizálva';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Utolsó szinkronizálás: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Szinkronizálás…';
+
+  @override
+  String get syncNow => 'Szinkronizálás most';
+
+  @override
+  String syncPending(Object count) {
+    return 'Küldésre váró módosítások: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Jelentkezz be az eszközeid közötti szinkronizáláshoz.';
+
+  @override
+  String get syncNeedsKey =>
+      'A kezdéshez állítsd be lent a szinkronizálási kulcsot.';
+
+  @override
+  String get syncOffline =>
+      'Offline. A módosítások ezen az eszközön vannak mentve, és elküldjük őket, amint újra online leszel.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Egy másik eszközről érkezett, vissza nem fejthető módosítások: $count. Ellenőrizd, hogy minden eszköz ugyanazt a kulcsujjlenyomatot mutatja-e.';
+  }
+
+  @override
+  String get syncStorageFull => 'A fiókod szinkronizálási tárhelye megtelt.';
+
+  @override
+  String get syncServerError =>
+      'A szinkronizálás nem sikerült. Hamarosan újrapróbáljuk.';
+
+  @override
+  String get privacyHeadline => 'Az adataid a tieid';
+
+  @override
+  String get privacyOfflineTitle => 'Offline is működik';
+
+  @override
+  String get privacyOfflineText =>
+      'Az egész alkalmazás az eszközödön fut. Tervezd meg a napod, szerkeszd a céljaidat és kapj emlékeztetőket kapcsolat nélkül; a módosítások szinkronizálódnak, amint újra online vagy.';
+
+  @override
+  String get privacySyncTitle => 'Privát módon szinkronizál';
+
+  @override
+  String get privacySyncText =>
+      'A telefonod, a számítógéped és a böngésződ ugyanazokat a terveket látja, végpontok közötti titkosítással, olyan kulccsal, amely csak a te eszközeidnél van. A szerverünk olyan adatokat tárol, amelyeket nem tud elolvasni.';
+
+  @override
+  String get privacyKeyTitle => 'Az MI-kulcsod sosem hagyja el az eszközödet';
+
+  @override
+  String get privacyKeyText =>
+      'Használd a saját MI-kulcsodat: az eszközöd biztonságos tárhelyén marad, és csak az MI-szolgáltatódhoz jut el, soha nem a szerverünkre és soha nem a szinkronizálásba.';
+
+  @override
   String get signInTitle => 'Bejelentkezés vagy fiók létrehozása';
 
   @override
@@ -2077,141 +2216,81 @@ class AppLocalizationsHu extends AppLocalizations {
   String get aiRecommended => 'Ajánlott';
 
   @override
-  String get syncKeyTitle => 'Szinkronizálás titkosítása';
+  String get recapTitle => 'A tegnapi haladásod';
 
   @override
-  String get syncKeySignedOut =>
-      'Jelentkezz be, hogy beállítsd a végpontok közötti titkosítású szinkronizálást az eszközeid között.';
+  String get recapIntro =>
+      'Ezt csináltad tegnap, és ennyivel kerültél közelebb:';
 
   @override
-  String get syncKeyNone =>
-      'Az adataidat ez az eszköz titkosítja a szinkronizálás előtt, egy olyan kulccsal, amely csak az eszközeidnél van meg. Hozd létre a kulcsot az első eszközödön, majd add meg ugyanazt a többin.';
-
-  @override
-  String get syncKeyCreate => 'Kulcs létrehozása';
-
-  @override
-  String get syncKeyEnter => 'Már van kulcsom';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Kulcs beállítva ezen az eszközön · ujjlenyomat: $fingerprint. Minden azonos kulcsú eszköz ugyanazt az ujjlenyomatot mutatja.';
+  String recapReps(String done, String progress) {
+    return '$done tegnap · most $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'Ez az eszköz nem tudta biztonságosan menteni a kulcsot. Az alkalmazás újraindítása után add meg újra.';
-
-  @override
-  String get syncKeyRemove => 'Kulcs eltávolítása erről az eszközről';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'A szinkronizálás leáll ezen az eszközön, amíg újra meg nem adod a kulcsot. Az itteni adataid nem törlődnek.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'Ez a helyreállítási kódod. Írd le, vagy tárold jelszókezelőben: szükséged lesz rá a többi eszközödön, és senki, még mi sem tudjuk visszaállítani. Lecserélheted egy legalább $count karakteres saját jelmondatra.';
+  String recapValue(String change, String goal) {
+    return '$change · cél $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Add meg a helyreállítási kódot vagy jelmondatot, amelyet az első eszközödön hoztál létre.';
-
-  @override
-  String get syncKeyField => 'Helyreállítási kód vagy jelmondat';
-
-  @override
-  String get syncKeyCopy => 'Másolás';
-
-  @override
-  String get syncKeyCopied => 'Másolva';
-
-  @override
-  String get syncKeySavedCheck => 'Biztonságos helyre mentettem';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Használj legalább $count karaktert.';
+  String recapCloser(String percent) {
+    return '$percent%-kal közelebb a célhoz';
   }
 
   @override
-  String get syncKeyDeriving => 'Kulcs létrehozása…';
+  String get recapContinue => 'Gyerünk';
 
   @override
-  String get syncKeyError => 'Nem sikerült létrehozni a kulcsot. Próbáld újra.';
+  String get reviewChip => 'Mutatók kész · hogy sikerült?';
 
   @override
-  String get syncTitle => 'Szinkronizálás';
+  String get reviewAchievedChip => 'Elérve';
 
   @override
-  String get syncSwitchHint =>
-      'Titkosítsd a terveidet, céljaidat, eseményeidet és beállításaidat ezen az eszközön, és szinkronizáld őket a többi eszközöddel.';
+  String get reviewMissedChip => 'Nem sikerült';
 
   @override
-  String get syncNever => 'Még nincs szinkronizálva';
+  String get reviewTitle => 'Minden mutató kész 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Utolsó szinkronizálás: $time';
+  String reviewQuestion(String goal) {
+    return 'Elérted ezt: „$goal”?';
   }
 
   @override
-  String get syncSyncing => 'Szinkronizálás…';
+  String get reviewYes => 'Igen, elértem';
 
   @override
-  String get syncNow => 'Szinkronizálás most';
+  String get reviewNo => 'Nem egészen';
 
   @override
-  String syncPending(Object count) {
-    return 'Küldésre váró módosítások: $count';
+  String get reviewWhatWrong => 'Mi csúszott félre?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'Pl. minden leckét megcsináltam, de még mindig nem tudok beszélgetni';
+
+  @override
+  String get reviewNewWithAi => 'Új cél MI-vel';
+
+  @override
+  String get reviewRetry => 'Újrapróbálom magam';
+
+  @override
+  String get reviewJustSave => 'Csak mentés';
+
+  @override
+  String get reviewCongrats => 'Gratulálunk! A cél teljesült.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'A célom ez volt: „$goal”. Minden mutatóját teljesítettem, de nem értem el. Mi csúszott félre: $note. Készíts nekem egy új célt, ami ezt kijavítja.';
   }
 
   @override
-  String get syncSignedOut =>
-      'Jelentkezz be az eszközeid közötti szinkronizáláshoz.';
+  String get getsFasterWithPractice => 'Gyakorlással gyorsul';
 
   @override
-  String get syncNeedsKey =>
-      'A kezdéshez állítsd be lent a szinkronizálási kulcsot.';
-
-  @override
-  String get syncOffline =>
-      'Offline. A módosítások ezen az eszközön vannak mentve, és elküldjük őket, amint újra online leszel.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Egy másik eszközről érkezett, vissza nem fejthető módosítások: $count. Ellenőrizd, hogy minden eszköz ugyanazt a kulcsujjlenyomatot mutatja-e.';
-  }
-
-  @override
-  String get syncStorageFull => 'A fiókod szinkronizálási tárhelye megtelt.';
-
-  @override
-  String get syncServerError =>
-      'A szinkronizálás nem sikerült. Hamarosan újrapróbáljuk.';
-
-  @override
-  String get privacyHeadline => 'Az adataid a tieid';
-
-  @override
-  String get privacyOfflineTitle => 'Offline is működik';
-
-  @override
-  String get privacyOfflineText =>
-      'Az egész alkalmazás az eszközödön fut. Tervezd meg a napod, szerkeszd a céljaidat és kapj emlékeztetőket kapcsolat nélkül; a módosítások szinkronizálódnak, amint újra online vagy.';
-
-  @override
-  String get privacySyncTitle => 'Privát módon szinkronizál';
-
-  @override
-  String get privacySyncText =>
-      'A telefonod, a számítógéped és a böngésződ ugyanazokat a terveket látja, végpontok közötti titkosítással, olyan kulccsal, amely csak a te eszközeidnél van. A szerverünk olyan adatokat tárol, amelyeket nem tud elolvasni.';
-
-  @override
-  String get privacyKeyTitle => 'Az MI-kulcsod sosem hagyja el az eszközödet';
-
-  @override
-  String get privacyKeyText =>
-      'Használd a saját MI-kulcsodat: az eszközöd biztonságos tárhelyén marad, és csak az MI-szolgáltatódhoz jut el, soha nem a szerverünkre és soha nem a szinkronizálásba.';
+  String get getsFasterWithPracticeHint =>
+      'Minden ismétlés kicsit kevesebb ideig tart, mint az előző (a feléig), így több fér bele egy napba';
 }

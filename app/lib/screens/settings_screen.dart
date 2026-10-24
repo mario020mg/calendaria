@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ai_calendar/db/repository.dart';
 import 'package:ai_calendar/services/calendar_engine/calendar_engine.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +17,6 @@ import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
 import '../services/starters.dart';
 import '../theme/app_theme.dart';
-import '../utils/unsaved_changes.dart';
 import '../widgets/activation_chips.dart';
 import '../widgets/starter_chips.dart';
 import '../widgets/sync_card.dart';
@@ -70,7 +71,6 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   UserConfig? _cfg;
-  bool _saving = false;
   // FIX (cycle #33): `_load()`'s catch block used to only debugPrint + show
   // a SnackBar, never giving `_cfg` a value -- `build()` special-cased
   // `_cfg == null` to spin forever, with no way out short of navigating away
@@ -79,12 +79,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // usable after a failed load). This flag drives an explicit error/retry
   // state instead.
   bool _loadError = false;
-  // Cycle #51: "Guardar" is only enabled while `_snapshot()` differs from
-  // this, taken on load and after each successful save.
-  List<Object?> _initialSnapshot = const [];
-  // Until the usable hours are saved once, "Guardar" stays enabled so the
-  // guide's usable-hours step can be completed with the default hours.
-  bool _hoursSaved = true;
+  // Every change is saved on its own (no "Guardar" button). Saves run one
+  // after another through this chain, so a slow write never lands after a
+  // newer one.
+  Future<void> _saveChain = Future.value();
+  // The city field saves once typing pauses.
+  Timer? _cityDebounce;
+  // What is in the database, so an invalid window never overwrites it.
+  UserConfig? _savedCfg;
   // Where to look for suggested events. Kept in shared_preferences under
   // EventSuggestionService's keys, which every search request reads.
   final _cityCtrl = TextEditingController();
@@ -125,7 +127,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final sync = CalendarSyncService.instance;
     final access =
         request ? await sync.requestPermission() : await sync.hasPermission();
-    final calendars = access ? await sync.listCalendars() : <DeviceCalendarInfo>[];
+    final calendars =
+        access ? await sync.listCalendars() : <DeviceCalendarInfo>[];
     if (mounted) {
       setState(() {
         _calendarAccess = access;
@@ -191,6 +194,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   void dispose() {
+    // A city typed right before leaving still gets saved.
+    if (_cityDebounce?.isActive ?? false) {
+      _cityDebounce!.cancel();
+      final city = _cityCtrl.text.trim();
+      _saveChain = _saveChain.then((_) async {
+        try {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString(EventSuggestionService.cityKey, city);
+        } catch (e) {
+          debugPrint('SettingsScreen.dispose city save failed: $e');
+        }
+      });
+    }
     _cityCtrl.dispose();
     super.dispose();
   }
@@ -198,7 +214,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _load() async {
     try {
       final cfg = await _dao.getConfig();
-      final hoursSaved = await SetupGuide.usableHoursSaved();
       var city = '';
       var onlineOnly = false;
       try {
@@ -212,10 +227,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (mounted) {
         setState(() {
           _cfg = cfg;
-          _hoursSaved = hoursSaved;
+          _savedCfg = cfg;
           _cityCtrl.text = city;
           _onlineOnly = onlineOnly;
-          _initialSnapshot = _snapshot();
           _loadError = false;
         });
       }
@@ -237,64 +251,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
-  Future<void> _save() async {
-    if (_cfg == null) return;
-    final windowError = validateUsableWindow(_cfg!.usableStart, _cfg!.usableEnd,
-        _cfg!.wakeTime, _cfg!.bedTime, context.l10n);
-    if (windowError != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(windowError)),
-      );
-      return;
-    }
-    setState(() => _saving = true);
-    try {
-      await _dao.saveConfig(_cfg!);
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
-          EventSuggestionService.cityKey, _cityCtrl.text.trim());
-      await prefs.setBool(EventSuggestionService.onlineOnlyKey, _onlineOnly);
-      await SetupGuide.markUsableHoursSaved();
-      if (mounted) {
-        setState(() {
-          _initialSnapshot = _snapshot();
-          _hoursSaved = true;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('✅ ${context.l10n.settingsSaved}')),
-        );
-      }
-    } catch (e) {
-      debugPrint('SettingsScreen._save failed: $e');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.saveError)),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
+  /// Applies [next] and saves it right away.
+  void _update(UserConfig next) {
+    setState(() => _cfg = next);
+    _save();
   }
 
-  /// Every value `_save` writes, flattened for [hasUnsavedChanges].
-  List<Object?> _snapshot() {
-    final c = _cfg;
-    if (c == null) return const [];
-    return [
-      c.wakeTime,
-      c.bedTime,
-      c.usableStart,
-      c.usableEnd,
-      c.defaultActivation,
-      c.maxContextSwitches,
-      c.transitionBufferMinutes,
-      c.energyPeakStart,
-      c.energyPeakEnd,
-      c.energyValleyStart,
-      c.energyValleyEnd,
-      _cityCtrl.text.trim(),
-      _onlineOnly,
-    ];
+  /// Saves the current values. While the usable window is invalid, the last
+  /// saved window is kept (the hours card says why) and the rest is saved.
+  Future<void> _save() {
+    var cfg = _cfg;
+    if (cfg == null) return _saveChain;
+    final windowValid = validateUsableWindow(
+            cfg.usableStart, cfg.usableEnd, cfg.wakeTime, cfg.bedTime) ==
+        null;
+    final saved = _savedCfg;
+    if (!windowValid && saved != null) {
+      cfg = cfg.copyWith(
+          wakeTime: saved.wakeTime,
+          bedTime: saved.bedTime,
+          usableStart: saved.usableStart,
+          usableEnd: saved.usableEnd);
+    }
+    final toSave = cfg;
+    final city = _cityCtrl.text.trim();
+    final onlineOnly = _onlineOnly;
+    final saveError = context.l10n.saveError;
+    final messenger = ScaffoldMessenger.of(context);
+    return _saveChain = _saveChain.then((_) async {
+      try {
+        await _dao.saveConfig(toSave);
+        _savedCfg = toSave;
+        if (windowValid) await SetupGuide.markUsableHoursSaved();
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(EventSuggestionService.cityKey, city);
+        await prefs.setBool(EventSuggestionService.onlineOnlyKey, onlineOnly);
+      } catch (e) {
+        debugPrint('SettingsScreen._save failed: $e');
+        if (mounted) {
+          messenger
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(saveError)));
+        }
+      }
+    });
   }
 
   void _openAiSettings() {
@@ -414,33 +414,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
     };
     final picked = await showTimePicker(context: context, initialTime: current);
     if (picked == null || !mounted) return;
-    setState(() {
-      _cfg = switch (field) {
-        'wakeTime' => _cfg!.copyWith(wakeTime: picked),
-        'bedTime' => _cfg!.copyWith(bedTime: picked),
-        'usableStart' => _cfg!.copyWith(usableStart: picked),
-        'usableEnd' => _cfg!.copyWith(usableEnd: picked),
-        'peakStart' => _cfg!.copyWith(energyPeakStart: picked),
-        'peakEnd' => _cfg!.copyWith(energyPeakEnd: picked),
-        'valleyStart' => _cfg!.copyWith(energyValleyStart: picked),
-        'valleyEnd' => _cfg!.copyWith(energyValleyEnd: picked),
-        _ => _cfg,
-      };
+    _update(switch (field) {
+      'wakeTime' => _cfg!.copyWith(wakeTime: picked),
+      'bedTime' => _cfg!.copyWith(bedTime: picked),
+      'usableStart' => _cfg!.copyWith(usableStart: picked),
+      'usableEnd' => _cfg!.copyWith(usableEnd: picked),
+      'peakStart' => _cfg!.copyWith(energyPeakStart: picked),
+      'peakEnd' => _cfg!.copyWith(energyPeakEnd: picked),
+      'valleyStart' => _cfg!.copyWith(energyValleyStart: picked),
+      'valleyEnd' => _cfg!.copyWith(energyValleyEnd: picked),
+      _ => _cfg!,
     });
   }
 
-  /// Fills the four hours from a starter; they are saved with "Guardar".
+  /// Fills the four hours from a starter and saves them.
   void _applyHoursStarter(Persona p) {
     if (_cfg == null) return;
     final h = starterHours(p);
-    setState(() => _cfg = _cfg!.copyWith(
+    _update(_cfg!.copyWith(
         wakeTime: h.wake,
         bedTime: h.bed,
         usableStart: h.from,
         usableEnd: h.until));
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(context.l10n.starterHoursApplied)));
+      ..showSnackBar(
+          SnackBar(content: Text('✅ ${context.l10n.settingsSaved}')));
   }
 
   Widget _timeTile(String label, String field, TimeOfDay time) => ListTile(
@@ -486,25 +485,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       }
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
+    final windowError = validateUsableWindow(
+        _cfg!.usableStart, _cfg!.usableEnd, _cfg!.wakeTime, _cfg!.bedTime, l);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         title: Text(l.navSettings,
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-        actions: [
-          TextButton(
-            // Cycle #51: disabled (not hidden) until something changed. The
-            // colour lives in the style so the disabled state greys it out.
-            style:
-                TextButton.styleFrom(foregroundColor: const Color(0xFF7C6AF7)),
-            onPressed: _saving ||
-                    (_hoursSaved &&
-                        !hasUnsavedChanges(_initialSnapshot, _snapshot()))
-                ? null
-                : _save,
-            child: Text(_saving ? l.saving : l.save),
-          ),
-        ],
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         // Horas usables
@@ -517,6 +504,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _timeTile(l.settingsBedTime, 'bedTime', _cfg!.bedTime),
           _timeTile(l.settingsPlanFrom, 'usableStart', _cfg!.usableStart),
           _timeTile(l.settingsPlanUntil, 'usableEnd', _cfg!.usableEnd),
+          if (windowError != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text(windowError,
+                  style: const TextStyle(color: AppColors.error)),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
             child: StarterChips(items: [
@@ -539,8 +532,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       const SizedBox(height: 12),
                       ActivationChips(
                         selected: _cfg!.defaultActivation,
-                        onChanged: (level) => setState(() =>
-                            _cfg = _cfg!.copyWith(defaultActivation: level)),
+                        onChanged: (level) =>
+                            _update(_cfg!.copyWith(defaultActivation: level)),
                         usableMinutes: TimeUtils.usableMinutes(_cfg!),
                       ),
                     ]))),
@@ -574,6 +567,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         divisions: 18,
                         onChanged: (v) => setState(() => _cfg =
                             _cfg!.copyWith(maxContextSwitches: v.round())),
+                        onChangeEnd: (_) => _save(),
                       ),
                       Text(
                           l.settingsTransitionBuffer(
@@ -586,6 +580,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         divisions: 30,
                         onChanged: (v) => setState(() => _cfg =
                             _cfg!.copyWith(transitionBufferMinutes: v.round())),
+                        onChangeEnd: (_) => _save(),
                       ),
                     ])),
             ListTile(
@@ -614,13 +609,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
               textCapitalization: TextCapitalization.words,
               decoration: InputDecoration(
                   labelText: l.settingsCity, hintText: l.settingsCityHint),
-              onChanged: (_) => setState(() {}),
+              onChanged: (_) {
+                _cityDebounce?.cancel();
+                _cityDebounce = Timer(const Duration(milliseconds: 600), _save);
+              },
             ),
           ),
           SwitchListTile(
             title: Text(l.settingsOnlineOnly),
             value: _onlineOnly,
-            onChanged: (v) => setState(() => _onlineOnly = v),
+            onChanged: (v) {
+              setState(() => _onlineOnly = v);
+              _save();
+            },
           ),
         ])),
         const SizedBox(height: 12),

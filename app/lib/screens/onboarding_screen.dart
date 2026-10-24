@@ -10,6 +10,7 @@ import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ai_mode_tile.dart';
+import '../widgets/fit_page.dart';
 import 'intro_pages.dart';
 import 'objective_demo_page.dart';
 import 'premium_screen.dart';
@@ -36,8 +37,8 @@ import 'sign_in_screen.dart';
 ///
 /// Tapping DuaStella AI opens the plans (Free, Monthly, Yearly —
 /// [PremiumScreen.picker]) unless the account has Premium; Free says
-/// DuaStella AI needs Premium and goes back to the AI choice. The page
-/// can't be passed until the account has Premium.
+/// DuaStella AI needs Premium and goes back to the AI choice. Only the
+/// account page must be done to go on; every other "Next" always works.
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onDone;
   const OnboardingScreen({super.key, required this.onDone});
@@ -75,18 +76,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _pages = PageController();
   int _index = 0;
   bool? _notificationsAllowed;
-  // The account page: can't be passed signed out.
+  // The account page: can't be passed signed out. Every other page's "Next"
+  // works whether or not the user did what it asks.
   static const _accountPage = 1;
-  // The demo: can't be passed until it answered, unless skipped.
-  static const _demoPage = 2;
-  // The fixed week: can't be passed until one is saved.
-  static const _weekPage = 4;
-  // The AI choice's page; "Next" stays off there until a choice is saved
-  // (and, with DuaStella AI, the account has Premium).
+  // The AI choice's page: DuaStella AI without Premium offers the plans.
   static const _aiPage = 5;
-  bool _demoReady = false;
-  bool _weekReady = false;
-  bool _demoSkipped = false;
   AiMode? _aiMode;
   // Bumped to rebuild [AiChoice] from what's saved (after Free cleared it).
   int _aiChoiceRound = 0;
@@ -129,20 +123,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _onAccountChanged() {
     if (mounted) setState(() {});
   }
-
-  /// Whether the AI choice is complete: DuaStella AI also needs Premium.
-  bool get _aiDone =>
-      _aiMode != null &&
-      (_aiMode != AiMode.duastella || _billing.premium.value);
-
-  /// Whether page [page] can be passed.
-  bool _canPass(int page) => switch (page) {
-        _accountPage => _auth.account.value != null,
-        _demoPage => _demoReady || _demoSkipped,
-        _weekPage => _weekReady,
-        _aiPage => _aiDone,
-        _ => true,
-      };
 
   Future<void> _finish() async {
     try {
@@ -195,6 +175,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       ),
     );
+    await _forgetDuastella();
+  }
+
+  /// DuaStella AI without Premium: forgets that choice (or puts back the
+  /// one saved before this introduction).
+  Future<void> _forgetDuastella() async {
     final before = _modeBefore;
     try {
       if (before != null && before != AiMode.duastella) {
@@ -203,7 +189,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         await AiService.clearAiMode();
       }
     } catch (e) {
-      debugPrint('OnboardingScreen._pickPlan failed: $e');
+      debugPrint('OnboardingScreen._forgetDuastella failed: $e');
     }
     if (!mounted) return;
     setState(() {
@@ -223,9 +209,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           l.onboardingWelcomeText)),
       _pageView(_Page(Icons.person_outline, l.onboardingSignInTitle,
           l.onboardingSignInText)),
-      ObjectiveDemoPage(onReady: (ready) => setState(() => _demoReady = ready)),
+      ObjectiveDemoPage(onReady: (_) {}),
       const IntroHoursPage(),
-      IntroWeekPage(onReady: (ready) => setState(() => _weekReady = ready)),
+      IntroWeekPage(onReady: (_) {}),
       AiChoice(
           key: ValueKey(_aiChoiceRound),
           onChanged: (mode) => setState(() => _aiMode = mode),
@@ -255,29 +241,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.onSurface)),
       );
-    } else if (_index == _demoPage) {
-      primary = ElevatedButton(
-          onPressed: _demoReady ? _nextPage : null,
-          child: Text(l.onboardingNext));
-      if (!_demoReady) {
-        secondary = TextButton(
-          onPressed: () {
-            setState(() => _demoSkipped = true);
-            _nextPage();
-          },
-          child: Text(l.demoSkip),
-        );
-      }
-    } else if (_index == _weekPage) {
-      primary = ElevatedButton(
-          onPressed: _weekReady ? _nextPage : null,
-          child: Text(l.onboardingNext));
     } else if (_index == _aiPage &&
         _aiMode == AiMode.duastella &&
         !_billing.premium.value) {
-      // DuaStella AI needs Premium: the plans come next.
+      // DuaStella AI needs Premium: the plans, or on without it.
       primary = ElevatedButton(
           onPressed: _pickPlan, child: Text(l.onboardingPlansTitle));
+      secondary = TextButton(
+        onPressed: () async {
+          await _forgetDuastella();
+          if (mounted) _nextPage();
+        },
+        child: Text(l.onboardingNext),
+      );
     } else if (last && _notificationsAllowed == null) {
       // The notification page is last: ask the system first, then show
       // the answer and "Start setup".
@@ -289,28 +265,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       primary =
           ElevatedButton(onPressed: _finish, child: Text(l.howtoStartSetup));
     } else {
-      primary = ElevatedButton(
-          onPressed: _index == _aiPage && _aiMode == null ? null : _nextPage,
-          child: Text(l.onboardingNext));
+      primary =
+          ElevatedButton(onPressed: _nextPage, child: Text(l.onboardingNext));
     }
 
     return Scaffold(
       body: SafeArea(
         child: Column(children: [
           // No "Skip": the guide after the introduction is compulsory.
-          const SizedBox(height: 48),
+          const SizedBox(height: 16),
           Expanded(
             child: PageView(
               controller: _pages,
               onPageChanged: (i) {
                 setState(() => _index = i);
-                // No swiping past a page that can't be passed yet: the
-                // account, the demo, the fixed week or the AI choice.
-                final stop = [_accountPage, _demoPage, _weekPage, _aiPage]
-                    .where((p) => i > p && !_canPass(p))
-                    .firstOrNull;
-                if (stop != null) {
-                  _pages.animateToPage(stop,
+                // No swiping past the account page while signed out.
+                if (i > _accountPage && _auth.account.value == null) {
+                  _pages.animateToPage(_accountPage,
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeOut);
                 }
@@ -364,10 +335,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _pageView(_Page p) {
-    return Padding(
+    return FitPage(
       padding: const EdgeInsets.symmetric(horizontal: 32),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
@@ -531,9 +501,9 @@ class _AiChoiceState extends State<AiChoice> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return ListView(
+    return FitPage(
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(l.aiChoiceTitle,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
@@ -599,7 +569,7 @@ class _AiChoiceState extends State<AiChoice> {
                 style: const TextStyle(color: AppColors.onSurface)),
           ),
         const SizedBox(height: 16),
-      ],
+      ]),
     );
   }
 }

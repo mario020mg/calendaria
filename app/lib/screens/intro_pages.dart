@@ -8,6 +8,7 @@ import '../services/setup_guide.dart';
 import '../services/starters.dart';
 import '../theme/app_theme.dart';
 import '../utils/duration_format.dart';
+import '../widgets/fit_page.dart';
 import '../widgets/guide_insight_sheets.dart';
 import '../widgets/privacy_claims.dart';
 import 'settings_screen.dart' show validateUsableWindow;
@@ -131,9 +132,9 @@ class _IntroHoursPageState extends State<IntroHoursPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final cfg = _cfg;
-    return ListView(
+    return FitPage(
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const SizedBox(height: 16),
         const Icon(Icons.bedtime_outlined, size: 48, color: AppColors.violet),
         const SizedBox(height: 16),
@@ -170,7 +171,7 @@ class _IntroHoursPageState extends State<IntroHoursPage> {
         // What happens to what the user enters from here on.
         const PrivacyClaims(),
         const SizedBox(height: 16),
-      ],
+      ]),
     );
   }
 
@@ -299,9 +300,9 @@ class _IntroWeekPageState extends State<IntroWeekPage> {
     // A week saved before this introduction: shown, not replaced.
     final existing = _templates.isNotEmpty && _savedId == null;
     final free = _free;
-    return ListView(
+    return FitPage(
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const SizedBox(height: 16),
         _title(l.introWeekTitle),
         const SizedBox(height: 12),
@@ -348,7 +349,7 @@ class _IntroWeekPageState extends State<IntroWeekPage> {
           if (_demo != null) _goal(_demo!, free.fold(0, (s, m) => s + m)),
         ],
         const SizedBox(height: 16),
-      ],
+      ]),
     );
   }
 

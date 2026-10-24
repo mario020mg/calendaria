@@ -1466,6 +1466,147 @@ class AppLocalizationsNl extends AppLocalizations {
       'Voor als beginnen moeilijk is: een seintje 5 minuten voor elk blok en een \"Nog bezig?\" als het afloopt.';
 
   @override
+  String get syncKeyTitle => 'Versleuteling van synchronisatie';
+
+  @override
+  String get syncKeySignedOut =>
+      'Log in om end-to-end versleutelde synchronisatie tussen je apparaten in te stellen.';
+
+  @override
+  String get syncKeyNone =>
+      'Je gegevens worden op dit apparaat versleuteld voordat ze worden gesynchroniseerd, met een sleutel die alleen je apparaten hebben. Maak de sleutel op je eerste apparaat en voer dezelfde in op de andere.';
+
+  @override
+  String get syncKeyCreate => 'Sleutel maken';
+
+  @override
+  String get syncKeyEnter => 'Ik heb al een sleutel';
+
+  @override
+  String syncKeyActive(Object fingerprint) {
+    return 'Sleutel ingesteld op dit apparaat · vingerafdruk $fingerprint. Elk apparaat met dezelfde sleutel toont dezelfde vingerafdruk.';
+  }
+
+  @override
+  String get syncKeyMemoryOnly =>
+      'Dit apparaat kon de sleutel niet veilig opslaan. Voer hem opnieuw in nadat je de app opnieuw hebt gestart.';
+
+  @override
+  String get syncKeyRemove => 'Sleutel van dit apparaat verwijderen';
+
+  @override
+  String get syncKeyRemoveConfirm =>
+      'Synchronisatie stopt op dit apparaat tot je de sleutel opnieuw invoert. Je gegevens hier worden niet verwijderd.';
+
+  @override
+  String syncKeyCreateIntro(Object count) {
+    return 'Dit is je herstelcode. Schrijf hem op of bewaar hem in een wachtwoordmanager: je hebt hem nodig op je andere apparaten, en niemand, ook wij niet, kan hem herstellen. Je kunt hem vervangen door een eigen wachtzin van minstens $count tekens.';
+  }
+
+  @override
+  String get syncKeyEnterIntro =>
+      'Voer de herstelcode of wachtzin in die je op je eerste apparaat hebt gemaakt.';
+
+  @override
+  String get syncKeyField => 'Herstelcode of wachtzin';
+
+  @override
+  String get syncKeyCopy => 'Kopiëren';
+
+  @override
+  String get syncKeyCopied => 'Gekopieerd';
+
+  @override
+  String get syncKeySavedCheck => 'Ik heb hem veilig bewaard';
+
+  @override
+  String syncKeyTooShort(Object count) {
+    return 'Gebruik minstens $count tekens.';
+  }
+
+  @override
+  String get syncKeyDeriving => 'Sleutel wordt gemaakt…';
+
+  @override
+  String get syncKeyError =>
+      'De sleutel kon niet worden gemaakt. Probeer het opnieuw.';
+
+  @override
+  String get syncTitle => 'Synchronisatie';
+
+  @override
+  String get syncSwitchHint =>
+      'Versleutel je plannen, doelen, afspraken en instellingen op dit apparaat en synchroniseer ze met je andere apparaten.';
+
+  @override
+  String get syncNever => 'Nog niet gesynchroniseerd';
+
+  @override
+  String syncLastSync(Object time) {
+    return 'Laatst gesynchroniseerd: $time';
+  }
+
+  @override
+  String get syncSyncing => 'Synchroniseren…';
+
+  @override
+  String get syncNow => 'Nu synchroniseren';
+
+  @override
+  String syncPending(Object count) {
+    return 'Wijzigingen die nog verzonden moeten worden: $count';
+  }
+
+  @override
+  String get syncSignedOut =>
+      'Log in om tussen je apparaten te synchroniseren.';
+
+  @override
+  String get syncNeedsKey =>
+      'Stel hieronder de synchronisatiesleutel in om te beginnen.';
+
+  @override
+  String get syncOffline =>
+      'Offline. Je wijzigingen zijn op dit apparaat opgeslagen en worden verzonden zodra je weer online bent.';
+
+  @override
+  String syncWrongKey(Object count) {
+    return 'Wijzigingen van een ander apparaat die niet ontsleuteld konden worden: $count. Controleer of alle apparaten dezelfde sleutelvingerafdruk tonen.';
+  }
+
+  @override
+  String get syncStorageFull =>
+      'De synchronisatieopslag van je account is vol.';
+
+  @override
+  String get syncServerError =>
+      'Synchronisatie mislukt. Er wordt zo opnieuw geprobeerd.';
+
+  @override
+  String get privacyHeadline => 'Jouw gegevens blijven van jou';
+
+  @override
+  String get privacyOfflineTitle => 'Werkt offline';
+
+  @override
+  String get privacyOfflineText =>
+      'De hele app draait op je apparaat. Plan je dag, bewerk doelen en krijg herinneringen zonder verbinding; wijzigingen worden gesynchroniseerd zodra je weer online bent.';
+
+  @override
+  String get privacySyncTitle => 'Synchroniseert privé';
+
+  @override
+  String get privacySyncText =>
+      'Je telefoon, computer en browser delen dezelfde plannen, end-to-end versleuteld met een sleutel die alleen je apparaten hebben. Onze server bewaart gegevens die hij niet kan lezen.';
+
+  @override
+  String get privacyKeyTitle => 'Je AI-sleutel verlaat nooit je apparaat';
+
+  @override
+  String get privacyKeyText =>
+      'Gebruik je eigen AI-sleutel: die blijft in de beveiligde opslag van je apparaat en gaat alleen naar je AI-aanbieder, nooit naar onze server en nooit mee in de synchronisatie.';
+
+  @override
   String get signInTitle => 'Inloggen of account maken';
 
   @override
@@ -2081,143 +2222,81 @@ class AppLocalizationsNl extends AppLocalizations {
   String get aiRecommended => 'Aanbevolen';
 
   @override
-  String get syncKeyTitle => 'Versleuteling van synchronisatie';
+  String get recapTitle => 'Je vooruitgang van gisteren';
 
   @override
-  String get syncKeySignedOut =>
-      'Log in om end-to-end versleutelde synchronisatie tussen je apparaten in te stellen.';
+  String get recapIntro =>
+      'Dit deed je gisteren en zoveel dichterbij bracht het je:';
 
   @override
-  String get syncKeyNone =>
-      'Je gegevens worden op dit apparaat versleuteld voordat ze worden gesynchroniseerd, met een sleutel die alleen je apparaten hebben. Maak de sleutel op je eerste apparaat en voer dezelfde in op de andere.';
-
-  @override
-  String get syncKeyCreate => 'Sleutel maken';
-
-  @override
-  String get syncKeyEnter => 'Ik heb al een sleutel';
-
-  @override
-  String syncKeyActive(Object fingerprint) {
-    return 'Sleutel ingesteld op dit apparaat · vingerafdruk $fingerprint. Elk apparaat met dezelfde sleutel toont dezelfde vingerafdruk.';
+  String recapReps(String done, String progress) {
+    return '$done gisteren · nu $progress';
   }
 
   @override
-  String get syncKeyMemoryOnly =>
-      'Dit apparaat kon de sleutel niet veilig opslaan. Voer hem opnieuw in nadat je de app opnieuw hebt gestart.';
-
-  @override
-  String get syncKeyRemove => 'Sleutel van dit apparaat verwijderen';
-
-  @override
-  String get syncKeyRemoveConfirm =>
-      'Synchronisatie stopt op dit apparaat tot je de sleutel opnieuw invoert. Je gegevens hier worden niet verwijderd.';
-
-  @override
-  String syncKeyCreateIntro(Object count) {
-    return 'Dit is je herstelcode. Schrijf hem op of bewaar hem in een wachtwoordmanager: je hebt hem nodig op je andere apparaten, en niemand, ook wij niet, kan hem herstellen. Je kunt hem vervangen door een eigen wachtzin van minstens $count tekens.';
+  String recapValue(String change, String goal) {
+    return '$change · doel $goal';
   }
 
   @override
-  String get syncKeyEnterIntro =>
-      'Voer de herstelcode of wachtzin in die je op je eerste apparaat hebt gemaakt.';
-
-  @override
-  String get syncKeyField => 'Herstelcode of wachtzin';
-
-  @override
-  String get syncKeyCopy => 'Kopiëren';
-
-  @override
-  String get syncKeyCopied => 'Gekopieerd';
-
-  @override
-  String get syncKeySavedCheck => 'Ik heb hem veilig bewaard';
-
-  @override
-  String syncKeyTooShort(Object count) {
-    return 'Gebruik minstens $count tekens.';
+  String recapCloser(String percent) {
+    return '$percent% dichter bij het doel';
   }
 
   @override
-  String get syncKeyDeriving => 'Sleutel wordt gemaakt…';
+  String get recapContinue => 'Aan de slag';
 
   @override
-  String get syncKeyError =>
-      'De sleutel kon niet worden gemaakt. Probeer het opnieuw.';
+  String get reviewChip => 'Indicatoren klaar · hoe ging het?';
 
   @override
-  String get syncTitle => 'Synchronisatie';
+  String get reviewAchievedChip => 'Behaald';
 
   @override
-  String get syncSwitchHint =>
-      'Versleutel je plannen, doelen, afspraken en instellingen op dit apparaat en synchroniseer ze met je andere apparaten.';
+  String get reviewMissedChip => 'Niet behaald';
 
   @override
-  String get syncNever => 'Nog niet gesynchroniseerd';
+  String get reviewTitle => 'Alle indicatoren klaar 🎉';
 
   @override
-  String syncLastSync(Object time) {
-    return 'Laatst gesynchroniseerd: $time';
+  String reviewQuestion(String goal) {
+    return 'Heb je „$goal” behaald?';
   }
 
   @override
-  String get syncSyncing => 'Synchroniseren…';
+  String get reviewYes => 'Ja, behaald';
 
   @override
-  String get syncNow => 'Nu synchroniseren';
+  String get reviewNo => 'Niet helemaal';
 
   @override
-  String syncPending(Object count) {
-    return 'Wijzigingen die nog verzonden moeten worden: $count';
+  String get reviewWhatWrong => 'Wat ging er mis?';
+
+  @override
+  String get reviewWhatWrongHint =>
+      'Bijv. ik heb alle lessen gedaan maar kan nog steeds geen gesprek voeren';
+
+  @override
+  String get reviewNewWithAi => 'Nieuw doel met AI';
+
+  @override
+  String get reviewRetry => 'Zelf opnieuw proberen';
+
+  @override
+  String get reviewJustSave => 'Alleen opslaan';
+
+  @override
+  String get reviewCongrats => 'Gefeliciteerd! Doel behaald.';
+
+  @override
+  String reviewAiPrompt(String goal, String note) {
+    return 'Mijn doel was „$goal”. Ik heb alle indicatoren gehaald maar het doel niet. Wat er misging: $note. Maak een nieuw doel voor me dat dat oplost.';
   }
 
   @override
-  String get syncSignedOut =>
-      'Log in om tussen je apparaten te synchroniseren.';
+  String get getsFasterWithPractice => 'Gaat sneller met oefening';
 
   @override
-  String get syncNeedsKey =>
-      'Stel hieronder de synchronisatiesleutel in om te beginnen.';
-
-  @override
-  String get syncOffline =>
-      'Offline. Je wijzigingen zijn op dit apparaat opgeslagen en worden verzonden zodra je weer online bent.';
-
-  @override
-  String syncWrongKey(Object count) {
-    return 'Wijzigingen van een ander apparaat die niet ontsleuteld konden worden: $count. Controleer of alle apparaten dezelfde sleutelvingerafdruk tonen.';
-  }
-
-  @override
-  String get syncStorageFull =>
-      'De synchronisatieopslag van je account is vol.';
-
-  @override
-  String get syncServerError =>
-      'Synchronisatie mislukt. Er wordt zo opnieuw geprobeerd.';
-
-  @override
-  String get privacyHeadline => 'Jouw gegevens blijven van jou';
-
-  @override
-  String get privacyOfflineTitle => 'Werkt offline';
-
-  @override
-  String get privacyOfflineText =>
-      'De hele app draait op je apparaat. Plan je dag, bewerk doelen en krijg herinneringen zonder verbinding; wijzigingen worden gesynchroniseerd zodra je weer online bent.';
-
-  @override
-  String get privacySyncTitle => 'Synchroniseert privé';
-
-  @override
-  String get privacySyncText =>
-      'Je telefoon, computer en browser delen dezelfde plannen, end-to-end versleuteld met een sleutel die alleen je apparaten hebben. Onze server bewaart gegevens die hij niet kan lezen.';
-
-  @override
-  String get privacyKeyTitle => 'Je AI-sleutel verlaat nooit je apparaat';
-
-  @override
-  String get privacyKeyText =>
-      'Gebruik je eigen AI-sleutel: die blijft in de beveiligde opslag van je apparaat en gaat alleen naar je AI-aanbieder, nooit naar onze server en nooit mee in de synchronisatie.';
+  String get getsFasterWithPracticeHint =>
+      'Elke herhaling duurt iets korter dan de vorige (tot de helft), dus er passen er meer in een dag';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/fit_page.dart';
 
 /// Optional sign-in. By email and password ("Sign in", or "Create account"
 /// the first time), "Continue with Google" (only when the build has a Google
@@ -169,144 +170,152 @@ class _SignInScreenState extends State<SignInScreen> {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l.signInTitle)),
-      body: ListView(padding: const EdgeInsets.all(24), children: [
-        if (!_codeSent) ...[
-          Text(l.signInAccountIntro,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.onSurface, fontSize: 15)),
-          const SizedBox(height: 24),
-          if (AuthService.googleServerClientId.isNotEmpty) ...[
-            OutlinedButton.icon(
-              onPressed: _busy ? null : _google,
+      body: FitPage(
+        padding: const EdgeInsets.all(24),
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (!_codeSent) ...[
+            Text(l.signInAccountIntro,
+                textAlign: TextAlign.center,
+                style:
+                    const TextStyle(color: AppColors.onSurface, fontSize: 15)),
+            const SizedBox(height: 24),
+            if (AuthService.googleServerClientId.isNotEmpty) ...[
+              OutlinedButton.icon(
+                onPressed: _busy ? null : _google,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  foregroundColor: AppColors.onBg,
+                  side: const BorderSide(color: AppColors.outline),
+                ),
+                icon: const Text('G',
+                    style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.violet)),
+                label: Text(l.signInWithGoogle),
+              ),
+              const SizedBox(height: 20),
+              Row(children: [
+                const Expanded(child: Divider()),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text(l.signInOr,
+                      style: const TextStyle(color: AppColors.onSurface)),
+                ),
+                const Expanded(child: Divider()),
+              ]),
+              const SizedBox(height: 20),
+            ],
+            Text(l.signInWithEmail,
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            Text(l.signInIntro,
+                style:
+                    const TextStyle(color: AppColors.onSurface, fontSize: 13)),
+            const SizedBox(height: 12),
+          ] else ...[
+            const Icon(Icons.mark_email_read_outlined,
+                size: 48, color: AppColors.violet),
+            const SizedBox(height: 16),
+            Text(l.signInCodeSent(_emailCtrl.text.trim()),
+                textAlign: TextAlign.center,
+                style:
+                    const TextStyle(color: AppColors.onSurface, fontSize: 15)),
+            const SizedBox(height: 24),
+          ],
+          if (!_codeSent) ...[
+            TextField(
+              controller: _emailCtrl,
+              enabled: !_busy,
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+              autocorrect: false,
+              textInputAction: TextInputAction.next,
+              decoration: InputDecoration(labelText: l.signInEmail),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _passwordCtrl,
+              enabled: !_busy,
+              obscureText: !_showPassword,
+              autofillHints: const [AutofillHints.password],
+              autocorrect: false,
+              enableSuggestions: false,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _password(create: false),
+              decoration: InputDecoration(
+                labelText: l.signInPassword,
+                suffixIcon: IconButton(
+                  icon: Icon(_showPassword
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined),
+                  onPressed: () =>
+                      setState(() => _showPassword = !_showPassword),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: _busy ? null : () => _password(create: false),
+              child: Text(_busy ? l.processing : l.accountSignIn),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: _busy ? null : () => _password(create: true),
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
                 foregroundColor: AppColors.onBg,
                 side: const BorderSide(color: AppColors.outline),
               ),
-              icon: const Text('G',
-                  style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.violet)),
-              label: Text(l.signInWithGoogle),
+              child: Text(l.signInCreateAccount),
             ),
-            const SizedBox(height: 20),
-            Row(children: [
-              const Expanded(child: Divider()),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Text(l.signInOr,
-                    style: const TextStyle(color: AppColors.onSurface)),
-              ),
-              const Expanded(child: Divider()),
-            ]),
-            const SizedBox(height: 20),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: _busy ? null : _sendCode,
+              child: Text(l.signInUseCode),
+            ),
+          ] else ...[
+            TextField(
+              controller: _codeCtrl,
+              enabled: !_busy,
+              keyboardType: TextInputType.number,
+              autofillHints: const [AutofillHints.oneTimeCode],
+              maxLength: 6,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 24, letterSpacing: 8),
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _verify(),
+              decoration:
+                  InputDecoration(labelText: l.signInCode, counterText: ''),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: _busy ? null : _verify,
+              child: Text(_busy ? l.processing : l.accountSignIn),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: _busy ? null : _sendCode,
+              child: Text(l.signInResend),
+            ),
+            TextButton(
+              onPressed: _busy
+                  ? null
+                  : () => setState(() {
+                        _codeSent = false;
+                        _error = null;
+                      }),
+              child: Text(l.signInChangeEmail),
+            ),
           ],
-          Text(l.signInWithEmail,
-              style: const TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 4),
-          Text(l.signInIntro,
-              style: const TextStyle(color: AppColors.onSurface, fontSize: 13)),
-          const SizedBox(height: 12),
-        ] else ...[
-          const Icon(Icons.mark_email_read_outlined,
-              size: 48, color: AppColors.violet),
-          const SizedBox(height: 16),
-          Text(l.signInCodeSent(_emailCtrl.text.trim()),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.onSurface, fontSize: 15)),
-          const SizedBox(height: 24),
-        ],
-        if (!_codeSent) ...[
-          TextField(
-            controller: _emailCtrl,
-            enabled: !_busy,
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-            autocorrect: false,
-            textInputAction: TextInputAction.next,
-            decoration: InputDecoration(labelText: l.signInEmail),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _passwordCtrl,
-            enabled: !_busy,
-            obscureText: !_showPassword,
-            autofillHints: const [AutofillHints.password],
-            autocorrect: false,
-            enableSuggestions: false,
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => _password(create: false),
-            decoration: InputDecoration(
-              labelText: l.signInPassword,
-              suffixIcon: IconButton(
-                icon: Icon(_showPassword
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined),
-                onPressed: () => setState(() => _showPassword = !_showPassword),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: _busy ? null : () => _password(create: false),
-            child: Text(_busy ? l.processing : l.accountSignIn),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: _busy ? null : () => _password(create: true),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.onBg,
-              side: const BorderSide(color: AppColors.outline),
-            ),
-            child: Text(l.signInCreateAccount),
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: _busy ? null : _sendCode,
-            child: Text(l.signInUseCode),
-          ),
-        ] else ...[
-          TextField(
-            controller: _codeCtrl,
-            enabled: !_busy,
-            keyboardType: TextInputType.number,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            maxLength: 6,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 24, letterSpacing: 8),
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => _verify(),
-            decoration:
-                InputDecoration(labelText: l.signInCode, counterText: ''),
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: _busy ? null : _verify,
-            child: Text(_busy ? l.processing : l.accountSignIn),
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: _busy ? null : _sendCode,
-            child: Text(l.signInResend),
-          ),
-          TextButton(
-            onPressed: _busy
-                ? null
-                : () => setState(() {
-                      _codeSent = false;
-                      _error = null;
-                    }),
-            child: Text(l.signInChangeEmail),
-          ),
-        ],
-        if (_error != null) ...[
-          const SizedBox(height: 12),
-          Text(_error!,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.error)),
-        ],
-      ]),
+          if (_error != null) ...[
+            const SizedBox(height: 12),
+            Text(_error!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.error)),
+          ],
+        ]),
+      ),
     );
   }
 }
