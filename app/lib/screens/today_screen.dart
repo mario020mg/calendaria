@@ -23,6 +23,7 @@ import '../services/setup_guide.dart';
 import '../services/yesterday_recap.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
+import '../widgets/count_up.dart';
 import '../widgets/external_event_block.dart';
 import '../widgets/plan_breakdown_card.dart';
 import '../widgets/timeline_block.dart';
@@ -767,19 +768,26 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                   Text(i.name,
                       style: const TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
-                  Text(
-                    i.before == null
-                        ? l.recapReps('+${n(i.done)} ${i.unit}',
-                            '${n(i.now)} / ${n(i.target)} ${i.unit}')
-                        : l.recapValue(
-                            '${n(i.before!)} → ${n(i.now)} ${i.unit}',
-                            '${n(i.target)} ${i.unit}'),
-                    style: const TextStyle(color: Color(0xFF9090A8)),
+                  CountUp(
+                    builder: (_, t) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          i.before == null
+                              ? l.recapReps('+${n(i.done * t)} ${i.unit}',
+                                  '${n(i.now * t)} / ${n(i.target)} ${i.unit}')
+                              : l.recapValue(
+                                  '${n(i.before!)} → ${n(i.now * t)} ${i.unit}',
+                                  '${n(i.target)} ${i.unit}'),
+                          style: const TextStyle(color: Color(0xFF9090A8)),
+                        ),
+                        Text(l.recapCloser(n(i.closerPct * t)),
+                            style: const TextStyle(
+                                color: Color(0xFF4ADE80),
+                                fontWeight: FontWeight.w600)),
+                      ],
+                    ),
                   ),
-                  Text(l.recapCloser(n(i.closerPct)),
-                      style: const TextStyle(
-                          color: Color(0xFF4ADE80),
-                          fontWeight: FontWeight.w600)),
                 ],
               ],
             ),

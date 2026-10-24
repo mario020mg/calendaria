@@ -74,6 +74,10 @@ via constructor parameters.
   request to the AI. See `lib/screens/README.md`'s matching note on
   `today_screen.dart._adjust()`'s new re-entrancy guard, found during the
   same review pass.
+- `count_up.dart` — `CountUp`, counts numbers up from 0: its builder gets
+  a factor going 0 → 1 (~0.9 s, ease-out) to multiply each number by.
+  Final numbers at once under the system's reduce-motion setting. Used by
+  the yesterday recap dialog in `today_screen.dart`.
 - `goal_loading.dart` — `GoalLoading`, the wait while the introduction's
   demo builds the first objective: a bobbing, glowing star with three
   orbiting dots, and messages taking turns below it.
