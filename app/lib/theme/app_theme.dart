@@ -86,6 +86,20 @@ ThemeData aiCalendarTheme() {
     colorScheme: cs,
     scaffoldBackgroundColor: AppColors.bg,
 
+    // ── Screen transitions ──────────────────────────────────────────────
+    // One shared transition for every route, on every platform, so screen
+    // changes feel the same everywhere (all routes are MaterialPageRoute).
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: ZoomPageTransitionsBuilder(),
+        TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
+        TargetPlatform.macOS: ZoomPageTransitionsBuilder(),
+        TargetPlatform.windows: ZoomPageTransitionsBuilder(),
+        TargetPlatform.linux: ZoomPageTransitionsBuilder(),
+        TargetPlatform.fuchsia: ZoomPageTransitionsBuilder(),
+      },
+    ),
+
     // ── Typography ──────────────────────────────────────────────────────
     textTheme: const TextTheme(
       displayLarge: TextStyle(color: AppColors.onBg, letterSpacing: -1),
