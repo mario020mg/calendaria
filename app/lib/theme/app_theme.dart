@@ -89,14 +89,15 @@ ThemeData aiCalendarTheme() {
     // ── Screen transitions ──────────────────────────────────────────────
     // One shared transition for every route, on every platform, so screen
     // changes feel the same everywhere (all routes are MaterialPageRoute).
+    // Under the system "reduce motion" setting the new screen just appears.
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
-        TargetPlatform.android: ZoomPageTransitionsBuilder(),
-        TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
-        TargetPlatform.macOS: ZoomPageTransitionsBuilder(),
-        TargetPlatform.windows: ZoomPageTransitionsBuilder(),
-        TargetPlatform.linux: ZoomPageTransitionsBuilder(),
-        TargetPlatform.fuchsia: ZoomPageTransitionsBuilder(),
+        TargetPlatform.android: _AppPageTransitionsBuilder(),
+        TargetPlatform.iOS: _AppPageTransitionsBuilder(),
+        TargetPlatform.macOS: _AppPageTransitionsBuilder(),
+        TargetPlatform.windows: _AppPageTransitionsBuilder(),
+        TargetPlatform.linux: _AppPageTransitionsBuilder(),
+        TargetPlatform.fuchsia: _AppPageTransitionsBuilder(),
       },
     ),
 
@@ -375,6 +376,27 @@ ThemeData aiCalendarTheme() {
       ),
     ],
   );
+}
+
+/// The zoom transition, skipped (screen shown as-is) when the system asks
+/// to reduce motion.
+class _AppPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _AppPageTransitionsBuilder();
+
+  static const _zoom = ZoomPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
+    return _zoom.buildTransitions(
+        route, context, animation, secondaryAnimation, child);
+  }
 }
 
 // ── Theme extension ───────────────────────────────────────────────────────────

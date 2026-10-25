@@ -8,7 +8,8 @@
   `main.dart`, derived from `AppColors`. It also sets the one
   `pageTransitionsTheme` (zoom transition on every platform) that all
   `MaterialPageRoute`s use — don't give individual routes their own
-  transition.
+  transition. Its builder, `_AppPageTransitionsBuilder`, skips the zoom
+  when the system "reduce motion" setting is on.
 
 There is currently no light theme or theme-switching — `MaterialApp` in
 `lib/main.dart` always uses `aiCalendarTheme()`.
