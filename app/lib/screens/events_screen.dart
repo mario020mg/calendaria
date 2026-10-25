@@ -302,11 +302,14 @@ class _EventsScreenState extends State<EventsScreen> {
     }
   }
 
-  /// Upcoming suggestions (today onwards), soonest first.
+  /// Upcoming suggestions (today onwards) not yet added, soonest first.
+  /// Added ones are already listed among the user's events.
   List<SuggestedEvent> get _upcomingSuggested {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    return _suggested.where((s) => !s.date.isBefore(today)).toList()
+    return _suggested
+        .where((s) => !s.date.isBefore(today) && !_isAdded(s))
+        .toList()
       ..sort((a, b) => a.date.compareTo(b.date));
   }
 
@@ -417,25 +420,28 @@ class _EventsScreenState extends State<EventsScreen> {
           // get it instead of searching.
           ValueListenableBuilder<bool>(
             valueListenable: _billing.premium,
-            builder: (context, premium, _) => IconButton(
-              icon: _searching
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Badge.count(
-                      count: _suggested.length,
-                      isLabelVisible: premium && _suggested.isNotEmpty,
-                      child: const Icon(Icons.travel_explore),
-                    ),
-              tooltip: l.eventsSearchNow,
-              onPressed: _searching
-                  ? null
-                  : premium
-                      ? () => _search()
-                      : _showPremiumRequired,
-            ),
+            builder: (context, premium, _) {
+              final pending = premium ? _upcomingSuggested.length : 0;
+              return IconButton(
+                icon: _searching
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Badge.count(
+                        count: pending,
+                        isLabelVisible: pending > 0,
+                        child: const Icon(Icons.travel_explore),
+                      ),
+                tooltip: l.eventsSearchNow,
+                onPressed: _searching
+                    ? null
+                    : premium
+                        ? () => _search()
+                        : _showPremiumRequired,
+              );
+            },
           ),
           IconButton(
             icon: const Icon(Icons.add),
@@ -459,7 +465,6 @@ class _EventsScreenState extends State<EventsScreen> {
                         ? null
                         : _SuggestedSection(
                             suggestions: upcoming,
-                            isAdded: _isAdded,
                             isAdding: _adding.contains,
                             onAdd: _addSuggestion,
                             onOpenLink: _openLink,
@@ -552,40 +557,170 @@ class _PremiumEventsTeaser extends StatelessWidget {
   }
 }
 
+/// The search results above the user's events, as one horizontal row so
+/// they never push the user's own events down. Two cards fit side by side
+/// and the edge of a third peeks in at the right, so it's clear the row
+/// scrolls.
 class _SuggestedSection extends StatelessWidget {
   const _SuggestedSection({
     required this.suggestions,
-    required this.isAdded,
     required this.isAdding,
     required this.onAdd,
     required this.onOpenLink,
   });
 
   final List<SuggestedEvent> suggestions;
-  final bool Function(SuggestedEvent) isAdded;
   final bool Function(SuggestedEvent) isAdding;
   final void Function(SuggestedEvent) onAdd;
   final void Function(SuggestedEvent) onOpenLink;
 
+  /// Space between cards, and the list's side padding the row bleeds into.
+  static const _gap = 8.0;
+  static const _sidePadding = 16.0;
+
+  /// Cards that fit from the row's start to the screen edge: two whole
+  /// ones plus a third cut by the edge.
+  static const _visibleCards = 2.35;
+
+  /// Asks what to do with a tapped suggestion: open its page or add it.
+  Future<void> _choose(BuildContext context, SuggestedEvent s) async {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final muted = theme.textTheme.bodyMedium
+        ?.copyWith(color: colorScheme.onSurfaceVariant);
+    final host = (Uri.tryParse(s.url)?.host ?? '').replaceFirst('www.', '');
+
+    Widget info(IconData icon, String text) => Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 16, color: colorScheme.onSurfaceVariant),
+              const SizedBox(width: 8),
+              Expanded(child: Text(text, style: muted)),
+            ],
+          ),
+        );
+
+    final action = await showModalBottomSheet<_SuggestionAction>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                s.name,
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              info(Icons.event,
+                  DateFormat.yMMMMEEEEd(context.dateLocale).format(s.date)),
+              if (s.place.trim().isNotEmpty)
+                info(Icons.place_outlined, s.place.trim()),
+              if (s.objective != null) info(Icons.flag_outlined, s.objective!),
+              if (host.isNotEmpty) info(Icons.link, host),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                onPressed: () => Navigator.pop(ctx, _SuggestionAction.add),
+                icon: const Icon(Icons.event_available),
+                label: Text(l.eventsSuggestedAdd),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.pop(ctx, _SuggestionAction.open),
+                icon: const Icon(Icons.open_in_new),
+                label: Text(l.eventsSuggestedOpenLink),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    switch (action) {
+      case _SuggestionAction.add:
+        onAdd(s);
+      case _SuggestionAction.open:
+        onOpenLink(s);
+      case null:
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    // Room for a 3-line name, place and goal, growing with the font size.
+    final cardHeight = MediaQuery.textScalerOf(context).scale(160);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _MonthHeader(label: '✨ ${l.eventsSuggested}'),
-        for (final s in suggestions)
-          _SuggestedCard(
-            suggestion: s,
-            added: isAdded(s),
-            adding: isAdding(s),
-            onAdd: () => onAdd(s),
-            onOpenLink: () => onOpenLink(s),
+        Padding(
+          padding: const EdgeInsets.only(top: 12, bottom: 8),
+          child: Row(
+            children: [
+              Icon(Icons.auto_awesome, size: 18, color: colorScheme.primary),
+              const SizedBox(width: 8),
+              Text(
+                l.eventsSuggested,
+                style: theme.textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(width: 8),
+              Badge(
+                label: Text('${suggestions.length}'),
+                backgroundColor: colorScheme.secondaryContainer,
+                textColor: colorScheme.onSecondaryContainer,
+              ),
+            ],
           ),
+        ),
+        LayoutBuilder(builder: (context, constraints) {
+          // The row runs past the list's side padding to the screen edges,
+          // so the third card is cut by the edge itself.
+          final rowWidth = constraints.maxWidth + 2 * _sidePadding;
+          final cardWidth =
+              (rowWidth - _sidePadding - 2 * _gap) / _visibleCards;
+          return SizedBox(
+            height: cardHeight,
+            child: OverflowBox(
+              maxWidth: rowWidth,
+              minWidth: rowWidth,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: _sidePadding),
+                itemCount: suggestions.length,
+                separatorBuilder: (_, __) => const SizedBox(width: _gap),
+                itemBuilder: (context, i) {
+                  final s = suggestions[i];
+                  return SizedBox(
+                    width: cardWidth,
+                    child: _SuggestedCard(
+                      suggestion: s,
+                      adding: isAdding(s),
+                      onTap: () => _choose(context, s),
+                    ),
+                  );
+                },
+              ),
+            ),
+          );
+        }),
+        const SizedBox(height: 8),
+        const Divider(height: 16),
       ],
     );
   }
 }
+
+enum _SuggestionAction { add, open }
 
 /// While an event search runs: it searches the web and checks every link,
 /// so it takes a while.
@@ -617,106 +752,109 @@ class _SearchingBanner extends StatelessWidget {
   }
 }
 
+/// One search result in the horizontal row: date, name, place and the
+/// goal it was found for. Tapping it asks whether to add it or open its
+/// page; while it's being added a spinner covers it.
 class _SuggestedCard extends StatelessWidget {
   const _SuggestedCard({
     required this.suggestion,
-    required this.added,
     required this.adding,
-    required this.onAdd,
-    required this.onOpenLink,
+    required this.onTap,
   });
 
   final SuggestedEvent suggestion;
-  final bool added;
   final bool adding;
-  final VoidCallback onAdd;
-  final VoidCallback onOpenLink;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final s = suggestion;
     final muted = theme.textTheme.bodySmall
         ?.copyWith(color: colorScheme.onSurfaceVariant);
-    final host = Uri.tryParse(s.url)?.host ?? '';
+    final date = DateFormat.MMMEd(context.dateLocale).format(s.date);
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      color: colorScheme.secondaryContainer.withAlpha(90),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              s.name,
-              style: theme.textTheme.titleSmall
-                  ?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 4),
-            Row(
-              children: [
-                Icon(Icons.event,
-                    size: 13, color: colorScheme.onSurfaceVariant),
-                const SizedBox(width: 4),
-                Text(
-                  DateFormat.yMMMEd(context.dateLocale).format(s.date),
-                  style: muted,
+    Widget info(IconData icon, String text, {Color? color}) => Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Row(
+            children: [
+              Icon(icon,
+                  size: 13, color: color ?? colorScheme.onSurfaceVariant),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: color == null ? muted : muted?.copyWith(color: color),
                 ),
-              ],
-            ),
-            if (s.place.trim().isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  Icon(Icons.place_outlined,
-                      size: 13, color: colorScheme.onSurfaceVariant),
-                  const SizedBox(width: 4),
-                  Expanded(child: Text(s.place, style: muted)),
-                ],
               ),
             ],
-            const SizedBox(height: 4),
-            Row(
-              children: [
-                Expanded(
-                  child: TextButton.icon(
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      alignment: Alignment.centerLeft,
-                      visualDensity: VisualDensity.compact,
+          ),
+        );
+
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      color: colorScheme.secondaryContainer.withAlpha(60),
+      child: InkWell(
+        onTap: adding ? null : onTap,
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: colorScheme.secondaryContainer,
+                      borderRadius: BorderRadius.circular(6),
                     ),
-                    onPressed: onOpenLink,
-                    icon: const Icon(Icons.open_in_new, size: 15),
-                    label: Text(
-                      host.isEmpty ? l.eventsSuggestedOpenLink : host,
+                    child: Text(
+                      date,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colorScheme.onSecondaryContainer,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: Text(
+                      s.name,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  if (s.place.trim().isNotEmpty)
+                    info(Icons.place_outlined, s.place.trim()),
+                  if (s.objective != null)
+                    info(Icons.flag_outlined, s.objective!,
+                        color: colorScheme.primary),
+                ],
+              ),
+            ),
+            if (adding)
+              Positioned.fill(
+                child: ColoredBox(
+                  color: colorScheme.surface.withAlpha(160),
+                  child: const Center(
+                    child: SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                added
-                    ? Icon(Icons.check_circle, color: colorScheme.primary)
-                    : FilledButton.tonalIcon(
-                        // Not the theme's full width: it sits in a Row.
-                        style: FilledButton.styleFrom(
-                            minimumSize: const Size(0, 40)),
-                        onPressed: adding ? null : onAdd,
-                        icon: adding
-                            ? const SizedBox(
-                                width: 16,
-                                height: 16,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Icon(Icons.add, size: 18),
-                        label: Text(l.eventsSuggestedAdd),
-                      ),
-              ],
-            ),
+              ),
           ],
         ),
       ),
@@ -866,41 +1004,13 @@ class _EventCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Date badge
-              Container(
-                width: 44,
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                decoration: BoxDecoration(
-                  color: colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  children: [
-                    Text(
-                      '${e.day}',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.bold,
-                        height: 1,
-                      ),
-                    ),
-                    Text(
-                      _shortMonth(context, e.month),
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: colorScheme.onPrimaryContainer,
-                      ),
-                    ),
-                    // A one-off event happens only in this year.
-                    if (e.year != null)
-                      Text(
-                        '${e.year}',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: colorScheme.onPrimaryContainer,
-                          fontSize: 10,
-                        ),
-                      ),
-                  ],
-                ),
+              _DateBadge(
+                day: e.day,
+                month: e.month,
+                // A one-off event happens only in this year.
+                footer: e.year?.toString(),
+                color: colorScheme.primaryContainer,
+                onColor: colorScheme.onPrimaryContainer,
               ),
               const SizedBox(width: 12),
               // Content
@@ -993,12 +1103,65 @@ class _EventCard extends StatelessWidget {
       ),
     );
   }
+}
 
-  String _shortMonth(BuildContext context, int m) =>
-      DateFormat('LLL', context.dateLocale)
-          .format(DateTime(2024, m))
-          .replaceAll('.', '')
-          .toUpperCase();
+// ── Date badge ────────────────────────────────────────────────────────────────
+
+/// Day and short month on a coloured tile, with an optional small [footer]
+/// (a one-off event's year, a suggestion's weekday).
+class _DateBadge extends StatelessWidget {
+  const _DateBadge({
+    required this.day,
+    required this.month,
+    this.footer,
+    required this.color,
+    required this.onColor,
+  });
+
+  final int day;
+  final int month;
+  final String? footer;
+  final Color color;
+  final Color onColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: 44,
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: [
+          Text(
+            '$day',
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: onColor,
+              fontWeight: FontWeight.bold,
+              height: 1,
+            ),
+          ),
+          Text(
+            DateFormat('LLL', context.dateLocale)
+                .format(DateTime(2024, month))
+                .replaceAll('.', '')
+                .toUpperCase(),
+            style: theme.textTheme.labelSmall?.copyWith(color: onColor),
+          ),
+          if (footer != null)
+            Text(
+              footer!,
+              maxLines: 1,
+              style: theme.textTheme.labelSmall
+                  ?.copyWith(color: onColor, fontSize: 10),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 // ── Activation chip ───────────────────────────────────────────────────────────
