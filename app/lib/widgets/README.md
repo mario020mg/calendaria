@@ -78,6 +78,13 @@ via constructor parameters.
   a factor going 0 → 1 (~0.9 s, ease-out) to multiply each number by.
   Final numbers at once under the system's reduce-motion setting. Used by
   the yesterday recap dialog in `today_screen.dart`.
+- `animated_progress.dart` — `AnimatedFraction` (its builder gets a 0–1
+  value that slides from the old value to the new one, ~0.6 s, ease-out;
+  no animation on first build) and `AnimatedProgressBar`, a rounded
+  `LinearProgressIndicator` built on it. Jumps straight to the new value
+  under reduce-motion. Used for the goal % and bar in `ObjectiveCard`, the
+  indicator bars in `objective_detail_screen.dart` and Today's day-progress
+  bar.
 - `goal_loading.dart` — `GoalLoading`, the wait while the introduction's
   demo builds the first objective: a bobbing, glowing star with three
   orbiting dots, and messages taking turns below it.

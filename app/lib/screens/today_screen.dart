@@ -23,6 +23,7 @@ import '../services/setup_guide.dart';
 import '../services/yesterday_recap.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
+import '../widgets/animated_progress.dart';
 import '../widgets/count_up.dart';
 import '../widgets/external_event_block.dart';
 import '../widgets/plan_breakdown_card.dart';
@@ -1178,14 +1179,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             ],
           ),
           const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: pct,
-              minHeight: 4,
-              backgroundColor: const Color(0xFF1E1E2A),
-              valueColor: const AlwaysStoppedAnimation(Color(0xFF7C6AF7)),
-            ),
+          AnimatedProgressBar(
+            value: pct,
+            minHeight: 4,
+            backgroundColor: const Color(0xFF1E1E2A),
+            color: const Color(0xFF7C6AF7),
           ),
         ],
       ),

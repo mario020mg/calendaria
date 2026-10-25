@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/calendar_engine/objective_pacing.dart';
 import '../utils/number_input.dart';
+import 'animated_progress.dart';
 
 /// Compact card shown in the Objectives list.
 ///
@@ -110,7 +111,6 @@ class ObjectiveCard extends StatelessWidget {
     final cs = theme.colorScheme;
 
     final pct = objective.progressPct; // already clamped 0–1
-    final pctString = '${(pct * 100).toStringAsFixed(0)}%';
     final (:speed, :acceleration) = _motion;
     final metricCount = objective.metrics.length;
 
@@ -186,11 +186,15 @@ class ObjectiveCard extends StatelessWidget {
               // ── Row 2: % of goal + days left ──────────────────────
               Row(
                 children: [
-                  Text(
-                    pctString,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: cs.primary,
+                  // Counts from the old % to the new one with the bar.
+                  AnimatedFraction(
+                    value: pct,
+                    builder: (context, v) => Text(
+                      '${(v * 100).toStringAsFixed(0)}%',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: cs.primary,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 4),
@@ -216,13 +220,9 @@ class ObjectiveCard extends StatelessWidget {
               const SizedBox(height: 6),
 
               // ── Progress bar ────────────────────────────────────────
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: pct,
-                  minHeight: 6,
-                  backgroundColor: cs.surfaceContainerHighest,
-                ),
+              AnimatedProgressBar(
+                value: pct,
+                backgroundColor: cs.surfaceContainerHighest,
               ),
 
               const SizedBox(height: 6),

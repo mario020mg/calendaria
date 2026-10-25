@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
 import '../services/calendar_engine/objective_pacing.dart';
+import '../widgets/animated_progress.dart';
 import 'objective_form_screen.dart';
 
 class ObjectiveDetailScreen extends StatefulWidget {
@@ -362,13 +363,9 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen> {
                         ),
                         const SizedBox(height: 6),
                         // Progress bar
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
-                          child: LinearProgressIndicator(
-                            value: pct,
-                            minHeight: 6,
-                            backgroundColor: cs.surfaceContainerHighest,
-                          ),
+                        AnimatedProgressBar(
+                          value: pct,
+                          backgroundColor: cs.surfaceContainerHighest,
                         ),
                         const SizedBox(height: 6),
                         _MetricPacingStatus(metric: ind, objective: _objective),
