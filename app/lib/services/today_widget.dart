@@ -12,6 +12,7 @@ import '../models/models.dart';
 import 'billing_service.dart';
 import 'block_done.dart';
 import 'plan_notifications.dart';
+import 'progress_widget.dart';
 
 /// The Android "Today" home-screen widget (`TodayWidgetProvider.kt`): the
 /// next blocks of today's plan with their times and a "now" marker.
@@ -137,7 +138,8 @@ class TodayWidget {
 /// in main.dart, with [args] = the block id and its day (`yyyy-MM-dd`).
 /// It marks the block done exactly as Hoy does ([markBlockDone]: reps
 /// added, practice level and goal progress updated, reminders cancelled),
-/// pushes the new plan to the widget, and then calls `finished` on the
+/// pushes the new plan to the widget and the goals' progress to the
+/// Progress widgets ([ProgressWidget.push]), and then calls `finished` on the
 /// channel so the native side can shut the engine down. Premium only, like
 /// the widget's blocks; the native side always gets `finished`.
 Future<void> runTodayWidgetDone(List<String> args) async {
@@ -154,6 +156,8 @@ Future<void> runTodayWidgetDone(List<String> args) async {
       await markBlockDone(id, day);
     }
     await TodayWidget.instance._push();
+    // Its reps moved the goal: the Progress widgets too.
+    await ProgressWidget.instance.push();
   } catch (e) {
     debugPrint('runTodayWidgetDone failed: $e');
   } finally {

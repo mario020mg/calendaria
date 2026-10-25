@@ -11,8 +11,9 @@ import io.flutter.plugin.common.MethodChannel
 // Runs the Dart side of a widget button without opening the app: a headless
 // FlutterEngine (with the app's plugins, so the database works) runs a
 // top-level entry point of main.dart (`todayWidgetDone`) with the button's
-// arguments. Dart pushes the new plan on "calendaria/widgets" as the app
-// does (`updateToday`), then calls `finished`, and the engine is destroyed.
+// arguments. Dart pushes the new plan and goal progress on
+// "calendaria/widgets" as the app does (`updateToday`, `updateProgress`),
+// then calls `finished`, and the engine is destroyed.
 object WidgetBackground {
     // A receiver's goAsync() must finish within ~10 s.
     private const val TIMEOUT_MS = 9_000L
@@ -35,6 +36,11 @@ object WidgetBackground {
                     "updateToday" -> {
                         val json = call.arguments as? String
                         if (json != null) TodayWidgetProvider.store(app, json)
+                        result.success(null)
+                    }
+                    "updateProgress" -> {
+                        val json = call.arguments as? String
+                        if (json != null) ProgressWidgetProvider.store(app, json)
                         result.success(null)
                     }
                     "finished" -> {

@@ -44,6 +44,12 @@ class MainActivity : FlutterActivity() {
                             if (json != null) TodayWidgetProvider.store(applicationContext, json)
                             result.success(null)
                         }
+                        // The Progress widget (lib/services/progress_widget.dart).
+                        "updateProgress" -> {
+                            val json = call.arguments as? String
+                            if (json != null) ProgressWidgetProvider.store(applicationContext, json)
+                            result.success(null)
+                        }
                         "takeLaunchBlock" -> result.success(takeBlock(intent))
                         else -> result.notImplemented()
                     }

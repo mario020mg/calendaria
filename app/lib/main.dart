@@ -9,6 +9,7 @@ import 'screens/onboarding_screen.dart';
 import 'services/auth_service.dart';
 import 'services/billing_service.dart';
 import 'services/play_billing.dart';
+import 'services/progress_widget.dart';
 import 'services/sync_service.dart';
 import 'services/today_widget.dart';
 import 'utils/platform_support.dart';
@@ -26,6 +27,8 @@ void main() async {
   _initNotifications();
   // Android's Today home-screen widget: today's plan, and taps on it.
   TodayWidget.instance.start();
+  // Android's Progress home-screen widget: every goal's progress.
+  ProgressWidget.instance.start();
 }
 
 /// Entry point of the Today widget's "Done" button: `WidgetBackground.kt`

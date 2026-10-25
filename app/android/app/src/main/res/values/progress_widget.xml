@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ProgressWidgetProvider.kt (layout/progress_widget.xml) and its goal
+     picker, ProgressWidgetConfigureActivity.kt. Colours and the Premium
+     note are the Today widget's (values/today_widget.xml). -->
+<resources>
+    <string name="progress_widget_title">Progreso</string>
+    <string name="progress_widget_pct">%1$d %%</string>
+    <string name="progress_widget_due">Hoy: %1$s de %2$s reps</string>
+    <string name="progress_widget_no_due">Sin reps para hoy</string>
+    <string name="progress_widget_missing">Objetivo no encontrado · mantén pulsado para elegir otro</string>
+    <string name="progress_widget_description">El progreso de un objetivo y sus reps de hoy</string>
+    <string name="progress_widget_pick">Elige un objetivo</string>
+    <string name="progress_widget_no_goals">Abre la app y crea un objetivo con indicadores</string>
+</resources>

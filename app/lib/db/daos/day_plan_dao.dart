@@ -1,6 +1,7 @@
 import '../../models/models.dart';
 import '../../services/calendar_sync_service.dart';
 import '../../services/plan_notifications.dart';
+import '../../services/progress_widget.dart';
 import '../../services/today_widget.dart';
 import '../app_database.dart';
 import '../change_tracker.dart';
@@ -117,6 +118,8 @@ class DayPlanDao {
     CalendarSyncService.instance.writePlan(saved);
     // The Today home-screen widget shows today's plan (no-op until started).
     TodayWidget.instance.refresh();
+    // The Progress widget shows the reps due today (no-op until started).
+    ProgressWidget.instance.refresh();
     return saved;
   }
 
@@ -134,6 +137,7 @@ class DayPlanDao {
     );
     if (done) PlanNotifications.instance.cancelBlock(blockId);
     TodayWidget.instance.refresh();
+    ProgressWidget.instance.refresh();
   }
 
   /// The days between [from] and [to] (both inclusive, date only) that

@@ -199,7 +199,20 @@
   `WidgetBackground.kt`, runs the `todayWidgetDone` entry point of
   `main.dart` in a headless engine (no UI). That calls
   `runTodayWidgetDone`: Premium check, `markBlockDone`, a fresh push to the
-  widget, then `finished` so the engine is destroyed (9 s timeout).
+  widget and to the Progress widgets (`ProgressWidget.push`), then
+  `finished` so the engine is destroyed (9 s timeout).
+- `progress_widget.dart` — `ProgressWidget` (singleton), the Android
+  "Progress" home-screen widget (`android/.../ProgressWidgetProvider.kt`,
+  layout `res/layout/progress_widget.xml`, provider
+  `res/xml/progress_widget_info.xml`). Same path as `TodayWidget`:
+  `refresh()` (debounced 300 ms; called by `addIndicatorProgress`, the goal
+  writes in `ObjectiveDao`, `savePlan` and `setBlockDone`) sends every goal
+  with indicators as `{id, name, pct, due, done}` (`due`/`done` = its reps
+  in today's plan) over `calendaria/widgets` (`updateProgress`). Each
+  widget shows one goal, picked when it's added in
+  `ProgressWidgetConfigureActivity.kt` (lists the goals from that JSON,
+  stores `goal_<appWidgetId>`; reconfigurable on Android 12+). Premium
+  only: without it no goals are sent and the widget shows the locked note.
 - `block_done.dart` — `markBlockDone(blockId, day)`, marking a block done
   without UI with Hoy's writes (`setBlockDone`, and for today
   `addIndicatorProgress`, which also moves the practice level). Used by the

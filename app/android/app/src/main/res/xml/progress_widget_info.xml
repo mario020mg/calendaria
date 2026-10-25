@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ProgressWidgetProvider.kt. The goal is picked when the widget is added
+     (ProgressWidgetConfigureActivity) and can be changed later on Android
+     12+ (reconfigurable). The app pushes new progress whenever reps are
+     logged; the 30-minute update only catches a new day. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="70dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="1"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="70dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/progress_widget_loading"
+    android:configure="com.duastella.app.ProgressWidgetConfigureActivity"
+    android:widgetFeatures="reconfigurable"
+    android:description="@string/progress_widget_description"
+    android:widgetCategory="home_screen" />

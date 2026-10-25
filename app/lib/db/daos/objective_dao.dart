@@ -1,4 +1,5 @@
 import '../../models/models.dart';
+import '../../services/progress_widget.dart';
 import '../../utils/rep_split.dart';
 import '../app_database.dart';
 import '../change_tracker.dart';
@@ -43,12 +44,14 @@ class ObjectiveDao {
       where: 'id = ?',
       whereArgs: [m.id],
     );
+    ProgressWidget.instance.refresh();
   }
 
   Future<Objective> insertObjective(Objective m) async {
     final d = await _appDb.db;
     final t = await ChangeTracker.instance.ready(d);
     final id = await d.insert('Objectives', t.next().insert(m.toMap()));
+    ProgressWidget.instance.refresh();
     return m.copyWith(id: id);
   }
 
@@ -66,6 +69,7 @@ class ObjectiveDao {
       await txn.update('Objectives', s.tombstone,
           where: 'id = ?', whereArgs: [id]);
     });
+    ProgressWidget.instance.refresh();
   }
 
   // ── Objective entries ────────────────────────────────────────────────
@@ -123,6 +127,8 @@ class ObjectiveDao {
         ],
       );
     });
+    // Logged reps move the Progress widget (no-op until started).
+    ProgressWidget.instance.refresh();
   }
 
   /// Turns every saved rep over 2 hours into more, shorter reps with the
@@ -221,6 +227,7 @@ class ObjectiveDao {
       }
       return id;
     });
+    ProgressWidget.instance.refresh();
     return objective.copyWith(id: id);
   }
 
@@ -240,6 +247,7 @@ class ObjectiveDao {
         }
       }
     });
+    ProgressWidget.instance.refresh();
   }
 
   /// Updates [objective] and atomically replaces its whole metric set with
@@ -287,5 +295,6 @@ class ObjectiveDao {
         );
       }
     });
+    ProgressWidget.instance.refresh();
   }
 }
