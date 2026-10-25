@@ -180,6 +180,20 @@
   `AiService.moveLater` below); no AI is involved. Android needs the
   plugin's `ActionBroadcastReceiver` in `AndroidManifest.xml` for the
   background "Done".
+- `today_widget.dart` — `TodayWidget` (singleton), the Android "Today"
+  home-screen widget (`android/.../TodayWidgetProvider.kt`, layout
+  `res/layout/today_widget.xml`, provider `res/xml/today_widget_info.xml`).
+  `DayPlanDao.savePlan` and `setBlockDone` call `refresh()`, which
+  (debounced 300 ms) re-reads today's plan and sends `payload()` as JSON
+  over the `calendaria/widgets` channel (`updateToday` in `MainActivity.kt`).
+  The provider stores it and shows the next 3 blocks not done and not over,
+  with times and an "AHORA" marker; it redraws every 15 minutes on its own
+  inexact alarm. Premium only: without it the payload has no blocks and the
+  widget shows a locked note. Tapping a block opens the app with its id;
+  `MainActivity` hands it to Dart (`takeLaunchBlock` at start, `openBlock`
+  later), which publishes a `WidgetBlockRequest` on `openBlock`
+  (`HomeScreen` shows Hoy, `TodayScreen` scrolls to and outlines it).
+  `start()` runs in `main.dart`; before it (and off Android) all no-ops.
 - `setup_guide.dart` — `SetupGuide`, the first-run guide's current step
   (usableHours → week → objectives → events → today, with `next()` and
   `back()`), saved in `shared_preferences`. The last step opens Hoy without
