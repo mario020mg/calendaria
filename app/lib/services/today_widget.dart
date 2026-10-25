@@ -1,13 +1,17 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ui' show DartPluginRegistrant;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:flutter/material.dart' show TimeOfDay, WidgetsFlutterBinding;
 import 'package:flutter/services.dart';
 
+import '../db/app_database.dart';
 import '../db/repository.dart';
 import '../models/models.dart';
 import 'billing_service.dart';
+import 'block_done.dart';
+import 'plan_notifications.dart';
 
 /// The Android "Today" home-screen widget (`TodayWidgetProvider.kt`): the
 /// next blocks of today's plan with their times and a "now" marker.
@@ -25,6 +29,9 @@ import 'billing_service.dart';
 /// Dart, which publishes a [WidgetBlockRequest] on [openBlock] for
 /// `HomeScreen` (shows Hoy) and `TodayScreen` (scrolls to and highlights
 /// it). Off until [start] ran (tests, desktop, web and iOS get nothing).
+///
+/// The block going on now has a "Done" button that marks it done without
+/// opening the app: see [runTodayWidgetDone].
 class TodayWidget {
   static final TodayWidget instance = TodayWidget();
 
@@ -122,6 +129,39 @@ class TodayWidget {
             },
       ],
     };
+  }
+}
+
+/// The Today widget's "Done" button, without the UI. `WidgetBackground.kt`
+/// runs it in a headless engine through the `todayWidgetDone` entry point
+/// in main.dart, with [args] = the block id and its day (`yyyy-MM-dd`).
+/// It marks the block done exactly as Hoy does ([markBlockDone]: reps
+/// added, practice level and goal progress updated, reminders cancelled),
+/// pushes the new plan to the widget, and then calls `finished` on the
+/// channel so the native side can shut the engine down. Premium only, like
+/// the widget's blocks; the native side always gets `finished`.
+Future<void> runTodayWidgetDone(List<String> args) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  try {
+    AppDatabase.initFactory();
+    await BillingService.instance.load();
+    final id = args.isNotEmpty ? int.tryParse(args[0]) : null;
+    final day = args.length > 1 ? DateTime.tryParse(args[1]) : null;
+    if (id != null && day != null && BillingService.instance.premium.value) {
+      // So marking it done also cancels its reminders.
+      await PlanNotifications.instance.init();
+      await markBlockDone(id, day);
+    }
+    await TodayWidget.instance._push();
+  } catch (e) {
+    debugPrint('runTodayWidgetDone failed: $e');
+  } finally {
+    try {
+      await TodayWidget._channel.invokeMethod<void>('finished');
+    } catch (e) {
+      debugPrint('runTodayWidgetDone: finished failed: $e');
+    }
   }
 }
 

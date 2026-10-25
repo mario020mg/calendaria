@@ -20,11 +20,14 @@ import java.util.Locale
 // blocks of today's plan, with their times and a "now" marker. The app
 // stores the plan as JSON through `MainActivity` (`updateToday`); the widget
 // picks the next blocks by the clock itself and redraws every 15 minutes.
+// The block going on now has a "Done" button, handled in the background by
+// `WidgetBackground` without opening the app.
 class TodayWidgetProvider : AppWidgetProvider() {
     companion object {
         private const val PREFS = "today_widget"
         private const val KEY_JSON = "json"
         private const val ACTION_TICK = "com.duastella.app.TODAY_WIDGET_TICK"
+        private const val ACTION_DONE = "com.duastella.app.TODAY_WIDGET_DONE"
         const val EXTRA_BLOCK_ID = "widgetBlockId"
         const val EXTRA_DAY = "widgetDay"
 
@@ -32,6 +35,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
         private val TIMES = intArrayOf(R.id.time0, R.id.time1, R.id.time2)
         private val TITLES = intArrayOf(R.id.title0, R.id.title1, R.id.title2)
         private val NOWS = intArrayOf(R.id.now0, R.id.now1, R.id.now2)
+        private val DONES = intArrayOf(R.id.done0, R.id.done1, R.id.done2)
 
         // Stores the JSON sent by Dart and redraws every widget.
         fun store(context: Context, json: String) {
@@ -85,10 +89,17 @@ class TodayWidgetProvider : AppWidgetProvider() {
                     views.setViewVisibility(ROWS[shown], View.VISIBLE)
                     views.setTextViewText(TIMES[shown], "${hhmm(start)}–${hhmm(end)}")
                     views.setTextViewText(TITLES[shown], b.optString("title"))
+                    val current = start <= now
                     views.setViewVisibility(NOWS[shown],
-                        if (start <= now) View.VISIBLE else View.GONE)
+                        if (current) View.VISIBLE else View.GONE)
                     views.setOnClickPendingIntent(ROWS[shown],
                         openApp(context, id + 1, id, day))
+                    // Only the block going on now can be marked done here.
+                    views.setViewVisibility(DONES[shown],
+                        if (current) View.VISIBLE else View.GONE)
+                    if (current) {
+                        views.setOnClickPendingIntent(DONES[shown], markDone(context, id, day))
+                    }
                     shown++
                 }
             }
@@ -112,6 +123,36 @@ class TodayWidgetProvider : AppWidgetProvider() {
             }
             return PendingIntent.getActivity(context, requestCode, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        }
+
+        // The "Done" button of block [blockId]: a broadcast back to this
+        // provider (onReceive), one request code per block.
+        private fun markDone(context: Context, blockId: Int, day: String): PendingIntent {
+            val intent = Intent(context, TodayWidgetProvider::class.java).apply {
+                action = ACTION_DONE
+                putExtra(EXTRA_BLOCK_ID, blockId)
+                putExtra(EXTRA_DAY, day)
+            }
+            return PendingIntent.getBroadcast(context, blockId + 1, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        }
+
+        // Shows block [blockId] done right away, before Dart has saved it
+        // and pushed the plan again.
+        private fun showDone(context: Context, blockId: Int) {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val json = prefs.getString(KEY_JSON, null) ?: return
+            try {
+                val data = JSONObject(json)
+                val blocks = data.optJSONArray("blocks") ?: return
+                for (i in 0 until blocks.length()) {
+                    val b = blocks.getJSONObject(i)
+                    if (b.optInt("id") == blockId) b.put("done", true)
+                }
+                store(context, data.toString())
+            } catch (e: Exception) {
+                // Dart's push redraws it anyway.
+            }
         }
 
         private fun tick(context: Context): PendingIntent =
@@ -144,6 +185,19 @@ class TodayWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == ACTION_TICK) updateAll(context)
+        when (intent.action) {
+            ACTION_TICK -> updateAll(context)
+            ACTION_DONE -> {
+                val id = intent.getIntExtra(EXTRA_BLOCK_ID, -1)
+                val day = intent.getStringExtra(EXTRA_DAY) ?: return
+                if (id < 0) return
+                showDone(context, id)
+                // Marks it done in Dart, as the app does, without opening it
+                // (WidgetBackground runs `todayWidgetDone` in main.dart).
+                val pending = goAsync()
+                WidgetBackground.run(context, "todayWidgetDone",
+                    listOf(id.toString(), day)) { pending.finish() }
+            }
+        }
     }
 }

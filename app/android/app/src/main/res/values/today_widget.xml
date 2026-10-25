@@ -3,6 +3,7 @@
 <resources>
     <string name="today_widget_title">Hoy</string>
     <string name="today_widget_now">AHORA</string>
+    <string name="today_widget_done">✓ Hecho</string>
     <string name="today_widget_empty">Nada más por hoy</string>
     <string name="today_widget_locked">Widget Premium · toca para abrir la app</string>
     <string name="today_widget_description">Tus próximos bloques de hoy</string>

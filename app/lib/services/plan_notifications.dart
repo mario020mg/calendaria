@@ -11,6 +11,7 @@ import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../utils/platform_support.dart';
+import 'block_done.dart';
 
 /// "Time to …" reminders: one local notification when each block of a saved
 /// day plan starts, so the phone says when to do what.
@@ -147,28 +148,11 @@ class PlanNotifications {
 
   /// "Done" from the check-in: marks the block done in the database (which
   /// cancels its notifications) and, for today, adds its reps to its
-  /// indicator's progress, as marking it done on Hoy does.
+  /// indicator's progress, as marking it done on Hoy does ([markBlockDone]).
   static Future<void> _markDone(int blockId, DateTime day) async {
     try {
-      final repo = Repository.instance;
-      final plan = await repo.dayPlan.getPlanForDate(day);
-      DayBlock? block;
-      for (final b in plan?.blocks ?? const <DayBlock>[]) {
-        if (b.id == blockId) block = b;
-      }
-      if (block == null || block.isDone) {
-        await instance.cancelBlock(blockId);
-        return;
-      }
-      await repo.dayPlan.setBlockDone(blockId, true);
+      await markBlockDone(blockId, day);
       await instance.cancelBlock(blockId);
-      final metricId = block.metricId;
-      final reps = block.reps;
-      if (metricId != null &&
-          reps != null &&
-          DateUtils.isSameDay(day, DateTime.now())) {
-        await repo.objective.addIndicatorProgress(metricId, reps);
-      }
     } catch (e) {
       debugPrint('PlanNotifications._markDone failed: $e');
     }

@@ -28,6 +28,11 @@ void main() async {
   TodayWidget.instance.start();
 }
 
+/// Entry point of the Today widget's "Done" button: `WidgetBackground.kt`
+/// runs it in a headless engine, without the UI. See [runTodayWidgetDone].
+@pragma('vm:entry-point')
+Future<void> todayWidgetDone(List<String> args) => runTodayWidgetDone(args);
+
 /// Sets up plan reminders and (re)schedules today's, e.g. after the app was
 /// updated or its reminders were cleared. Android/iOS only.
 Future<void> _initNotifications() async {

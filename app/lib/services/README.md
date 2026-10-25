@@ -194,6 +194,16 @@
   later), which publishes a `WidgetBlockRequest` on `openBlock`
   (`HomeScreen` shows Hoy, `TodayScreen` scrolls to and outlines it).
   `start()` runs in `main.dart`; before it (and off Android) all no-ops.
+  The block going on now has a "✓ Hecho" button: a broadcast back to the
+  provider, which shows the block done at once and, through
+  `WidgetBackground.kt`, runs the `todayWidgetDone` entry point of
+  `main.dart` in a headless engine (no UI). That calls
+  `runTodayWidgetDone`: Premium check, `markBlockDone`, a fresh push to the
+  widget, then `finished` so the engine is destroyed (9 s timeout).
+- `block_done.dart` — `markBlockDone(blockId, day)`, marking a block done
+  without UI with Hoy's writes (`setBlockDone`, and for today
+  `addIndicatorProgress`, which also moves the practice level). Used by the
+  coach's "Done" notification button and the Today widget's "Done" button.
 - `setup_guide.dart` — `SetupGuide`, the first-run guide's current step
   (usableHours → week → objectives → events → today, with `next()` and
   `back()`), saved in `shared_preferences`. The last step opens Hoy without

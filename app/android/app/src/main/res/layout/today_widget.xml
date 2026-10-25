@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- TodayWidgetProvider.kt: header, up to three block rows (shown by the
-     provider), and the empty / Premium-locked notes. -->
+     provider; the row going on now also shows its "Done" button), and the
+     empty / Premium-locked notes. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -55,6 +56,21 @@
             android:maxLines="1"
             android:textColor="@color/today_widget_text"
             android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/done0"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:text="@string/today_widget_done"
+            android:textColor="@color/today_widget_accent"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
@@ -94,6 +110,21 @@
             android:maxLines="1"
             android:textColor="@color/today_widget_text"
             android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/done1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:text="@string/today_widget_done"
+            android:textColor="@color/today_widget_accent"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
@@ -133,6 +164,21 @@
             android:maxLines="1"
             android:textColor="@color/today_widget_text"
             android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/done2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:text="@string/today_widget_done"
+            android:textColor="@color/today_widget_accent"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </LinearLayout>
 
     <TextView
