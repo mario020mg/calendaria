@@ -152,11 +152,22 @@ class _StartGateState extends State<_StartGate> {
 
   @override
   Widget build(BuildContext context) {
-    return switch (_introDone) {
-      null => const Scaffold(body: SizedBox.shrink()),
-      false =>
-        OnboardingScreen(onDone: () => setState(() => _introDone = true)),
-      true => const HomeScreen(),
-    };
+    // The first frame is the plain brand background, matching the native
+    // splash; the first real screen then fades in over it instead of
+    // cutting in (instantly under reduce-motion).
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return AnimatedSwitcher(
+      duration:
+          reduceMotion ? Duration.zero : const Duration(milliseconds: 350),
+      switchInCurve: Curves.easeOut,
+      child: switch (_introDone) {
+        null => const Scaffold(
+            key: ValueKey('splash'), body: SizedBox.shrink()),
+        false => OnboardingScreen(
+            key: const ValueKey('intro'),
+            onDone: () => setState(() => _introDone = true)),
+        true => const HomeScreen(key: ValueKey('home')),
+      },
+    );
   }
 }
