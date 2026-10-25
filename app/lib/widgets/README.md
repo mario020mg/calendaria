@@ -94,6 +94,14 @@ via constructor parameters.
   adjust slides them; `_generate` bumps `_planGeneration` so the whole new
   plan enters. A plain load shows the plan at once. Both are instant under
   reduce-motion.
+- `celebration.dart` — `celebrate(context, anchor:, burst:)`, a ~0.9 s
+  overlay on the root `Overlay`: a ring fills and a check mark draws itself
+  (CustomPainter), plus a star burst when `burst` is on. It ignores
+  touches, removes itself, and does nothing under reduce-motion. Played by
+  `today_screen.dart` when a block is marked done (on that block; burst
+  when it was the day's last one) and when the reps take a goal's last
+  indicator to 100% (burst), and by `objective_review_sheet.dart` on "Yes,
+  I reached it" (burst).
 - `goal_loading.dart` — `GoalLoading`, the wait while the introduction's
   demo builds the first objective: a bobbing, glowing star with three
   orbiting dots, and messages taking turns below it.

@@ -24,6 +24,7 @@ import '../services/yesterday_recap.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
 import '../widgets/animated_progress.dart';
+import '../widgets/celebration.dart';
 import '../widgets/count_up.dart';
 import '../widgets/external_event_block.dart';
 import '../widgets/plan_breakdown_card.dart';
@@ -281,6 +282,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     if (!DateUtils.isSameDay(_plan?.targetDate ?? _selectedDate, _now)) {
       return;
     }
+    // Read in both directions, so a quick done→undo still writes its
+    // progress in tap order (both calls take the same awaits first).
+    final wasComplete = await _goalCompleteFor(metricId);
     try {
       await _objectiveDao.addIndicatorProgress(metricId, done ? reps : -reps);
     } catch (e) {
@@ -288,7 +292,29 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       if (mounted) {
         _showError(context.l10n.indicatorProgressSaveError);
       }
+      return;
     }
+    // These reps took the goal's last indicator to 100%: a big moment.
+    if (done &&
+        wasComplete == false &&
+        await _goalCompleteFor(metricId) == true) {
+      if (mounted) celebrate(context, burst: true);
+    }
+  }
+
+  /// Whether every indicator of the goal that owns [metricId] is done, or
+  /// null when that can't be read (no goal, or a load error).
+  Future<bool?> _goalCompleteFor(int metricId) async {
+    try {
+      for (final o in await _objectiveDao.getObjectives()) {
+        if (o.metrics.any((m) => m.id == metricId)) {
+          return o.metrics.every((m) => m.isDone);
+        }
+      }
+    } catch (e) {
+      debugPrint('TodayScreen._goalCompleteFor failed: $e');
+    }
+    return null;
   }
 
   /// The current plan's done blocks, when it is today's plan -- their reps
@@ -1534,7 +1560,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 final idx = item.index!;
                 final block = item.block!;
 
-                return place(TimelineBlock(
+                return place(Builder(
+                  builder: (tileContext) => TimelineBlock(
                     block: block,
                     isDone: _doneBlocks.contains(idx),
                     height: height,
@@ -1552,6 +1579,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                           _doneBlocks.remove(idx);
                         }
                       });
+                      if (newDone) {
+                        // The last block of the day gets the star burst.
+                        final (done, total, _) = _progressSummary();
+                        celebrate(context,
+                            anchor: tileContext, burst: done >= total);
+                      }
                       _persistBlockDone(block.id, newDone);
                       _persistIndicatorProgress(block, newDone);
                     },
@@ -1560,7 +1593,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                       _adjust();
                     },
                     onMoveLater: () => _moveLater(idx),
-                  ));
+                  ),
+                ));
               }),
 
               // ── Now metric ───────────────────────────────────────

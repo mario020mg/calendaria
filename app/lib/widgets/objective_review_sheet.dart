@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../db/daos/objective_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import 'celebration.dart';
 
 /// What to do after a goal that wasn't reached (see [showObjectiveReview]).
 enum ReviewNext { nothing, newWithAi, retry }
@@ -93,7 +94,10 @@ class _ReviewSheetState extends State<_ReviewSheet> {
         .copyWith(outcome: outcome, outcomeNote: _noteCtrl.text.trim());
     try {
       await widget.dao.updateObjective(saved);
-      if (mounted) Navigator.pop(context, (saved, next));
+      if (!mounted) return;
+      // On the root overlay, so it keeps playing as the sheet closes.
+      if (outcome == ObjectiveOutcome.achieved) celebrate(context, burst: true);
+      Navigator.pop(context, (saved, next));
     } catch (e) {
       debugPrint('ObjectiveReview._save failed: $e');
       if (!mounted) return;
