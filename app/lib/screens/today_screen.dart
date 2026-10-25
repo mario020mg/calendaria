@@ -28,6 +28,7 @@ import '../widgets/count_up.dart';
 import '../widgets/external_event_block.dart';
 import '../widgets/plan_breakdown_card.dart';
 import '../widgets/timeline_block.dart';
+import '../widgets/timeline_motion.dart';
 import 'upcoming_months_screen.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -71,6 +72,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   // Meetings from the user's own calendars on _selectedDate, shown read-only
   // in the timeline. Empty while read sync is off.
   List<ExternalBusyBlock> _busy = const [];
+  // Timeline motion: _generate bumps _planGeneration so every tile enters
+  // again (staggered); _animateNewTiles is on after a plan change made on
+  // this screen, so tiles that are new then fade/slide in, and off after a
+  // plain load, so opening a day shows its plan at once.
+  int _planGeneration = 0;
+  bool _animateNewTiles = false;
 
   // ── DAOs & services ────────────────────────────────────────────────────────
   late final DayPlanDao _dayPlanDao;
@@ -153,6 +160,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           _plan = plan;
           _loading = false;
           _doneBlocks = _doneIndicesOf(plan);
+          _animateNewTiles = false;
         });
       }
     } catch (e) {
@@ -192,6 +200,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       _plan = null;
       _loading = true;
       _doneBlocks = {};
+      _animateNewTiles = false;
       _busy = const [];
       _warningsDismissed = false;
       _reasoningExpanded = false;
@@ -545,6 +554,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           _doneBlocks = stillDone;
           _busy = busyBlocks;
           _reasoningExpanded = false;
+          _planGeneration++;
+          _animateNewTiles = true;
         });
         _promptCtrl.clear();
         _scrollToNow();
@@ -650,6 +661,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           _generating = false;
           _adjusting = false;
           _doneBlocks = carryOverIndices;
+          _animateNewTiles = true;
         });
         _adjustCtrl.clear();
       }
@@ -702,6 +714,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         setState(() {
           _plan = moved;
           _doneBlocks = stillDone;
+          _animateNewTiles = true;
         });
       }
     } catch (e) {
@@ -1284,6 +1297,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         setState(() {
           _plan = saved;
           _doneBlocks = stillDone;
+          _animateNewTiles = true;
         });
       }
     } catch (e) {
@@ -1390,6 +1404,28 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     return [for (final e in ordered) e.value];
   }
 
+  /// One key per timeline tile, the same for the same block before and after
+  /// a replan: what the block is (free time, or its action, description and
+  /// indicator; a meeting's calendar, title and start) plus how many tiles
+  /// before it had that identity, under the current [_planGeneration].
+  List<Key> _timelineKeys(List<_TimelineItem> items) {
+    final seen = <String, int>{};
+    final keys = <Key>[];
+    for (final item in items) {
+      final b = item.block;
+      final m = item.meeting;
+      final id = b != null
+          ? (b.isFree
+              ? 'free'
+              : 'b|${b.action.name}|${b.description}|${b.metricId}')
+          : 'm|${m!.calendarId}|${m.title}|${m.start}';
+      final n = seen[id] ?? 0;
+      seen[id] = n + 1;
+      keys.add(ValueKey('$_planGeneration|$id#$n'));
+    }
+    return keys;
+  }
+
   static int _minuteOf(TimeOfDay t) => t.hour * 60 + t.minute;
 
   static TimeOfDay _timeOf(int minute) =>
@@ -1447,6 +1483,16 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         final showNow =
             _isViewingToday && nowMin >= firstMin && nowMin <= lastMin;
 
+        // Tiles keep their key across a move-later or adjust (savePlan gives
+        // blocks new ids, so the key is what the block is, not its id), and
+        // AnimatedPositioned slides them to their new place. A new
+        // _planGeneration makes every key new, so the whole plan enters.
+        final reduceMotion =
+            MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+        final moveDuration =
+            reduceMotion ? Duration.zero : kTimelineMoveDuration;
+        final keys = _timelineKeys(items);
+
         return SizedBox(
           height: totalHeight + 40,
           child: Stack(
@@ -1464,27 +1510,31 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 final item = entry.value;
                 final height = layout.heights[entry.key];
                 final top = layout.tops[entry.key];
+                Widget place(Widget tile) => AnimatedPositioned(
+                      key: keys[entry.key],
+                      duration: moveDuration,
+                      curve: Curves.easeInOutCubic,
+                      left: _kAxisWidth,
+                      top: top,
+                      right: 0,
+                      height: height,
+                      child: TimelineEntrance(
+                        play: _animateNewTiles,
+                        order: entry.key,
+                        child: tile,
+                      ),
+                    );
                 final meeting = item.meeting;
                 if (meeting != null) {
-                  return Positioned(
-                    left: _kAxisWidth,
-                    top: top,
-                    right: 0,
-                    height: height,
-                    child: ExternalEventBlock(event: meeting, height: height),
-                  );
+                  return place(
+                      ExternalEventBlock(event: meeting, height: height));
                 }
                 // A free block cut around a meeting shows just that piece;
                 // every other block is the plan's own.
                 final idx = item.index!;
                 final block = item.block!;
 
-                return Positioned(
-                  left: _kAxisWidth,
-                  top: top,
-                  right: 0,
-                  height: height,
-                  child: TimelineBlock(
+                return place(TimelineBlock(
                     block: block,
                     isDone: _doneBlocks.contains(idx),
                     height: height,
@@ -1510,8 +1560,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                       _adjust();
                     },
                     onMoveLater: () => _moveLater(idx),
-                  ),
-                );
+                  ));
               }),
 
               // ── Now metric ───────────────────────────────────────

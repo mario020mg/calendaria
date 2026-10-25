@@ -85,6 +85,15 @@ via constructor parameters.
   under reduce-motion. Used for the goal % and bar in `ObjectiveCard`, the
   indicator bars in `objective_detail_screen.dart` and Today's day-progress
   bar.
+- `timeline_motion.dart` — `TimelineEntrance` (fades a Today timeline
+  tile in while it rises 16 px, once, when first built with `play` on;
+  staggered 40 ms by `order`, capped so it stays under ~0.7 s) and
+  `kTimelineMoveDuration` for the `AnimatedPositioned` that slides each
+  tile to its new place. In `today_screen.dart` tiles are keyed by what the
+  block is (not its DB id, which `savePlan` renews), so a move-later or
+  adjust slides them; `_generate` bumps `_planGeneration` so the whole new
+  plan enters. A plain load shows the plan at once. Both are instant under
+  reduce-motion.
 - `goal_loading.dart` — `GoalLoading`, the wait while the introduction's
   demo builds the first objective: a bobbing, glowing star with three
   orbiting dots, and messages taking turns below it.
