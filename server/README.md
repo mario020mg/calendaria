@@ -74,13 +74,13 @@ automatically if it exists (it is git-ignored). See `.env.example`:
 | `AI_PROVIDER`           | `EVENTS_AI_PROVIDER`    | DuaStella AI (`/api/ai`): `anthropic` or `openai`. |
 | `AI_API_KEY`            | —                       | Its key (falls back to `EVENTS_AI_API_KEY` for the same provider, then `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`). |
 | `AI_MODEL`              | `claude-sonnet-5-5` / `gpt-5` | Model for DuaStella AI.              |
-| `AI_TIMEOUT_MS`         | `60000`                 | Timeout for each DuaStella AI call.        |
+| `AI_TIMEOUT_MS`         | `110000`                | Timeout for each DuaStella AI call.        |
 | `EVENTS_AI_PROVIDER`    | `anthropic`             | AI used for event suggestions: `anthropic` or `openai`. |
 | `EVENTS_AI_API_KEY`     | —                       | Server-side key for that provider (falls back to `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`). |
 | `EVENTS_AI_MODEL`       | `claude-sonnet-5-5` / `gpt-5` | Model used for the search.            |
 | `EVENTS_AI_TIMEOUT_MS`  | `120000`                | Timeout for the AI call.                   |
 | `EVENTS_MAX_WEB_SEARCHES` | `5`                   | Max web searches per request (Anthropic).  |
-| `EVENTS_HORIZON_DAYS`   | `90`                    | How far ahead to look for events.          |
+| `EVENTS_HORIZON_DAYS`   | `180`                   | How far ahead to look for events.          |
 | `EVENTS_LINK_TIMEOUT_MS` | `5000`                 | Timeout for each event link check.         |
 | `EVENTS_LINK_CONCURRENCY` | `5`                   | How many event links are checked at once.  |
 | `EVENTS_SEARCH_LIMIT`   | `10`                    | Event searches allowed per Premium user per period. |

@@ -631,5 +631,9 @@
   "reviewCongrats": "Gratulálunk! A cél teljesült.",
   "reviewAiPrompt": "A célom ez volt: „{goal}”. Minden mutatóját teljesítettem, de nem értem el. Mi csúszott félre: {note}. Készíts nekem egy új célt, ami ezt kijavítja.",
   "getsFasterWithPractice": "Gyakorlással gyorsul",
-  "getsFasterWithPracticeHint": "Minden ismétlés kicsit kevesebb ideig tart, mint az előző (a feléig), így több fér bele egy napba"
+  "getsFasterWithPracticeHint": "Minden ismétlés kicsit kevesebb ideig tart, mint az előző (a feléig), így több fér bele egy napba",
+  "eventsLocationAsk": "Hol keressünk eseményeket? Csak eseménykereséshez használjuk; a Beállításokban módosíthatod.",
+  "eventsUseMyLocation": "Saját helyzetem használata",
+  "eventsLocationFailed": "Nem sikerült meghatározni a helyzetedet. Írd be a városod.",
+  "eventsSearching": "Események keresése a weben a céljaidhoz… ez akár egy percig is tarthat."
 }

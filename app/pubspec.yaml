@@ -50,6 +50,8 @@ dependencies:
   # Device calendars (Google/Apple/Outlook accounts) for calendar sync
   # (services/calendar_sync_service.dart).
   device_calendar: ^4.3.3
+  geolocator: ^14.0.2
+  geocoding: ^4.0.0
 
 dev_dependencies:
   flutter_test:

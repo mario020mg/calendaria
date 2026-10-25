@@ -2293,4 +2293,19 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Minden ismétlés kicsit kevesebb ideig tart, mint az előző (a feléig), így több fér bele egy napba';
+
+  @override
+  String get eventsLocationAsk =>
+      'Hol keressünk eseményeket? Csak eseménykereséshez használjuk; a Beállításokban módosíthatod.';
+
+  @override
+  String get eventsUseMyLocation => 'Saját helyzetem használata';
+
+  @override
+  String get eventsLocationFailed =>
+      'Nem sikerült meghatározni a helyzetedet. Írd be a városod.';
+
+  @override
+  String get eventsSearching =>
+      'Események keresése a weben a céljaidhoz… ez akár egy percig is tarthat.';
 }

@@ -10,6 +10,9 @@
          so plans avoid them, and write plan blocks to a DuaStella calendar. -->
     <uses-permission android:name="android.permission.READ_CALENDAR"/>
     <uses-permission android:name="android.permission.WRITE_CALENDAR"/>
+    <!-- Event search (screens/events_screen.dart): the city to search near,
+         asked once when the user first searches. City-level is enough. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
         android:label="Calendaria Duastella"
         android:name="${applicationName}"

@@ -2300,4 +2300,19 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Každé opakovanie trvá o niečo kratšie ako predchádzajúce (až na polovicu), takže sa ich za deň zmestí viac';
+
+  @override
+  String get eventsLocationAsk =>
+      'Kde máme hľadať podujatia? Používame to len na hľadanie podujatí; zmeniť to môžete v Nastaveniach.';
+
+  @override
+  String get eventsUseMyLocation => 'Použiť moju polohu';
+
+  @override
+  String get eventsLocationFailed =>
+      'Polohu sa nepodarilo zistiť. Napíšte svoje mesto.';
+
+  @override
+  String get eventsSearching =>
+      'Hľadáme na webe podujatia pre vaše ciele… môže to trvať až minútu.';
 }

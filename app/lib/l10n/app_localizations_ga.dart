@@ -2308,4 +2308,19 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Tógann gach athrá beagán níos lú ama ná an ceann roimhe (go dtí a leath), mar sin oireann níos mó i lá';
+
+  @override
+  String get eventsLocationAsk =>
+      'Cá háit ar cheart dúinn imeachtaí a lorg? Ní úsáidimid é ach chun imeachtaí a chuardach; is féidir é a athrú sna Socruithe.';
+
+  @override
+  String get eventsUseMyLocation => 'Úsáid mo shuíomh';
+
+  @override
+  String get eventsLocationFailed =>
+      'Níorbh fhéidir do shuíomh a fháil. Clóscríobh do chathair.';
+
+  @override
+  String get eventsSearching =>
+      'Ag cuardach an ghréasáin le haghaidh imeachtaí do do spriocanna… d\'fhéadfadh sé suas le nóiméad a thógáil.';
 }

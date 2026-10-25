@@ -2299,4 +2299,19 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Elke herhaling duurt iets korter dan de vorige (tot de helft), dus er passen er meer in een dag';
+
+  @override
+  String get eventsLocationAsk =>
+      'Waar zoeken we naar evenementen? We gebruiken het alleen om evenementen te zoeken; je kunt het wijzigen in Instellingen.';
+
+  @override
+  String get eventsUseMyLocation => 'Mijn locatie gebruiken';
+
+  @override
+  String get eventsLocationFailed =>
+      'Je locatie kon niet worden bepaald. Typ je stad.';
+
+  @override
+  String get eventsSearching =>
+      'Het web doorzoeken naar evenementen voor je doelen… dit kan tot een minuut duren.';
 }

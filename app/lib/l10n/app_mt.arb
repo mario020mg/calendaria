@@ -631,5 +631,9 @@
   "reviewCongrats": "Prosit! Għan milħuq.",
   "reviewAiPrompt": "L-għan tiegħi kien “{goal}”. Lestejt l-indikaturi kollha tiegħu imma ma lħaqtux. X'mar ħażin: {note}. Agħmilli għan ġdid li jirranġa dan.",
   "getsFasterWithPractice": "Isir aktar mgħaġġel bil-prattika",
-  "getsFasterWithPracticeHint": "Kull ripetizzjoni tieħu ftit inqas ħin minn ta' qabilha (sa nofs), għalhekk jidħlu aktar f'ġurnata"
+  "getsFasterWithPracticeHint": "Kull ripetizzjoni tieħu ftit inqas ħin minn ta' qabilha (sa nofs), għalhekk jidħlu aktar f'ġurnata",
+  "eventsLocationAsk": "Fejn għandna nfittxu avvenimenti? Nużawh biss biex infittxu avvenimenti; tista' tibdlu fis-Settings.",
+  "eventsUseMyLocation": "Uża l-post tiegħi",
+  "eventsLocationFailed": "Ma stajniex insibu fejn int. Ikteb il-belt tiegħek.",
+  "eventsSearching": "Qed infittxu fuq il-web avvenimenti għall-għanijiet tiegħek… jista' jieħu sa minuta."
 }

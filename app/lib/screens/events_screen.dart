@@ -7,6 +7,7 @@ import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/billing_service.dart';
+import '../services/device_city.dart';
 import '../services/event_suggestion_service.dart';
 import '../utils/duration_format.dart';
 import 'event_form_screen.dart';
@@ -82,6 +83,9 @@ class _EventsScreenState extends State<EventsScreen> {
   Future<void> _autoSearchIfDue() async {
     if (!mounted || _searching || !_billing.premium.value) return;
     try {
+      // Never on its own before the user said where to look (the first
+      // search button press asks, see _askLocation).
+      if (!await _suggestions.locationChosen()) return;
       if (!await _suggestions.isSearchDue()) return;
     } catch (e) {
       debugPrint('EventsScreen._autoSearchIfDue failed: $e');
@@ -127,6 +131,11 @@ class _EventsScreenState extends State<EventsScreen> {
   /// unless it finds something; the button reports every outcome.
   Future<void> _search({bool automatic = false}) async {
     if (_searching || !mounted) return;
+    // The first time, ask where to look.
+    if (!automatic && !await _suggestions.locationChosen()) {
+      if (!mounted || !await _askLocation()) return;
+    }
+    if (!mounted) return;
     final language = Localizations.localeOf(context).languageCode;
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
@@ -164,6 +173,105 @@ class _EventsScreenState extends State<EventsScreen> {
     if (message != null && mounted) {
       messenger.showSnackBar(SnackBar(content: Text(message)));
     }
+  }
+
+  /// The first search: where to look for events -- the phone's location
+  /// (asks for permission), a typed city, or online only. Saved for
+  /// Settings and later searches. False when cancelled.
+  Future<bool> _askLocation() async {
+    final l = context.l10n;
+    final cityCtrl = TextEditingController();
+    var onlineOnly = false;
+    var locating = false;
+    var failed = false;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialog) {
+          Future<void> locate() async {
+            setDialog(() {
+              locating = true;
+              failed = false;
+            });
+            final city = await deviceCity();
+            if (!ctx.mounted) return;
+            setDialog(() {
+              locating = false;
+              failed = city == null;
+              if (city != null) cityCtrl.text = city;
+            });
+          }
+
+          final canSearch = onlineOnly || cityCtrl.text.trim().isNotEmpty;
+          return AlertDialog(
+            icon: const Icon(Icons.place_outlined),
+            title: Text(l.settingsEventLocation),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l.eventsLocationAsk),
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    onPressed: onlineOnly || locating ? null : locate,
+                    icon: locating
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2))
+                        : const Icon(Icons.my_location),
+                    label: Text(l.eventsUseMyLocation),
+                  ),
+                  if (failed) ...[
+                    const SizedBox(height: 6),
+                    Text(l.eventsLocationFailed,
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: Theme.of(ctx).colorScheme.error)),
+                  ],
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: cityCtrl,
+                    enabled: !onlineOnly,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: InputDecoration(
+                        labelText: l.settingsCity,
+                        hintText: l.settingsCityHint),
+                    onChanged: (_) => setDialog(() {}),
+                  ),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.settingsOnlineOnly),
+                    value: onlineOnly,
+                    onChanged: (v) => setDialog(() => onlineOnly = v ?? false),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: Text(l.cancel)),
+              FilledButton(
+                style: compactFilledButton,
+                onPressed: canSearch ? () => Navigator.pop(ctx, true) : null,
+                child: Text(l.eventsSearchNow),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    final city = cityCtrl.text;
+    cityCtrl.dispose();
+    if (ok != true) return false;
+    try {
+      await _suggestions.saveLocation(city: city, onlineOnly: onlineOnly);
+    } catch (e) {
+      debugPrint('EventsScreen._askLocation save failed: $e');
+    }
+    return true;
   }
 
   Future<void> _load() async {
@@ -345,7 +453,7 @@ class _EventsScreenState extends State<EventsScreen> {
                 final upcoming =
                     premium ? _upcomingSuggested : const <SuggestedEvent>[];
                 // Without Premium, say what it adds here.
-                final Widget? header = !premium
+                final Widget? suggested = !premium
                     ? _PremiumEventsTeaser(onSeePremium: _openPremium)
                     : upcoming.isEmpty
                         ? null
@@ -356,6 +464,16 @@ class _EventsScreenState extends State<EventsScreen> {
                             onAdd: _addSuggestion,
                             onOpenLink: _openLink,
                           );
+                // A search takes up to a minute: say so on top.
+                final Widget? header = premium && _searching
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const _SearchingBanner(),
+                          if (suggested != null) suggested,
+                        ],
+                      )
+                    : suggested;
                 if (_events.isEmpty) {
                   if (header == null) {
                     return _EmptyState(onAdd: () => _openForm());
@@ -465,6 +583,36 @@ class _SuggestedSection extends StatelessWidget {
             onOpenLink: () => onOpenLink(s),
           ),
       ],
+    );
+  }
+}
+
+/// While an event search runs: it searches the web and checks every link,
+/// so it takes a while.
+class _SearchingBanner extends StatelessWidget {
+  const _SearchingBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      color: cs.primaryContainer.withAlpha(90),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(children: [
+              Icon(Icons.travel_explore, size: 20, color: cs.primary),
+              const SizedBox(width: 10),
+              Expanded(child: Text(context.l10n.eventsSearching)),
+            ]),
+            const SizedBox(height: 10),
+            const LinearProgressIndicator(),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -631,5 +631,9 @@
   "reviewCongrats": "Gratulujeme! Cieľ splnený.",
   "reviewAiPrompt": "Môj cieľ bol „{goal}“. Splnil/a som všetky ukazovatele, ale cieľ som nedosiahol/la. Čo sa pokazilo: {note}. Navrhni mi nový cieľ, ktorý to napraví.",
   "getsFasterWithPractice": "S praxou to ide rýchlejšie",
-  "getsFasterWithPracticeHint": "Každé opakovanie trvá o niečo kratšie ako predchádzajúce (až na polovicu), takže sa ich za deň zmestí viac"
+  "getsFasterWithPracticeHint": "Každé opakovanie trvá o niečo kratšie ako predchádzajúce (až na polovicu), takže sa ich za deň zmestí viac",
+  "eventsLocationAsk": "Kde máme hľadať podujatia? Používame to len na hľadanie podujatí; zmeniť to môžete v Nastaveniach.",
+  "eventsUseMyLocation": "Použiť moju polohu",
+  "eventsLocationFailed": "Polohu sa nepodarilo zistiť. Napíšte svoje mesto.",
+  "eventsSearching": "Hľadáme na webe podujatia pre vaše ciele… môže to trvať až minútu."
 }

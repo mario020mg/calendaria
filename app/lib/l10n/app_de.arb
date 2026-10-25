@@ -631,5 +631,9 @@
   "reviewCongrats": "Glückwunsch! Ziel erreicht.",
   "reviewAiPrompt": "Mein Ziel war „{goal}“. Ich habe alle Indikatoren erledigt, es aber nicht erreicht. Was schiefging: {note}. Erstelle mir ein neues Ziel, das das behebt.",
   "getsFasterWithPractice": "Wird mit Übung schneller",
-  "getsFasterWithPracticeHint": "Jede Wiederholung dauert etwas kürzer als die vorige (bis zur Hälfte), so passen mehr in einen Tag"
+  "getsFasterWithPracticeHint": "Jede Wiederholung dauert etwas kürzer als die vorige (bis zur Hälfte), so passen mehr in einen Tag",
+  "eventsLocationAsk": "Wo sollen wir nach Veranstaltungen suchen? Wir nutzen das nur für die Veranstaltungssuche; ändern kannst du es in den Einstellungen.",
+  "eventsUseMyLocation": "Meinen Standort verwenden",
+  "eventsLocationFailed": "Standort konnte nicht ermittelt werden. Gib stattdessen deine Stadt ein.",
+  "eventsSearching": "Suche im Web nach Veranstaltungen für deine Ziele… das kann bis zu einer Minute dauern."
 }

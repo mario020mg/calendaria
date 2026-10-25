@@ -32,6 +32,17 @@ class _GoalLoadingState extends State<GoalLoading>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Reduce motion: the star stands still; the messages still change.
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _loop.stop();
+    } else if (!_loop.isAnimating) {
+      _loop.repeat();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(mainAxisSize: MainAxisSize.min, children: [
       SizedBox(

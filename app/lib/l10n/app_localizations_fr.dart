@@ -2312,4 +2312,19 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Chaque répétition prend un peu moins de temps que la précédente (jusqu\'à la moitié), on en place donc plus par jour';
+
+  @override
+  String get eventsLocationAsk =>
+      'Où chercher des événements ? Nous l\'utilisons seulement pour la recherche d\'événements ; vous pouvez le modifier dans les Réglages.';
+
+  @override
+  String get eventsUseMyLocation => 'Utiliser ma position';
+
+  @override
+  String get eventsLocationFailed =>
+      'Impossible d\'obtenir votre position. Saisissez votre ville.';
+
+  @override
+  String get eventsSearching =>
+      'Recherche sur le web d\'événements pour vos objectifs… cela peut prendre jusqu\'à une minute.';
 }

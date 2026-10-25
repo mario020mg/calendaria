@@ -2296,4 +2296,19 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Kull ripetizzjoni tieħu ftit inqas ħin minn ta\' qabilha (sa nofs), għalhekk jidħlu aktar f\'ġurnata';
+
+  @override
+  String get eventsLocationAsk =>
+      'Fejn għandna nfittxu avvenimenti? Nużawh biss biex infittxu avvenimenti; tista\' tibdlu fis-Settings.';
+
+  @override
+  String get eventsUseMyLocation => 'Uża l-post tiegħi';
+
+  @override
+  String get eventsLocationFailed =>
+      'Ma stajniex insibu fejn int. Ikteb il-belt tiegħek.';
+
+  @override
+  String get eventsSearching =>
+      'Qed infittxu fuq il-web avvenimenti għall-għanijiet tiegħek… jista\' jieħu sa minuta.';
 }

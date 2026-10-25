@@ -3934,6 +3934,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each rep takes a bit less time than the last (down to half), so more fit in a day'**
   String get getsFasterWithPracticeHint;
+
+  /// No description provided for @eventsLocationAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should we look for events? We only use it for event searches; you can change it in Settings.'**
+  String get eventsLocationAsk;
+
+  /// No description provided for @eventsUseMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get eventsUseMyLocation;
+
+  /// No description provided for @eventsLocationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Type your city instead.'**
+  String get eventsLocationFailed;
+
+  /// No description provided for @eventsSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching the web for events for your goals… this can take up to a minute.'**
+  String get eventsSearching;
 }
 
 class _AppLocalizationsDelegate

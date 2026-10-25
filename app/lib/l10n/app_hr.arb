@@ -631,5 +631,9 @@
   "reviewCongrats": "Čestitamo! Cilj ostvaren.",
   "reviewAiPrompt": "Moj cilj bio je „{goal}”. Završio/la sam sve pokazatelje, ali ga nisam ostvario/la. Što je pošlo po zlu: {note}. Napravi mi novi cilj koji to ispravlja.",
   "getsFasterWithPractice": "S vježbom ide brže",
-  "getsFasterWithPracticeHint": "Svako ponavljanje traje malo kraće od prethodnog (do pola), pa ih u dan stane više"
+  "getsFasterWithPracticeHint": "Svako ponavljanje traje malo kraće od prethodnog (do pola), pa ih u dan stane više",
+  "eventsLocationAsk": "Gdje tražiti događaje? Koristimo to samo za traženje događaja; možete promijeniti u Postavkama.",
+  "eventsUseMyLocation": "Koristi moju lokaciju",
+  "eventsLocationFailed": "Lokacija nije dostupna. Upišite svoj grad.",
+  "eventsSearching": "Tražimo na webu događaje za vaše ciljeve… može potrajati do minute."
 }

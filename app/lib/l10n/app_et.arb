@@ -631,5 +631,9 @@
   "reviewCongrats": "Palju õnne! Eesmärk saavutatud.",
   "reviewAiPrompt": "Minu eesmärk oli „{goal}“. Tegin kõik näitajad ära, aga ei saavutanud seda. Mis läks valesti: {note}. Koosta mulle uus eesmärk, mis selle parandab.",
   "getsFasterWithPractice": "Harjutades läheb kiiremini",
-  "getsFasterWithPracticeHint": "Iga kordus võtab veidi vähem aega kui eelmine (kuni poole), nii mahub päeva rohkem"
+  "getsFasterWithPracticeHint": "Iga kordus võtab veidi vähem aega kui eelmine (kuni poole), nii mahub päeva rohkem",
+  "eventsLocationAsk": "Kust sündmusi otsida? Kasutame seda ainult sündmuste otsinguks; saad seda muuta seadetes.",
+  "eventsUseMyLocation": "Kasuta minu asukohta",
+  "eventsLocationFailed": "Asukohta ei õnnestunud leida. Kirjuta oma linn.",
+  "eventsSearching": "Otsime veebist sündmusi sinu eesmärkide jaoks… see võib võtta kuni minuti."
 }

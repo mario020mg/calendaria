@@ -631,5 +631,9 @@
   "reviewCongrats": "Onneksi olkoon! Tavoite saavutettu.",
   "reviewAiPrompt": "Tavoitteeni oli ”{goal}”. Tein kaikki mittarit, mutta en saavuttanut sitä. Mikä meni pieleen: {note}. Tee minulle uusi tavoite, joka korjaa sen.",
   "getsFasterWithPractice": "Nopeutuu harjoituksen myötä",
-  "getsFasterWithPracticeHint": "Jokainen toisto vie hieman vähemmän aikaa kuin edellinen (puoleen asti), joten päivään mahtuu enemmän"
+  "getsFasterWithPracticeHint": "Jokainen toisto vie hieman vähemmän aikaa kuin edellinen (puoleen asti), joten päivään mahtuu enemmän",
+  "eventsLocationAsk": "Mistä etsimme tapahtumia? Käytämme sitä vain tapahtumahakuun; voit muuttaa sen asetuksissa.",
+  "eventsUseMyLocation": "Käytä sijaintiani",
+  "eventsLocationFailed": "Sijaintia ei saatu. Kirjoita kaupunkisi.",
+  "eventsSearching": "Etsitään verkosta tapahtumia tavoitteisiisi… tämä voi kestää minuutin."
 }

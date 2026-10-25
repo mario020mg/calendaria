@@ -631,5 +631,9 @@
   "reviewCongrats": "Felicitări! Obiectiv atins.",
   "reviewAiPrompt": "Obiectivul meu era „{goal}”. Am îndeplinit toți indicatorii, dar nu l-am atins. Ce n-a mers: {note}. Fă-mi un obiectiv nou care să corecteze asta.",
   "getsFasterWithPractice": "Devine mai rapid cu exercițiul",
-  "getsFasterWithPracticeHint": "Fiecare repetare durează puțin mai puțin decât cea de dinainte (până la jumătate), deci încap mai multe într-o zi"
+  "getsFasterWithPracticeHint": "Fiecare repetare durează puțin mai puțin decât cea de dinainte (până la jumătate), deci încap mai multe într-o zi",
+  "eventsLocationAsk": "Unde căutăm evenimente? Îl folosim doar pentru căutarea evenimentelor; îl poți schimba în Setări.",
+  "eventsUseMyLocation": "Folosește locația mea",
+  "eventsLocationFailed": "Nu am putut afla locația. Scrie orașul tău.",
+  "eventsSearching": "Căutăm pe web evenimente pentru obiectivele tale… poate dura până la un minut."
 }

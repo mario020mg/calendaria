@@ -2288,4 +2288,19 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Každé opakování zabere o něco méně času než předchozí (až na polovinu), takže se jich za den vejde víc';
+
+  @override
+  String get eventsLocationAsk =>
+      'Kde máme hledat akce? Používáme to jen pro hledání akcí; změnit to můžete v Nastavení.';
+
+  @override
+  String get eventsUseMyLocation => 'Použít moji polohu';
+
+  @override
+  String get eventsLocationFailed =>
+      'Polohu se nepodařilo zjistit. Napište své město.';
+
+  @override
+  String get eventsSearching =>
+      'Hledáme na webu akce pro vaše cíle… může to trvat až minutu.';
 }

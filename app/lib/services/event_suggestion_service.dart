@@ -27,7 +27,8 @@ class SuggestedEvent {
   static SuggestedEvent? tryParse(Object? json) {
     if (json is! Map) return null;
     final name = json['name'];
-    final date = json['date'] is String ? DateTime.tryParse(json['date']) : null;
+    final date =
+        json['date'] is String ? DateTime.tryParse(json['date']) : null;
     final url = json['url'];
     if (name is! String || name.trim().isEmpty) return null;
     if (date == null || url is! String || url.isEmpty) return null;
@@ -71,6 +72,30 @@ class EventSuggestionService {
   static const cityKey = 'event_location_city';
   static const onlineOnlyKey = 'event_location_online_only';
 
+  /// Set once the user has answered "where should we look?" (see
+  /// [locationChosen]).
+  static const _locationAskedKey = 'event_location_asked';
+
+  /// Whether the user has said where to search: a city, "online only", or
+  /// the first-search question answered. Until then searches wait, so none
+  /// runs online-only by accident.
+  Future<bool> locationChosen() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getBool(_locationAskedKey) ?? false) ||
+        (prefs.getBool(onlineOnlyKey) ?? false) ||
+        (prefs.getString(cityKey) ?? '').trim().isNotEmpty;
+  }
+
+  /// Saves the answer to the first-search question; Settings shows and
+  /// edits the same values.
+  Future<void> saveLocation(
+      {required String city, required bool onlineOnly}) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(cityKey, city.trim());
+    await prefs.setBool(onlineOnlyKey, onlineOnly);
+    await prefs.setBool(_locationAskedKey, true);
+  }
+
   static final EventSuggestionService instance = EventSuggestionService();
 
   final http.Client _client;
@@ -101,7 +126,10 @@ class EventSuggestionService {
     try {
       final list = jsonDecode(raw);
       if (list is! List) return [];
-      return list.map(SuggestedEvent.tryParse).whereType<SuggestedEvent>().toList();
+      return list
+          .map(SuggestedEvent.tryParse)
+          .whereType<SuggestedEvent>()
+          .toList();
     } catch (_) {
       return [];
     }
@@ -160,7 +188,10 @@ class EventSuggestionService {
       final json = jsonDecode(res.body) as Map<String, dynamic>;
       final list = json['events'];
       events = list is List
-          ? list.map(SuggestedEvent.tryParse).whereType<SuggestedEvent>().toList()
+          ? list
+              .map(SuggestedEvent.tryParse)
+              .whereType<SuggestedEvent>()
+              .toList()
           : <SuggestedEvent>[];
     } catch (e) {
       throw EventSuggestionException(res.statusCode, 'Bad response: $e');

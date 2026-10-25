@@ -2285,4 +2285,19 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Hver gentagelse tager lidt kortere tid end den forrige (ned til det halve), så flere kan nås på en dag';
+
+  @override
+  String get eventsLocationAsk =>
+      'Hvor skal vi lede efter begivenheder? Vi bruger det kun til søgning efter begivenheder; du kan ændre det i Indstillinger.';
+
+  @override
+  String get eventsUseMyLocation => 'Brug min placering';
+
+  @override
+  String get eventsLocationFailed =>
+      'Kunne ikke finde din placering. Skriv din by i stedet.';
+
+  @override
+  String get eventsSearching =>
+      'Søger på nettet efter begivenheder til dine mål… det kan tage op til et minut.';
 }

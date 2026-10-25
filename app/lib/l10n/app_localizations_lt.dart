@@ -2295,4 +2295,19 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Kiekvienas kartojimas trunka šiek tiek trumpiau nei ankstesnis (iki pusės), tad per dieną telpa daugiau';
+
+  @override
+  String get eventsLocationAsk =>
+      'Kur ieškoti renginių? Naudojame tai tik renginių paieškai; galite pakeisti Nustatymuose.';
+
+  @override
+  String get eventsUseMyLocation => 'Naudoti mano vietą';
+
+  @override
+  String get eventsLocationFailed =>
+      'Nepavyko nustatyti vietos. Įrašykite savo miestą.';
+
+  @override
+  String get eventsSearching =>
+      'Ieškome internete renginių jūsų tikslams… tai gali užtrukti iki minutės.';
 }

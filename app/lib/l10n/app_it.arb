@@ -631,5 +631,9 @@
   "reviewCongrats": "Complimenti! Obiettivo raggiunto.",
   "reviewAiPrompt": "Il mio obiettivo era «{goal}». Ho completato tutti i suoi indicatori ma non l'ho raggiunto. Cosa è andato storto: {note}. Creami un nuovo obiettivo che lo risolva.",
   "getsFasterWithPractice": "Diventa più veloce con la pratica",
-  "getsFasterWithPracticeHint": "Ogni ripetizione richiede un po' meno tempo della precedente (fino alla metà), così ne entrano di più al giorno"
+  "getsFasterWithPracticeHint": "Ogni ripetizione richiede un po' meno tempo della precedente (fino alla metà), così ne entrano di più al giorno",
+  "eventsLocationAsk": "Dove cerchiamo eventi? Lo usiamo solo per la ricerca di eventi; puoi cambiarlo nelle Impostazioni.",
+  "eventsUseMyLocation": "Usa la mia posizione",
+  "eventsLocationFailed": "Impossibile ottenere la posizione. Scrivi la tua città.",
+  "eventsSearching": "Cerco sul web eventi per i tuoi obiettivi… può volerci fino a un minuto."
 }

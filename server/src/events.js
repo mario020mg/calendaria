@@ -7,7 +7,9 @@ const { filterLiveLinks } = require('./linkCheck');
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_OBJECTIVES = 10;
 const MAX_TEXT = 300;
-const MAX_EVENTS = 30;
+// The AI is asked for every event it finds; this only guards the link
+// checks (and the phone) against a runaway answer.
+const MAX_EVENTS = 200;
 // Anthropic may pause a long web-search turn; continue it at most this often.
 const MAX_CONTINUATIONS = 3;
 
@@ -40,27 +42,40 @@ function isValidDate(value) {
   return !Number.isNaN(date.getTime()) && isoDate(date) === value;
 }
 
-function buildPrompt({ objectives, city, onlineOnly, language, from, to }) {
+// The prompt for ONE objective: each objective gets its own search (see the
+// route), so none of them is starved by the others.
+function buildPrompt({ objective, city, onlineOnly, language, from, to }) {
   const where = onlineOnly
     ? 'Only online events (anyone can join remotely).'
-    : `In or near ${city}, or online.`;
-  const lines = objectives.map((o, i) =>
-    `${i + 1}. ${o.title}${o.description ? ` — ${o.description}` : ''}`);
+    : `In or near ${city} (the city and its surroundings), or online.`;
   return [
-    `Today is ${from}. Search the web for real, upcoming events between ${from} and ${to}`,
-    'that help with these personal objectives:',
-    ...lines,
+    `Today is ${from}. Find as many real, upcoming events between ${from} and ${to} as you`,
+    'can that would help someone with this personal objective:',
+    `"${objective.title}"${objective.description ? ` — ${objective.description}` : ''}`,
     '',
     `Location: ${where}`,
-    language ? `Prefer events in or for speakers of language "${language}".` : '',
+    language ? `Language: the user speaks "${language}"; search in that language and prefer events in it.` : '',
     '',
-    'Only include events you found in search results, with their exact date and the',
-    'URL of the page that announces them. Never invent events, dates or links. Skip',
-    'events whose exact date (year, month and day) is unknown.',
+    'How to search:',
+    '- First think which kinds of events help with this objective. For example: races',
+    '  and group runs for a running goal; language exchanges, conversation meetups,',
+    '  cultural institutes\' activities and official exams for a language; workshops,',
+    '  talks, courses, fairs, competitions, tournaments, club meetings, open days.',
+    '- Search like a person would: short, natural queries in the user\'s language with',
+    '  the kind of event and the place ("intercambio de idiomas alemán Madrid", "medias',
+    '  maratones Madrid 2027"). Do not use site: filters or exact date strings in queries.',
+    '- Look at event listings, calendars, aggregators (Eventbrite, Meetup, the city\'s',
+    '  agenda, race calendars, institutes\' programmes) and organisers\' own pages.',
+    '- A recurring event (a weekly exchange, a monthly meetup) counts: give its next',
+    '  date within the period and the page that announces it.',
+    '',
+    'Only include events you found in search results, with their date and the URL of',
+    'a page that announces them. Never invent events, dates or links.',
+    'There is no maximum: return every suitable event you found.',
     '',
     'Answer with JSON only, no other text, in this exact shape:',
     '{"events":[{"name":"...","date":"YYYY-MM-DD","place":"venue and city, or Online",',
-    '"url":"https://...","objective":"the objective title it relates to"}]}',
+    '"url":"https://..."}]}',
     'Return {"events":[]} if nothing suitable was found.',
   ].join('\n');
 }
@@ -115,6 +130,9 @@ async function askOpenAI({ config, fetchImpl, prompt }) {
     instructions: SYSTEM_PROMPT,
     input: prompt,
     tools: [{ type: 'web_search' }],
+    // Reasoning models think at "medium" by default between searches, which
+    // ran past the timeout; low is enough to read search results.
+    ...(/^(gpt-5|o\d)/.test(config.eventsAiModel || '') ? { reasoning: { effort: 'low' } } : {}),
   }, config.eventsAiTimeoutMs);
   if (typeof data.output_text === 'string') return data.output_text;
   return (Array.isArray(data.output) ? data.output : [])
@@ -218,29 +236,41 @@ function createEvents({ config, db, auth, fetchImpl }) {
     const today = new Date();
     const from = isoDate(today);
     const to = isoDate(new Date(today.getTime() + config.eventsHorizonDays * 86400000));
-    const prompt = buildPrompt({ objectives, city, onlineOnly, language, from, to });
+
+    // One search per objective, all at once: each gets its own web
+    // searches, and the whole thing takes about as long as one of them.
+    // Still one search against the quota.
+    const ask = config.eventsAiProvider === 'openai' ? askOpenAI : askAnthropic;
+    const results = await Promise.all(objectives.map(async (objective) => {
+      try {
+        const prompt = buildPrompt({ objective, city, onlineOnly, language, from, to });
+        const found = extractEvents(await ask({ config, fetchImpl: doFetch, prompt }));
+        if (!found) {
+          console.error(`[events] Unreadable AI reply for "${objective.title}"`);
+          return null;
+        }
+        // Each event belongs to the objective it was searched for.
+        return found.map((raw) => (raw && typeof raw === 'object'
+          ? { ...raw, objective: objective.title } : raw));
+      } catch (err) {
+        console.error(`[events] AI search failed for "${objective.title}":`, err.message);
+        return null;
+      }
+    }));
 
     // A search that fails on our side doesn't count against the quota.
-    let text;
-    try {
-      const ask = config.eventsAiProvider === 'openai' ? askOpenAI : askAnthropic;
-      text = await ask({ config, fetchImpl: doFetch, prompt });
-    } catch (err) {
+    if (results.every((r) => r === null)) {
       db.refundEventSearch(quota.searchId);
-      console.error('[events] AI search failed:', err.message);
       return res.status(502).json({ error: 'Event search failed' });
     }
-
-    const rawEvents = extractEvents(text);
-    if (!rawEvents) {
-      db.refundEventSearch(quota.searchId);
-      console.error('[events] Could not parse AI reply as JSON');
-      return res.status(502).json({ error: 'Event search returned an unreadable answer' });
+    const rawEvents = results.flatMap((r) => r || []);
+    const valid = rawEvents.map((raw) => normalizeEvent(raw, { from, to })).filter(Boolean);
+    if (valid.length < rawEvents.length) {
+      console.warn(`[events] Dropped ${rawEvents.length - valid.length} event(s) without a valid date in range or link`);
     }
 
     const seen = new Set();
-    const events = rawEvents
-      .map((raw) => normalizeEvent(raw, { from, to }))
+    const events = valid
       .filter((event) => {
         if (!event || seen.has(event.url + event.date)) return false;
         seen.add(event.url + event.date);

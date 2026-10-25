@@ -12,6 +12,7 @@ import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../widgets/goal_loading.dart';
 
 // ── Validation ─────────────────────────────────────────────────────────────────
 //
@@ -720,10 +721,18 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
                 ),
               ),
 
+            // The AI takes a while (see AiService._callWithRetry): the same
+            // animated star and messages as the introduction's demo.
             if (_isGenerating)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 20),
-                child: Center(child: CircularProgressIndicator()),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Center(
+                  child: GoalLoading(messages: [
+                    l.demoLoading,
+                    l.demoLoadingProfile,
+                    l.demoLoadingActions,
+                  ]),
+                ),
               ),
 
             // Why the AI's indicators are enough, and whether the deadline

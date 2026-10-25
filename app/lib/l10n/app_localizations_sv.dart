@@ -2285,4 +2285,19 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Varje repetition tar lite kortare tid än den förra (ner till hälften), så fler får plats på en dag';
+
+  @override
+  String get eventsLocationAsk =>
+      'Var ska vi leta efter evenemang? Vi använder det bara för att söka evenemang; du kan ändra det i Inställningar.';
+
+  @override
+  String get eventsUseMyLocation => 'Använd min plats';
+
+  @override
+  String get eventsLocationFailed =>
+      'Kunde inte hitta din plats. Skriv din stad i stället.';
+
+  @override
+  String get eventsSearching =>
+      'Söker på webben efter evenemang för dina mål… det kan ta upp till en minut.';
 }

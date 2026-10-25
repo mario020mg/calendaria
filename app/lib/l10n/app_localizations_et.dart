@@ -2286,4 +2286,19 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Iga kordus võtab veidi vähem aega kui eelmine (kuni poole), nii mahub päeva rohkem';
+
+  @override
+  String get eventsLocationAsk =>
+      'Kust sündmusi otsida? Kasutame seda ainult sündmuste otsinguks; saad seda muuta seadetes.';
+
+  @override
+  String get eventsUseMyLocation => 'Kasuta minu asukohta';
+
+  @override
+  String get eventsLocationFailed =>
+      'Asukohta ei õnnestunud leida. Kirjuta oma linn.';
+
+  @override
+  String get eventsSearching =>
+      'Otsime veebist sündmusi sinu eesmärkide jaoks… see võib võtta kuni minuti.';
 }

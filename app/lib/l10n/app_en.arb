@@ -1416,5 +1416,9 @@
     }
   },
   "getsFasterWithPractice": "Gets faster with practice",
-  "getsFasterWithPracticeHint": "Each rep takes a bit less time than the last (down to half), so more fit in a day"
+  "getsFasterWithPracticeHint": "Each rep takes a bit less time than the last (down to half), so more fit in a day",
+  "eventsLocationAsk": "Where should we look for events? We only use it for event searches; you can change it in Settings.",
+  "eventsUseMyLocation": "Use my location",
+  "eventsLocationFailed": "Couldn't get your location. Type your city instead.",
+  "eventsSearching": "Searching the web for events for your goals… this can take up to a minute."
 }

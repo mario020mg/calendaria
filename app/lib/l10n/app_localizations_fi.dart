@@ -2295,4 +2295,18 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Jokainen toisto vie hieman vähemmän aikaa kuin edellinen (puoleen asti), joten päivään mahtuu enemmän';
+
+  @override
+  String get eventsLocationAsk =>
+      'Mistä etsimme tapahtumia? Käytämme sitä vain tapahtumahakuun; voit muuttaa sen asetuksissa.';
+
+  @override
+  String get eventsUseMyLocation => 'Käytä sijaintiani';
+
+  @override
+  String get eventsLocationFailed => 'Sijaintia ei saatu. Kirjoita kaupunkisi.';
+
+  @override
+  String get eventsSearching =>
+      'Etsitään verkosta tapahtumia tavoitteisiisi… tämä voi kestää minuutin.';
 }

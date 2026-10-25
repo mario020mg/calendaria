@@ -2307,4 +2307,19 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Vsaka ponovitev traja malo manj kot prejšnja (do polovice), zato jih v dan spravite več';
+
+  @override
+  String get eventsLocationAsk =>
+      'Kje naj iščemo dogodke? Uporabljamo jo le za iskanje dogodkov; spremenite jo lahko v Nastavitvah.';
+
+  @override
+  String get eventsUseMyLocation => 'Uporabi mojo lokacijo';
+
+  @override
+  String get eventsLocationFailed =>
+      'Lokacije ni bilo mogoče ugotoviti. Vpišite svoje mesto.';
+
+  @override
+  String get eventsSearching =>
+      'Na spletu iščemo dogodke za vaše cilje… lahko traja do minute.';
 }

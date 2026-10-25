@@ -631,5 +631,9 @@
   "reviewCongrats": "Gefeliciteerd! Doel behaald.",
   "reviewAiPrompt": "Mijn doel was „{goal}”. Ik heb alle indicatoren gehaald maar het doel niet. Wat er misging: {note}. Maak een nieuw doel voor me dat dat oplost.",
   "getsFasterWithPractice": "Gaat sneller met oefening",
-  "getsFasterWithPracticeHint": "Elke herhaling duurt iets korter dan de vorige (tot de helft), dus er passen er meer in een dag"
+  "getsFasterWithPracticeHint": "Elke herhaling duurt iets korter dan de vorige (tot de helft), dus er passen er meer in een dag",
+  "eventsLocationAsk": "Waar zoeken we naar evenementen? We gebruiken het alleen om evenementen te zoeken; je kunt het wijzigen in Instellingen.",
+  "eventsUseMyLocation": "Mijn locatie gebruiken",
+  "eventsLocationFailed": "Je locatie kon niet worden bepaald. Typ je stad.",
+  "eventsSearching": "Het web doorzoeken naar evenementen voor je doelen… dit kan tot een minuut duren."
 }

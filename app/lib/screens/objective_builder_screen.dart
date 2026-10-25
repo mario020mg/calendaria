@@ -10,6 +10,7 @@ import '../services/ai_service.dart';
 import '../services/goal_context.dart';
 import '../utils/number_input.dart';
 import '../utils/unsaved_changes.dart';
+import '../widgets/goal_loading.dart';
 
 /// "Crear con IA": the user writes several goals in their own words, the AI
 /// turns each into a full objective with its indicators
@@ -169,6 +170,19 @@ class _ObjectiveBuilderScreenState extends State<ObjectiveBuilderScreen> {
               : const Icon(Icons.auto_awesome),
           label: Text(_generating ? l.builderCreating : l.builderCreate),
         ),
+        // The AI takes a while, more so with several goals: the same
+        // animated star and messages as the introduction's demo.
+        if (_generating) ...[
+          const SizedBox(height: 32),
+          Center(
+            child: GoalLoading(messages: [
+              l.demoLoading,
+              l.demoLoadingProfile,
+              l.demoLoadingActions,
+              l.demoLoadingSteps,
+            ]),
+          ),
+        ],
       ],
     );
   }

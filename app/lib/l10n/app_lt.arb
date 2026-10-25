@@ -631,5 +631,9 @@
   "reviewCongrats": "Sveikiname! Tikslas pasiektas.",
   "reviewAiPrompt": "Mano tikslas buvo „{goal}“. Įvykdžiau visus jo rodiklius, bet jo nepasiekiau. Kas nepavyko: {note}. Sukurk man naują tikslą, kuris tai ištaisytų.",
   "getsFasterWithPractice": "Su praktika greitėja",
-  "getsFasterWithPracticeHint": "Kiekvienas kartojimas trunka šiek tiek trumpiau nei ankstesnis (iki pusės), tad per dieną telpa daugiau"
+  "getsFasterWithPracticeHint": "Kiekvienas kartojimas trunka šiek tiek trumpiau nei ankstesnis (iki pusės), tad per dieną telpa daugiau",
+  "eventsLocationAsk": "Kur ieškoti renginių? Naudojame tai tik renginių paieškai; galite pakeisti Nustatymuose.",
+  "eventsUseMyLocation": "Naudoti mano vietą",
+  "eventsLocationFailed": "Nepavyko nustatyti vietos. Įrašykite savo miestą.",
+  "eventsSearching": "Ieškome internete renginių jūsų tikslams… tai gali užtrukti iki minutės."
 }

@@ -631,5 +631,9 @@
   "reviewCongrats": "Tillykke! Målet er nået.",
   "reviewAiPrompt": "Mit mål var „{goal}“. Jeg klarede alle indikatorerne, men nåede det ikke. Hvad gik galt: {note}. Lav et nyt mål til mig, der retter op på det.",
   "getsFasterWithPractice": "Går hurtigere med øvelse",
-  "getsFasterWithPracticeHint": "Hver gentagelse tager lidt kortere tid end den forrige (ned til det halve), så flere kan nås på en dag"
+  "getsFasterWithPracticeHint": "Hver gentagelse tager lidt kortere tid end den forrige (ned til det halve), så flere kan nås på en dag",
+  "eventsLocationAsk": "Hvor skal vi lede efter begivenheder? Vi bruger det kun til søgning efter begivenheder; du kan ændre det i Indstillinger.",
+  "eventsUseMyLocation": "Brug min placering",
+  "eventsLocationFailed": "Kunne ikke finde din placering. Skriv din by i stedet.",
+  "eventsSearching": "Søger på nettet efter begivenheder til dine mål… det kan tage op til et minut."
 }

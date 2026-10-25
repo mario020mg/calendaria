@@ -358,29 +358,39 @@ final class SecureKeyStore implements ApiKeyStore {
 
 // ── Retry policy ───────────────────────────────────────────────────────────────
 
+/// Retries quick, passing failures (429, 5xx, no network) up to
+/// [maxAttempts] times. A failure that came after [slowFailure] or more --
+/// a timeout, or the server giving up on a slow AI -- is not retried: the
+/// next try would be just as slow, and the user would wait minutes for the
+/// same error.
 Future<T> withRetry<T>(
   Future<T> Function() fn, {
   int maxAttempts = 3,
   Duration initialDelay = const Duration(seconds: 1),
+  Duration slowFailure = const Duration(seconds: 15),
 }) async {
   var delay = initialDelay;
   for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+    final started = DateTime.now();
+    bool giveUp() =>
+        attempt == maxAttempts ||
+        DateTime.now().difference(started) >= slowFailure;
     try {
       return await fn();
     } on AiApiException catch (e) {
       final retryable = e.statusCode == 429 || e.statusCode >= 500;
-      if (!retryable || attempt == maxAttempts) rethrow;
+      if (!retryable || giveUp()) rethrow;
       await Future<void>.delayed(delay);
       delay *= 2;
     } on SocketException {
-      if (attempt == maxAttempts) rethrow;
+      if (giveUp()) rethrow;
       await Future<void>.delayed(delay);
       delay *= 2;
     } on TimeoutException {
       // _callAi(...).timeout(...) throws a bare TimeoutException from
-      // inside `fn`; without this clause it fell through both catches
-      // above and aborted after a single attempt, unlike 429/5xx errors.
-      if (attempt == maxAttempts) rethrow;
+      // inside `fn`; caught here so a quick one (a short test timeout) can
+      // still be retried, while a real slow one gives up (see giveUp).
+      if (giveUp()) rethrow;
       await Future<void>.delayed(delay);
       delay *= 2;
     }
@@ -482,7 +492,9 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
     http.Client? httpClient,
     AuthService? auth,
     int maxTokens = 2048,
-    Duration timeout = const Duration(seconds: 60),
+    // Longer than the server's own AI timeout (AI_TIMEOUT_MS, 110 s), so
+    // the server's answer -- even "gave up" -- arrives before ours runs out.
+    Duration timeout = const Duration(seconds: 120),
   })  : _keyStore = keyStore ?? SecureKeyStore(),
         _client = httpClient ?? http.Client(),
         _authOverride = auth,

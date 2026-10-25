@@ -631,5 +631,9 @@
   "reviewCongrats": "Apsveicam! Mērķis sasniegts.",
   "reviewAiPrompt": "Mans mērķis bija „{goal}”. Izpildīju visus tā rādītājus, bet to nesasniedzu. Kas nogāja greizi: {note}. Izveido man jaunu mērķi, kas to izlabo.",
   "getsFasterWithPractice": "Ar praksi kļūst ātrāk",
-  "getsFasterWithPracticeHint": "Katrs atkārtojums aizņem nedaudz mazāk laika nekā iepriekšējais (līdz pusei), tāpēc dienā ietilpst vairāk"
+  "getsFasterWithPracticeHint": "Katrs atkārtojums aizņem nedaudz mazāk laika nekā iepriekšējais (līdz pusei), tāpēc dienā ietilpst vairāk",
+  "eventsLocationAsk": "Kur meklēt pasākumus? Izmantojam to tikai pasākumu meklēšanai; varat mainīt Iestatījumos.",
+  "eventsUseMyLocation": "Izmantot manu atrašanās vietu",
+  "eventsLocationFailed": "Neizdevās noteikt atrašanās vietu. Ierakstiet savu pilsētu.",
+  "eventsSearching": "Meklējam tīmeklī pasākumus jūsu mērķiem… tas var aizņemt līdz minūtei."
 }

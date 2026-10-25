@@ -631,5 +631,9 @@
   "reviewCongrats": "Comhghairdeas! Sprioc bainte amach.",
   "reviewAiPrompt": "Ba é mo sprioc „{goal}“. Chríochnaigh mé a táscairí go léir ach níor bhain mé amach í. Cad a chuaigh mícheart: {note}. Déan sprioc nua dom a chuireann é sin ina cheart.",
   "getsFasterWithPractice": "Éiríonn sé níos tapúla le cleachtadh",
-  "getsFasterWithPracticeHint": "Tógann gach athrá beagán níos lú ama ná an ceann roimhe (go dtí a leath), mar sin oireann níos mó i lá"
+  "getsFasterWithPracticeHint": "Tógann gach athrá beagán níos lú ama ná an ceann roimhe (go dtí a leath), mar sin oireann níos mó i lá",
+  "eventsLocationAsk": "Cá háit ar cheart dúinn imeachtaí a lorg? Ní úsáidimid é ach chun imeachtaí a chuardach; is féidir é a athrú sna Socruithe.",
+  "eventsUseMyLocation": "Úsáid mo shuíomh",
+  "eventsLocationFailed": "Níorbh fhéidir do shuíomh a fháil. Clóscríobh do chathair.",
+  "eventsSearching": "Ag cuardach an ghréasáin le haghaidh imeachtaí do do spriocanna… d'fhéadfadh sé suas le nóiméad a thógáil."
 }

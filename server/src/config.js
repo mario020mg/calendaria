@@ -56,7 +56,8 @@ const config = {
   // Max web searches the AI may run per suggestion request (Anthropic only).
   eventsMaxWebSearches: positiveInt(process.env.EVENTS_MAX_WEB_SEARCHES, 5),
   // How many days ahead to look for events.
-  eventsHorizonDays: positiveInt(process.env.EVENTS_HORIZON_DAYS, 90),
+  // Races, exams and fairs are announced months ahead.
+  eventsHorizonDays: positiveInt(process.env.EVENTS_HORIZON_DAYS, 180),
   // Each suggested event's link is checked before it is returned: per-request
   // timeout, and how many links are checked at once.
   eventsLinkTimeoutMs: positiveInt(process.env.EVENTS_LINK_TIMEOUT_MS, 5000),
@@ -75,7 +76,8 @@ const config = {
     || '',
   aiModel: process.env.AI_MODEL
     || (aiProvider === 'openai' ? 'gpt-5' : 'claude-sonnet-5-5'),
-  aiTimeoutMs: positiveInt(process.env.AI_TIMEOUT_MS, 60000),
+  // Under the app's own 120 s, so the app gets the server's answer.
+  aiTimeoutMs: positiveInt(process.env.AI_TIMEOUT_MS, 110000),
   // Encrypted sync (sync.js): ciphertext stored per account, and push/pull
   // requests allowed per account per minute.
   syncMaxAccountBytes: positiveInt(process.env.SYNC_MAX_ACCOUNT_MB, 50) * 1024 * 1024,

@@ -2285,4 +2285,19 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Katrs atkārtojums aizņem nedaudz mazāk laika nekā iepriekšējais (līdz pusei), tāpēc dienā ietilpst vairāk';
+
+  @override
+  String get eventsLocationAsk =>
+      'Kur meklēt pasākumus? Izmantojam to tikai pasākumu meklēšanai; varat mainīt Iestatījumos.';
+
+  @override
+  String get eventsUseMyLocation => 'Izmantot manu atrašanās vietu';
+
+  @override
+  String get eventsLocationFailed =>
+      'Neizdevās noteikt atrašanās vietu. Ierakstiet savu pilsētu.';
+
+  @override
+  String get eventsSearching =>
+      'Meklējam tīmeklī pasākumus jūsu mērķiem… tas var aizņemt līdz minūtei.';
 }

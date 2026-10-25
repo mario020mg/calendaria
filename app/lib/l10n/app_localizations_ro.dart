@@ -2309,4 +2309,19 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get getsFasterWithPracticeHint =>
       'Fiecare repetare durează puțin mai puțin decât cea de dinainte (până la jumătate), deci încap mai multe într-o zi';
+
+  @override
+  String get eventsLocationAsk =>
+      'Unde căutăm evenimente? Îl folosim doar pentru căutarea evenimentelor; îl poți schimba în Setări.';
+
+  @override
+  String get eventsUseMyLocation => 'Folosește locația mea';
+
+  @override
+  String get eventsLocationFailed =>
+      'Nu am putut afla locația. Scrie orașul tău.';
+
+  @override
+  String get eventsSearching =>
+      'Căutăm pe web evenimente pentru obiectivele tale… poate dura până la un minut.';
 }

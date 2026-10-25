@@ -631,5 +631,9 @@
   "reviewCongrats": "¡Enhorabuena! Objetivo conseguido.",
   "reviewAiPrompt": "Mi objetivo era «{goal}». Terminé todos sus indicadores pero no lo conseguí. Qué falló: {note}. Hazme un objetivo nuevo que lo corrija.",
   "getsFasterWithPractice": "Se hace más rápido con la práctica",
-  "getsFasterWithPracticeHint": "Cada repetición lleva algo menos de tiempo que la anterior (hasta la mitad), así caben más al día"
+  "getsFasterWithPracticeHint": "Cada repetición lleva algo menos de tiempo que la anterior (hasta la mitad), así caben más al día",
+  "eventsLocationAsk": "¿Dónde buscamos eventos? Solo lo usamos para buscar eventos; puedes cambiarlo en Ajustes.",
+  "eventsUseMyLocation": "Usar mi ubicación",
+  "eventsLocationFailed": "No se pudo obtener tu ubicación. Escribe tu ciudad.",
+  "eventsSearching": "Buscando en la web eventos para tus objetivos… puede tardar hasta un minuto."
 }
