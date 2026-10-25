@@ -7,6 +7,7 @@ import '../services/billing_service.dart';
 import '../services/plan_notifications.dart';
 import '../services/server_status.dart';
 import '../services/setup_guide.dart';
+import '../services/today_widget.dart';
 import '../theme/app_theme.dart';
 import '../widgets/guide_insight_sheets.dart';
 import 'today_screen.dart';
@@ -59,6 +60,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         pending.action == CoachAction.moveLater) {
       _select(_today);
     }
+    _widgetTap.addListener(_onWidgetTap);
+    final tapped = _widgetTap.value;
+    if (tapped != null && !tapped.handled) _select(_today);
+  }
+
+  final _widgetTap = TodayWidget.instance.openBlock;
+
+  /// A block tapped on the Today home-screen widget: show Hoy, which
+  /// scrolls to it (see TodayScreen).
+  void _onWidgetTap() {
+    final req = _widgetTap.value;
+    if (req == null || req.handled) return;
+    setState(() => _select(_today));
   }
 
   final _coach = PlanNotifications.instance.coachRequest;
@@ -77,6 +91,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _coach.removeListener(_onCoachRequest);
+    _widgetTap.removeListener(_onWidgetTap);
     _guide.removeListener(_onGuideChanged);
     _objectivesOpened.dispose();
     super.dispose();

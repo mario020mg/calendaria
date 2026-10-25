@@ -10,6 +10,7 @@ import 'services/auth_service.dart';
 import 'services/billing_service.dart';
 import 'services/play_billing.dart';
 import 'services/sync_service.dart';
+import 'services/today_widget.dart';
 import 'utils/platform_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -23,6 +24,8 @@ void main() async {
   runApp(const AiCalendarApp());
   _syncPremium();
   _initNotifications();
+  // Android's Today home-screen widget: today's plan, and taps on it.
+  TodayWidget.instance.start();
 }
 
 /// Sets up plan reminders and (re)schedules today's, e.g. after the app was

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TodayWidgetProvider.kt (layout/today_widget.xml). -->
+<resources>
+    <string name="today_widget_title">Hoy</string>
+    <string name="today_widget_now">AHORA</string>
+    <string name="today_widget_empty">Nada más por hoy</string>
+    <string name="today_widget_locked">Widget Premium · toca para abrir la app</string>
+    <string name="today_widget_description">Tus próximos bloques de hoy</string>
+
+    <color name="today_widget_text">#FFFFFF</color>
+    <color name="today_widget_muted">#A0A4C0</color>
+    <color name="today_widget_accent">#7C8CFF</color>
+</resources>

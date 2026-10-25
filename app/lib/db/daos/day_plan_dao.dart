@@ -1,6 +1,7 @@
 import '../../models/models.dart';
 import '../../services/calendar_sync_service.dart';
 import '../../services/plan_notifications.dart';
+import '../../services/today_widget.dart';
 import '../app_database.dart';
 import '../change_tracker.dart';
 
@@ -114,6 +115,8 @@ class DayPlanDao {
     // Replaces the day's events in the 'DuaStella' calendar (no-op while
     // write-back is off).
     CalendarSyncService.instance.writePlan(saved);
+    // The Today home-screen widget shows today's plan (no-op until started).
+    TodayWidget.instance.refresh();
     return saved;
   }
 
@@ -130,6 +133,7 @@ class DayPlanDao {
       whereArgs: [blockId],
     );
     if (done) PlanNotifications.instance.cancelBlock(blockId);
+    TodayWidget.instance.refresh();
   }
 
   /// The days between [from] and [to] (both inclusive, date only) that

@@ -20,6 +20,7 @@ import '../services/calendar_sync_service.dart';
 import '../services/calendar_sync_settings.dart';
 import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
+import '../services/today_widget.dart';
 import '../services/yesterday_recap.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
@@ -125,9 +126,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     SetupGuide.instance.addListener(_onGuideStep);
     WidgetsBinding.instance.addObserver(this);
     PlanNotifications.instance.coachRequest.addListener(_onCoachRequest);
-    // A notification that opened the app may have asked already.
+    TodayWidget.instance.openBlock.addListener(_onWidgetTap);
+    // A notification or a widget tap that opened the app may have asked
+    // already.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _onCoachRequest();
+      _onWidgetTap();
       _showYesterdayRecap();
     });
     // Tick every 30 seconds to keep "now" metric and date fresh.
@@ -141,6 +145,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     SetupGuide.instance.removeListener(_onGuideStep);
     WidgetsBinding.instance.removeObserver(this);
     PlanNotifications.instance.coachRequest.removeListener(_onCoachRequest);
+    TodayWidget.instance.openBlock.removeListener(_onWidgetTap);
+    _highlightTimer?.cancel();
     _clockTimer.cancel();
     _promptCtrl.dispose();
     _adjustCtrl.dispose();
@@ -871,6 +877,53 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     await _moveLater(index);
   }
 
+  // ── Home-screen widget ─────────────────────────────────────────────────────
+
+  /// Plan index of the block a widget tap opened, outlined for a moment.
+  int? _highlightIndex;
+  Timer? _highlightTimer;
+
+  /// A block tapped on the Today home-screen widget: shows its day, scrolls
+  /// to the block and outlines it for 2 seconds.
+  Future<void> _onWidgetTap() async {
+    final req = TodayWidget.instance.openBlock.value;
+    if (!mounted || req == null || req.handled) return;
+    req.handled = true;
+    if (!DateUtils.isSameDay(req.day, _selectedDate)) _selectDate(req.day);
+    if (!DateUtils.isSameDay(req.day, _selectedDate)) return;
+    while (_generating && mounted) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    await _load();
+    final plan = _plan;
+    if (!mounted || plan == null) return;
+    final index = plan.blocks.indexWhere((b) => b.id == req.blockId);
+    if (index < 0) return;
+    _highlightTimer?.cancel();
+    setState(() => _highlightIndex = index);
+    _highlightTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _highlightIndex = null);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final layout = _timelineLayout;
+      if (layout == null || !_scrollCtrl.hasClients) return;
+      final item = layout.items.indexWhere((i) => i.index == index);
+      if (item < 0) return;
+      final reduceMotion =
+          MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+      final offset = layout.tops[item]
+          .clamp(0.0, _scrollCtrl.position.maxScrollExtent)
+          .toDouble();
+      if (reduceMotion) {
+        _scrollCtrl.jumpTo(offset);
+      } else {
+        _scrollCtrl.animateTo(offset,
+            duration: const Duration(milliseconds: 600),
+            curve: Curves.easeOutCubic);
+      }
+    });
+  }
+
   // ── Helpers ────────────────────────────────────────────────────────────────
 
   void _showError(String msg) {
@@ -1560,8 +1613,21 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 final idx = item.index!;
                 final block = item.block!;
 
+                // The block a widget tap opened is outlined for a moment.
+                Widget outlined(Widget tile) => idx != _highlightIndex
+                    ? tile
+                    : DecoratedBox(
+                        position: DecorationPosition.foreground,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              color: const Color(0xFFA78BFA), width: 2),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: tile,
+                      );
+
                 return place(Builder(
-                  builder: (tileContext) => TimelineBlock(
+                  builder: (tileContext) => outlined(TimelineBlock(
                     block: block,
                     isDone: _doneBlocks.contains(idx),
                     height: height,
@@ -1593,7 +1659,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                       _adjust();
                     },
                     onMoveLater: () => _moveLater(idx),
-                  ),
+                  )),
                 ));
               }),
 
@@ -1877,6 +1943,8 @@ class _TimelineItem {
 class _TimelineLayout {
   static const double minuteHeight = 1.4;
 
+  /// The tiles laid out, in the same order as [tops] and [heights].
+  final List<_TimelineItem> items;
   final List<double> tops = [];
   final List<double> heights;
   // (minute, y) points, non-decreasing in both; y() interpolates between
@@ -1885,7 +1953,7 @@ class _TimelineLayout {
   late final double totalHeight;
   late final int firstMinute;
 
-  _TimelineLayout(List<_TimelineItem> items, this.heights) {
+  _TimelineLayout(this.items, this.heights) {
     firstMinute = items.first.start;
     var minute = firstMinute;
     var y = 0.0;

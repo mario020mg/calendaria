@@ -8,6 +8,8 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var widgets: MethodChannel? = null
+
     // Opens Stripe Checkout in the browser for `BillingService`
     // (lib/services/billing_service.dart) without a url_launcher dependency.
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -30,5 +32,40 @@ class MainActivity : FlutterActivity() {
                     result.success(false)
                 }
             }
+
+        // The Today widget (lib/services/today_widget.dart): stores today's
+        // plan for `TodayWidgetProvider`, and hands Dart the block tapped.
+        widgets = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "calendaria/widgets")
+            .also {
+                it.setMethodCallHandler { call, result ->
+                    when (call.method) {
+                        "updateToday" -> {
+                            val json = call.arguments as? String
+                            if (json != null) TodayWidgetProvider.store(applicationContext, json)
+                            result.success(null)
+                        }
+                        "takeLaunchBlock" -> result.success(takeBlock(intent))
+                        else -> result.notImplemented()
+                    }
+                }
+            }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val block = takeBlock(intent) ?: return
+        widgets?.invokeMethod("openBlock", block)
+    }
+
+    // The widget block in [intent] as {blockId, day}, removed from the intent
+    // so it is only opened once.
+    private fun takeBlock(intent: Intent?): Map<String, Any>? {
+        if (intent == null || !intent.hasExtra(TodayWidgetProvider.EXTRA_BLOCK_ID)) return null
+        val id = intent.getIntExtra(TodayWidgetProvider.EXTRA_BLOCK_ID, 0)
+        val day = intent.getStringExtra(TodayWidgetProvider.EXTRA_DAY) ?: return null
+        intent.removeExtra(TodayWidgetProvider.EXTRA_BLOCK_ID)
+        intent.removeExtra(TodayWidgetProvider.EXTRA_DAY)
+        return mapOf("blockId" to id, "day" to day)
     }
 }
