@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Unde căutăm evenimente? Îl folosim doar pentru căutarea evenimentelor; îl poți schimba în Setări.",
   "eventsUseMyLocation": "Folosește locația mea",
   "eventsLocationFailed": "Nu am putut afla locația. Scrie orașul tău.",
-  "eventsSearching": "Căutăm pe web evenimente pentru obiectivele tale… poate dura până la un minut."
+  "eventsSearching": "Căutăm pe web evenimente pentru obiectivele tale… poate dura până la un minut.",
+  "settingsGroupDay": "Ziua ta",
+  "settingsGroupNotifications": "Notificări",
+  "settingsGroupCalendar": "Calendar și evenimente",
+  "settingsGroupAccount": "Cont și sincronizare",
+  "settingsGroupApp": "Aplicație"
 }

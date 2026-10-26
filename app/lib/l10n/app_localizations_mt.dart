@@ -2311,4 +2311,19 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Qed infittxu fuq il-web avvenimenti għall-għanijiet tiegħek… jista\' jieħu sa minuta.';
+
+  @override
+  String get settingsGroupDay => 'Il-jum tiegħek';
+
+  @override
+  String get settingsGroupNotifications => 'Notifiki';
+
+  @override
+  String get settingsGroupCalendar => 'Kalendarju u avvenimenti';
+
+  @override
+  String get settingsGroupAccount => 'Kont u sinkronizzazzjoni';
+
+  @override
+  String get settingsGroupApp => 'App';
 }

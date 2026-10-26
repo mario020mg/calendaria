@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Hvor skal vi lede efter begivenheder? Vi bruger det kun til søgning efter begivenheder; du kan ændre det i Indstillinger.",
   "eventsUseMyLocation": "Brug min placering",
   "eventsLocationFailed": "Kunne ikke finde din placering. Skriv din by i stedet.",
-  "eventsSearching": "Søger på nettet efter begivenheder til dine mål… det kan tage op til et minut."
+  "eventsSearching": "Søger på nettet efter begivenheder til dine mål… det kan tage op til et minut.",
+  "settingsGroupDay": "Din dag",
+  "settingsGroupNotifications": "Notifikationer",
+  "settingsGroupCalendar": "Kalender og begivenheder",
+  "settingsGroupAccount": "Konto og synkronisering",
+  "settingsGroupApp": "App"
 }

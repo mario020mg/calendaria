@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Hol keressünk eseményeket? Csak eseménykereséshez használjuk; a Beállításokban módosíthatod.",
   "eventsUseMyLocation": "Saját helyzetem használata",
   "eventsLocationFailed": "Nem sikerült meghatározni a helyzetedet. Írd be a városod.",
-  "eventsSearching": "Események keresése a weben a céljaidhoz… ez akár egy percig is tarthat."
+  "eventsSearching": "Események keresése a weben a céljaidhoz… ez akár egy percig is tarthat.",
+  "settingsGroupDay": "A napod",
+  "settingsGroupNotifications": "Értesítések",
+  "settingsGroupCalendar": "Naptár és események",
+  "settingsGroupAccount": "Fiók és szinkronizálás",
+  "settingsGroupApp": "Alkalmazás"
 }

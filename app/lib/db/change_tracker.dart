@@ -18,7 +18,10 @@ const syncedTables = <SyncTable>[
   SyncTable('Objectives'),
   SyncTable('Objective_entries', refs: {'Objective_id': 'Objectives'}),
   SyncTable('metrics', refs: {'Objective_id': 'Objectives'}),
-  SyncTable('day_plans', naturalKey: 'target_date'),
+  SyncTable('rep_log', refs: {'metric_id': 'metrics'}),
+  SyncTable('day_plans',
+      naturalKey: 'target_date',
+      optionalRefs: {'template_id': 'week_templates'}),
   SyncTable('day_blocks',
       refs: {'plan_id': 'day_plans'}, optionalRefs: {'metric_id': 'metrics'}),
 ];
@@ -65,8 +68,7 @@ class SyncStamp {
 
   /// [row] as an edit of an existing record (keeps its uid and its
   /// `deleted` flag).
-  Map<String, Object?> update(Map<String, Object?> row) =>
-      {...row, ...columns};
+  Map<String, Object?> update(Map<String, Object?> row) => {...row, ...columns};
 
   /// The columns that turn a row into a tombstone.
   Map<String, Object?> get tombstone =>
@@ -125,7 +127,7 @@ class ChangeTracker {
         final m = rows.first['m'] as int?;
         if (m != null) last = math.max(last, m);
       }
-      _last ??= last;
+      _last ??= math.max(last, _floor);
     }
     return this;
   }
@@ -148,4 +150,18 @@ class ChangeTracker {
   void observe(int updatedAt) {
     _last = math.max(_last ?? 0, updatedAt);
   }
+
+  /// Makes the next [ready] read the newest `updated_at` from the database
+  /// again. The home-screen widget's "Done" runs in a separate engine with
+  /// its own clock; without this, a write here after one there could get
+  /// an older stamp than it and be skipped by the sync push cursor. Called
+  /// when the app comes back to the foreground and before each sync.
+  void invalidate() {
+    _floor = math.max(_floor, _last ?? 0);
+    _last = null;
+  }
+
+  /// The highest stamp handed out before the last [invalidate]: the clock
+  /// never goes below it, even for a write not committed yet.
+  int _floor = 0;
 }

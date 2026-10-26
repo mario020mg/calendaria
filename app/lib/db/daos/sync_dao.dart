@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../app_database.dart';
 import '../change_tracker.dart';
+import 'objective_dao.dart';
 
 /// One changed row of a synced table, as it travels between devices.
 ///
@@ -86,7 +87,8 @@ class SyncDao {
     for (final t in syncedTables) {
       final rows = await d.query(
         t.name,
-        where: localOnly ? 'updated_at > ? AND device_id = ?' : 'updated_at > ?',
+        where:
+            localOnly ? 'updated_at > ? AND device_id = ?' : 'updated_at > ?',
         whereArgs: [cursor, if (localOnly) deviceId],
         orderBy: 'updated_at ASC, id ASC',
       );
@@ -148,16 +150,33 @@ class SyncDao {
 
     return d.transaction((txn) async {
       var applied = 0;
+      // Metrics whose `current` must be worked out again: a remote metric
+      // row brings the other device's cached total, and a remote rep_log
+      // row is reps to add (see ObjectiveDao.recomputeCurrent).
+      final touched = <int>{};
       for (final c in sorted) {
         tracker.observe(c.updatedAt);
         try {
-          if (await _apply(txn, tracker, specs[c.table]!, columns[c.table]!, c)) {
+          if (await _apply(
+              txn, tracker, specs[c.table]!, columns[c.table]!, c)) {
             applied++;
+            int? id;
+            if (c.table == 'metrics') {
+              id = await _localId(txn, 'metrics', c.uid);
+            } else if (c.table == 'rep_log') {
+              final rows = await txn.query('rep_log',
+                  columns: ['metric_id'], where: 'uid = ?', whereArgs: [c.uid]);
+              id = rows.isEmpty ? null : rows.first['metric_id'] as int?;
+            }
+            if (id != null) touched.add(id);
           }
         } on DatabaseException {
           // E.g. a NOT NULL column a change from an older app version lacks,
           // or a UNIQUE clash on an edit: skip that one change.
         }
+      }
+      for (final id in touched) {
+        await ObjectiveDao.recomputeCurrent(txn, id);
       }
       return applied;
     });
@@ -204,6 +223,19 @@ class SyncDao {
         for (final child in syncedTables) {
           for (final ref in child.refs.entries) {
             if (ref.value != t.name) continue;
+            if (child.name == 'day_blocks') {
+              // Two devices made a plan for the same day. Blocks already
+              // done here stay (their reps are counted) and are stamped
+              // again, so they upload under the plan's new uid; the rest
+              // give way to the other device's plan.
+              await txn.update(child.name, s.update({}),
+                  where: '${ref.key} = ? AND deleted = 0 AND is_done = 1',
+                  whereArgs: [clash['id']]);
+              await txn.update(child.name, s.tombstone,
+                  where: '${ref.key} = ? AND deleted = 0 AND is_done = 0',
+                  whereArgs: [clash['id']]);
+              continue;
+            }
             await txn.update(child.name, s.tombstone,
                 where: '${ref.key} = ? AND deleted = 0',
                 whereArgs: [clash['id']]);

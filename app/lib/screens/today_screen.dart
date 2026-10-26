@@ -68,8 +68,6 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   bool _adjusting = false;
   bool _reasoningExpanded = false;
   bool _warningsDismissed = false;
-  WeekTemplate? _activeTemplate;
-  String? _originalPrompt;
   Set<int> _doneBlocks = {}; // indices of completed blocks
   // Meetings from the user's own calendars on _selectedDate, shown read-only
   // in the timeline. Empty while read sync is off.
@@ -257,55 +255,53 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     };
   }
 
-  /// Persists a done-toggle through to the DB. Fire-and-forget from the
-  /// caller: the local `_doneBlocks` state (already updated via setState by
-  /// the time this runs) is not reverted on failure -- matches this
-  /// screen's other DB-catch-block behavior of showing a fixed Spanish
-  /// error message rather than blocking/reverting the UI (see
-  /// lib/screens/README.md). A block with no `id` yet (a just-generated/
-  /// -adjusted plan that hasn't been reloaded via getPlanForDate) has
-  /// nothing to persist to.
-  Future<void> _persistBlockDone(int? blockId, bool done) async {
+  /// Tick writes, one after another in tap order, so a quick done→undo
+  /// can't reach the database as undo→done.
+  Future<void> _toggleWrites = Future.value();
+
+  /// Persists a done-toggle: `DayPlanDao.setBlockDone` saves the block's
+  /// state and, for today's indicator blocks, adds (removes) its reps in
+  /// one transaction, so tomorrow's reps per day account for today's work.
+  /// Fire-and-forget from the caller: the local `_doneBlocks` state is not
+  /// reverted on failure, an error message is shown instead (see
+  /// lib/screens/README.md).
+  void _persistToggle(DayBlock block, bool done) {
+    final blockId = block.id;
     if (blockId == null) return;
-    try {
-      await _dayPlanDao.setBlockDone(blockId, done);
-    } catch (e) {
-      debugPrint('TodayScreen._persistBlockDone failed: $e');
-      if (mounted) {
-        _showError(context.l10n.blockStateSaveError);
+    _toggleWrites = _toggleWrites.then((_) async {
+      final metricId = block.metricId;
+      final watchGoal = done &&
+          metricId != null &&
+          block.reps != null &&
+          DateUtils.isSameDay(_plan?.targetDate ?? _selectedDate, _now);
+      final wasComplete = watchGoal ? await _goalCompleteFor(metricId) : null;
+      try {
+        await _dayPlanDao.setBlockDone(blockId, done);
+      } catch (e) {
+        debugPrint('TodayScreen._persistToggle failed: $e');
+        if (mounted) _showError(context.l10n.blockStateSaveError);
+        return;
       }
-    }
+      // These reps took the goal's last indicator to 100%: a big moment.
+      if (wasComplete == false && await _goalCompleteFor(metricId!) == true) {
+        if (mounted) celebrate(context, burst: true);
+      }
+    });
   }
 
-  /// Marking an indicator block (un)done adds (removes) its reps to that
-  /// indicator's progress, so tomorrow's reps per day account for today's
-  /// work. Same fire-and-forget error handling as [_persistBlockDone].
-  Future<void> _persistIndicatorProgress(DayBlock block, bool done) async {
-    final metricId = block.metricId;
-    final reps = block.reps;
-    if (metricId == null || reps == null) return;
-    // Only today's work counts; a future plan's blocks can't be done yet.
-    if (!DateUtils.isSameDay(_plan?.targetDate ?? _selectedDate, _now)) {
-      return;
-    }
-    // Read in both directions, so a quick done→undo still writes its
-    // progress in tap order (both calls take the same awaits first).
-    final wasComplete = await _goalCompleteFor(metricId);
-    try {
-      await _objectiveDao.addIndicatorProgress(metricId, done ? reps : -reps);
-    } catch (e) {
-      debugPrint('TodayScreen._persistIndicatorProgress failed: $e');
-      if (mounted) {
-        _showError(context.l10n.indicatorProgressSaveError);
-      }
-      return;
-    }
-    // These reps took the goal's last indicator to 100%: a big moment.
-    if (done &&
-        wasComplete == false &&
-        await _goalCompleteFor(metricId) == true) {
-      if (mounted) celebrate(context, burst: true);
-    }
+  /// [plan]'s blocks with the ones at [done] (indices) marked done, for
+  /// saving: `savePlan` keeps each block's done state.
+  static List<DayBlock> _withDone(DayPlan plan, Set<int> done) => [
+        for (final (i, b) in plan.blocks.indexed)
+          b.copyWith(isDone: done.contains(i)),
+      ];
+
+  /// The week template [plan] was generated with, if it still exists.
+  Future<WeekTemplate?> _templateOf(DayPlan plan) async {
+    final id = plan.templateId;
+    if (id == null) return null;
+    final templates = await _weekTemplateDao.getTemplates();
+    return templates.where((t) => t.id == id).firstOrNull;
   }
 
   /// Whether every indicator of the goal that owns [metricId] is done, or
@@ -533,6 +529,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     final locale = Localizations.localeOf(context);
     final l = context.l10n;
     try {
+      // Ticks still being saved land on the current blocks before the plan
+      // replaces them, and their reps are in the objectives read below.
+      await _toggleWrites;
       final cfg = await _userConfigDao.getConfig();
       final events = await _annualEventDao.getEvents();
       // Reps over 2 hours become more, shorter reps before planning.
@@ -564,14 +563,14 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       var plan = savedPrompt.isEmpty
           ? AiService.buildLocalPlan(ctx: ctx, cfg: cfg)
           : await _aiService.generatePlan(ctx: ctx, cfg: cfg);
-      // AiService keeps today's done blocks in the new plan, marked done.
-      // savePlan() stores every block as not done, so persist that again.
-      final stillDone = _doneIndicesOf(plan);
-      plan = await _dayPlanDao.savePlan(plan);
-      for (final i in stillDone) {
-        final id = plan.blocks[i].id;
-        if (id != null) await _dayPlanDao.setBlockDone(id, true);
-      }
+      // AiService keeps today's done blocks in the new plan, marked done,
+      // and savePlan() saves them done in the same transaction. The plan
+      // remembers its template and instructions for "Adjust".
+      plan = await _dayPlanDao.savePlan(plan.copyWith(
+        templateId: template?.id,
+        clearTemplateId: template?.id == null,
+        userPrompt: savedPrompt,
+      ));
 
       if (mounted && !DateUtils.isSameDay(date, _selectedDate)) {
         // Saved for its day; the screen now shows another one.
@@ -580,10 +579,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       } else if (mounted) {
         setState(() {
           _plan = plan;
-          _activeTemplate = template;
-          _originalPrompt = savedPrompt;
           _generating = false;
-          _doneBlocks = stillDone;
+          _doneBlocks = _doneIndicesOf(plan);
           _busy = busyBlocks;
           _reasoningExpanded = false;
           _planGeneration++;
@@ -621,26 +618,34 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     final locale = Localizations.localeOf(context);
     final l = context.l10n;
     try {
+      // Ticks still being saved land before the plan is replaced.
+      await _toggleWrites;
+      // With the done state the screen shows (a block loaded done may have
+      // been unticked since).
+      final current = _plan!.copyWith(blocks: _withDone(_plan!, _doneBlocks));
       final cfg = await _userConfigDao.getConfig();
       final events = await _annualEventDao.getEvents();
       // Reps over 2 hours become more, shorter reps before planning.
       await _objectiveDao.splitLongReps();
       final objectives = await _objectiveDao.getObjectives();
       final recentPlans = await _dayPlanDao.getRecentPlans(limit: 7);
+      // The template and instructions this plan was made with (stored on
+      // it, so they survive a restart and belong to this day only).
+      final template = await _templateOf(current);
       // Meetings in the user's calendars, as in _generate: the AI is told
       // about them and AiService moves or drops any block it puts on one.
       await CalendarSyncSettings.instance.load();
       final busyBlocks =
-          await CalendarSyncService.instance.busyBlocksFor(_plan!.targetDate);
+          await CalendarSyncService.instance.busyBlocksFor(current.targetDate);
 
       final ctx = AiContextBuilder.buildContext(
-        date: _plan!.targetDate,
-        activation: _plan!.activationLevel,
+        date: current.targetDate,
+        activation: current.activationLevel,
         cfg: cfg,
         events: events,
         objectives: objectives,
-        template: _activeTemplate,
-        userPrompt: _originalPrompt,
+        template: template,
+        userPrompt: current.userPrompt,
         recentPlans: recentPlans,
         doneBlocks: _doneBlocksToday(),
         locale: locale,
@@ -648,51 +653,28 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       );
 
       var plan = await _aiService.adjustPlan(
-        plan: _plan!,
+        plan: current,
         userRequest: _adjustCtrl.text.trim(),
         ctx: ctx,
         cfg: cfg,
       );
 
-      // FIX (cycle #25): _adjust() is meant to be a minor in-place tweak,
-      // not a fresh plan -- unlike _generate()'s full regeneration, it must
-      // not silently wipe every "done" checkmark just because one unrelated
-      // block changed. Carry a done block's status onto whichever returned
-      // block exactly matches it (start/end/action/description), the same
-      // exact-match technique AiService._restoreFixedBlocks already uses
-      // for fixed commitments. Computed against `plan.blocks` (pre-save) --
-      // savePlan preserves block order, so the indices still line up with
-      // the post-save plan below.
-      final previouslyDone = <DayBlock>[
-        for (final i in _doneBlocks)
-          if (i < _plan!.blocks.length) _plan!.blocks[i],
-      ];
-      bool matchesADoneBlock(DayBlock b) => previouslyDone.any((p) =>
-          p.start == b.start &&
-          p.end == b.end &&
-          p.action == b.action &&
-          p.description == b.description);
-      final carryOverIndices = <int>{
-        for (final entry in plan.blocks.asMap().entries)
-          if (matchesADoneBlock(entry.value)) entry.key,
-      };
-
-      plan = await _dayPlanDao.savePlan(plan);
-
-      // savePlan() always (re)inserts blocks as not done (see
-      // lib/db/README.md), so the carry-over above must be persisted
-      // explicitly, now that real ids exist.
-      for (final i in carryOverIndices) {
-        final id = plan.blocks[i].id;
-        if (id != null) await _dayPlanDao.setBlockDone(id, true);
-      }
+      // AiService puts today's done blocks back exactly as they were,
+      // marked done (see `done_blocks` in AiService), whatever the AI
+      // answered; savePlan() keeps them done in the same transaction, so a
+      // tick whose reps are counted is never lost.
+      plan = await _dayPlanDao.savePlan(plan.copyWith(
+        templateId: current.templateId,
+        clearTemplateId: current.templateId == null,
+        userPrompt: current.userPrompt,
+      ));
 
       if (mounted) {
         setState(() {
           _plan = plan;
           _generating = false;
           _adjusting = false;
-          _doneBlocks = carryOverIndices;
+          _doneBlocks = _doneIndicesOf(plan);
           _animateNewTiles = true;
         });
         _adjustCtrl.clear();
@@ -722,30 +704,34 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     });
     final locale = Localizations.localeOf(context);
     try {
+      // Ticks still being saved land before the plan is replaced.
+      await _toggleWrites;
       final cfg = await _userConfigDao.getConfig();
       // On another day "now" is its start: nothing there is over yet.
       final now = DateUtils.isSameDay(plan.targetDate, DateTime.now())
           ? TimeOfDay.now()
           : const TimeOfDay(hour: 0, minute: 0);
       var moved = AiService.moveLater(
-        plan: plan,
+        // With the done state the screen shows (a block loaded done may
+        // have been unticked since).
+        plan: plan.copyWith(blocks: _withDone(plan, _doneBlocks)),
         blockIndex: index,
         now: now,
         cfg: cfg,
         doneIndices: _doneBlocks,
         locale: locale,
       );
-      // savePlan() stores every block as not done, so persist that again.
-      final stillDone = _doneIndicesOf(moved);
-      moved = await _dayPlanDao.savePlan(moved);
-      for (final i in stillDone) {
-        final id = moved.blocks[i].id;
-        if (id != null) await _dayPlanDao.setBlockDone(id, true);
-      }
+      // Done blocks come back marked done and savePlan() keeps them so, in
+      // the same transaction; the plan keeps its template and instructions.
+      moved = await _dayPlanDao.savePlan(moved.copyWith(
+        templateId: plan.templateId,
+        clearTemplateId: plan.templateId == null,
+        userPrompt: plan.userPrompt,
+      ));
       if (mounted && DateUtils.isSameDay(moved.targetDate, _selectedDate)) {
         setState(() {
           _plan = moved;
-          _doneBlocks = stillDone;
+          _doneBlocks = _doneIndicesOf(moved);
           _animateNewTiles = true;
         });
       }
@@ -1332,7 +1318,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     if (plan == null || _addingUnplaced) return;
     setState(() => _addingUnplaced = true);
     try {
-      final blocks = [...plan.blocks];
+      // Ticks still being saved land before the plan is replaced.
+      await _toggleWrites;
+      // Each block with the done state the screen shows.
+      final blocks = _withDone(plan, _doneBlocks);
       int minutesOf(TimeOfDay t) => t.hour * 60 + t.minute;
       final start = blocks.isEmpty
           ? minutesOf(TimeOfDay.fromDateTime(_now))
@@ -1353,8 +1342,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         metricId: u.metricId,
         reps: u.reps,
       ));
-      final stillDone = {..._doneBlocks};
-      var saved = await _dayPlanDao.savePlan(DayPlan(
+      // savePlan() keeps the done blocks done, in the same transaction.
+      final saved = await _dayPlanDao.savePlan(DayPlan(
         id: plan.id,
         targetDate: plan.targetDate,
         activationLevel: plan.activationLevel,
@@ -1366,16 +1355,13 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           for (final x in plan.breakdown!.unplaced)
             if (x.metricId != u.metricId) x,
         ]),
+        templateId: plan.templateId,
+        userPrompt: plan.userPrompt,
       ));
-      // savePlan() stores every block as not done: persist the ticks again.
-      for (final i in stillDone) {
-        final id = i < saved.blocks.length ? saved.blocks[i].id : null;
-        if (id != null) await _dayPlanDao.setBlockDone(id, true);
-      }
       if (mounted) {
         setState(() {
           _plan = saved;
-          _doneBlocks = stillDone;
+          _doneBlocks = _doneIndicesOf(saved);
           _animateNewTiles = true;
         });
       }
@@ -1651,8 +1637,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                         celebrate(context,
                             anchor: tileContext, burst: done >= total);
                       }
-                      _persistBlockDone(block.id, newDone);
-                      _persistIndicatorProgress(block, newDone);
+                      _persistToggle(block, newDone);
                     },
                     onQuickAdjust: (request) {
                       _adjustCtrl.text = request;

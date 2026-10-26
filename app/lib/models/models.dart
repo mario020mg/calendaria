@@ -729,6 +729,21 @@ class DayBlock {
 
   int get durationMinutes => _timeDiff(start, end);
 
+  DayBlock copyWith({bool? isDone}) => DayBlock(
+        id: id,
+        planId: planId,
+        start: start,
+        end: end,
+        action: action,
+        description: description,
+        priority: priority,
+        origin: origin,
+        isFree: isFree,
+        isDone: isDone ?? this.isDone,
+        metricId: metricId,
+        reps: reps,
+      );
+
   Map<String, dynamic> toMap() => {
         if (id != null) 'id': id,
         if (planId != null) 'plan_id': planId,
@@ -809,6 +824,12 @@ class DayPlan {
   /// before it existed.
   final PlanBreakdown? breakdown;
 
+  /// The week template and the free-text instructions the plan was
+  /// generated with, so "Adjust" works from the same ones after a restart
+  /// or on another day. Null/empty when there were none.
+  final int? templateId;
+  final String userPrompt;
+
   const DayPlan({
     this.id,
     required this.targetDate,
@@ -818,7 +839,28 @@ class DayPlan {
     this.warnings = const [],
     this.blocks = const [],
     this.breakdown,
+    this.templateId,
+    this.userPrompt = '',
   });
+
+  DayPlan copyWith({
+    List<DayBlock>? blocks,
+    int? templateId,
+    bool clearTemplateId = false,
+    String? userPrompt,
+  }) =>
+      DayPlan(
+        id: id,
+        targetDate: targetDate,
+        activationLevel: activationLevel,
+        contextSwitches: contextSwitches,
+        aiReasoning: aiReasoning,
+        warnings: warnings,
+        blocks: blocks ?? this.blocks,
+        breakdown: breakdown,
+        templateId: clearTemplateId ? null : (templateId ?? this.templateId),
+        userPrompt: userPrompt ?? this.userPrompt,
+      );
 
   Map<String, dynamic> toMap() => {
         if (id != null) 'id': id,
@@ -826,9 +868,26 @@ class DayPlan {
         'activation_level': activationLevel.name,
         'context_switches': contextSwitches,
         'ai_reasoning': aiReasoning,
-        'warnings': warnings.join('||'),
+        // A JSON list, so a warning may contain any text.
+        'warnings': jsonEncode(warnings),
         'breakdown': breakdown == null ? null : jsonEncode(breakdown!.toJson()),
+        'template_id': templateId,
+        'user_prompt': userPrompt,
       };
+
+  /// Warnings as stored: a JSON list, or the `||`-joined text older
+  /// versions wrote.
+  static List<String> _decodeWarnings(String? raw) {
+    if (raw == null || raw.isEmpty) return [];
+    if (raw.startsWith('[')) {
+      try {
+        return [for (final w in jsonDecode(raw) as List) w.toString()];
+      } catch (_) {
+        // Not JSON after all: an old warning that starts with "[".
+      }
+    }
+    return raw.split('||').where((s) => s.isNotEmpty).toList();
+  }
 
   factory DayPlan.fromMap(Map<String, dynamic> m) {
     return DayPlan(
@@ -837,13 +896,11 @@ class DayPlan {
       activationLevel: ActivationLevel.values.byName(m['activation_level']),
       contextSwitches: m['context_switches'],
       aiReasoning: m['ai_reasoning'] ?? '',
-      warnings: (m['warnings'] as String?)
-              ?.split('||')
-              .where((s) => s.isNotEmpty)
-              .toList() ??
-          [],
+      warnings: _decodeWarnings(m['warnings'] as String?),
       blocks: const [], // 🛠️ Añadido por seguridad de inicialización
       breakdown: PlanBreakdown.tryDecode(m['breakdown'] as String?),
+      templateId: m['template_id'] as int?,
+      userPrompt: m['user_prompt'] as String? ?? '',
     );
   }
 }

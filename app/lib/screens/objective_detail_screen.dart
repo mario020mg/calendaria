@@ -24,7 +24,8 @@ class ObjectiveDetailScreen extends StatefulWidget {
   State<ObjectiveDetailScreen> createState() => _ObjectiveDetailScreenState();
 }
 
-class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen> {
+class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen>
+    with WidgetsBindingObserver {
   late final ObjectiveDao _dao;
   late Objective _objective;
   bool _isSaving = false;
@@ -56,10 +57,19 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen> {
     // The objective handed in may be a stale copy (e.g. blocks ticked on Hoy
     // since the list loaded): show what's in the database now.
     _reload(quiet: true);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  /// Back in the foreground: reps may have been marked done from the
+  /// widget or a notification meanwhile.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _reload(quiet: true);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _valueCtrl.dispose();
     _noteCtrl.dispose();
     for (final c in _indCtrl) {
@@ -106,8 +116,8 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen> {
     } catch (e) {
       debugPrint('ObjectiveDetailScreen._reload failed: $e');
       if (mounted && !quiet) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.l10n.reloadError)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.reloadError)));
       }
     }
   }
@@ -171,10 +181,10 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen> {
     }
     setState(() => _isSaving = true);
     try {
-      // Reps added by hand count as practice today (see Metric.practised).
-      await _dao.updateIndicator(ind
-          .practised(newVal - ind.current, DateTime.now())
-          .copyWith(current: newVal));
+      // Read fresh and written in one transaction, so reps logged since this
+      // screen loaded (widget, notification) aren't overwritten with stale
+      // fields; the change counts as practice today (see Metric.practised).
+      await _dao.setIndicatorCurrent(ind.id!, newVal);
       await _reload();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -750,9 +760,8 @@ class _MetricPacingStatus extends StatelessWidget {
     final today = DateTime.now();
     final start = objective.paceStartOf(metric);
     final onTrack = ObjectivePacing.isOnTrack(metric, today, start: start);
-    final suggestion =
-        ObjectivePacing.improvementSuggestion(metric, today,
-            start: start, l: l);
+    final suggestion = ObjectivePacing.improvementSuggestion(metric, today,
+        start: start, l: l);
     final color = onTrack ? cs.primary : cs.error;
     final isCurrentStep = identical(objective.currentStep, metric);
     final next = objective.nextStepAfter(metric);

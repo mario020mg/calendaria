@@ -2300,4 +2300,19 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Söker på webben efter evenemang för dina mål… det kan ta upp till en minut.';
+
+  @override
+  String get settingsGroupDay => 'Din dag';
+
+  @override
+  String get settingsGroupNotifications => 'Aviseringar';
+
+  @override
+  String get settingsGroupCalendar => 'Kalender och evenemang';
+
+  @override
+  String get settingsGroupAccount => 'Konto och synkronisering';
+
+  @override
+  String get settingsGroupApp => 'App';
 }

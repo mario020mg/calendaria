@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Gdzie szukać wydarzeń? Używamy tego tylko do wyszukiwania wydarzeń; możesz to zmienić w Ustawieniach.",
   "eventsUseMyLocation": "Użyj mojej lokalizacji",
   "eventsLocationFailed": "Nie udało się ustalić lokalizacji. Wpisz swoje miasto.",
-  "eventsSearching": "Szukamy w sieci wydarzeń dla twoich celów… może to potrwać do minuty."
+  "eventsSearching": "Szukamy w sieci wydarzeń dla twoich celów… może to potrwać do minuty.",
+  "settingsGroupDay": "Twój dzień",
+  "settingsGroupNotifications": "Powiadomienia",
+  "settingsGroupCalendar": "Kalendarz i wydarzenia",
+  "settingsGroupAccount": "Konto i synchronizacja",
+  "settingsGroupApp": "Aplikacja"
 }

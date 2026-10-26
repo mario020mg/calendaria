@@ -2301,4 +2301,19 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Otsime veebist sündmusi sinu eesmärkide jaoks… see võib võtta kuni minuti.';
+
+  @override
+  String get settingsGroupDay => 'Sinu päev';
+
+  @override
+  String get settingsGroupNotifications => 'Teavitused';
+
+  @override
+  String get settingsGroupCalendar => 'Kalender ja sündmused';
+
+  @override
+  String get settingsGroupAccount => 'Konto ja sünkroonimine';
+
+  @override
+  String get settingsGroupApp => 'Rakendus';
 }

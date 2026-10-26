@@ -2303,4 +2303,19 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Hledáme na webu akce pro vaše cíle… může to trvat až minutu.';
+
+  @override
+  String get settingsGroupDay => 'Tvůj den';
+
+  @override
+  String get settingsGroupNotifications => 'Oznámení';
+
+  @override
+  String get settingsGroupCalendar => 'Kalendář a akce';
+
+  @override
+  String get settingsGroupAccount => 'Účet a synchronizace';
+
+  @override
+  String get settingsGroupApp => 'Aplikace';
 }

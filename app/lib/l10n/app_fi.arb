@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Mistä etsimme tapahtumia? Käytämme sitä vain tapahtumahakuun; voit muuttaa sen asetuksissa.",
   "eventsUseMyLocation": "Käytä sijaintiani",
   "eventsLocationFailed": "Sijaintia ei saatu. Kirjoita kaupunkisi.",
-  "eventsSearching": "Etsitään verkosta tapahtumia tavoitteisiisi… tämä voi kestää minuutin."
+  "eventsSearching": "Etsitään verkosta tapahtumia tavoitteisiisi… tämä voi kestää minuutin.",
+  "settingsGroupDay": "Päiväsi",
+  "settingsGroupNotifications": "Ilmoitukset",
+  "settingsGroupCalendar": "Kalenteri ja tapahtumat",
+  "settingsGroupAccount": "Tili ja synkronointi",
+  "settingsGroupApp": "Sovellus"
 }

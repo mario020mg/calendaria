@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Fejn għandna nfittxu avvenimenti? Nużawh biss biex infittxu avvenimenti; tista' tibdlu fis-Settings.",
   "eventsUseMyLocation": "Uża l-post tiegħi",
   "eventsLocationFailed": "Ma stajniex insibu fejn int. Ikteb il-belt tiegħek.",
-  "eventsSearching": "Qed infittxu fuq il-web avvenimenti għall-għanijiet tiegħek… jista' jieħu sa minuta."
+  "eventsSearching": "Qed infittxu fuq il-web avvenimenti għall-għanijiet tiegħek… jista' jieħu sa minuta.",
+  "settingsGroupDay": "Il-jum tiegħek",
+  "settingsGroupNotifications": "Notifiki",
+  "settingsGroupCalendar": "Kalendarju u avvenimenti",
+  "settingsGroupAccount": "Kont u sinkronizzazzjoni",
+  "settingsGroupApp": "App"
 }

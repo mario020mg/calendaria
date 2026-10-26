@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Kde máme hledat akce? Používáme to jen pro hledání akcí; změnit to můžete v Nastavení.",
   "eventsUseMyLocation": "Použít moji polohu",
   "eventsLocationFailed": "Polohu se nepodařilo zjistit. Napište své město.",
-  "eventsSearching": "Hledáme na webu akce pro vaše cíle… může to trvat až minutu."
+  "eventsSearching": "Hledáme na webu akce pro vaše cíle… může to trvat až minutu.",
+  "settingsGroupDay": "Tvůj den",
+  "settingsGroupNotifications": "Oznámení",
+  "settingsGroupCalendar": "Kalendář a akce",
+  "settingsGroupAccount": "Účet a synchronizace",
+  "settingsGroupApp": "Aplikace"
 }

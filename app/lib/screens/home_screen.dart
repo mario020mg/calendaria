@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../db/change_tracker.dart';
 import '../l10n/l10n.dart';
 import '../services/ai_service.dart';
 import '../services/billing_service.dart';
@@ -101,10 +102,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// reachable again.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed &&
-        ServerStatus.instance.offline.value) {
-      _retryServer();
-    }
+    if (state != AppLifecycleState.resumed) return;
+    // The widget's "Done" or a notification's may have written meanwhile,
+    // from another engine with its own clock (see ChangeTracker.invalidate).
+    ChangeTracker.instance.invalidate();
+    // ...and moved a goal: show it if Objetivos is open.
+    if (_idx == _objectives) _objectivesOpened.value++;
+    if (ServerStatus.instance.offline.value) _retryServer();
   }
 
   /// The offline badge's retry: once the server answers again, Premium is

@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Waar zoeken we naar evenementen? We gebruiken het alleen om evenementen te zoeken; je kunt het wijzigen in Instellingen.",
   "eventsUseMyLocation": "Mijn locatie gebruiken",
   "eventsLocationFailed": "Je locatie kon niet worden bepaald. Typ je stad.",
-  "eventsSearching": "Het web doorzoeken naar evenementen voor je doelen… dit kan tot een minuut duren."
+  "eventsSearching": "Het web doorzoeken naar evenementen voor je doelen… dit kan tot een minuut duren.",
+  "settingsGroupDay": "Jouw dag",
+  "settingsGroupNotifications": "Meldingen",
+  "settingsGroupCalendar": "Agenda en evenementen",
+  "settingsGroupAccount": "Account en synchronisatie",
+  "settingsGroupApp": "App"
 }

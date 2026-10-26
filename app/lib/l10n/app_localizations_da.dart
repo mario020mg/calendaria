@@ -2300,4 +2300,19 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Søger på nettet efter begivenheder til dine mål… det kan tage op til et minut.';
+
+  @override
+  String get settingsGroupDay => 'Din dag';
+
+  @override
+  String get settingsGroupNotifications => 'Notifikationer';
+
+  @override
+  String get settingsGroupCalendar => 'Kalender og begivenheder';
+
+  @override
+  String get settingsGroupAccount => 'Konto og synkronisering';
+
+  @override
+  String get settingsGroupApp => 'App';
 }

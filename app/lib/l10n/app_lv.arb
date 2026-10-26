@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Kur meklēt pasākumus? Izmantojam to tikai pasākumu meklēšanai; varat mainīt Iestatījumos.",
   "eventsUseMyLocation": "Izmantot manu atrašanās vietu",
   "eventsLocationFailed": "Neizdevās noteikt atrašanās vietu. Ierakstiet savu pilsētu.",
-  "eventsSearching": "Meklējam tīmeklī pasākumus jūsu mērķiem… tas var aizņemt līdz minūtei."
+  "eventsSearching": "Meklējam tīmeklī pasākumus jūsu mērķiem… tas var aizņemt līdz minūtei.",
+  "settingsGroupDay": "Tava diena",
+  "settingsGroupNotifications": "Paziņojumi",
+  "settingsGroupCalendar": "Kalendārs un notikumi",
+  "settingsGroupAccount": "Konts un sinhronizācija",
+  "settingsGroupApp": "Lietotne"
 }

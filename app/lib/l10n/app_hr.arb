@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Gdje tražiti događaje? Koristimo to samo za traženje događaja; možete promijeniti u Postavkama.",
   "eventsUseMyLocation": "Koristi moju lokaciju",
   "eventsLocationFailed": "Lokacija nije dostupna. Upišite svoj grad.",
-  "eventsSearching": "Tražimo na webu događaje za vaše ciljeve… može potrajati do minute."
+  "eventsSearching": "Tražimo na webu događaje za vaše ciljeve… može potrajati do minute.",
+  "settingsGroupDay": "Tvoj dan",
+  "settingsGroupNotifications": "Obavijesti",
+  "settingsGroupCalendar": "Kalendar i događaji",
+  "settingsGroupAccount": "Račun i sinkronizacija",
+  "settingsGroupApp": "Aplikacija"
 }

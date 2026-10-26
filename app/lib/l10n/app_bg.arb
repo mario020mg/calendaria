@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Къде да търсим събития? Използваме го само за търсене на събития; можете да го промените в Настройки.",
   "eventsUseMyLocation": "Използвай местоположението ми",
   "eventsLocationFailed": "Не успяхме да определим местоположението ви. Въведете града си.",
-  "eventsSearching": "Търсим в мрежата събития за вашите цели… може да отнеме до минута."
+  "eventsSearching": "Търсим в мрежата събития за вашите цели… може да отнеме до минута.",
+  "settingsGroupDay": "Твоят ден",
+  "settingsGroupNotifications": "Известия",
+  "settingsGroupCalendar": "Календар и събития",
+  "settingsGroupAccount": "Профил и синхронизация",
+  "settingsGroupApp": "Приложение"
 }

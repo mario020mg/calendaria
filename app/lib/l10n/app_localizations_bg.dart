@@ -2306,4 +2306,19 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Търсим в мрежата събития за вашите цели… може да отнеме до минута.';
+
+  @override
+  String get settingsGroupDay => 'Твоят ден';
+
+  @override
+  String get settingsGroupNotifications => 'Известия';
+
+  @override
+  String get settingsGroupCalendar => 'Календар и събития';
+
+  @override
+  String get settingsGroupAccount => 'Профил и синхронизация';
+
+  @override
+  String get settingsGroupApp => 'Приложение';
 }

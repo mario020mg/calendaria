@@ -3958,6 +3958,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Searching the web for events for your goals… this can take up to a minute.'**
   String get eventsSearching;
+
+  /// No description provided for @settingsGroupDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day'**
+  String get settingsGroupDay;
+
+  /// No description provided for @settingsGroupNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsGroupNotifications;
+
+  /// No description provided for @settingsGroupCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar & events'**
+  String get settingsGroupCalendar;
+
+  /// No description provided for @settingsGroupAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & sync'**
+  String get settingsGroupAccount;
+
+  /// No description provided for @settingsGroupApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get settingsGroupApp;
 }
 
 class _AppLocalizationsDelegate

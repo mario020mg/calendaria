@@ -2315,4 +2315,19 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Cerco sul web eventi per i tuoi obiettivi… può volerci fino a un minuto.';
+
+  @override
+  String get settingsGroupDay => 'La tua giornata';
+
+  @override
+  String get settingsGroupNotifications => 'Notifiche';
+
+  @override
+  String get settingsGroupCalendar => 'Calendario ed eventi';
+
+  @override
+  String get settingsGroupAccount => 'Account e sincronizzazione';
+
+  @override
+  String get settingsGroupApp => 'App';
 }

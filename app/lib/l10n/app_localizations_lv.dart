@@ -2300,4 +2300,19 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Meklējam tīmeklī pasākumus jūsu mērķiem… tas var aizņemt līdz minūtei.';
+
+  @override
+  String get settingsGroupDay => 'Tava diena';
+
+  @override
+  String get settingsGroupNotifications => 'Paziņojumi';
+
+  @override
+  String get settingsGroupCalendar => 'Kalendārs un notikumi';
+
+  @override
+  String get settingsGroupAccount => 'Konts un sinhronizācija';
+
+  @override
+  String get settingsGroupApp => 'Lietotne';
 }

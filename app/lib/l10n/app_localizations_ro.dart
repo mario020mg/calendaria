@@ -2324,4 +2324,19 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Căutăm pe web evenimente pentru obiectivele tale… poate dura până la un minut.';
+
+  @override
+  String get settingsGroupDay => 'Ziua ta';
+
+  @override
+  String get settingsGroupNotifications => 'Notificări';
+
+  @override
+  String get settingsGroupCalendar => 'Calendar și evenimente';
+
+  @override
+  String get settingsGroupAccount => 'Cont și sincronizare';
+
+  @override
+  String get settingsGroupApp => 'Aplicație';
 }

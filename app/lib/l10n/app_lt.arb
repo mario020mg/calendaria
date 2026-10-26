@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Kur ieškoti renginių? Naudojame tai tik renginių paieškai; galite pakeisti Nustatymuose.",
   "eventsUseMyLocation": "Naudoti mano vietą",
   "eventsLocationFailed": "Nepavyko nustatyti vietos. Įrašykite savo miestą.",
-  "eventsSearching": "Ieškome internete renginių jūsų tikslams… tai gali užtrukti iki minutės."
+  "eventsSearching": "Ieškome internete renginių jūsų tikslams… tai gali užtrukti iki minutės.",
+  "settingsGroupDay": "Tavo diena",
+  "settingsGroupNotifications": "Pranešimai",
+  "settingsGroupCalendar": "Kalendorius ir renginiai",
+  "settingsGroupAccount": "Paskyra ir sinchronizavimas",
+  "settingsGroupApp": "Programa"
 }

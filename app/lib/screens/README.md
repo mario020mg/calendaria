@@ -528,9 +528,11 @@ Pushed on top of a tab:
   `setState()`-after-dispose.
   `_save()` now calls the two new consolidated, transaction-wrapped
   `ObjectiveDao.insertObjectiveWithIndicators`/`updateObjectiveWithIndicators`
-  methods instead of chaining the separate `insertObjective`/`updateObjective`/
-  `deleteIndicatorsForObjective`/`insertIndicator`-loop/`addObjectiveEntry`
-  calls itself (cycle #22 fix) — see `lib/db/README.md`. `_save()` also now
+  methods instead of chaining separate per-row calls itself (cycle #22
+  fix) — see `lib/db/README.md`. When editing, each `_IndicatorDraft`
+  keeps the loaded metric's id and start date and sends an `IndicatorEdit`,
+  so indicators are updated in place and "Actual" is only written when the
+  user changed it. `_save()` also now
   runs a new `validateNoDuplicateMetricNames` check (same
   pure-function/top-level-validator pattern as `validateHasMetrics`/
   `validateMetricDeadline`) after `validateHasMetrics` and before the

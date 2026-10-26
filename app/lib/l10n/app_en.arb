@@ -1420,5 +1420,10 @@
   "eventsLocationAsk": "Where should we look for events? We only use it for event searches; you can change it in Settings.",
   "eventsUseMyLocation": "Use my location",
   "eventsLocationFailed": "Couldn't get your location. Type your city instead.",
-  "eventsSearching": "Searching the web for events for your goals… this can take up to a minute."
+  "eventsSearching": "Searching the web for events for your goals… this can take up to a minute.",
+  "settingsGroupDay": "Your day",
+  "settingsGroupNotifications": "Notifications",
+  "settingsGroupCalendar": "Calendar & events",
+  "settingsGroupAccount": "Account & sync",
+  "settingsGroupApp": "App"
 }

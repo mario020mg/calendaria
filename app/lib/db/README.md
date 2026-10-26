@@ -56,32 +56,28 @@ entity.
   of the new ones written. `ObjectiveDao` was the one of the four
   parent/child DAOs cycle #19 missed; cycle #22 adds
   `insertObjectiveWithIndicators`/`updateObjectiveWithIndicators`, the same
-  transaction-wrapped fix shape, alongside (not replacing) the existing
-  fine-grained `insertObjective`/`updateObjective`/
-  `deleteIndicatorsForObjective`/`insertIndicator`/`addObjectiveEntry` —
-  `objective_form_screen.dart`'s `_save()` now calls only the two
-  consolidated methods, each rebuilding every `Metric` it writes with the
-  objective's real id rather than trusting the caller's
-  `Metric.ObjectiveId` (the create case doesn't know that id until the
-  insert happens inside the transaction), the same way
-  `WeekTemplateDao.insertTemplate`/`updateTemplate` rebuild each
-  `TemplateBlock` with the real `templateId` instead of trusting the
-  caller's.
-  `DayBlock.isDone` (cycle #25) closes a persistence gap: before this cycle
-  a block's "done" state existed only as ephemeral UI state in
-  `today_screen.dart` (a `Set<int>` of indices reset on every load/generate/
-  adjust), since `DayBlock`/`day_blocks` had no `is_done` column at all.
-  `DayPlanDao.savePlan`'s bulk insert/replace loop always (re)inserts a
-  block as not done, ignoring whatever `isDone` the caller's in-memory
-  `DayBlock` carried — the same way it already ignores the caller's `id`/
-  `planId` on every block it (re)inserts. `setBlockDone(blockId, done)` is
-  therefore the *only* write path for this flag: a single-row `UPDATE`,
-  no transaction needed unlike the delete-then-reinsert sequences above.
-  `savePlan` also now returns each block with its real DB-assigned `id`
-  (captured from `txn.insert`'s return value) instead of echoing back the
-  caller's input blocks verbatim — `today_screen.dart` needs a real id to
-  call `setBlockDone` on a block immediately after generating/adjusting a
-  plan, not only after the next reload via `getPlanForDate`.
+  transaction-wrapped fix shape. `updateObjectiveWithIndicators` updates
+  existing metrics **in place** (v14): they keep their ids, so
+  `day_blocks.metric_id` stays valid, and their `start_date`, so pacing
+  doesn't restart; `current`/`practice` are only written where the form
+  says they changed (`IndicatorEdit`). Removed metrics are tombstoned and
+  today's and later blocks are unlinked from them (as `deleteObjective`
+  does).
+  Logged reps (v14): every tick/untick inserts a `rep_log` row, and a
+  metric's `current` is its `current_base` plus its live `rep_log` rows
+  (`ObjectiveDao.recomputeCurrent`), so two devices' reps add up when they
+  sync instead of one total overwriting the other. `current_base` changes
+  only when the user sets the value by hand (`setIndicatorCurrent`, or the
+  form's "Actual").
+  `DayBlock.isDone`: `DayPlanDao.setBlockDone(blockId, done)` saves the
+  flag and, for today's indicator blocks, the block's reps in one
+  transaction, and only when the flag really changes (so the widget, a
+  notification and the app can't count the same tick twice).
+  `DayPlanDao.savePlan` keeps each block's `isDone`, so a replan saves its
+  done blocks done in the same transaction as the rest of the plan, and
+  returns each block with its real id. A plan also stores the template and
+  instructions it was generated with (`template_id`, `user_prompt`) for
+  "Adjust".
 - `repository.dart` — `Repository`, a singleton (`Repository.instance`)
   that wires up `AppDatabase` and all five DAOs in one place. Prefer
   `Repository.instance.userConfig`, `Repository.instance.dayPlan`, etc.

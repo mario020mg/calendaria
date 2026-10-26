@@ -2325,4 +2325,19 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Szukamy w sieci wydarzeń dla twoich celów… może to potrwać do minuty.';
+
+  @override
+  String get settingsGroupDay => 'Twój dzień';
+
+  @override
+  String get settingsGroupNotifications => 'Powiadomienia';
+
+  @override
+  String get settingsGroupCalendar => 'Kalendarz i wydarzenia';
+
+  @override
+  String get settingsGroupAccount => 'Konto i synchronizacja';
+
+  @override
+  String get settingsGroupApp => 'Aplikacja';
 }

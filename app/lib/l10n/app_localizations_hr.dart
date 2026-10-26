@@ -2305,4 +2305,19 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Tražimo na webu događaje za vaše ciljeve… može potrajati do minute.';
+
+  @override
+  String get settingsGroupDay => 'Tvoj dan';
+
+  @override
+  String get settingsGroupNotifications => 'Obavijesti';
+
+  @override
+  String get settingsGroupCalendar => 'Kalendar i događaji';
+
+  @override
+  String get settingsGroupAccount => 'Račun i sinkronizacija';
+
+  @override
+  String get settingsGroupApp => 'Aplikacija';
 }

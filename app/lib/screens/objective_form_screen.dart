@@ -489,9 +489,11 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
           initialValue: initVal,
         );
       } else {
+        // In place: indicators keep their ids (today's plan stays linked)
+        // and start dates, and "Actual" is only written where it changed.
         await _dao.updateObjectiveWithIndicators(
           saved,
-          [for (final draft in _metrics) draft.toMetric(m.id!)],
+          [for (final draft in _metrics) draft.toEdit(m.id!)],
         );
       }
 
@@ -836,6 +838,18 @@ class _IndicatorDraft {
   double? practice;
   DateTime? lastPracticed;
 
+  /// The loaded indicator's id and start date, so saving updates it in
+  /// place: plan blocks stay linked to it and its pace keeps counting from
+  /// when it really started. Null for a new indicator.
+  int? id;
+  DateTime? startDate;
+
+  /// "Actual" as loaded, and whether the rep was split since: "Actual" is
+  /// only saved when it changed, so reps logged while the form was open
+  /// aren't overwritten.
+  String loadedCurrent = '0';
+  bool split = false;
+
   /// The [maxRepsPerDay] that means "once a day": 1, or N when each rep was
   /// split into N shorter ones (unit "1/N ...", see `splitLongRep`).
   double get oneRepPerDay {
@@ -863,6 +877,21 @@ class _IndicatorDraft {
     learningRate = ind.learningRate;
     practice = ind.practice;
     lastPracticed = ind.lastPracticed;
+    id = ind.id;
+    startDate = ind.startDate;
+    loadedCurrent = currentCtrl.text;
+  }
+
+  /// This draft as an indicator to save over the loaded one (see
+  /// `IndicatorEdit`).
+  IndicatorEdit toEdit(int objectiveId) {
+    final edited =
+        parseDecimal(currentCtrl.text) != parseDecimal(loadedCurrent);
+    return (
+      metric: toMetric(objectiveId),
+      setCurrent: id == null || split || edited,
+      setPractice: split,
+    );
   }
 
   /// This draft's saved values, for the form's unsaved-changes check.
@@ -891,6 +920,7 @@ class _IndicatorDraft {
   /// work and progress (see `splitLongRep`).
   void splitRep(double minutes) {
     final parts = repSplitParts(minutes);
+    split = true;
     String num(double v) =>
         v == v.roundToDouble() ? v.toInt().toString() : v.toString();
     final target = parseDecimal(targetCtrl.text);
@@ -905,13 +935,15 @@ class _IndicatorDraft {
   }
 
   Metric toMetric(int objectiveId) => Metric(
+        id: id,
         ObjectiveId: objectiveId,
         name: nameCtrl.text.trim(),
         unit: unitCtrl.text.trim(),
         actionDescription: descCtrl.text.trim(),
         target: parseDecimal(targetCtrl.text)!,
         current: parseDecimal(currentCtrl.text) ?? 0,
-        startDate: DateTime.now(),
+        // A loaded indicator keeps its start; a new one starts today.
+        startDate: startDate ?? DateTime.now(),
         deadline: deadline,
         timePerAction: parseDecimal(timePerAction.text) ?? 30,
         maxRepsPerDay: maxRepsPerDay,

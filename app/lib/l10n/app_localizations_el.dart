@@ -2326,4 +2326,19 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Αναζήτηση στο διαδίκτυο για εκδηλώσεις για τους στόχους σας… μπορεί να πάρει έως ένα λεπτό.';
+
+  @override
+  String get settingsGroupDay => 'Η μέρα σου';
+
+  @override
+  String get settingsGroupNotifications => 'Ειδοποιήσεις';
+
+  @override
+  String get settingsGroupCalendar => 'Ημερολόγιο και εκδηλώσεις';
+
+  @override
+  String get settingsGroupAccount => 'Λογαριασμός και συγχρονισμός';
+
+  @override
+  String get settingsGroupApp => 'Εφαρμογή';
 }

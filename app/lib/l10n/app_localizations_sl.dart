@@ -2322,4 +2322,19 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Na spletu iščemo dogodke za vaše cilje… lahko traja do minute.';
+
+  @override
+  String get settingsGroupDay => 'Tvoj dan';
+
+  @override
+  String get settingsGroupNotifications => 'Obvestila';
+
+  @override
+  String get settingsGroupCalendar => 'Koledar in dogodki';
+
+  @override
+  String get settingsGroupAccount => 'Račun in sinhronizacija';
+
+  @override
+  String get settingsGroupApp => 'Aplikacija';
 }

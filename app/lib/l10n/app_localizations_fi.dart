@@ -2309,4 +2309,19 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Etsitään verkosta tapahtumia tavoitteisiisi… tämä voi kestää minuutin.';
+
+  @override
+  String get settingsGroupDay => 'Päiväsi';
+
+  @override
+  String get settingsGroupNotifications => 'Ilmoitukset';
+
+  @override
+  String get settingsGroupCalendar => 'Kalenteri ja tapahtumat';
+
+  @override
+  String get settingsGroupAccount => 'Tili ja synkronointi';
+
+  @override
+  String get settingsGroupApp => 'Sovellus';
 }

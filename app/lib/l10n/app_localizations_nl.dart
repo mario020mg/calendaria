@@ -2314,4 +2314,19 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Het web doorzoeken naar evenementen voor je doelen… dit kan tot een minuut duren.';
+
+  @override
+  String get settingsGroupDay => 'Jouw dag';
+
+  @override
+  String get settingsGroupNotifications => 'Meldingen';
+
+  @override
+  String get settingsGroupCalendar => 'Agenda en evenementen';
+
+  @override
+  String get settingsGroupAccount => 'Account en synchronisatie';
+
+  @override
+  String get settingsGroupApp => 'App';
 }

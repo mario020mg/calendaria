@@ -25,7 +25,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 13,
+      version: 14,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -97,6 +97,58 @@ class AppDatabase {
       await db.execute('ALTER TABLE metrics ADD COLUMN practice REAL');
       await db.execute('ALTER TABLE metrics ADD COLUMN last_practiced TEXT');
     }
+    if (oldVersion < 14) {
+      // v14: a plan remembers the template and instructions it was made
+      // with (see DayPlan.templateId); logged reps are kept one by one
+      // (rep_log, see ObjectiveDao.addIndicatorProgress) so two devices'
+      // reps add up when they sync; and blocks left pointing at an
+      // indicator that an edit replaced are linked to its replacement.
+      await db.execute('ALTER TABLE day_plans ADD COLUMN template_id INTEGER');
+      await db.execute('ALTER TABLE day_plans ADD COLUMN user_prompt TEXT');
+      await db.execute('ALTER TABLE metrics ADD COLUMN current_base REAL');
+      await db.execute('UPDATE metrics SET current_base = current');
+      await _createRepLog(db);
+      await _addSyncColumnsTo(db, 'rep_log');
+      await _relinkOrphanBlocks(db);
+    }
+  }
+
+  /// Logged reps, one row per tick or untick (see
+  /// ObjectiveDao.addIndicatorProgress). A metric's `current` is its
+  /// `current_base` plus the sum of its rows here.
+  Future<void> _createRepLog(Database db) => db.execute('''
+      CREATE TABLE rep_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        metric_id INTEGER NOT NULL,
+        delta REAL NOT NULL,
+        day TEXT NOT NULL,
+        FOREIGN KEY (metric_id) REFERENCES metrics(id) ON DELETE CASCADE
+      )
+    ''');
+
+  /// Before v14, editing a goal replaced its indicators with new rows, and
+  /// day blocks kept the old (deleted) ids, so ticking them did nothing.
+  /// Points each such block at the live indicator of the same goal with the
+  /// same name.
+  Future<void> _relinkOrphanBlocks(Database db) async {
+    final deviceId = await ChangeTracker.instance.deviceId();
+    final now = DateTime.now().millisecondsSinceEpoch;
+    await db.rawUpdate('''
+      UPDATE day_blocks SET
+        metric_id = (
+          SELECT live.id FROM metrics old
+          JOIN metrics live ON live.Objective_id = old.Objective_id
+            AND live.name = old.name AND live.deleted = 0
+          WHERE old.id = day_blocks.metric_id
+          ORDER BY live.id DESC LIMIT 1),
+        updated_at = ?, device_id = ?
+      WHERE deleted = 0 AND metric_id IN (SELECT id FROM metrics WHERE deleted = 1)
+        AND EXISTS (
+          SELECT 1 FROM metrics old
+          JOIN metrics live ON live.Objective_id = old.Objective_id
+            AND live.name = old.name AND live.deleted = 0
+          WHERE old.id = day_blocks.metric_id)
+    ''', [now, deviceId]);
   }
 
   /// Gives every synced table a globally unique `uid`, `updated_at` (epoch
@@ -104,26 +156,31 @@ class AppDatabase {
   /// exist get a random uid and are stamped as written now by this device,
   /// so the first sync uploads them.
   Future<void> _addSyncColumns(Database db) async {
+    // rep_log came later (v14) with its own call.
+    for (final t in syncedTables) {
+      if (t.name == 'rep_log') continue;
+      await _addSyncColumnsTo(db, t.name);
+    }
+  }
+
+  Future<void> _addSyncColumnsTo(Database db, String name) async {
     final deviceId = await ChangeTracker.instance.deviceId();
     final now = DateTime.now().millisecondsSinceEpoch;
-    for (final t in syncedTables) {
-      final name = t.name;
-      await db.execute('ALTER TABLE $name ADD COLUMN uid TEXT');
-      await db.execute(
-          'ALTER TABLE $name ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0');
-      await db.execute('ALTER TABLE $name ADD COLUMN device_id TEXT');
-      await db.execute(
-          'ALTER TABLE $name ADD COLUMN deleted INTEGER NOT NULL DEFAULT 0');
-      await db.rawUpdate(
-        'UPDATE $name SET uid = lower(hex(randomblob(16))), '
-        'updated_at = ?, device_id = ?',
-        [now, deviceId],
-      );
-      await db.execute(
-          'CREATE UNIQUE INDEX idx_${name.toLowerCase()}_uid ON $name(uid)');
-      await db.execute('CREATE INDEX idx_${name.toLowerCase()}_updated_at '
-          'ON $name(updated_at)');
-    }
+    await db.execute('ALTER TABLE $name ADD COLUMN uid TEXT');
+    await db.execute(
+        'ALTER TABLE $name ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0');
+    await db.execute('ALTER TABLE $name ADD COLUMN device_id TEXT');
+    await db.execute(
+        'ALTER TABLE $name ADD COLUMN deleted INTEGER NOT NULL DEFAULT 0');
+    await db.rawUpdate(
+      'UPDATE $name SET uid = lower(hex(randomblob(16))), '
+      'updated_at = ?, device_id = ?',
+      [now, deviceId],
+    );
+    await db.execute(
+        'CREATE UNIQUE INDEX idx_${name.toLowerCase()}_uid ON $name(uid)');
+    await db.execute('CREATE INDEX idx_${name.toLowerCase()}_updated_at '
+        'ON $name(updated_at)');
   }
 
   Future<void> _createCalendarSyncEvents(Database db) => db.execute('''
@@ -236,7 +293,9 @@ class AppDatabase {
         context_switches INTEGER NOT NULL DEFAULT 0,
         ai_reasoning TEXT,
         warnings TEXT,
-        breakdown TEXT
+        breakdown TEXT,
+        template_id INTEGER,
+        user_prompt TEXT
       )
     ''');
 
@@ -274,11 +333,14 @@ class AppDatabase {
         learning_rate REAL NOT NULL DEFAULT 0,
         practice REAL,
         last_practiced TEXT,
+        current_base REAL,
         FOREIGN KEY (Objective_id) REFERENCES Objectives(id) ON DELETE CASCADE
       )
     ''');
 
     await _createCalendarSyncEvents(db);
+    await _createRepLog(db);
     await _addSyncColumns(db);
+    await _addSyncColumnsTo(db, 'rep_log');
   }
 }

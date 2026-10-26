@@ -2310,4 +2310,19 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Ieškome internete renginių jūsų tikslams… tai gali užtrukti iki minutės.';
+
+  @override
+  String get settingsGroupDay => 'Tavo diena';
+
+  @override
+  String get settingsGroupNotifications => 'Pranešimai';
+
+  @override
+  String get settingsGroupCalendar => 'Kalendorius ir renginiai';
+
+  @override
+  String get settingsGroupAccount => 'Paskyra ir sinchronizavimas';
+
+  @override
+  String get settingsGroupApp => 'Programa';
 }

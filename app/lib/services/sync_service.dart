@@ -262,6 +262,9 @@ class SyncService with WidgetsBindingObserver {
     final scope = _scope;
     if (scope == null) return;
     _retryTimer?.cancel();
+    // The widget's background engine may have written since: stamp from
+    // the database's newest time (see ChangeTracker.invalidate).
+    ChangeTracker.instance.invalidate();
     _set(status.value.copyWith(syncing: true));
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -343,7 +346,8 @@ class SyncService with WidgetsBindingObserver {
     final changes = await _repo.changesSince(cursor, localOnly: true);
     var i = 0;
     while (i < changes.length) {
-      var end = i + _pushBatch < changes.length ? i + _pushBatch : changes.length;
+      var end =
+          i + _pushBatch < changes.length ? i + _pushBatch : changes.length;
       while (end < changes.length &&
           changes[end].updatedAt == changes[end - 1].updatedAt) {
         end++;

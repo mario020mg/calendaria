@@ -2308,4 +2308,19 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Események keresése a weben a céljaidhoz… ez akár egy percig is tarthat.';
+
+  @override
+  String get settingsGroupDay => 'A napod';
+
+  @override
+  String get settingsGroupNotifications => 'Értesítések';
+
+  @override
+  String get settingsGroupCalendar => 'Naptár és események';
+
+  @override
+  String get settingsGroupAccount => 'Fiók és szinkronizálás';
+
+  @override
+  String get settingsGroupApp => 'Alkalmazás';
 }

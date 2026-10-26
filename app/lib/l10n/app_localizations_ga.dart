@@ -2323,4 +2323,19 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Ag cuardach an ghréasáin le haghaidh imeachtaí do do spriocanna… d\'fhéadfadh sé suas le nóiméad a thógáil.';
+
+  @override
+  String get settingsGroupDay => 'Do lá';
+
+  @override
+  String get settingsGroupNotifications => 'Fógraí';
+
+  @override
+  String get settingsGroupCalendar => 'Féilire agus imeachtaí';
+
+  @override
+  String get settingsGroupAccount => 'Cuntas agus sioncrónú';
+
+  @override
+  String get settingsGroupApp => 'Aip';
 }

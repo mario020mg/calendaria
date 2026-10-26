@@ -494,6 +494,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: [
+        // ── Your day: what every plan is built from ──────────────────────
+        _GroupHeader(l.settingsGroupDay, first: true),
         // Horas usables
         Card(
             child: Column(children: [
@@ -593,64 +595,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _timeTile(l.settingsValleyEnd, 'valleyEnd', _cfg!.energyValleyEnd),
           ],
         )),
-        const SizedBox(height: 12),
 
-        // Ubicación para eventos: sent with every event-suggestion search.
+        // ── Notifications ────────────────────────────────────────────────
+        _GroupHeader(l.settingsGroupNotifications),
         Card(
             child: Column(children: [
-          ListTile(
-              title: Text('📍 ${l.settingsEventLocation}',
-                  style: const TextStyle(fontWeight: FontWeight.bold))),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
-              controller: _cityCtrl,
-              enabled: !_onlineOnly,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                  labelText: l.settingsCity, hintText: l.settingsCityHint),
-              onChanged: (_) {
-                _cityDebounce?.cancel();
-                _cityDebounce = Timer(const Duration(milliseconds: 600), _save);
-              },
+          // Plan reminders: a notification when each block starts.
+          ValueListenableBuilder<bool>(
+            valueListenable: PlanNotifications.instance.enabled,
+            builder: (context, on, _) => SwitchListTile(
+              title: Text('🔔 ${l.settingsNotifications}',
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text(l.settingsNotificationsHint),
+              value: on,
+              onChanged: (v) => PlanNotifications.instance.setEnabled(v),
             ),
           ),
-          SwitchListTile(
-            title: Text(l.settingsOnlineOnly),
-            value: _onlineOnly,
-            onChanged: (v) {
-              setState(() => _onlineOnly = v);
-              _save();
-            },
+          const Divider(height: 1),
+          // Gentle coach: a heads-up before each block and a "still on it?"
+          // check at its end, on top of the plan reminders.
+          ValueListenableBuilder<bool>(
+            valueListenable: PlanNotifications.instance.coachMode,
+            builder: (context, on, _) => SwitchListTile(
+              title: Text('🧭 ${l.settingsCoachMode}',
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text(l.settingsCoachModeHint),
+              value: on,
+              onChanged: (v) => PlanNotifications.instance.setCoachMode(v),
+            ),
           ),
         ])),
-        const SizedBox(height: 12),
 
-        // IA -- provider/API-key/model setup lives on its own screen
-        // (cycle #27 split), reachable from here.
-        Card(
-            child: ListTile(
-          title: Text('🤖 ${l.aiProviderTitle}',
-              style: const TextStyle(fontWeight: FontWeight.bold)),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: _openAiSettings,
-        )),
-        const SizedBox(height: 12),
-
-        // Plan reminders: a notification when each block starts.
-        Card(
-            child: ValueListenableBuilder<bool>(
-          valueListenable: PlanNotifications.instance.enabled,
-          builder: (context, on, _) => SwitchListTile(
-            title: Text('🔔 ${l.settingsNotifications}',
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text(l.settingsNotificationsHint),
-            value: on,
-            onChanged: (v) => PlanNotifications.instance.setEnabled(v),
-          ),
-        )),
-        const SizedBox(height: 12),
-
+        // ── Calendar & events ────────────────────────────────────────────
+        _GroupHeader(l.settingsGroupCalendar),
         // Calendar sync: both switches off by default and saved right away.
         Card(
             child: Column(children: [
@@ -694,31 +671,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ])),
         const SizedBox(height: 12),
 
-        // Gentle coach: a heads-up before each block and a "still on it?"
-        // check at its end, on top of the plan reminders.
+        // Ubicación para eventos: sent with every event-suggestion search.
         Card(
-            child: ValueListenableBuilder<bool>(
-          valueListenable: PlanNotifications.instance.coachMode,
-          builder: (context, on, _) => SwitchListTile(
-            title: Text('🧭 ${l.settingsCoachMode}',
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text(l.settingsCoachModeHint),
-            value: on,
-            onChanged: (v) => PlanNotifications.instance.setCoachMode(v),
+            child: Column(children: [
+          ListTile(
+              title: Text('📍 ${l.settingsEventLocation}',
+                  style: const TextStyle(fontWeight: FontWeight.bold))),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: TextField(
+              controller: _cityCtrl,
+              enabled: !_onlineOnly,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(
+                  labelText: l.settingsCity, hintText: l.settingsCityHint),
+              onChanged: (_) {
+                _cityDebounce?.cancel();
+                _cityDebounce = Timer(const Duration(milliseconds: 600), _save);
+              },
+            ),
           ),
-        )),
-        const SizedBox(height: 12),
+          SwitchListTile(
+            title: Text(l.settingsOnlineOnly),
+            value: _onlineOnly,
+            onChanged: (v) {
+              setState(() => _onlineOnly = v);
+              _save();
+            },
+          ),
+        ])),
 
+        // ── Account & sync ───────────────────────────────────────────────
+        _GroupHeader(l.settingsGroupAccount),
         _accountCard(),
-        const SizedBox(height: 12),
-
-        // Multi-device sync: switch, last sync, "Sync now", status
-        // (services/sync_service.dart).
-        const SyncCard(),
-        const SizedBox(height: 12),
-
-        // End-to-end encryption key for sync (services/sync_crypto.dart).
-        SyncKeyCard(auth: _auth),
         const SizedBox(height: 12),
 
         // Monetization page (cycle #58): its only entry point. The subtitle
@@ -736,15 +721,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
         )),
         const SizedBox(height: 12),
 
+        // Multi-device sync: switch, last sync, "Sync now", status
+        // (services/sync_service.dart).
+        const SyncCard(),
+        const SizedBox(height: 12),
+
+        // End-to-end encryption key for sync (services/sync_crypto.dart).
+        SyncKeyCard(auth: _auth),
+
+        // ── App ──────────────────────────────────────────────────────────
+        _GroupHeader(l.settingsGroupApp),
         Card(
-            child: ListTile(
-          title: Text('👋 ${l.settingsShowIntro}',
-              style: const TextStyle(fontWeight: FontWeight.bold)),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: _openIntro,
-        )),
+            child: Column(children: [
+          // IA -- provider/API-key/model setup lives on its own screen
+          // (cycle #27 split), reachable from here.
+          ListTile(
+            title: Text('🤖 ${l.aiProviderTitle}',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _openAiSettings,
+          ),
+          const Divider(height: 1),
+          ListTile(
+            title: Text('👋 ${l.settingsShowIntro}',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _openIntro,
+          ),
+        ])),
         const SizedBox(height: 32),
       ]),
+    );
+  }
+}
+
+/// A small heading above a group of settings cards.
+class _GroupHeader extends StatelessWidget {
+  const _GroupHeader(this.label, {this.first = false});
+  final String label;
+
+  /// The first group sits right under the app bar, with less space above.
+  final bool first;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(4, first ? 0 : 28, 4, 8),
+      child: Text(
+        label.toUpperCase(),
+        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: colorScheme.primary,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.2,
+            ),
+      ),
     );
   }
 }

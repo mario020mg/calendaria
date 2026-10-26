@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Kust sündmusi otsida? Kasutame seda ainult sündmuste otsinguks; saad seda muuta seadetes.",
   "eventsUseMyLocation": "Kasuta minu asukohta",
   "eventsLocationFailed": "Asukohta ei õnnestunud leida. Kirjuta oma linn.",
-  "eventsSearching": "Otsime veebist sündmusi sinu eesmärkide jaoks… see võib võtta kuni minuti."
+  "eventsSearching": "Otsime veebist sündmusi sinu eesmärkide jaoks… see võib võtta kuni minuti.",
+  "settingsGroupDay": "Sinu päev",
+  "settingsGroupNotifications": "Teavitused",
+  "settingsGroupCalendar": "Kalender ja sündmused",
+  "settingsGroupAccount": "Konto ja sünkroonimine",
+  "settingsGroupApp": "Rakendus"
 }

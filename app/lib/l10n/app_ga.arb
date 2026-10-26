@@ -635,5 +635,10 @@
   "eventsLocationAsk": "Cá háit ar cheart dúinn imeachtaí a lorg? Ní úsáidimid é ach chun imeachtaí a chuardach; is féidir é a athrú sna Socruithe.",
   "eventsUseMyLocation": "Úsáid mo shuíomh",
   "eventsLocationFailed": "Níorbh fhéidir do shuíomh a fháil. Clóscríobh do chathair.",
-  "eventsSearching": "Ag cuardach an ghréasáin le haghaidh imeachtaí do do spriocanna… d'fhéadfadh sé suas le nóiméad a thógáil."
+  "eventsSearching": "Ag cuardach an ghréasáin le haghaidh imeachtaí do do spriocanna… d'fhéadfadh sé suas le nóiméad a thógáil.",
+  "settingsGroupDay": "Do lá",
+  "settingsGroupNotifications": "Fógraí",
+  "settingsGroupCalendar": "Féilire agus imeachtaí",
+  "settingsGroupAccount": "Cuntas agus sioncrónú",
+  "settingsGroupApp": "Aip"
 }

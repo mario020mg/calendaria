@@ -5,6 +5,7 @@ import '../../services/progress_widget.dart';
 import '../../services/today_widget.dart';
 import '../app_database.dart';
 import '../change_tracker.dart';
+import 'objective_dao.dart';
 
 class DayPlanDao {
   DayPlanDao(this._appDb);
@@ -21,33 +22,16 @@ class DayPlanDao {
         where: 'plan_id = ? AND deleted = 0',
         whereArgs: [plan.id],
         orderBy: 'start ASC');
-    return DayPlan(
-      id: plan.id,
-      targetDate: plan.targetDate,
-      activationLevel: plan.activationLevel,
-      contextSwitches: plan.contextSwitches,
-      aiReasoning: plan.aiReasoning,
-      warnings: plan.warnings,
-      breakdown: plan.breakdown,
-      blocks: blocks.map(DayBlock.fromMap).toList(),
-    );
+    return plan.copyWith(blocks: blocks.map(DayBlock.fromMap).toList());
   }
 
-  // FIX (cycle #19): the delete-then-reinsert sequence below used to run as
-  // separate, un-transactioned statements against `d` -- an error or app
-  // kill mid-loop could leave the DB with the old day_blocks deleted and
-  // only some of the new ones written. Wrapping it in `db.transaction`
-  // makes the whole replace-blocks operation atomic.
-  //
-  // FIX (cycle #25): every (re)inserted DayBlock is rebuilt from the
-  // caller's fields (ignoring the caller's own `id`/`planId`, and now also
-  // `isDone` -- a freshly-(re)saved block is always not done; the only way
-  // to mark one done is the new setBlockDone below). The returned DayPlan
-  // now carries each block's real DB-assigned id (captured from
-  // txn.insert's return value) instead of echoing back the caller's input
-  // blocks verbatim -- today_screen.dart needs a real id to call
-  // setBlockDone on a block immediately after generating/adjusting a plan,
-  // not only after the next reload via getPlanForDate.
+  // The blocks are replaced in one transaction, so an error or app kill
+  // midway can't leave the day with only some of them. Every block is
+  // rebuilt from the caller's fields (ignoring its own `id`/`planId`) and
+  // keeps its `isDone`: a block already done (its reps already counted)
+  // is saved done in the same transaction, so a replan never loses a tick
+  // whose reps stay counted. The returned DayPlan carries each block's
+  // real id.
   Future<DayPlan> savePlan(DayPlan plan) async {
     final d = await _appDb.db;
     final tracker = await ChangeTracker.instance.ready(d);
@@ -67,8 +51,8 @@ class DayPlanDao {
         await txn.update('day_plans', s.update({...row, 'deleted': 0}),
             where: 'id = ?', whereArgs: [id]);
       } else {
-        id = await txn.insert(
-            'day_plans', s.insert(plan.toMap()..remove('id')));
+        id =
+            await txn.insert('day_plans', s.insert(plan.toMap()..remove('id')));
       }
       final inserted = <DayBlock>[];
       for (final b in plan.blocks) {
@@ -81,6 +65,7 @@ class DayPlanDao {
           priority: b.priority,
           origin: b.origin,
           isFree: b.isFree,
+          isDone: b.isDone,
           metricId: b.metricId,
           reps: b.reps,
         );
@@ -95,6 +80,7 @@ class DayPlanDao {
           priority: block.priority,
           origin: block.origin,
           isFree: block.isFree,
+          isDone: block.isDone,
           metricId: block.metricId,
           reps: block.reps,
         ));
@@ -110,6 +96,8 @@ class DayPlanDao {
       warnings: plan.warnings,
       breakdown: plan.breakdown,
       blocks: savedBlocks,
+      templateId: plan.templateId,
+      userPrompt: plan.userPrompt,
     );
     // A reminder when each block starts (no-op until the plugin is set up).
     PlanNotifications.instance.schedulePlan(saved);
@@ -123,21 +111,43 @@ class DayPlanDao {
     return saved;
   }
 
-  /// The only write path for a block's done state -- see the cycle #25 note
-  /// on savePlan above. A single-row UPDATE needs no transaction the way
-  /// the delete-then-reinsert sequences above do.
-  Future<void> setBlockDone(int blockId, bool done) async {
+  /// Marks block [blockId] (un)done and, when its plan is today's and it
+  /// works on an indicator, adds (removes) its reps to that indicator --
+  /// both in one transaction. Only a real change counts: a block already
+  /// in that state is left alone and false is returned, so the same tick
+  /// can't add its reps twice (say, from the widget and a notification at
+  /// once, or the app showing a stale state). [now] is for tests.
+  Future<bool> setBlockDone(int blockId, bool done, {DateTime? now}) async {
     final d = await _appDb.db;
-    final s = (await ChangeTracker.instance.ready(d)).next();
-    await d.update(
-      'day_blocks',
-      s.update({'is_done': done ? 1 : 0}),
-      where: 'id = ? AND deleted = 0',
-      whereArgs: [blockId],
-    );
+    final t = await ChangeTracker.instance.ready(d);
+    final today = (now ?? DateTime.now());
+    final changed = await d.transaction((txn) async {
+      final rows = await txn.rawQuery(
+        'SELECT b.is_done, b.metric_id, b.reps, p.target_date '
+        'FROM day_blocks b JOIN day_plans p ON p.id = b.plan_id '
+        'WHERE b.id = ? AND b.deleted = 0',
+        [blockId],
+      );
+      if (rows.isEmpty || (rows.first['is_done'] == 1) == done) return false;
+      final s = t.next();
+      await txn.update('day_blocks', s.update({'is_done': done ? 1 : 0}),
+          where: 'id = ?', whereArgs: [blockId]);
+      final metricId = rows.first['metric_id'] as int?;
+      final reps = (rows.first['reps'] as num?)?.toDouble();
+      // Only today's work counts; a future plan's blocks can't be done yet.
+      final isToday =
+          rows.first['target_date'] == today.toIso8601String().substring(0, 10);
+      if (metricId != null && reps != null && isToday) {
+        await ObjectiveDao.applyProgress(
+            txn, s, metricId, done ? reps : -reps, today);
+      }
+      return true;
+    });
+    if (!changed) return false;
     if (done) PlanNotifications.instance.cancelBlock(blockId);
     TodayWidget.instance.refresh();
     ProgressWidget.instance.refresh();
+    return true;
   }
 
   /// The days between [from] and [to] (both inclusive, date only) that
@@ -178,16 +188,7 @@ class DayPlanDao {
         whereArgs: [plan.id],
         orderBy: 'start ASC',
       );
-      plans.add(DayPlan(
-        id: plan.id,
-        targetDate: plan.targetDate,
-        activationLevel: plan.activationLevel,
-        contextSwitches: plan.contextSwitches,
-        aiReasoning: plan.aiReasoning,
-        warnings: plan.warnings,
-        breakdown: plan.breakdown,
-        blocks: blocks.map(DayBlock.fromMap).toList(),
-      ));
+      plans.add(plan.copyWith(blocks: blocks.map(DayBlock.fromMap).toList()));
     }
     return plans;
   }

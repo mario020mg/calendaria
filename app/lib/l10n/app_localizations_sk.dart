@@ -2315,4 +2315,19 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get eventsSearching =>
       'Hľadáme na webe podujatia pre vaše ciele… môže to trvať až minútu.';
+
+  @override
+  String get settingsGroupDay => 'Tvoj deň';
+
+  @override
+  String get settingsGroupNotifications => 'Upozornenia';
+
+  @override
+  String get settingsGroupCalendar => 'Kalendár a podujatia';
+
+  @override
+  String get settingsGroupAccount => 'Účet a synchronizácia';
+
+  @override
+  String get settingsGroupApp => 'Aplikácia';
 }
