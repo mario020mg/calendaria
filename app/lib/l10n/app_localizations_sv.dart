@@ -2233,6 +2233,33 @@ class AppLocalizationsSv extends AppLocalizations {
   String get recapContinue => 'Nu kör vi';
 
   @override
+  String get catchUpTitle => 'Kom ikapp';
+
+  @override
+  String get catchUpIntro =>
+      'Hur gick de här blocken från de senaste dagarna? Dina framsteg rättas innan i dag planeras.';
+
+  @override
+  String get catchUpDone => 'Klart';
+
+  @override
+  String get catchUpPart => 'Delvis';
+
+  @override
+  String get catchUpSkipped => 'Hoppade över';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count repetitioner planerade';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Gjorda repetitioner';
+
+  @override
+  String get catchUpContinue => 'Planera i dag';
+
+  @override
   String get reviewChip => 'Indikatorer klara · hur gick det?';
 
   @override

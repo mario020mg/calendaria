@@ -2257,6 +2257,33 @@ class AppLocalizationsRo extends AppLocalizations {
   String get recapContinue => 'Să mergem';
 
   @override
+  String get catchUpTitle => 'Recuperare';
+
+  @override
+  String get catchUpIntro =>
+      'Cum au mers aceste blocuri din ultimele zile? Progresul tău este corectat înainte de a planifica ziua de azi.';
+
+  @override
+  String get catchUpDone => 'Făcut';
+
+  @override
+  String get catchUpPart => 'Parțial';
+
+  @override
+  String get catchUpSkipped => 'Sărit';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count repetări planificate';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Repetări făcute';
+
+  @override
+  String get catchUpContinue => 'Planifică azi';
+
+  @override
   String get reviewChip => 'Indicatori îndepliniți · cum a mers?';
 
   @override

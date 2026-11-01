@@ -2256,6 +2256,33 @@ class AppLocalizationsGa extends AppLocalizations {
   String get recapContinue => 'Ar aghaidh linn';
 
   @override
+  String get catchUpTitle => 'Teacht suas';
+
+  @override
+  String get catchUpIntro =>
+      'Conas a d\'éirigh leis na bloic seo ó na laethanta deireanacha? Ceartaítear do dhul chun cinn sula bpleanáiltear an lá inniu.';
+
+  @override
+  String get catchUpDone => 'Déanta';
+
+  @override
+  String get catchUpPart => 'Cuid';
+
+  @override
+  String get catchUpSkipped => 'Scipeáilte';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count athrá beartaithe';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Athrá déanta';
+
+  @override
+  String get catchUpContinue => 'Pleanáil inniu';
+
+  @override
   String get reviewChip => 'Táscairí déanta · conas a d\'éirigh leat?';
 
   @override

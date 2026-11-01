@@ -26,6 +26,7 @@ import '../services/yesterday_recap.dart';
 import '../utils/number_input.dart';
 import '../widgets/activation_chips.dart';
 import '../widgets/animated_progress.dart';
+import '../widgets/catch_up_sheet.dart';
 import '../widgets/celebration.dart';
 import '../widgets/count_up.dart';
 import '../widgets/external_event_block.dart';
@@ -196,6 +197,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           _doneBlocks = _doneIndicesOf(plan);
           _animateNewTiles = false;
         });
+        // Today with no plan yet: the past days are answered first.
+        if (plan == null && _isViewingToday) _offerCatchUp();
       }
     } catch (e) {
       debugPrint('TodayScreen._load failed: $e');
@@ -371,9 +374,60 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     ];
   }
 
+  // ── Morning catch-up ───────────────────────────────────────────────────────
+
+  bool _catchUpShowing = false;
+
+  /// The plan day the catch-up last opened on its own, so a reload (e.g. on
+  /// resume) doesn't open it again after the user closed it; "Generate"
+  /// still opens it.
+  DateTime? _catchUpOfferedFor;
+
+  /// Opens the catch-up by itself, once per day, when today has no plan.
+  void _offerCatchUp() {
+    final today = _today;
+    if (_catchUpOfferedFor != null &&
+        DateUtils.isSameDay(_catchUpOfferedFor, today)) {
+      return;
+    }
+    _catchUpOfferedFor = today;
+    _catchUp();
+  }
+
+  /// The morning catch-up: the goal blocks of the past 3 plan days nobody
+  /// answered (`DayPlanDao.getUnconfirmedPastBlocks`), each answered as
+  /// done, partly done or skipped in [showCatchUpSheet]. True when nothing
+  /// is left unanswered, so today's plan may be generated; false while some
+  /// block still waits (the sheet was closed early) or it is already open.
+  Future<bool> _catchUp() async {
+    if (_catchUpShowing) return false;
+    _catchUpShowing = true;
+    try {
+      // Ticks still being saved land first.
+      await _toggleWrites;
+      final Map<DateTime, List<DayBlock>> byDay;
+      try {
+        byDay = catchUpBlocks(await _dayPlanDao.getUnconfirmedPastBlocks());
+      } catch (e) {
+        // Can't read the past days: don't keep the user from planning.
+        debugPrint('TodayScreen._catchUp failed: $e');
+        return true;
+      }
+      if (byDay.isEmpty) return true;
+      if (!mounted) return false;
+      return await showCatchUpSheet(context,
+          byDay: byDay, dayPlanDao: _dayPlanDao);
+    } finally {
+      _catchUpShowing = false;
+    }
+  }
+
   // ── Generate ───────────────────────────────────────────────────────────────
 
   Future<void> _showGenerateSheet() async {
+    // Today's plan is made only once every past block is answered.
+    if (_isViewingToday && !await _catchUp()) return;
+    if (!mounted) return;
     final UserConfig cfg;
     final List<WeekTemplate> templates;
     try {

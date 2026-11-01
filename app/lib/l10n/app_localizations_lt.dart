@@ -2243,6 +2243,33 @@ class AppLocalizationsLt extends AppLocalizations {
   String get recapContinue => 'Pirmyn';
 
   @override
+  String get catchUpTitle => 'Pasivijimas';
+
+  @override
+  String get catchUpIntro =>
+      'Kaip sekėsi šie pastarųjų dienų blokai? Tavo pažanga pataisoma prieš planuojant šiandieną.';
+
+  @override
+  String get catchUpDone => 'Atlikta';
+
+  @override
+  String get catchUpPart => 'Iš dalies';
+
+  @override
+  String get catchUpSkipped => 'Praleista';
+
+  @override
+  String catchUpReps(String count) {
+    return 'Suplanuota kartojimų: $count';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Atlikti kartojimai';
+
+  @override
+  String get catchUpContinue => 'Planuoti šiandieną';
+
+  @override
   String get reviewChip => 'Rodikliai įvykdyti · kaip sekėsi?';
 
   @override

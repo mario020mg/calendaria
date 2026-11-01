@@ -3839,6 +3839,54 @@ abstract class AppLocalizations {
   /// **'Let\'s go'**
   String get recapContinue;
 
+  /// No description provided for @catchUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch up'**
+  String get catchUpTitle;
+
+  /// No description provided for @catchUpIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'How did these blocks from the last few days go? Your progress is corrected before today is planned.'**
+  String get catchUpIntro;
+
+  /// No description provided for @catchUpDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get catchUpDone;
+
+  /// No description provided for @catchUpPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Part'**
+  String get catchUpPart;
+
+  /// No description provided for @catchUpSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get catchUpSkipped;
+
+  /// No description provided for @catchUpReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reps planned'**
+  String catchUpReps(String count);
+
+  /// No description provided for @catchUpRepsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps done'**
+  String get catchUpRepsDone;
+
+  /// No description provided for @catchUpContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan today'**
+  String get catchUpContinue;
+
   /// No description provided for @reviewChip.
   ///
   /// In en, this message translates to:

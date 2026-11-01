@@ -2239,6 +2239,33 @@ class AppLocalizationsBg extends AppLocalizations {
   String get recapContinue => 'Напред';
 
   @override
+  String get catchUpTitle => 'Наваксване';
+
+  @override
+  String get catchUpIntro =>
+      'Как минаха тези блокове от последните дни? Напредъкът ти се коригира, преди да се планира днес.';
+
+  @override
+  String get catchUpDone => 'Готово';
+
+  @override
+  String get catchUpPart => 'Частично';
+
+  @override
+  String get catchUpSkipped => 'Пропуснато';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count планирани повторения';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Направени повторения';
+
+  @override
+  String get catchUpContinue => 'Планирай днес';
+
+  @override
   String get reviewChip => 'Показателите са изпълнени · как мина?';
 
   @override

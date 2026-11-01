@@ -2229,6 +2229,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recapContinue => 'Let\'s go';
 
   @override
+  String get catchUpTitle => 'Catch up';
+
+  @override
+  String get catchUpIntro =>
+      'How did these blocks from the last few days go? Your progress is corrected before today is planned.';
+
+  @override
+  String get catchUpDone => 'Done';
+
+  @override
+  String get catchUpPart => 'Part';
+
+  @override
+  String get catchUpSkipped => 'Skipped';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count reps planned';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Reps done';
+
+  @override
+  String get catchUpContinue => 'Plan today';
+
+  @override
   String get reviewChip => 'Indicators done · how did it go?';
 
   @override

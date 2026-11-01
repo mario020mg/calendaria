@@ -2234,6 +2234,33 @@ class AppLocalizationsEt extends AppLocalizations {
   String get recapContinue => 'Läheme';
 
   @override
+  String get catchUpTitle => 'Järele jõudmine';
+
+  @override
+  String get catchUpIntro =>
+      'Kuidas läksid need viimaste päevade plokid? Sinu edenemine parandatakse enne tänase päeva planeerimist.';
+
+  @override
+  String get catchUpDone => 'Tehtud';
+
+  @override
+  String get catchUpPart => 'Osaliselt';
+
+  @override
+  String get catchUpSkipped => 'Vahele jäetud';
+
+  @override
+  String catchUpReps(String count) {
+    return 'Plaanis $count kordust';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Tehtud kordused';
+
+  @override
+  String get catchUpContinue => 'Planeeri täna';
+
+  @override
   String get reviewChip => 'Näitajad tehtud · kuidas läks?';
 
   @override

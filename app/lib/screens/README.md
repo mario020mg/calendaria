@@ -111,6 +111,18 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   on "still on it?", calls `_moveLater`. A `WidgetsBindingObserver` reloads
   the plan when the app resumes, so a "Done" pressed on the notification in
   the background shows up (and a later save can't undo it).
+  Morning catch-up: `_catchUp()` reads
+  `DayPlanDao.getUnconfirmedPastBlocks()`, keeps the goal blocks
+  (`catchUpBlocks`: an indicator and planned reps; free time and other
+  blocks move no goal) and shows `../widgets/catch_up_sheet.dart`'s
+  `showCatchUpSheet`: each block (date, title, planned reps) with "Done",
+  "Part" (a whole-number reps dialog, 0 to the planned reps) and "Skipped",
+  each saved at once with `confirmPastBlock`. "Plan today" turns on once
+  every block is answered. It opens by itself once per day when `_load`
+  finds no plan for today (`_offerCatchUp`), and `_showGenerateSheet`
+  runs it first for today: closing it with blocks left returns without
+  opening the generate sheet. Nothing to answer (or a read error) lets
+  generating go on.
 - `upcoming_months_screen.dart` (cycle #62) — `UpcomingMonthsScreen`: the
   current month and the next two (`monthCount`) as Monday-first grids. A
   dot marks days with an annual event (`AnnualEventDao.getEvents()` +

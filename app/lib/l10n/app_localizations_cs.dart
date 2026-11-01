@@ -2236,6 +2236,33 @@ class AppLocalizationsCs extends AppLocalizations {
   String get recapContinue => 'Jdeme na to';
 
   @override
+  String get catchUpTitle => 'Doplnění';
+
+  @override
+  String get catchUpIntro =>
+      'Jak dopadly tyto bloky z posledních dnů? Tvůj pokrok se opraví dřív, než se naplánuje dnešek.';
+
+  @override
+  String get catchUpDone => 'Hotovo';
+
+  @override
+  String get catchUpPart => 'Část';
+
+  @override
+  String get catchUpSkipped => 'Přeskočeno';
+
+  @override
+  String catchUpReps(String count) {
+    return 'Plánovaná opakování: $count';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Hotová opakování';
+
+  @override
+  String get catchUpContinue => 'Naplánovat dnešek';
+
+  @override
   String get reviewChip => 'Ukazatele splněny · jak to dopadlo?';
 
   @override

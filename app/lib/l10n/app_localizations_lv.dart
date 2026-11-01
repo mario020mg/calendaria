@@ -2233,6 +2233,33 @@ class AppLocalizationsLv extends AppLocalizations {
   String get recapContinue => 'Aiziet';
 
   @override
+  String get catchUpTitle => 'Panākšana';
+
+  @override
+  String get catchUpIntro =>
+      'Kā veicās ar šiem pēdējo dienu blokiem? Tavs progress tiek izlabots pirms šodienas plānošanas.';
+
+  @override
+  String get catchUpDone => 'Izdarīts';
+
+  @override
+  String get catchUpPart => 'Daļēji';
+
+  @override
+  String get catchUpSkipped => 'Izlaists';
+
+  @override
+  String catchUpReps(String count) {
+    return 'Plānoti atkārtojumi: $count';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Izdarītie atkārtojumi';
+
+  @override
+  String get catchUpContinue => 'Plānot šodienu';
+
+  @override
   String get reviewChip => 'Rādītāji izpildīti · kā gāja?';
 
   @override

@@ -2243,6 +2243,33 @@ class AppLocalizationsFi extends AppLocalizations {
   String get recapContinue => 'Mennään';
 
   @override
+  String get catchUpTitle => 'Kuittaa menneet';
+
+  @override
+  String get catchUpIntro =>
+      'Miten nämä viime päivien lohkot menivät? Edistymisesi korjataan ennen kuin tämä päivä suunnitellaan.';
+
+  @override
+  String get catchUpDone => 'Tehty';
+
+  @override
+  String get catchUpPart => 'Osittain';
+
+  @override
+  String get catchUpSkipped => 'Ohitettu';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count toistoa suunniteltu';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Tehdyt toistot';
+
+  @override
+  String get catchUpContinue => 'Suunnittele tämä päivä';
+
+  @override
   String get reviewChip => 'Mittarit tehty · miten meni?';
 
   @override

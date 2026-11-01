@@ -1357,6 +1357,21 @@
   "recapValue": "{change} · goal {goal}",
   "recapCloser": "{percent}% closer to the goal",
   "recapContinue": "Let's go",
+  "catchUpTitle": "Catch up",
+  "catchUpIntro": "How did these blocks from the last few days go? Your progress is corrected before today is planned.",
+  "catchUpDone": "Done",
+  "catchUpPart": "Part",
+  "catchUpSkipped": "Skipped",
+  "catchUpReps": "{count} reps planned",
+  "catchUpRepsDone": "Reps done",
+  "catchUpContinue": "Plan today",
+  "@catchUpReps": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "@recapReps": {
     "placeholders": {
       "done": {

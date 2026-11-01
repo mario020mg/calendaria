@@ -2247,6 +2247,33 @@ class AppLocalizationsNl extends AppLocalizations {
   String get recapContinue => 'Aan de slag';
 
   @override
+  String get catchUpTitle => 'Bijwerken';
+
+  @override
+  String get catchUpIntro =>
+      'Hoe gingen deze blokken van de afgelopen dagen? Je voortgang wordt gecorrigeerd voordat vandaag wordt gepland.';
+
+  @override
+  String get catchUpDone => 'Gedaan';
+
+  @override
+  String get catchUpPart => 'Deels';
+
+  @override
+  String get catchUpSkipped => 'Overgeslagen';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count herhalingen gepland';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Gedane herhalingen';
+
+  @override
+  String get catchUpContinue => 'Vandaag plannen';
+
+  @override
   String get reviewChip => 'Indicatoren klaar · hoe ging het?';
 
   @override

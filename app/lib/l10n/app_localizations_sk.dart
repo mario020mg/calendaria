@@ -2248,6 +2248,33 @@ class AppLocalizationsSk extends AppLocalizations {
   String get recapContinue => 'Ideme na to';
 
   @override
+  String get catchUpTitle => 'Doplnenie';
+
+  @override
+  String get catchUpIntro =>
+      'Ako dopadli tieto bloky z posledných dní? Tvoj pokrok sa opraví skôr, než sa naplánuje dnešok.';
+
+  @override
+  String get catchUpDone => 'Hotovo';
+
+  @override
+  String get catchUpPart => 'Časť';
+
+  @override
+  String get catchUpSkipped => 'Preskočené';
+
+  @override
+  String catchUpReps(String count) {
+    return 'Plánované opakovania: $count';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Hotové opakovania';
+
+  @override
+  String get catchUpContinue => 'Naplánovať dnešok';
+
+  @override
   String get reviewChip => 'Ukazovatele splnené · ako to dopadlo?';
 
   @override

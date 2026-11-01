@@ -2259,6 +2259,33 @@ class AppLocalizationsEl extends AppLocalizations {
   String get recapContinue => 'Πάμε';
 
   @override
+  String get catchUpTitle => 'Ενημέρωση';
+
+  @override
+  String get catchUpIntro =>
+      'Πώς πήγαν αυτά τα μπλοκ των τελευταίων ημερών; Η πρόοδός σου διορθώνεται πριν σχεδιαστεί η σημερινή μέρα.';
+
+  @override
+  String get catchUpDone => 'Έγινε';
+
+  @override
+  String get catchUpPart => 'Μέρος';
+
+  @override
+  String get catchUpSkipped => 'Παραλείφθηκε';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count επαναλήψεις στο πλάνο';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Επαναλήψεις που έγιναν';
+
+  @override
+  String get catchUpContinue => 'Σχεδίασε το σήμερα';
+
+  @override
   String get reviewChip => 'Οι δείκτες ολοκληρώθηκαν · πώς πήγε;';
 
   @override

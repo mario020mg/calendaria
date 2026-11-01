@@ -2238,6 +2238,33 @@ class AppLocalizationsHr extends AppLocalizations {
   String get recapContinue => 'Idemo';
 
   @override
+  String get catchUpTitle => 'Nadoknadi';
+
+  @override
+  String get catchUpIntro =>
+      'Kako su prošli ovi blokovi iz posljednjih dana? Tvoj napredak se ispravlja prije planiranja današnjeg dana.';
+
+  @override
+  String get catchUpDone => 'Gotovo';
+
+  @override
+  String get catchUpPart => 'Djelomično';
+
+  @override
+  String get catchUpSkipped => 'Preskočeno';
+
+  @override
+  String catchUpReps(String count) {
+    return 'Planirana ponavljanja: $count';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Odrađena ponavljanja';
+
+  @override
+  String get catchUpContinue => 'Planiraj danas';
+
+  @override
   String get reviewChip => 'Pokazatelji gotovi · kako je prošlo?';
 
   @override

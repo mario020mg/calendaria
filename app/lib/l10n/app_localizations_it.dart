@@ -2248,6 +2248,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recapContinue => 'Andiamo';
 
   @override
+  String get catchUpTitle => 'Recupero';
+
+  @override
+  String get catchUpIntro =>
+      'Com\'è andata con questi blocchi degli ultimi giorni? I tuoi progressi vengono corretti prima di pianificare oggi.';
+
+  @override
+  String get catchUpDone => 'Fatto';
+
+  @override
+  String get catchUpPart => 'In parte';
+
+  @override
+  String get catchUpSkipped => 'Saltato';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count ripetizioni previste';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Ripetizioni fatte';
+
+  @override
+  String get catchUpContinue => 'Pianifica oggi';
+
+  @override
   String get reviewChip => 'Indicatori fatti · com\'è andata?';
 
   @override

@@ -2255,6 +2255,33 @@ class AppLocalizationsSl extends AppLocalizations {
   String get recapContinue => 'Gremo';
 
   @override
+  String get catchUpTitle => 'Dohitevanje';
+
+  @override
+  String get catchUpIntro =>
+      'Kako so šli ti bloki iz zadnjih dni? Tvoj napredek se popravi, preden se načrtuje današnji dan.';
+
+  @override
+  String get catchUpDone => 'Opravljeno';
+
+  @override
+  String get catchUpPart => 'Delno';
+
+  @override
+  String get catchUpSkipped => 'Preskočeno';
+
+  @override
+  String catchUpReps(String count) {
+    return 'Načrtovane ponovitve: $count';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Opravljene ponovitve';
+
+  @override
+  String get catchUpContinue => 'Načrtuj danes';
+
+  @override
   String get reviewChip => 'Kazalniki opravljeni · kako je šlo?';
 
   @override

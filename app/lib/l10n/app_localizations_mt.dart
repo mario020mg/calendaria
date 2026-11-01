@@ -2244,6 +2244,33 @@ class AppLocalizationsMt extends AppLocalizations {
   String get recapContinue => 'Ejja';
 
   @override
+  String get catchUpTitle => 'Lħuq';
+
+  @override
+  String get catchUpIntro =>
+      'Kif marru dawn il-blokki tal-aħħar jiem? Il-progress tiegħek jiġi kkoreġut qabel ma jiġi ppjanat illum.';
+
+  @override
+  String get catchUpDone => 'Lest';
+
+  @override
+  String get catchUpPart => 'Parti';
+
+  @override
+  String get catchUpSkipped => 'Maqbuż';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count ripetizzjonijiet ippjanati';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Ripetizzjonijiet magħmula';
+
+  @override
+  String get catchUpContinue => 'Ippjana llum';
+
+  @override
   String get reviewChip => 'Indikaturi lesti · kif mort?';
 
   @override

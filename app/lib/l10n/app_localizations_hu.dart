@@ -2241,6 +2241,33 @@ class AppLocalizationsHu extends AppLocalizations {
   String get recapContinue => 'Gyerünk';
 
   @override
+  String get catchUpTitle => 'Pótlás';
+
+  @override
+  String get catchUpIntro =>
+      'Hogyan mentek az elmúlt napok blokkjai? A haladásodat még a mai nap tervezése előtt kijavítjuk.';
+
+  @override
+  String get catchUpDone => 'Kész';
+
+  @override
+  String get catchUpPart => 'Részben';
+
+  @override
+  String get catchUpSkipped => 'Kihagyva';
+
+  @override
+  String catchUpReps(String count) {
+    return '$count ismétlés tervezve';
+  }
+
+  @override
+  String get catchUpRepsDone => 'Elvégzett ismétlések';
+
+  @override
+  String get catchUpContinue => 'Mai nap tervezése';
+
+  @override
   String get reviewChip => 'Mutatók kész · hogy sikerült?';
 
   @override
