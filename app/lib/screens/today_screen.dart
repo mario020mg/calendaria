@@ -613,6 +613,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     if (_generating) return;
     // The day being planned, fixed now in case the user changes day meanwhile.
     final date = _selectedDate;
+    // Today's plan is made from the corrected numbers: every past block is
+    // answered first. _showGenerateSheet already waited for it, so this
+    // normally finds nothing left; it guards any other caller.
+    if (DateUtils.isSameDay(date, _today) && !await _catchUp()) return;
+    if (!mounted || _generating) return;
     setState(() {
       _generating = true;
       _warningsDismissed = false;
