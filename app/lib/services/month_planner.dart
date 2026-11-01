@@ -135,6 +135,20 @@ class MonthPlanner {
     }
   }
 
+  /// Whether [refreshDaily] would plan anything today: it hasn't run this
+  /// plan day and a generated month still has days ahead. Changes nothing.
+  Future<bool> refreshDue({DateTime? now}) async {
+    final prefs = await SharedPreferences.getInstance();
+    await _userConfigDao.getConfig(); // usable hours for planDay
+    final today = TimeUtils.planDay(now ?? DateTime.now());
+    if (prefs.getString(_refreshedKey) == TimeUtils.dateOnly(today)) {
+      return false;
+    }
+    return _readMonths(prefs)
+        .keys
+        .any((k) => daysToPlan(DateTime.parse('$k-01'), today).isNotEmpty);
+  }
+
   /// Once a day (the first call each plan day): every generated month that
   /// still has days ahead is planned again from today, with today's real
   /// progress, so a missed or extra day spreads over the days left. Months

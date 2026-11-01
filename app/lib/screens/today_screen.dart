@@ -376,7 +376,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   // ── Morning catch-up ───────────────────────────────────────────────────────
 
-  bool _catchUpShowing = false;
+  /// The catch-up being shown, so a second caller (the daily month refresh,
+  /// a "Generate" tap) waits for the same answers instead of opening it
+  /// again.
+  Future<bool>? _catchUpRun;
 
   /// The plan day the catch-up last opened on its own, so a reload (e.g. on
   /// resume) doesn't open it again after the user closed it; "Generate"
@@ -397,29 +400,27 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   /// The morning catch-up: the goal blocks of the past 3 plan days nobody
   /// answered (`DayPlanDao.getUnconfirmedPastBlocks`), each answered as
   /// done, partly done or skipped in [showCatchUpSheet]. True when nothing
-  /// is left unanswered, so today's plan may be generated; false while some
-  /// block still waits (the sheet was closed early) or it is already open.
-  Future<bool> _catchUp() async {
-    if (_catchUpShowing) return false;
-    _catchUpShowing = true;
+  /// is left unanswered, so today's plan may be generated from the corrected
+  /// progress and practice levels; false while some block still waits (the
+  /// sheet was closed early).
+  Future<bool> _catchUp() {
+    return _catchUpRun ??= _runCatchUp().whenComplete(() => _catchUpRun = null);
+  }
+
+  Future<bool> _runCatchUp() async {
+    // Ticks still being saved land first.
+    await _toggleWrites;
+    final Map<DateTime, List<DayBlock>> byDay;
     try {
-      // Ticks still being saved land first.
-      await _toggleWrites;
-      final Map<DateTime, List<DayBlock>> byDay;
-      try {
-        byDay = catchUpBlocks(await _dayPlanDao.getUnconfirmedPastBlocks());
-      } catch (e) {
-        // Can't read the past days: don't keep the user from planning.
-        debugPrint('TodayScreen._catchUp failed: $e');
-        return true;
-      }
-      if (byDay.isEmpty) return true;
-      if (!mounted) return false;
-      return await showCatchUpSheet(context,
-          byDay: byDay, dayPlanDao: _dayPlanDao);
-    } finally {
-      _catchUpShowing = false;
+      byDay = catchUpBlocks(await _dayPlanDao.getUnconfirmedPastBlocks());
+    } catch (e) {
+      // Can't read the past days: don't keep the user from planning.
+      debugPrint('TodayScreen._catchUp failed: $e');
+      return true;
     }
+    if (byDay.isEmpty) return true;
+    if (!mounted) return false;
+    return showCatchUpSheet(context, byDay: byDay, dayPlanDao: _dayPlanDao);
   }
 
   // ── Generate ───────────────────────────────────────────────────────────────
@@ -627,6 +628,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       final events = await _annualEventDao.getEvents();
       // Reps over 2 hours become more, shorter reps before planning.
       await _objectiveDao.splitLongReps();
+      // Read now, after the catch-up (_showGenerateSheet waits for it): its
+      // answers are in `current` and the practice levels, so the reps due
+      // and rep minutes come from the corrected numbers.
       final objectives = await _objectiveDao.getObjectives();
       final recentPlans = await _dayPlanDao.getRecentPlans(limit: 7);
       final savedPrompt = _promptCtrl.text.trim();
@@ -859,13 +863,20 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     try {
       // Ticks still being saved count as progress first.
       await _toggleWrites;
-      final changed = await MonthPlanner(
+      final planner = MonthPlanner(
         dayPlanDao: _dayPlanDao,
         userConfigDao: _userConfigDao,
         weekTemplateDao: _weekTemplateDao,
         annualEventDao: _annualEventDao,
         objectiveDao: _objectiveDao,
-      ).refreshDaily(locale: mounted ? Localizations.localeOf(context) : null);
+      );
+      // The refresh replans today: past blocks are answered first, so it
+      // plans from the corrected progress. Not finished: it waits for the
+      // next resume.
+      if (await planner.refreshDue() && !await _catchUp()) return;
+      if (!mounted) return;
+      final changed = await planner.refreshDaily(
+          locale: Localizations.localeOf(context));
       if (changed && mounted && !_generating) _load();
     } catch (e) {
       debugPrint('TodayScreen._refreshMonths failed: $e');
