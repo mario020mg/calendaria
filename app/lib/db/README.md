@@ -45,7 +45,9 @@ entity.
     below)
   - `day_plan_dao.dart` — `DayPlanDao` (`getPlanForDate`, `savePlan`,
     `getRecentPlans`, `setBlockDone`, `getPlanDatesBetween` — the set of
-    days in an inclusive range that have a saved plan, no blocks read)
+    days in an inclusive range that have a saved plan, no blocks read;
+    `getUnconfirmedPastBlocks` — the unconfirmed blocks of the 3 plan days
+    before today, grouped by date, for the morning catch-up)
 
   `WeekTemplateDao.insertTemplate`/`updateTemplate`,
   `AnnualEventDao.insertEvent`/`updateEvent`, and `DayPlanDao.savePlan`

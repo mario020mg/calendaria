@@ -196,6 +196,42 @@ class DayPlanDao {
     return true;
   }
 
+  /// The blocks of the [days] plan days before today's
+  /// (`TimeUtils.planDay`) still unconfirmed (`DayBlock.isUnconfirmed`:
+  /// not done, not skipped, no partial reps), keyed by plan date, oldest
+  /// first, each day's blocks in the day's order. Today and future days are
+  /// left out; days with nothing to confirm are absent. For the morning
+  /// catch-up. [now] is for tests.
+  Future<Map<DateTime, List<DayBlock>>> getUnconfirmedPastBlocks(
+      {int days = 3, DateTime? now}) async {
+    // Fresh usable hours: planDay and the day's order depend on them.
+    await _refreshHours();
+    final d = await _appDb.db;
+    final today = TimeUtils.planDay(now ?? DateTime.now());
+    final from = DateTime(today.year, today.month, today.day - days);
+    final rows = await d.rawQuery(
+      'SELECT b.*, p.target_date AS plan_date '
+      'FROM day_blocks b JOIN day_plans p ON p.id = b.plan_id '
+      'WHERE p.deleted = 0 AND b.deleted = 0 '
+      'AND b.is_done = 0 AND b.is_skipped = 0 AND b.done_reps IS NULL '
+      'AND p.target_date >= ? AND p.target_date < ? '
+      'ORDER BY p.target_date ASC, b.start ASC',
+      [
+        from.toIso8601String().substring(0, 10),
+        today.toIso8601String().substring(0, 10),
+      ],
+    );
+    final byDay = <String, List<DayBlock>>{};
+    for (final row in rows) {
+      final day = (row['plan_date'] as String).substring(0, 10);
+      byDay.putIfAbsent(day, () => []).add(DayBlock.fromMap(row));
+    }
+    final keys = byDay.keys.toList()..sort();
+    return {
+      for (final k in keys) DateTime.parse(k): sortedByDay(byDay[k]!),
+    };
+  }
+
   /// The days between [from] and [to] (both inclusive, date only) that
   /// already have a saved plan. Used by the upcoming-months view, which
   /// only needs to mark those days, so no blocks are read.
