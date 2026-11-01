@@ -41,9 +41,11 @@ class YesterdayRecap {
 
   static DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
-  /// Yesterday's progress: the reps of every indicator block marked done in
-  /// [yesterdayPlan], and every objective value logged yesterday that got
-  /// closer to its goal than the last value before it.
+  /// Yesterday's progress: the reps of every indicator block in
+  /// [yesterdayPlan] that was done (all its reps, ticked or answered "Done"
+  /// in the catch-up) or partly done (the reps entered as "Part"; skipped
+  /// blocks count nothing), and every objective value logged yesterday that
+  /// got closer to its goal than the last value before it.
   static List<RecapItem> build({
     required DayPlan? yesterdayPlan,
     required List<Objective> objectives,
@@ -55,8 +57,9 @@ class YesterdayRecap {
     final repsById = <int, double>{};
     for (final b in yesterdayPlan?.blocks ?? const <DayBlock>[]) {
       final id = b.metricId;
-      final reps = b.reps;
-      if (!b.isDone || id == null || reps == null || reps <= 0) continue;
+      if (id == null || b.isSkipped) continue;
+      final reps = b.isDone ? b.reps : b.doneReps;
+      if (reps == null || reps <= 0) continue;
       repsById[id] = (repsById[id] ?? 0) + reps;
     }
     for (final o in objectives) {

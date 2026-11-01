@@ -122,7 +122,11 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   finds no plan for today (`_offerCatchUp`), and `_showGenerateSheet`
   runs it first for today: closing it with blocks left returns without
   opening the generate sheet. Nothing to answer (or a read error) lets
-  generating go on.
+  generating go on. Yesterday's recap (`_showYesterdayRecap`) waits for
+  it: it isn't shown (nor marked seen) while a catch-up is open or a past
+  goal block is unanswered; `_offerCatchUp` shows it once the catch-up
+  finishes, and `YesterdayRecap.build` counts done reps, "Part" reps
+  (`doneReps`) and nothing for skipped blocks.
 - `upcoming_months_screen.dart` (cycle #62) — `UpcomingMonthsScreen`: the
   current month and the next two (`monthCount`) as Monday-first grids. A
   dot marks days with an annual event (`AnnualEventDao.getEvents()` +

@@ -394,7 +394,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       return;
     }
     _catchUpOfferedFor = today;
-    _catchUp();
+    // Yesterday's recap comes after the answers, which it counts.
+    _catchUp().then((done) {
+      if (done) _showYesterdayRecap();
+    });
   }
 
   /// The morning catch-up: the goal blocks of the past 3 plan days nobody
@@ -894,8 +897,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   bool _recapShowing = false;
 
-  /// The first time the app opens each day: what yesterday's work did for
-  /// each goal (see YesterdayRecap). Nothing when yesterday moved no goal.
+  /// The first time the app opens each day, once the morning catch-up is
+  /// done: what yesterday's work did for each goal (see YesterdayRecap),
+  /// counting the catch-up answers. Nothing when yesterday moved no goal.
   Future<void> _showYesterdayRecap() async {
     if (_recapShowing) return;
     _recapShowing = true;
@@ -905,6 +909,14 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       final today = TimeUtils.planDay(DateTime.now());
       final List<RecapItem> items;
       try {
+        // Not before the catch-up: while it is open or some past block is
+        // still unanswered, the recap waits (not marked seen) and the
+        // finished catch-up (_offerCatchUp) or the next resume shows it.
+        if (_catchUpRun != null) return;
+        if (catchUpBlocks(await _dayPlanDao.getUnconfirmedPastBlocks())
+            .isNotEmpty) {
+          return;
+        }
         if (!await YesterdayRecap.firstOpenToday(today)) return;
         items = YesterdayRecap.build(
           yesterdayPlan: await _dayPlanDao
