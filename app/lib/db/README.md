@@ -47,7 +47,11 @@ entity.
     `getRecentPlans`, `setBlockDone`, `getPlanDatesBetween` — the set of
     days in an inclusive range that have a saved plan, no blocks read;
     `getUnconfirmedPastBlocks` — the unconfirmed blocks of the 3 plan days
-    before today, grouped by date, for the morning catch-up)
+    before today, grouped by date, for the morning catch-up;
+    `confirmPastBlock(blockId, BlockOutcome, reps:)` — answers one of
+    those blocks done / partial / skipped and, in the same transaction,
+    adds the full or entered reps (clamped 0..planned) to its indicator as
+    practice on the block's own date; skipped adds nothing)
 
   `WeekTemplateDao.insertTemplate`/`updateTemplate`,
   `AnnualEventDao.insertEvent`/`updateEvent`, and `DayPlanDao.savePlan`

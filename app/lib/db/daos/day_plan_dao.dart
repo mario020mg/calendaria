@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 
 import '../../models/models.dart';
@@ -190,6 +192,67 @@ class DayPlanDao {
     });
     if (!changed) return false;
     if (done) PlanNotifications.instance.cancelBlock(blockId);
+    TodayWidget.instance.refresh();
+    ProgressWidget.instance.refresh();
+    MonthWidget.instance.refresh();
+    return true;
+  }
+
+  /// Answers past block [blockId] in the morning catch-up and, for done or
+  /// partial on an indicator block, adds the reps (all of them, or
+  /// [reps] clamped between 0 and the planned reps) to that indicator as
+  /// practice on the block's own date (`Metric.practised`) -- both in one
+  /// transaction. Skipped adds nothing. Only a still unconfirmed block
+  /// (`DayBlock.isUnconfirmed`) of a plan day before today's
+  /// (`TimeUtils.planDay`) is answered, so the same block can't count
+  /// twice and today's blocks stay with [setBlockDone]; otherwise false is
+  /// returned. [now] is for tests.
+  Future<bool> confirmPastBlock(int blockId, BlockOutcome outcome,
+      {double? reps, DateTime? now}) async {
+    // Fresh usable hours: planDay depends on them.
+    await _refreshHours();
+    final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
+    final todayStr = TimeUtils.planDay(now ?? DateTime.now())
+        .toIso8601String()
+        .substring(0, 10);
+    final changed = await d.transaction((txn) async {
+      final rows = await txn.rawQuery(
+        'SELECT b.metric_id, b.reps, p.target_date '
+        'FROM day_blocks b JOIN day_plans p ON p.id = b.plan_id '
+        'WHERE b.id = ? AND b.deleted = 0 AND p.deleted = 0 '
+        'AND b.is_done = 0 AND b.is_skipped = 0 AND b.done_reps IS NULL',
+        [blockId],
+      );
+      if (rows.isEmpty) return false;
+      final dayStr = (rows.first['target_date'] as String).substring(0, 10);
+      if (dayStr.compareTo(todayStr) >= 0) return false;
+      final metricId = rows.first['metric_id'] as int?;
+      final planned = (rows.first['reps'] as num?)?.toDouble();
+      final double counted;
+      final Map<String, Object?> row;
+      switch (outcome) {
+        case BlockOutcome.done:
+          counted = planned ?? 0;
+          row = {'is_done': 1};
+        case BlockOutcome.partial:
+          final entered = math.max(0.0, reps ?? 0);
+          counted = planned == null ? 0 : math.min(entered, planned);
+          row = {'done_reps': planned == null ? entered : counted};
+        case BlockOutcome.skipped:
+          counted = 0;
+          row = {'is_skipped': 1};
+      }
+      final s = t.next();
+      await txn.update('day_blocks', s.update(row),
+          where: 'id = ?', whereArgs: [blockId]);
+      if (metricId != null && counted > 0) {
+        await ObjectiveDao.applyProgress(
+            txn, s, metricId, counted, DateTime.parse(dayStr));
+      }
+      return true;
+    });
+    if (!changed) return false;
     TodayWidget.instance.refresh();
     ProgressWidget.instance.refresh();
     MonthWidget.instance.refresh();

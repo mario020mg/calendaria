@@ -694,6 +694,11 @@ enum ObjectiveOutcome { achieved, missed }
 
 // ── DayBlock ───────────────────────────────────────────────────────────────
 
+/// A past block's answer in the morning catch-up
+/// (`DayPlanDao.confirmPastBlock`): done (all its reps), partly done (the
+/// reps entered) or skipped (nothing).
+enum BlockOutcome { done, partial, skipped }
+
 class DayBlock {
   final int? id;
   final int? planId;
