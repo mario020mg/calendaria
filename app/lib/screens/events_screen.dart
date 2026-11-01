@@ -10,6 +10,7 @@ import '../services/billing_service.dart';
 import '../services/device_city.dart';
 import '../services/event_suggestion_service.dart';
 import '../utils/duration_format.dart';
+import 'event_finder_screen.dart';
 import 'event_form_screen.dart';
 import 'premium_screen.dart';
 
@@ -117,6 +118,28 @@ class _EventsScreenState extends State<EventsScreen> {
     );
     if (open != true || !mounted) return;
     await _openPremium();
+  }
+
+  /// The event finder: filters by goal, dates, weekdays and distance, with
+  /// the results on a list or a map. Its search results come back here.
+  Future<void> _openFinder({bool onMap = false}) async {
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => EventFinderScreen(
+        startOnMap: onMap,
+        suggestionService: _suggestions,
+        objectiveDao: _objectiveDao,
+        onAdd: _addSuggestion,
+        isAdded: _isAdded,
+        onOpenLink: _openLink,
+      ),
+    ));
+    if (!mounted) return;
+    try {
+      final cached = await _suggestions.getCached();
+      if (mounted) setState(() => _suggested = cached);
+    } catch (e) {
+      debugPrint('EventsScreen._openFinder reload failed: $e');
+    }
   }
 
   Future<void> _openPremium() async {
@@ -434,11 +457,11 @@ class _EventsScreenState extends State<EventsScreen> {
                         isLabelVisible: pending > 0,
                         child: const Icon(Icons.travel_explore),
                       ),
-                tooltip: l.eventsSearchNow,
+                tooltip: l.eventFinderTitle,
                 onPressed: _searching
                     ? null
                     : premium
-                        ? () => _search()
+                        ? () => _openFinder()
                         : _showPremiumRequired,
               );
             },
@@ -468,6 +491,7 @@ class _EventsScreenState extends State<EventsScreen> {
                             isAdding: _adding.contains,
                             onAdd: _addSuggestion,
                             onOpenLink: _openLink,
+                            onOpenFinder: () => _openFinder(),
                           );
                 // A search takes up to a minute: say so on top.
                 final Widget? header = premium && _searching
@@ -567,12 +591,14 @@ class _SuggestedSection extends StatelessWidget {
     required this.isAdding,
     required this.onAdd,
     required this.onOpenLink,
+    required this.onOpenFinder,
   });
 
   final List<SuggestedEvent> suggestions;
   final bool Function(SuggestedEvent) isAdding;
   final void Function(SuggestedEvent) onAdd;
   final void Function(SuggestedEvent) onOpenLink;
+  final VoidCallback onOpenFinder;
 
   /// Space between cards, and the list's side padding the row bleeds into.
   static const _gap = 8.0;
@@ -678,6 +704,11 @@ class _SuggestedSection extends StatelessWidget {
                 label: Text('${suggestions.length}'),
                 backgroundColor: colorScheme.secondaryContainer,
                 textColor: colorScheme.onSecondaryContainer,
+              ),
+              const Spacer(),
+              TextButton(
+                onPressed: onOpenFinder,
+                child: Text(l.eventFinderSeeAll),
               ),
             ],
           ),

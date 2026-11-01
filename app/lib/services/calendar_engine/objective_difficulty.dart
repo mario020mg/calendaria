@@ -25,12 +25,14 @@ class DifficultyReport {
   /// don't fit. Infinite when a deadline has no free time before it.
   final double load;
 
-  /// Minutes a day the indicators need from today to stay on pace (the same
-  /// figure the day plan uses, see [ObjectivePacing.recommendedMinutesToday]).
+  /// Average minutes a day the work due by [tightestDeadline] needs from
+  /// today until then. With [freeMinutesPerDay] it explains [load]:
+  /// needed / free = load.
   final int neededMinutesPerDay;
 
-  /// Average minutes a day left for the indicators until the last deadline,
-  /// once the fixed week schedule and events are taken out.
+  /// Average minutes a day left for the indicators from today until
+  /// [tightestDeadline], once the fixed week schedule and events are taken
+  /// out.
   final int freeMinutesPerDay;
 
   /// Events from today until the last deadline, and the minutes those with a
@@ -150,6 +152,9 @@ class ObjectiveDifficulty {
 
     var worstLoad = 0.0;
     var tightest = lastDeadline;
+    var tightestWork = 0.0;
+    var tightestFree = 0;
+    var tightestDays = 0;
     var workDue = 0.0;
     for (final deadline in deadlines) {
       workDue += workByDeadline[deadline]!;
@@ -159,17 +164,21 @@ class ObjectiveDifficulty {
       if (load > worstLoad) {
         worstLoad = load;
         tightest = deadline;
+        tightestWork = workDue;
+        tightestFree = free;
+        tightestDays = days;
       }
     }
 
     return DifficultyReport(
       level: overdue > 0 ? DifficultyLevel.unreachable : levelFor(worstLoad),
       load: worstLoad,
-      neededMinutesPerDay:
-          ObjectivePacing.recommendedMinutesToday(objectives, today),
-      freeMinutesPerDay: freeByDay.isEmpty
-          ? 0
-          : (freeByDay.fold(0, (s, m) => s + m) / freeByDay.length).round(),
+      // Both over the same days as the load, so the card's numbers add up.
+      neededMinutesPerDay: tightestDays == 0
+          ? ObjectivePacing.recommendedMinutesToday(objectives, today)
+          : (tightestWork / tightestDays).ceil(),
+      freeMinutesPerDay:
+          tightestDays == 0 ? 0 : (tightestFree / tightestDays).round(),
       eventCount: eventCount,
       eventMinutes: eventMinutes,
       overdueCount: overdue,

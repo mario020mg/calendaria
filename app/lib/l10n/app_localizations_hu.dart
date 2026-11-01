@@ -2323,4 +2323,116 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Alkalmazás';
+
+  @override
+  String get eventFinderTitle => 'Események keresése';
+
+  @override
+  String get eventFinderSearch => 'Keresés';
+
+  @override
+  String get eventFinderAllGoals => 'Minden cél';
+
+  @override
+  String get eventFinderWhen => 'Mikor';
+
+  @override
+  String get eventFinderWhere => 'Hol';
+
+  @override
+  String get eventFinderAnyDay => 'Bármely nap';
+
+  @override
+  String get eventFinderWeekdays => 'A hét napjai';
+
+  @override
+  String get eventFinderPeriod => 'Dátumok';
+
+  @override
+  String get eventFinderThisWeekend => 'Ezen a hétvégén';
+
+  @override
+  String get eventFinderNext2Weeks => 'Következő 2 hét';
+
+  @override
+  String get eventFinderThisMonth => 'Ebben a hónapban';
+
+  @override
+  String get eventFinderNext3Months => 'Következő 3 hónap';
+
+  @override
+  String get eventFinderDistance => 'Távolság';
+
+  @override
+  String get eventFinderAnyDistance => 'Bármilyen távolság';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Lista';
+
+  @override
+  String get eventFinderMap => 'Térkép';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Válaszd ki, mikor, hol és mely célokhoz, majd koppints a Keresés gombra.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'Egy esemény sem felel meg ezeknek a szűrőknek.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km-re';
+  }
+
+  @override
+  String get eventFinderApply => 'Alkalmaz';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online vagy nincs a térképen: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Ehhez a célhoz még nincs esemény. Koppints a Keresés gombra.';
+
+  @override
+  String get eventFinderSeeAll => 'Összes megtekintése';
+
+  @override
+  String get generateMonth => 'Hónap létrehozása';
+
+  @override
+  String generateMonthTitle(String month) {
+    return '$month megtervezése';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'A mai naptól a hónap végéig minden nap úgy készül, mint egyetlen nap: az óráid, az esedékes ismétlések, az események és a heti sablonod. Minden nap beszámítja az előző napok ismétléseit.';
+
+  @override
+  String get generateMonthKeepExisting => 'A már megtervezett napok megtartása';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return '$done/$total. nap tervezése…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Megtervezett napok: $count';
+  }
+
+  @override
+  String get generateMonthNothing => 'A hónap minden napjának már volt terve.';
 }

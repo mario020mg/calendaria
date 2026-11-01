@@ -2341,4 +2341,118 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Εφαρμογή';
+
+  @override
+  String get eventFinderTitle => 'Εύρεση εκδηλώσεων';
+
+  @override
+  String get eventFinderSearch => 'Αναζήτηση';
+
+  @override
+  String get eventFinderAllGoals => 'Όλοι οι στόχοι';
+
+  @override
+  String get eventFinderWhen => 'Πότε';
+
+  @override
+  String get eventFinderWhere => 'Πού';
+
+  @override
+  String get eventFinderAnyDay => 'Οποιαδήποτε μέρα';
+
+  @override
+  String get eventFinderWeekdays => 'Ημέρες της εβδομάδας';
+
+  @override
+  String get eventFinderPeriod => 'Ημερομηνίες';
+
+  @override
+  String get eventFinderThisWeekend => 'Αυτό το Σαββατοκύριακο';
+
+  @override
+  String get eventFinderNext2Weeks => 'Επόμενες 2 εβδομάδες';
+
+  @override
+  String get eventFinderThisMonth => 'Αυτός ο μήνας';
+
+  @override
+  String get eventFinderNext3Months => 'Επόμενοι 3 μήνες';
+
+  @override
+  String get eventFinderDistance => 'Απόσταση';
+
+  @override
+  String get eventFinderAnyDistance => 'Οποιαδήποτε απόσταση';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km χλμ.';
+  }
+
+  @override
+  String get eventFinderList => 'Λίστα';
+
+  @override
+  String get eventFinderMap => 'Χάρτης';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Διάλεξε πότε, πού και ποιους στόχους και πάτησε Αναζήτηση.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'Καμία εκδήλωση δεν ταιριάζει με αυτά τα φίλτρα.';
+
+  @override
+  String eventFinderAway(int km) {
+    return 'Σε $km χλμ.';
+  }
+
+  @override
+  String get eventFinderApply => 'Εφαρμογή';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online ή εκτός χάρτη: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Δεν υπάρχουν ακόμη εκδηλώσεις για αυτόν τον στόχο. Πάτησε Αναζήτηση.';
+
+  @override
+  String get eventFinderSeeAll => 'Δες όλες';
+
+  @override
+  String get generateMonth => 'Δημιουργία μήνα';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Προγραμματισμός $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Κάθε μέρα από σήμερα ως το τέλος του μήνα προγραμματίζεται όπως μια μεμονωμένη μέρα: οι ώρες σου, οι επαναλήψεις που χρειάζονται, οι εκδηλώσεις και το πρότυπο εβδομάδας σου. Κάθε μέρα υπολογίζει τις επαναλήψεις των προηγούμενων ημερών.';
+
+  @override
+  String get generateMonthKeepExisting =>
+      'Διατήρηση ημερών που έχουν ήδη πρόγραμμα';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Προγραμματισμός ημέρας $done από $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Ημέρες με πρόγραμμα: $count';
+  }
+
+  @override
+  String get generateMonthNothing =>
+      'Κάθε μέρα αυτού του μήνα είχε ήδη πρόγραμμα.';
 }

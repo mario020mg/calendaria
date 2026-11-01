@@ -65,7 +65,6 @@ class AiContextBuilder {
           'id': ind.id,
           'engine_id': ind.engineId,
           'name': ind.name,
-          'action_description': ind.actionDescription,
           'unit': ind.unit,
           'current': ind.current,
           'target': ind.target,
@@ -122,6 +121,9 @@ class AiContextBuilder {
     List<ExternalBusyBlock> busyBlocks = const [],
   }) {
     final currentMoment = now ?? DateTime.now();
+    TimeUtils.useConfig(cfg);
+    // Until a day that runs past midnight ends, it is still "today".
+    final planDay = TimeUtils.planDay(currentMoment);
     final forced = AnnualEventScheduler.computeForcedMin(events, date);
     final warnings = <PlanWarning>[];
 
@@ -136,9 +138,9 @@ class AiContextBuilder {
     final (minActive, maxActive) =
         TimeUtils.targetActiveMinutes(cfg, effective);
     final dow = date.weekday - 1;
-    final isToday = date.year == currentMoment.year &&
-        date.month == currentMoment.month &&
-        date.day == currentMoment.day;
+    final isToday = date.year == planDay.year &&
+        date.month == planDay.month &&
+        date.day == planDay.day;
     final isReplanning = isToday && (userPrompt?.trim().isNotEmpty ?? false);
 
     final doneToday = <int, double>{};
@@ -354,7 +356,6 @@ class AiContextBuilder {
             // So all of one objective's indicators are kept together.
             'objective_id': s.metric.ObjectiveId,
             'name': s.metric.name,
-            'action_description': s.metric.actionDescription,
             'unit': s.metric.unit,
             'reps_today': s.reps,
             'whole_reps': s.wholeReps,

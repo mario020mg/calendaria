@@ -2315,4 +2315,115 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Lietotne';
+
+  @override
+  String get eventFinderTitle => 'Atrast pasākumus';
+
+  @override
+  String get eventFinderSearch => 'Meklēt';
+
+  @override
+  String get eventFinderAllGoals => 'Visi mērķi';
+
+  @override
+  String get eventFinderWhen => 'Kad';
+
+  @override
+  String get eventFinderWhere => 'Kur';
+
+  @override
+  String get eventFinderAnyDay => 'Jebkura diena';
+
+  @override
+  String get eventFinderWeekdays => 'Nedēļas dienas';
+
+  @override
+  String get eventFinderPeriod => 'Datumi';
+
+  @override
+  String get eventFinderThisWeekend => 'Šajā nedēļas nogalē';
+
+  @override
+  String get eventFinderNext2Weeks => 'Nākamās 2 nedēļas';
+
+  @override
+  String get eventFinderThisMonth => 'Šajā mēnesī';
+
+  @override
+  String get eventFinderNext3Months => 'Nākamie 3 mēneši';
+
+  @override
+  String get eventFinderDistance => 'Attālums';
+
+  @override
+  String get eventFinderAnyDistance => 'Jebkurš attālums';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Saraksts';
+
+  @override
+  String get eventFinderMap => 'Karte';
+
+  @override
+  String get eventFinderOnline => 'Tiešsaistē';
+
+  @override
+  String get eventFinderEmpty =>
+      'Izvēlies, kad, kur un kurus mērķus, tad pieskaries Meklēt.';
+
+  @override
+  String get eventFinderNoMatch => 'Neviens pasākums neatbilst šiem filtriem.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km attālumā';
+  }
+
+  @override
+  String get eventFinderApply => 'Lietot';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Tiešsaistē vai nav kartē: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Šim mērķim vēl nav pasākumu. Pieskaries Meklēt, lai tos atrastu.';
+
+  @override
+  String get eventFinderSeeAll => 'Skatīt visus';
+
+  @override
+  String get generateMonth => 'Izveidot mēnesi';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Plānot $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Katra diena no šodienas līdz mēneša beigām tiek plānota kā atsevišķa diena: tavas stundas, vajadzīgie atkārtojumi, notikumi un tava nedēļas veidne. Katra diena ņem vērā iepriekšējo dienu atkārtojumus.';
+
+  @override
+  String get generateMonthKeepExisting => 'Paturēt jau plānotās dienas';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Plānoju dienu $done no $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Plānotās dienas: $count';
+  }
+
+  @override
+  String get generateMonthNothing => 'Katrai šī mēneša dienai jau bija plāns.';
 }

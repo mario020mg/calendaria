@@ -2318,4 +2318,115 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Aplikace';
+
+  @override
+  String get eventFinderTitle => 'Najít akce';
+
+  @override
+  String get eventFinderSearch => 'Hledat';
+
+  @override
+  String get eventFinderAllGoals => 'Všechny cíle';
+
+  @override
+  String get eventFinderWhen => 'Kdy';
+
+  @override
+  String get eventFinderWhere => 'Kde';
+
+  @override
+  String get eventFinderAnyDay => 'Kterýkoli den';
+
+  @override
+  String get eventFinderWeekdays => 'Dny v týdnu';
+
+  @override
+  String get eventFinderPeriod => 'Data';
+
+  @override
+  String get eventFinderThisWeekend => 'Tento víkend';
+
+  @override
+  String get eventFinderNext2Weeks => 'Příští 2 týdny';
+
+  @override
+  String get eventFinderThisMonth => 'Tento měsíc';
+
+  @override
+  String get eventFinderNext3Months => 'Příští 3 měsíce';
+
+  @override
+  String get eventFinderDistance => 'Vzdálenost';
+
+  @override
+  String get eventFinderAnyDistance => 'Jakákoli vzdálenost';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Seznam';
+
+  @override
+  String get eventFinderMap => 'Mapa';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Vyberte kdy, kde a které cíle a klepněte na Hledat.';
+
+  @override
+  String get eventFinderNoMatch => 'Těmto filtrům neodpovídá žádná akce.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km daleko';
+  }
+
+  @override
+  String get eventFinderApply => 'Použít';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online nebo mimo mapu: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Pro tento cíl zatím nejsou žádné akce. Klepněte na Hledat.';
+
+  @override
+  String get eventFinderSeeAll => 'Zobrazit vše';
+
+  @override
+  String get generateMonth => 'Vytvořit měsíc';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Naplánovat $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Každý den od dneška do konce měsíce se naplánuje jako jednotlivý den: tvoje hodiny, potřebná opakování, události a tvoje šablona týdne. Každý den počítá s opakováními dnů před ním.';
+
+  @override
+  String get generateMonthKeepExisting => 'Ponechat již naplánované dny';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Plánuji den $done z $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Naplánované dny: $count';
+  }
+
+  @override
+  String get generateMonthNothing => 'Každý den tohoto měsíce už měl plán.';
 }

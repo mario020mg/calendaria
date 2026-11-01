@@ -24,6 +24,9 @@ class TimelineBlock extends StatelessWidget {
   // Below this much room beside the time and icon (a narrow screen or a
   // large system font), the title moves to its own line under them.
   static const double _kMinInlineTitleWidth = 96;
+  // Titles are read at a glance: longer ones end in "…"; the long-press
+  // menu shows the whole text.
+  static const int _kMaxTitleLines = 2;
   static const StrutStyle _kStrut = StrutStyle(
     fontSize: _kFontSize,
     height: _kLineHeight,
@@ -75,13 +78,15 @@ class TimelineBlock extends StatelessWidget {
       );
 
   static Size _measure(BuildContext context, String text, TextStyle style,
-      [double maxWidth = double.infinity]) {
+      [double maxWidth = double.infinity, int? maxLines]) {
     final painter = TextPainter(
       text: TextSpan(
           text: text, style: DefaultTextStyle.of(context).style.merge(style)),
       textDirection: TextDirection.ltr,
       textScaler: MediaQuery.textScalerOf(context),
       strutStyle: _kStrut,
+      maxLines: maxLines,
+      ellipsis: maxLines == null ? null : '…',
     )..layout(maxWidth: maxWidth);
     final size = painter.size;
     painter.dispose();
@@ -107,17 +112,17 @@ class TimelineBlock extends StatelessWidget {
         _measure(context, _timeRange(block), _timeStyle(false)).height;
     final inlineWidth = contentWidth - prefix;
     if (inlineWidth >= _kMinInlineTitleWidth) {
-      final title = _measure(
-          context, _label(context, block), _titleStyle(false), inlineWidth);
+      final title = _measure(context, _label(context, block),
+          _titleStyle(false), inlineWidth, _kMaxTitleLines);
       return title.height > lineHeight ? title.height : lineHeight;
     }
     final title = _measure(context, _label(context, block), _titleStyle(false),
-        contentWidth > 1 ? contentWidth : 1);
+        contentWidth > 1 ? contentWidth : 1, _kMaxTitleLines);
     return lineHeight + _kStackedGap + title.height;
   }
 
   /// The tile height (including its outer padding) [block] needs to show its
-  /// full title when the tile is [width] wide -- never less than
+  /// title (up to [_kMaxTitleLines]) when the tile is [width] wide -- never less than
   /// [durationHeight], the height its duration alone would give it.
   static double heightFor(
     BuildContext context,
@@ -213,6 +218,8 @@ class TimelineBlock extends StatelessWidget {
                           _label(context, block),
                           strutStyle: _kStrut,
                           style: _titleStyle(isDone),
+                          maxLines: _kMaxTitleLines,
+                          overflow: TextOverflow.ellipsis,
                         );
                         final inlineWidth =
                             constraints.maxWidth - _prefixWidth(context, block);

@@ -16,6 +16,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 
 import '../services/ai_service.dart';
+import '../services/month_planner.dart';
 import '../services/calendar_sync_service.dart';
 import '../services/calendar_sync_settings.dart';
 import '../services/plan_notifications.dart';
@@ -97,9 +98,19 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   // The day being viewed/planned (date only). Starts at today; the AppBar's
   // arrows and date picker move it to a future day.
-  DateTime _selectedDate = DateUtils.dateOnly(DateTime.now());
+  DateTime _selectedDate = TimeUtils.planDay(DateTime.now());
 
-  bool get _isViewingToday => DateUtils.isSameDay(_selectedDate, _now);
+  /// Whether [_load] has set [_selectedDate] from the usable hours yet.
+  bool _dayResolved = false;
+
+  /// Today's plan day: the day before until usable hours that run past
+  /// midnight end (see TimeUtils.planDay).
+  DateTime get _today => TimeUtils.planDay(_now);
+
+  /// Now in minutes of [_today]'s plan: past 1440 after midnight.
+  int get _nowMin => TimeUtils.planMinute(_now);
+
+  bool get _isViewingToday => DateUtils.isSameDay(_selectedDate, _today);
 
   // Null for today, else the viewed day ("October 5") -- for the generate
   // copy, which has a "today" and an "other day" wording.
@@ -131,6 +142,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       _onCoachRequest();
       _onWidgetTap();
       _showYesterdayRecap();
+      _refreshMonths();
     });
     // Tick every 30 seconds to keep "now" metric and date fresh.
     _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
@@ -155,6 +167,23 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   // ── Data loading ───────────────────────────────────────────────────────────
 
   Future<void> _load() async {
+    if (!_dayResolved) {
+      // At 00:30 with usable hours until 01:00, today is still yesterday's
+      // plan: the config says so (it also sets TimeUtils for the screen).
+      final initial = _selectedDate;
+      try {
+        await _userConfigDao.getConfig();
+      } catch (e) {
+        debugPrint('TodayScreen._load: config failed: $e');
+      }
+      _dayResolved = true;
+      // Unless a widget tap or the user picked a day meanwhile.
+      if (mounted &&
+          DateUtils.isSameDay(_selectedDate, initial) &&
+          !DateUtils.isSameDay(_selectedDate, _today)) {
+        setState(() => _selectedDate = _today);
+      }
+    }
     final date = _selectedDate;
     try {
       final plan = await _dayPlanDao.getPlanForDate(_selectedDate);
@@ -196,7 +225,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   /// Switches the viewed day (never before today) and reloads its plan.
   void _selectDate(DateTime date) {
-    final today = DateUtils.dateOnly(_now);
+    final today = _today;
     var day = DateUtils.dateOnly(date);
     if (day.isBefore(today)) day = today;
     if (DateUtils.isSameDay(day, _selectedDate)) return;
@@ -214,7 +243,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _pickDate() async {
-    final today = DateUtils.dateOnly(_now);
+    final today = _today;
     final picked = await showDatePicker(
       context: context,
       initialDate: _selectedDate.isBefore(today) ? today : _selectedDate,
@@ -226,6 +255,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   }
 
   /// Opens "Próximos meses"; a tapped day comes back as the viewed day.
+  /// "Generate month" there may have replanned the viewed day, so it is
+  /// loaded again either way.
   Future<void> _openUpcomingMonths() async {
     final picked = await Navigator.push<DateTime>(
       context,
@@ -236,10 +267,16 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           dayPlanDao: _dayPlanDao,
           annualEventDao: _annualEventDao,
           objectiveDao: _objectiveDao,
+          userConfigDao: _userConfigDao,
         ),
       ),
     );
-    if (picked != null && mounted) _selectDate(picked);
+    if (!mounted) return;
+    if (picked != null && !DateUtils.isSameDay(picked, _selectedDate)) {
+      _selectDate(picked);
+    } else {
+      _load();
+    }
   }
 
   /// FIX (cycle #25): "done" tracking used to be pure ephemeral UI state,
@@ -273,7 +310,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       final watchGoal = done &&
           metricId != null &&
           block.reps != null &&
-          DateUtils.isSameDay(_plan?.targetDate ?? _selectedDate, _now);
+          DateUtils.isSameDay(_plan?.targetDate ?? _selectedDate, _today);
       final wasComplete = watchGoal ? await _goalCompleteFor(metricId) : null;
       try {
         await _dayPlanDao.setBlockDone(blockId, done);
@@ -325,7 +362,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     final plan = _plan;
     if (plan == null ||
         !_isViewingToday ||
-        !DateUtils.isSameDay(plan.targetDate, _now)) {
+        !DateUtils.isSameDay(plan.targetDate, _today)) {
       return const [];
     }
     return [
@@ -503,7 +540,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   void _onGuideStep() {
     if (SetupGuide.instance.step != GuideStep.today || !mounted) return;
     setState(() => _now = DateTime.now());
-    final today = DateUtils.dateOnly(_now);
+    final today = _today;
     if (DateUtils.isSameDay(today, _selectedDate)) {
       _load();
     } else {
@@ -708,7 +745,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       await _toggleWrites;
       final cfg = await _userConfigDao.getConfig();
       // On another day "now" is its start: nothing there is over yet.
-      final now = DateUtils.isSameDay(plan.targetDate, DateTime.now())
+      final now = DateUtils.isSameDay(
+              plan.targetDate, TimeUtils.planDay(DateTime.now()))
           ? TimeOfDay.now()
           : const TimeOfDay(hour: 0, minute: 0);
       var moved = AiService.moveLater(
@@ -750,7 +788,36 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && !_generating) _load();
-    if (state == AppLifecycleState.resumed) _showYesterdayRecap();
+    if (state == AppLifecycleState.resumed) {
+      _showYesterdayRecap();
+      _refreshMonths();
+    }
+  }
+
+  bool _refreshingMonths = false;
+
+  /// The first time the app opens each day, months made with "Generate
+  /// month" are planned again from today's real progress (see
+  /// MonthPlanner.refreshDaily); the viewed day is loaded again if so.
+  Future<void> _refreshMonths() async {
+    if (_refreshingMonths) return;
+    _refreshingMonths = true;
+    try {
+      // Ticks still being saved count as progress first.
+      await _toggleWrites;
+      final changed = await MonthPlanner(
+        dayPlanDao: _dayPlanDao,
+        userConfigDao: _userConfigDao,
+        weekTemplateDao: _weekTemplateDao,
+        annualEventDao: _annualEventDao,
+        objectiveDao: _objectiveDao,
+      ).refreshDaily(locale: mounted ? Localizations.localeOf(context) : null);
+      if (changed && mounted && !_generating) _load();
+    } catch (e) {
+      debugPrint('TodayScreen._refreshMonths failed: $e');
+    } finally {
+      _refreshingMonths = false;
+    }
   }
 
   // ── Yesterday's recap ──────────────────────────────────────────────────────
@@ -763,7 +830,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     if (_recapShowing) return;
     _recapShowing = true;
     try {
-      final today = DateUtils.dateOnly(DateTime.now());
+      // Yesterday's plan only once today's has begun (past midnight it may
+      // still be going on).
+      final today = TimeUtils.planDay(DateTime.now());
       final List<RecapItem> items;
       try {
         if (!await YesterdayRecap.firstOpenToday(today)) return;
@@ -973,14 +1042,14 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   double _nowScrollOffset() {
     if (_plan == null || _plan!.blocks.isEmpty) return 0;
-    final nowMin = _now.hour * 60 + _now.minute;
+    final nowMin = _nowMin;
     // Scroll to the start of the block in progress rather than to the "now"
     // line itself -- landing on the now line left the top of the current
     // block (and its title) scrolled out of view.
     var targetMin = nowMin;
     for (final b in _plan!.blocks) {
-      final start = b.start.hour * 60 + b.start.minute;
-      final end = b.end.hour * 60 + b.end.minute;
+      final start = _minuteOf(b.start);
+      final end = _minuteOf(b.end);
       if (start <= nowMin && nowMin < end) {
         targetMin = start;
         break;
@@ -990,7 +1059,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     if (layout == null) return 0;
     // The timeline is the first thing in the list.
     // A meeting before the first block makes the timeline start earlier.
-    return layout.y(targetMin.clamp(layout.firstMinute, 24 * 60));
+    return layout.y(targetMin.clamp(layout.firstMinute, 2 * 24 * 60));
   }
 
   Widget _sheetLabel(String text) => Text(text,
@@ -1004,10 +1073,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     final total = blocks.length;
     final done = _doneBlocks.length;
     // On a future day nothing has passed yet, so every block remains.
-    final nowMin = _isViewingToday ? _now.hour * 60 + _now.minute : 0;
+    final nowMin = _isViewingToday ? _nowMin : 0;
     final remaining = blocks
         .where((b) => !_doneBlocks.contains(_plan!.blocks.indexOf(b)))
-        .where((b) => b.end.hour * 60 + b.end.minute > nowMin)
+        .where((b) => _minuteOf(b.end) > nowMin)
         .fold(0, (sum, b) => sum + b.durationMinutes);
     return (done, total, remaining);
   }
@@ -1067,7 +1136,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         if (_plan != null) _buildActivationBadge(),
         if (!_isViewingToday)
           TextButton(
-            onPressed: () => _selectDate(_now),
+            onPressed: () => _selectDate(_today),
             child: Text(l.navToday),
           ),
         if (!_isViewingToday)
@@ -1322,17 +1391,19 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       await _toggleWrites;
       // Each block with the done state the screen shows.
       final blocks = _withDone(plan, _doneBlocks);
-      int minutesOf(TimeOfDay t) => t.hour * 60 + t.minute;
       final start = blocks.isEmpty
-          ? minutesOf(TimeOfDay.fromDateTime(_now))
-          : blocks.map((b) => minutesOf(b.end)).reduce((a, b) => a > b ? a : b);
-      // TimeOfDay has no 24:00: a block can end at 23:59 at the latest.
-      final end = (start + u.minutes).clamp(0, 24 * 60 - 1);
-      TimeOfDay at(int m) => TimeOfDay(hour: m ~/ 60, minute: m % 60);
+          ? _nowMin
+          : blocks.map((b) => _minuteOf(b.end)).reduce((a, b) => a > b ? a : b);
+      // TimeOfDay has no 24:00: a block can end at 23:59 at the latest, or
+      // at the end of usable hours that run past midnight.
+      final last = TimeUtils.nextDayUntil < 0
+          ? 24 * 60 - 1
+          : 24 * 60 + TimeUtils.nextDayUntil;
+      final end = (start + u.minutes).clamp(0, last);
       final whole = u.reps == u.reps.roundToDouble();
       blocks.add(DayBlock(
-        start: at(start.clamp(0, 24 * 60 - 1)),
-        end: at(end),
+        start: _timeOf(start.clamp(0, last)),
+        end: _timeOf(end),
         action: u.action,
         description: whole
             ? '${formatDecimal(u.reps)} × ${u.label}'
@@ -1491,10 +1562,14 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     return keys;
   }
 
-  static int _minuteOf(TimeOfDay t) => t.hour * 60 + t.minute;
+  /// Minutes of the plan's day: past 1440 after midnight when the usable
+  /// hours run past it, so those blocks come last.
+  static int _minuteOf(TimeOfDay t) => TimeUtils.planMinute(t);
 
-  static TimeOfDay _timeOf(int minute) =>
-      TimeOfDay(hour: minute ~/ 60, minute: minute % 60);
+  static TimeOfDay _timeOf(int minute) {
+    final m = minute % (24 * 60);
+    return TimeOfDay(hour: m ~/ 60, minute: m % 60);
+  }
 
   static DayBlock _freePiece(DayBlock b, int start, int end) => DayBlock(
         id: b.id,
@@ -1543,7 +1618,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         _timelineLayout = layout;
         final totalHeight = layout.totalHeight;
 
-        final nowMin = _now.hour * 60 + _now.minute;
+        final nowMin = _nowMin;
         final nowOffset = layout.y(nowMin).clamp(0.0, totalHeight);
         final showNow =
             _isViewingToday && nowMin >= firstMin && nowMin <= lastMin;
@@ -1676,7 +1751,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         left: 0,
         width: _kAxisWidth,
         child: Text(
-          '${h.toString().padLeft(2, '0')}:00',
+          // After midnight of a day that runs past it: 00:00, 01:00.
+          '${(h % 24).toString().padLeft(2, '0')}:00',
           style: const TextStyle(
               fontSize: 10,
               color: Color(0xFF3A3A55),

@@ -42,18 +42,36 @@ function isValidDate(value) {
   return !Number.isNaN(date.getTime()) && isoDate(date) === value;
 }
 
+const WEEKDAY_NAMES = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+// ISO weekday (Monday 1 … Sunday 7) of a YYYY-MM-DD date.
+const isoWeekday = (date) => {
+  const day = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return day === 0 ? 7 : day;
+};
+
+// The chosen weekdays as a sorted list of 1–7, or null for "any day" (none,
+// all seven, or nothing valid given).
+function parseWeekdays(raw) {
+  if (!Array.isArray(raw)) return null;
+  const days = [...new Set(raw.filter((d) => Number.isInteger(d) && d >= 1 && d <= 7))].sort();
+  return days.length === 0 || days.length === 7 ? null : days;
+}
+
 // The prompt for ONE objective: each objective gets its own search (see the
 // route), so none of them is starved by the others.
-function buildPrompt({ objective, city, onlineOnly, language, from, to }) {
+function buildPrompt({ objective, city, onlineOnly, language, from, to, today, weekdays, radiusKm }) {
+  const near = radiusKm ? `within about ${radiusKm} km of ${city}` : `in or near ${city} (the city and its surroundings)`;
   const where = onlineOnly
     ? 'Only online events (anyone can join remotely).'
-    : `In or near ${city} (the city and its surroundings), or online.`;
+    : `${near[0].toUpperCase()}${near.slice(1)}, or online.`;
   return [
-    `Today is ${from}. Find as many real, upcoming events between ${from} and ${to} as you`,
+    `Today is ${today}. Find as many real events between ${from} and ${to} as you`,
     'can that would help someone with this personal objective:',
     `"${objective.title}"${objective.description ? ` — ${objective.description}` : ''}`,
     '',
     `Location: ${where}`,
+    weekdays ? `Days: only events on a ${weekdays.map((d) => WEEKDAY_NAMES[d]).join(', ')}.` : '',
     language ? `Language: the user speaks "${language}"; search in that language and prefer events in it.` : '',
     '',
     'How to search:',
@@ -74,7 +92,8 @@ function buildPrompt({ objective, city, onlineOnly, language, from, to }) {
     'There is no maximum: return every suitable event you found.',
     '',
     'Answer with JSON only, no other text, in this exact shape:',
-    '{"events":[{"name":"...","date":"YYYY-MM-DD","place":"venue and city, or Online",',
+    '{"events":[{"name":"...","date":"YYYY-MM-DD","time":"HH:MM or empty if unknown",',
+    '"place":"venue and city, or Online","address":"street address of the venue, or empty",',
     '"url":"https://..."}]}',
     'Return {"events":[]} if nothing suitable was found.',
   ].join('\n');
@@ -166,13 +185,17 @@ function extractEvents(text) {
   return null;
 }
 
-function normalizeEvent(raw, { from, to }) {
+function normalizeEvent(raw, { from, to, weekdays = null }) {
   if (!raw || typeof raw !== 'object') return null;
   const name = cleanText(raw.name || raw.title, 200);
   const date = typeof raw.date === 'string' ? raw.date.trim().slice(0, 10) : '';
   const place = cleanText(raw.place || raw.location || raw.venue, 200);
+  const address = cleanText(raw.address, 200);
+  const timeMatch = typeof raw.time === 'string' ? raw.time.trim().match(/^([01]?\d|2[0-3])[:.h]([0-5]\d)/) : null;
+  const time = timeMatch ? `${timeMatch[1].padStart(2, '0')}:${timeMatch[2]}` : null;
   const url = typeof raw.url === 'string' ? raw.url.trim() : '';
   if (!name || !isValidDate(date) || date < from || date > to) return null;
+  if (weekdays && !weekdays.includes(isoWeekday(date))) return null;
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
@@ -182,7 +205,9 @@ function normalizeEvent(raw, { from, to }) {
   return {
     name,
     date,
+    time,
     place: place || 'Online',
+    address: address || null,
     url,
     objective: cleanText(raw.objective, 200) || null,
   };
@@ -233,9 +258,19 @@ function createEvents({ config, db, auth, fetchImpl }) {
       });
     }
 
-    const today = new Date();
-    const from = isoDate(today);
-    const to = isoDate(new Date(today.getTime() + config.eventsHorizonDays * 86400000));
+    // The period to search: the app's from/to, kept between today and the
+    // horizon; by default all of it. weekdays (1 = Monday … 7 = Sunday) and
+    // radiusKm narrow it further.
+    const now = new Date();
+    const today = isoDate(now);
+    const horizon = isoDate(new Date(now.getTime() + config.eventsHorizonDays * 86400000));
+    let from = isValidDate(body.from) && body.from > today ? body.from : today;
+    let to = isValidDate(body.to) && body.to < horizon ? body.to : horizon;
+    if (from > horizon) from = horizon;
+    if (to < from) to = from;
+    const weekdays = parseWeekdays(body.weekdays);
+    const radiusKm = Number.isInteger(body.radiusKm) && body.radiusKm >= 1 && body.radiusKm <= 500
+      ? body.radiusKm : null;
 
     // One search per objective, all at once: each gets its own web
     // searches, and the whole thing takes about as long as one of them.
@@ -243,7 +278,9 @@ function createEvents({ config, db, auth, fetchImpl }) {
     const ask = config.eventsAiProvider === 'openai' ? askOpenAI : askAnthropic;
     const results = await Promise.all(objectives.map(async (objective) => {
       try {
-        const prompt = buildPrompt({ objective, city, onlineOnly, language, from, to });
+        const prompt = buildPrompt({
+          objective, city, onlineOnly, language, from, to, today, weekdays, radiusKm,
+        });
         const found = extractEvents(await ask({ config, fetchImpl: doFetch, prompt }));
         if (!found) {
           console.error(`[events] Unreadable AI reply for "${objective.title}"`);
@@ -264,9 +301,9 @@ function createEvents({ config, db, auth, fetchImpl }) {
       return res.status(502).json({ error: 'Event search failed' });
     }
     const rawEvents = results.flatMap((r) => r || []);
-    const valid = rawEvents.map((raw) => normalizeEvent(raw, { from, to })).filter(Boolean);
+    const valid = rawEvents.map((raw) => normalizeEvent(raw, { from, to, weekdays })).filter(Boolean);
     if (valid.length < rawEvents.length) {
-      console.warn(`[events] Dropped ${rawEvents.length - valid.length} event(s) without a valid date in range or link`);
+      console.warn(`[events] Dropped ${rawEvents.length - valid.length} event(s) without a valid date in range or day, or link`);
     }
 
     const seen = new Set();
@@ -300,4 +337,4 @@ function createEvents({ config, db, auth, fetchImpl }) {
   return { router };
 }
 
-module.exports = { createEvents, extractEvents, normalizeEvent };
+module.exports = { createEvents, extractEvents, normalizeEvent, parseWeekdays, buildPrompt };

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MonthWidgetProvider.kt (layout/month_widget.xml). The other colours and
+     the Premium note are the Today widget's (values/today_widget.xml). -->
+<resources>
+    <string name="month_widget_title">Mes</string>
+    <string name="month_widget_description">Tu mes: un ✓ cada día que cumples tus objetivos en Hoy</string>
+
+    <color name="month_widget_done">#22C55E</color>
+    <color name="month_widget_missed">#F87171</color>
+</resources>

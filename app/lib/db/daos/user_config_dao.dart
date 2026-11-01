@@ -1,4 +1,5 @@
 import '../../models/models.dart';
+import '../../services/calendar_engine/time_utils.dart';
 import '../app_database.dart';
 import '../change_tracker.dart';
 
@@ -20,7 +21,7 @@ class UserConfigDao {
   Future<UserConfig> getConfig() async {
     final d = await _appDb.db;
     final t = await ChangeTracker.instance.ready(d);
-    return d.transaction((txn) async {
+    final cfg = await d.transaction((txn) async {
       final rows = await txn.query('user_config',
           where: 'deleted = 0', orderBy: 'id ASC', limit: 1);
       if (rows.isEmpty) {
@@ -33,9 +34,13 @@ class UserConfigDao {
       }
       return UserConfig.fromMap(rows.first);
     });
+    // Whether the day runs past midnight, for every time comparison.
+    TimeUtils.useConfig(cfg);
+    return cfg;
   }
 
   Future<void> saveConfig(UserConfig cfg) async {
+    TimeUtils.useConfig(cfg);
     final d = await _appDb.db;
     final t = await ChangeTracker.instance.ready(d);
     if (cfg.id == null) {

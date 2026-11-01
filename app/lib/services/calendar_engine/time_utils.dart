@@ -28,8 +28,10 @@ class ClockTime {
 
   int get totalMinutes => hour * 60 + minute;
 
+  /// HH:mm on the clock: a time past midnight of the plan's day (hour 24
+  /// and up, see [TimeUtils.planMinute]) shows as the next day's (01:00).
   String format() =>
-      '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+      '${(hour % 24).toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
 
   @override
   String toString() => format();
@@ -56,11 +58,70 @@ class TimeUtils {
   /// upstream guard staying correct forever" precedent as `_timeDiff`'s
   /// cycle #20 midnight-wrap fix (lib/models/models.dart) and
   /// `AiService._restoreFixedBlocks`'s cycle #23 self-enforcement.
+  ///
+  /// A window that runs past midnight (09:00–01:00) counts until its end on
+  /// the next day (see [nextDayUntilOf]).
   static int usableMinutes(UserConfig cfg) {
     final s = ClockTime.fromTimeOfDay(cfg.usableStart).totalMinutes;
+    return _usableEndOf(cfg) - s;
+  }
+
+  /// The usable window's end in minutes of the plan's day: past 1440 when
+  /// the window runs past midnight.
+  static int _usableEndOf(UserConfig cfg) {
+    final s = ClockTime.fromTimeOfDay(cfg.usableStart).totalMinutes;
     final e = ClockTime.fromTimeOfDay(cfg.usableEnd).totalMinutes;
-    final diff = e - s;
-    return diff < 0 ? 0 : diff;
+    return e < s ? e + 24 * 60 : (e == s ? s : e);
+  }
+
+  // ── Days that run past midnight ──────────────────────────────────────────
+  //
+  // With usable hours like 09:00–01:00, the time from midnight to 01:00
+  // still belongs to the day that began at 09:00: its blocks are saved in
+  // that day's plan with their clock times (00:30), and everything that
+  // compares times reads them as minutes 1440 and up ([planMinute]), so they
+  // come last in Hoy, and "today" stays that day until 01:00 ([planDay]).
+  // A window that ends before midnight changes nothing.
+
+  /// The last clock minute (00:00 = 0) that still belongs to the day before,
+  /// for [cfg]'s usable hours; -1 when they end before midnight.
+  static int nextDayUntilOf(UserConfig cfg) {
+    final s = ClockTime.fromTimeOfDay(cfg.usableStart).totalMinutes;
+    final e = ClockTime.fromTimeOfDay(cfg.usableEnd).totalMinutes;
+    return e < s ? e : -1;
+  }
+
+  static int _nextDayUntil = -1;
+
+  /// The [nextDayUntilOf] the helpers below use: set from the user's config
+  /// whenever it is read or saved (UserConfigDao), and by the planner for
+  /// the config it is given.
+  static int get nextDayUntil => _nextDayUntil;
+
+  static void useConfig(UserConfig cfg) => _nextDayUntil = nextDayUntilOf(cfg);
+
+  /// Minutes from the plan day's midnight for a clock time (anything with
+  /// `.hour`/`.minute`): a time from 00:00 up to [nextDayUntil] is after
+  /// midnight, so 00:30 is 1470.
+  static int planMinute(dynamic t) {
+    final m = ClockTime.fromTimeOfDay(t).totalMinutes;
+    return m <= _nextDayUntil ? m + 24 * 60 : m;
+  }
+
+  /// The day whose plan is going on at [now] (date only): the day before
+  /// until the usable hours end after midnight.
+  static DateTime planDay(DateTime now) {
+    final day = DateTime(now.year, now.month, now.day);
+    return planMinute(now) >= 24 * 60
+        ? DateTime(day.year, day.month, day.day - 1)
+        : day;
+  }
+
+  /// The moment a block's clock time [t] happens, for the plan of [day]:
+  /// on the next date when it's past midnight ([planMinute]).
+  static DateTime momentOn(DateTime day, dynamic t) {
+    final m = planMinute(t);
+    return DateTime(day.year, day.month, day.day, m ~/ 60, m % 60);
   }
 
   /// Where the parts of the day meet: morning runs until 14:00, afternoon
@@ -74,7 +135,7 @@ class TimeUtils {
   /// day falls outside the window (e.g. evening for a window ending at 19:00).
   static (ClockTime, ClockTime)? slotRange(EventSlot slot, UserConfig cfg) {
     final s = ClockTime.fromTimeOfDay(cfg.usableStart).totalMinutes;
-    final e = ClockTime.fromTimeOfDay(cfg.usableEnd).totalMinutes;
+    final e = _usableEndOf(cfg);
     final (from, to) = switch (slot) {
       EventSlot.morning => (s, slotAfternoonStart.totalMinutes),
       EventSlot.afternoon => (

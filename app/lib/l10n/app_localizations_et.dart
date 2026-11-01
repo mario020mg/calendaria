@@ -2316,4 +2316,115 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Rakendus';
+
+  @override
+  String get eventFinderTitle => 'Leia üritusi';
+
+  @override
+  String get eventFinderSearch => 'Otsi';
+
+  @override
+  String get eventFinderAllGoals => 'Kõik eesmärgid';
+
+  @override
+  String get eventFinderWhen => 'Millal';
+
+  @override
+  String get eventFinderWhere => 'Kus';
+
+  @override
+  String get eventFinderAnyDay => 'Iga päev';
+
+  @override
+  String get eventFinderWeekdays => 'Nädalapäevad';
+
+  @override
+  String get eventFinderPeriod => 'Kuupäevad';
+
+  @override
+  String get eventFinderThisWeekend => 'See nädalavahetus';
+
+  @override
+  String get eventFinderNext2Weeks => 'Järgmised 2 nädalat';
+
+  @override
+  String get eventFinderThisMonth => 'See kuu';
+
+  @override
+  String get eventFinderNext3Months => 'Järgmised 3 kuud';
+
+  @override
+  String get eventFinderDistance => 'Kaugus';
+
+  @override
+  String get eventFinderAnyDistance => 'Iga kaugus';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Loend';
+
+  @override
+  String get eventFinderMap => 'Kaart';
+
+  @override
+  String get eventFinderOnline => 'Veebis';
+
+  @override
+  String get eventFinderEmpty =>
+      'Vali millal, kus ja millised eesmärgid ning puuduta Otsi.';
+
+  @override
+  String get eventFinderNoMatch => 'Nende filtritega üritusi ei leitud.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km kaugusel';
+  }
+
+  @override
+  String get eventFinderApply => 'Rakenda';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Veebis või kaardilt puudu: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Selle eesmärgi jaoks pole veel üritusi. Puuduta Otsi, et neid leida.';
+
+  @override
+  String get eventFinderSeeAll => 'Vaata kõiki';
+
+  @override
+  String get generateMonth => 'Loo kuu';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Planeeri $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Iga päev tänasest kuu lõpuni planeeritakse nagu üksik päev: sinu tunnid, vajalikud kordused, sündmused ja sinu nädalamall. Iga päev arvestab eelmiste päevade kordusi.';
+
+  @override
+  String get generateMonthKeepExisting => 'Jäta juba planeeritud päevad alles';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Planeerin päeva $done/$total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Planeeritud päevi: $count';
+  }
+
+  @override
+  String get generateMonthNothing => 'Selle kuu igal päeval oli juba plaan.';
 }

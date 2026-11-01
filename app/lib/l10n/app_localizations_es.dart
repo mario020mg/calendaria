@@ -2326,4 +2326,116 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'App';
+
+  @override
+  String get eventFinderTitle => 'Buscar eventos';
+
+  @override
+  String get eventFinderSearch => 'Buscar';
+
+  @override
+  String get eventFinderAllGoals => 'Todas las metas';
+
+  @override
+  String get eventFinderWhen => 'Cuándo';
+
+  @override
+  String get eventFinderWhere => 'Dónde';
+
+  @override
+  String get eventFinderAnyDay => 'Cualquier día';
+
+  @override
+  String get eventFinderWeekdays => 'Días de la semana';
+
+  @override
+  String get eventFinderPeriod => 'Fechas';
+
+  @override
+  String get eventFinderThisWeekend => 'Este fin de semana';
+
+  @override
+  String get eventFinderNext2Weeks => 'Próximas 2 semanas';
+
+  @override
+  String get eventFinderThisMonth => 'Este mes';
+
+  @override
+  String get eventFinderNext3Months => 'Próximos 3 meses';
+
+  @override
+  String get eventFinderDistance => 'Distancia';
+
+  @override
+  String get eventFinderAnyDistance => 'Cualquier distancia';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Lista';
+
+  @override
+  String get eventFinderMap => 'Mapa';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Elige cuándo, dónde y qué metas, y pulsa Buscar.';
+
+  @override
+  String get eventFinderNoMatch => 'Ningún evento coincide con estos filtros.';
+
+  @override
+  String eventFinderAway(int km) {
+    return 'A $km km';
+  }
+
+  @override
+  String get eventFinderApply => 'Aplicar';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online o fuera del mapa: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Aún no hay eventos para esta meta. Pulsa Buscar para encontrarlos.';
+
+  @override
+  String get eventFinderSeeAll => 'Ver todos';
+
+  @override
+  String get generateMonth => 'Generar mes';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Planificar $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Cada día desde hoy hasta fin de mes se planifica igual que un día suelto: tus horas, las reps que tocan, los eventos y tu semana tipo. Cada día cuenta las reps de los días anteriores.';
+
+  @override
+  String get generateMonthKeepExisting => 'Mantener los días ya planificados';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Planificando día $done de $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Días planificados: $count';
+  }
+
+  @override
+  String get generateMonthNothing =>
+      'Todos los días de este mes ya tenían plan.';
 }

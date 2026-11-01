@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../db/repository.dart';
 import '../models/models.dart';
 import 'billing_service.dart';
+import 'calendar_engine/time_utils.dart';
 
 /// The Android "Progress" home-screen widget (`ProgressWidgetProvider.kt`):
 /// one goal's indicator progress (percentage and bar) and its reps due
@@ -57,8 +58,11 @@ class ProgressWidget {
   /// Today widget's "Done" button (`runTodayWidgetDone`). Never throws.
   Future<void> push() async {
     try {
-      final today = DateTime.now();
       final repo = Repository.instance;
+      // Until usable hours that run past midnight end, today's reps are the
+      // day before's plan's.
+      await repo.userConfig.getConfig();
+      final today = TimeUtils.planDay(DateTime.now());
       final goals = await repo.objective.getObjectives();
       final plan = await repo.dayPlan.getPlanForDate(today);
       await _channel.invokeMethod<void>(
@@ -93,6 +97,8 @@ class ProgressWidget {
     return {
       'day': day,
       'premium': premium,
+      // Past midnight, [day] is still today until then (see TodayWidget).
+      'nextDayUntil': TimeUtils.nextDayUntil,
       'goals': [
         if (premium)
           for (final g in goals)

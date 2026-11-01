@@ -11,6 +11,8 @@ import '../db/repository.dart';
 import '../models/models.dart';
 import 'billing_service.dart';
 import 'block_done.dart';
+import 'calendar_engine/time_utils.dart';
+import 'month_widget.dart';
 import 'plan_notifications.dart';
 import 'progress_widget.dart';
 
@@ -87,7 +89,10 @@ class TodayWidget {
 
   Future<void> _push() async {
     try {
-      final today = DateTime.now();
+      // Until usable hours that run past midnight end, today's plan is the
+      // day before's.
+      await Repository.instance.userConfig.getConfig();
+      final today = TimeUtils.planDay(DateTime.now());
       final plan = await Repository.instance.dayPlan.getPlanForDate(today);
       await _channel.invokeMethod<void>(
         'updateToday',
@@ -103,9 +108,12 @@ class TodayWidget {
   }
 
   /// What the widget reads: the day (`yyyy-MM-dd`), whether it is unlocked,
-  /// and the plan's blocks other than free time, in time order, as
-  /// `{id, start, end, title, done}` with `start`/`end` in minutes from
-  /// midnight. Only a plan for [today] counts; no plan gives no blocks.
+  /// the last clock minute that still belongs to it after midnight
+  /// (`nextDayUntil`, -1 when the usable hours end before midnight; see
+  /// TimeUtils.planDay), and the plan's blocks other than free time, in time
+  /// order, as `{id, start, end, title, done}` with `start`/`end` in minutes
+  /// from the day's midnight (past 1440 after it). Only a plan for [today]
+  /// counts; no plan gives no blocks.
   static Map<String, Object?> payload(DayPlan? plan,
       {required DateTime today, required bool premium}) {
     final day = today.toIso8601String().substring(0, 10);
@@ -114,10 +122,11 @@ class TodayWidget {
             plan.targetDate.toIso8601String().substring(0, 10) == day
         ? plan.blocks
         : const <DayBlock>[];
-    int minuteOf(TimeOfDay t) => t.hour * 60 + t.minute;
+    int minuteOf(TimeOfDay t) => TimeUtils.planMinute(t);
     return {
       'day': day,
       'premium': premium,
+      'nextDayUntil': TimeUtils.nextDayUntil,
       'blocks': [
         for (final b in blocks)
           if (!b.isFree && b.id != null)
@@ -158,6 +167,8 @@ Future<void> runTodayWidgetDone(List<String> args) async {
     await TodayWidget.instance._push();
     // Its reps moved the goal: the Progress widgets too.
     await ProgressWidget.instance.push();
+    // It may have been the day's last goal block: the Month widget's tick.
+    await MonthWidget.instance.push();
   } catch (e) {
     debugPrint('runTodayWidgetDone failed: $e');
   } finally {

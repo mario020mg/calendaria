@@ -2330,4 +2330,116 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Aplikácia';
+
+  @override
+  String get eventFinderTitle => 'Nájsť podujatia';
+
+  @override
+  String get eventFinderSearch => 'Hľadať';
+
+  @override
+  String get eventFinderAllGoals => 'Všetky ciele';
+
+  @override
+  String get eventFinderWhen => 'Kedy';
+
+  @override
+  String get eventFinderWhere => 'Kde';
+
+  @override
+  String get eventFinderAnyDay => 'Ktorýkoľvek deň';
+
+  @override
+  String get eventFinderWeekdays => 'Dni v týždni';
+
+  @override
+  String get eventFinderPeriod => 'Dátumy';
+
+  @override
+  String get eventFinderThisWeekend => 'Tento víkend';
+
+  @override
+  String get eventFinderNext2Weeks => 'Najbližšie 2 týždne';
+
+  @override
+  String get eventFinderThisMonth => 'Tento mesiac';
+
+  @override
+  String get eventFinderNext3Months => 'Najbližšie 3 mesiace';
+
+  @override
+  String get eventFinderDistance => 'Vzdialenosť';
+
+  @override
+  String get eventFinderAnyDistance => 'Akákoľvek vzdialenosť';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Zoznam';
+
+  @override
+  String get eventFinderMap => 'Mapa';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Vyberte kedy, kde a ktoré ciele a ťuknite na Hľadať.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'Týmto filtrom nezodpovedá žiadne podujatie.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km ďaleko';
+  }
+
+  @override
+  String get eventFinderApply => 'Použiť';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online alebo mimo mapy: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Pre tento cieľ zatiaľ nie sú žiadne podujatia. Ťuknite na Hľadať.';
+
+  @override
+  String get eventFinderSeeAll => 'Zobraziť všetko';
+
+  @override
+  String get generateMonth => 'Vytvoriť mesiac';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Naplánovať $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Každý deň od dnes do konca mesiaca sa naplánuje ako samostatný deň: tvoje hodiny, potrebné opakovania, udalosti a tvoja šablóna týždňa. Každý deň počíta s opakovaniami predchádzajúcich dní.';
+
+  @override
+  String get generateMonthKeepExisting => 'Ponechať už naplánované dni';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Plánujem deň $done z $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Naplánované dni: $count';
+  }
+
+  @override
+  String get generateMonthNothing => 'Každý deň tohto mesiaca už mal plán.';
 }

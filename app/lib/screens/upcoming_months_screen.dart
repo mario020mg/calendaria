@@ -3,17 +3,25 @@ import 'package:intl/intl.dart';
 import '../db/daos/annual_event_dao.dart';
 import '../db/daos/day_plan_dao.dart';
 import '../db/daos/objective_dao.dart';
+import '../db/daos/user_config_dao.dart';
 import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../services/ai_service.dart';
 import '../services/calendar_engine/objective_pacing.dart';
+import '../services/calendar_engine/time_utils.dart';
+import '../services/month_planner.dart';
+import '../theme/app_theme.dart';
+import '../widgets/activation_chips.dart';
 
 /// "Próximos meses": the current month and the next two, each as a month
 /// grid that marks the days with an annual event, the days that already
 /// have a saved plan and, with a ⭐, the day each indicator would finish
 /// all its reps (ObjectivePacing.projectFinishDates), followed by that
 /// month's events and finishes. Tapping a day from today onwards pops this
-/// screen with that day (a date-only `DateTime`).
+/// screen with that day (a date-only `DateTime`). Each month's "Generate
+/// month" plans its days from today on, like "Generate" on Hoy
+/// ([MonthPlanner]).
 class UpcomingMonthsScreen extends StatefulWidget {
   const UpcomingMonthsScreen({
     super.key,
@@ -23,6 +31,8 @@ class UpcomingMonthsScreen extends StatefulWidget {
     this.dayPlanDao,
     this.annualEventDao,
     this.objectiveDao,
+    this.userConfigDao,
+    this.monthPlanner,
   });
 
   /// The real current day; earlier days can't be picked.
@@ -34,6 +44,8 @@ class UpcomingMonthsScreen extends StatefulWidget {
   final DayPlanDao? dayPlanDao;
   final AnnualEventDao? annualEventDao;
   final ObjectiveDao? objectiveDao;
+  final UserConfigDao? userConfigDao;
+  final MonthPlanner? monthPlanner;
 
   @override
   State<UpcomingMonthsScreen> createState() => _UpcomingMonthsScreenState();
@@ -43,6 +55,8 @@ class _UpcomingMonthsScreenState extends State<UpcomingMonthsScreen> {
   late final DayPlanDao _dayPlanDao;
   late final AnnualEventDao _annualEventDao;
   late final ObjectiveDao _objectiveDao;
+  late final UserConfigDao _userConfigDao;
+  late final MonthPlanner _monthPlanner;
   late final DateTime _today;
   late final List<DateTime> _months;
 
@@ -55,12 +69,24 @@ class _UpcomingMonthsScreenState extends State<UpcomingMonthsScreen> {
   /// Indicator names keyed by the day they'd finish all their reps.
   Map<DateTime, List<String>> _finishesByDay = {};
 
+  /// The month "Generate month" is planning, and how far it got.
+  DateTime? _generatingMonth;
+  (int, int) _generateProgress = (0, 0);
+
   @override
   void initState() {
     super.initState();
     _dayPlanDao = widget.dayPlanDao ?? Repository.instance.dayPlan;
     _annualEventDao = widget.annualEventDao ?? Repository.instance.annualEvent;
     _objectiveDao = widget.objectiveDao ?? Repository.instance.objective;
+    _userConfigDao = widget.userConfigDao ?? Repository.instance.userConfig;
+    _monthPlanner = widget.monthPlanner ??
+        MonthPlanner(
+          dayPlanDao: _dayPlanDao,
+          userConfigDao: _userConfigDao,
+          annualEventDao: _annualEventDao,
+          objectiveDao: _objectiveDao,
+        );
     _today = DateUtils.dateOnly(widget.today);
     _months = [
       for (var i = 0; i < widget.monthCount; i++)
@@ -126,6 +152,139 @@ class _UpcomingMonthsScreenState extends State<UpcomingMonthsScreen> {
     }
   }
 
+  /// "Generate month": the activation level for every day and whether
+  /// days already planned stay, then [MonthPlanner.generate].
+  Future<void> _showGenerateMonthSheet(DateTime month) async {
+    final UserConfig cfg;
+    try {
+      cfg = await _userConfigDao.getConfig();
+    } catch (e) {
+      debugPrint('UpcomingMonthsScreen._showGenerateMonthSheet failed: $e');
+      if (mounted) _showSnack(context.l10n.dataLoadError);
+      return;
+    }
+    if (!mounted) return;
+    final l = context.l10n;
+    final title = DateFormat.yMMMM(context.dateLocale).format(month);
+    var level = ActivationLevel.normal;
+    var keepExisting = true;
+    final go = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF13131A),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => Padding(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 36),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: _planColor.withAlpha(30),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(Icons.calendar_month,
+                        color: _planColor, size: 18),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                        l.generateMonthTitle(
+                            title[0].toUpperCase() + title.substring(1)),
+                        style: const TextStyle(
+                            fontSize: 17, fontWeight: FontWeight.w700)),
+                  ),
+                ]),
+                const SizedBox(height: 12),
+                Text(l.generateMonthIntro,
+                    style: const TextStyle(
+                        fontSize: 13, color: Color(0xFF9090A8))),
+                const SizedBox(height: 20),
+                Text(l.activationLevel,
+                    style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF9090A8))),
+                const SizedBox(height: 8),
+                ActivationChips(
+                  selected: level,
+                  onChanged: (v) => setSheet(() => level = v),
+                  usableMinutes: TimeUtils.usableMinutes(cfg),
+                ),
+                const SizedBox(height: 12),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: keepExisting,
+                  onChanged: (v) => setSheet(() => keepExisting = v),
+                  title: Text(l.generateMonthKeepExisting,
+                      style: const TextStyle(fontSize: 14)),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: _planColor,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                    ),
+                    onPressed: () => Navigator.pop(ctx, true),
+                    child: Text('✨ ${l.generateMonth}',
+                        style: const TextStyle(fontSize: 15)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (go == true && mounted) {
+      await _generateMonth(month, level, keepExisting);
+    }
+  }
+
+  Future<void> _generateMonth(
+      DateTime month, ActivationLevel level, bool keepExisting) async {
+    if (_generatingMonth != null) return;
+    final l = context.l10n;
+    final locale = Localizations.localeOf(context);
+    setState(() {
+      _generatingMonth = month;
+      _generateProgress = (0, 0);
+    });
+    try {
+      final saved = await _monthPlanner.generate(
+        month: month,
+        level: level,
+        keepExisting: keepExisting,
+        locale: locale,
+        onProgress: (done, total) {
+          if (mounted) setState(() => _generateProgress = (done, total));
+        },
+      );
+      if (!mounted) return;
+      _showSnack(
+          saved == 0 ? l.generateMonthNothing : l.generateMonthDone(saved));
+      await _load();
+    } catch (e) {
+      debugPrint('UpcomingMonthsScreen._generateMonth failed: $e');
+      if (mounted) _showSnack(AiService.describeError(e, l));
+    } finally {
+      if (mounted) setState(() => _generatingMonth = null);
+    }
+  }
+
+  void _showSnack(String text) => ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(text)));
+
   void _pick(DateTime day) {
     if (day.isBefore(_today)) return;
     Navigator.pop(context, day);
@@ -157,6 +316,14 @@ class _UpcomingMonthsScreenState extends State<UpcomingMonthsScreen> {
                     eventsByDay: _eventsByDay,
                     finishesByDay: _finishesByDay,
                     onPick: _pick,
+                    // One month at a time.
+                    onGenerate: _generatingMonth == null
+                        ? () => _showGenerateMonthSheet(month)
+                        : null,
+                    generating: _generatingMonth != null &&
+                            DateUtils.isSameMonth(_generatingMonth, month)
+                        ? _generateProgress
+                        : null,
                   ),
                 ],
               ],
@@ -223,6 +390,8 @@ class _MonthSection extends StatelessWidget {
     required this.eventsByDay,
     this.finishesByDay = const {},
     required this.onPick,
+    this.onGenerate,
+    this.generating,
   });
 
   final DateTime month;
@@ -232,6 +401,12 @@ class _MonthSection extends StatelessWidget {
   final Map<DateTime, List<AnnualEvent>> eventsByDay;
   final Map<DateTime, List<String>> finishesByDay;
   final ValueChanged<DateTime> onPick;
+
+  /// "Generate month"; null disables it (another month is being planned).
+  final VoidCallback? onGenerate;
+
+  /// (days planned, days in all) while this month is being planned.
+  final (int, int)? generating;
 
   @override
   Widget build(BuildContext context) {
@@ -260,11 +435,41 @@ class _MonthSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // The month's name on its own line, never squeezed by the button.
         Text(
           title[0].toUpperCase() + title.substring(1),
-          style: theme.textTheme.titleMedium
-              ?.copyWith(fontWeight: FontWeight.w700),
+          style:
+              theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
+        const SizedBox(height: 6),
+        Row(children: [
+          if (generating case (final done, final total))
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              const SizedBox(
+                width: 14,
+                height: 14,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                total == 0 ? '…' : l.generateMonthProgress(done, total),
+                style: theme.textTheme.bodySmall,
+              ),
+            ])
+          else
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: _planColor,
+                foregroundColor: Colors.white,
+                // Not the theme's full width: in a Row it wouldn't show.
+                minimumSize: compactButtonSize,
+                visualDensity: VisualDensity.compact,
+              ),
+              onPressed: onGenerate,
+              icon: const Icon(Icons.auto_awesome, size: 16),
+              label: Text(l.generateMonth),
+            ),
+        ]),
         const SizedBox(height: 8),
         Row(children: [
           for (var dow = 0; dow < 7; dow++)

@@ -11,9 +11,6 @@ import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
 import java.util.Locale
 
 // The "Today" home-screen widget (lib/services/today_widget.dart): the next
@@ -71,10 +68,10 @@ class TodayWidgetProvider : AppWidgetProvider() {
             }
             views.setViewVisibility(R.id.locked, View.GONE)
 
-            val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            // Past midnight of usable hours that run past it, still the day
+            // before's plan, with "now" past minute 1440 of it.
+            val (today, now) = PlanDay.now(data.optInt("nextDayUntil", -1))
             val day = data.optString("day")
-            val cal = Calendar.getInstance()
-            val now = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
             val blocks = data.optJSONArray("blocks")
             var shown = 0
             if (day == today && blocks != null) {
@@ -107,8 +104,9 @@ class TodayWidgetProvider : AppWidgetProvider() {
             manager.updateAppWidget(widgetId, views)
         }
 
+        // Clock time; minutes past 1440 (after midnight) show as 00:30.
         private fun hhmm(minutes: Int) =
-            String.format(Locale.US, "%02d:%02d", minutes / 60, minutes % 60)
+            String.format(Locale.US, "%02d:%02d", minutes / 60 % 24, minutes % 60)
 
         // Opens MainActivity, on block [blockId] of [day] when given. Each
         // row needs its own request code so the extras aren't shared.

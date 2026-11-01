@@ -8,6 +8,7 @@ import 'package:ai_calendar/db/change_tracker.dart';
 import 'package:ai_calendar/db/daos/sync_dao.dart';
 import 'package:ai_calendar/db/repository.dart';
 import 'package:ai_calendar/models/models.dart';
+import 'package:ai_calendar/services/month_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -308,5 +309,61 @@ void main() {
     final blocks = (await repo.dayPlan.getPlanForDate(day))!.blocks;
     expect(blocks.map((b) => b.description), ['block 7']);
     expect(blocks.single.isDone, isTrue);
+  });
+
+  test('Month widget: a tick only when all the goal blocks are done',
+      () async {
+    final id = (await goal([metric('Month')])).metrics.single.id;
+    String key(DateTime d) => d.toIso8601String().substring(0, 10);
+    // Far back, so the other tests' plans aren't in the range.
+    final all = await plan(
+        [block(id), block(id, hour: 10), block(null, hour: 11)],
+        day: inDays(-300));
+    final some =
+        await plan([block(id), block(id, hour: 10)], day: inDays(-299));
+    await plan([block(null)], day: inDays(-298)); // no goal blocks
+    // Past days: setBlockDone would tick them but add no reps.
+    for (final b in [...all.blocks.where((b) => b.metricId != null),
+      some.blocks.first]) {
+      await repo.dayPlan.setBlockDone(b.id!, true);
+    }
+
+    final counts = await repo.dayPlan
+        .getGoalBlockCountsBetween(inDays(-300), inDays(-298));
+    expect(counts.keys.toSet(), {key(inDays(-300)), key(inDays(-299))});
+    expect(counts[key(inDays(-300))], (total: 2, done: 2));
+    expect(counts[key(inDays(-299))], (total: 2, done: 1));
+
+    expect(MonthWidget.payload(counts, premium: true)['days'],
+        {key(inDays(-300)): 'done', key(inDays(-299)): 'partial'});
+    expect(MonthWidget.payload(counts, premium: false)['days'], isEmpty);
+  });
+
+  test('hours until 01:00: the block after midnight is last and counts',
+      () async {
+    final saved = await repo.userConfig.getConfig();
+    await repo.userConfig.saveConfig(saved.copyWith(
+      wakeTime: const TimeOfDay(hour: 9, minute: 0),
+      bedTime: const TimeOfDay(hour: 1, minute: 30),
+      usableStart: const TimeOfDay(hour: 9, minute: 0),
+      usableEnd: const TimeOfDay(hour: 1, minute: 0),
+    ));
+    try {
+      final o = await goal([metric('Night')]);
+      final id = o.metrics.single.id;
+      final day = inDays(-200);
+      await plan([block(id, hour: 0), block(id, hour: 23)], day: day);
+
+      final loaded = (await repo.dayPlan.getPlanForDate(day))!;
+      expect(loaded.blocks.map((b) => b.start.hour), [23, 0]);
+
+      // 00:40 the next morning: still that day, so its reps count.
+      final at = DateTime(day.year, day.month, day.day + 1, 0, 40);
+      expect(await repo.dayPlan.setBlockDone(loaded.blocks.last.id!, true,
+          now: at), isTrue);
+      expect((await reload(o)).metrics.single.current, 3);
+    } finally {
+      await repo.userConfig.saveConfig(saved);
+    }
   });
 }

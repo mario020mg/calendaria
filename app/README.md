@@ -66,6 +66,8 @@ Point the app at it with
 (the default is the production server, `https://duastella.com`; a local
 server is `http://10.0.2.2:3000` from the Android emulator).
 
-You'll need an Anthropic or OpenAI API key, added from the in-app Settings
-screen, for AI-generated plans — the rest of the app (objectives, events,
-templates) works without one.
+Daily plans are built by rules on the device, with no AI and no network.
+The AI features (free-text restrictions, "Adjust plan", creating goals)
+need DuaStella AI (Premium) or your own Anthropic or OpenAI key, added in
+the in-app Settings screen. For everything the app does, see the
+[Features](../README.md#features) list in the root README.

@@ -2339,4 +2339,117 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Aplicație';
+
+  @override
+  String get eventFinderTitle => 'Găsește evenimente';
+
+  @override
+  String get eventFinderSearch => 'Caută';
+
+  @override
+  String get eventFinderAllGoals => 'Toate obiectivele';
+
+  @override
+  String get eventFinderWhen => 'Când';
+
+  @override
+  String get eventFinderWhere => 'Unde';
+
+  @override
+  String get eventFinderAnyDay => 'Orice zi';
+
+  @override
+  String get eventFinderWeekdays => 'Zilele săptămânii';
+
+  @override
+  String get eventFinderPeriod => 'Date';
+
+  @override
+  String get eventFinderThisWeekend => 'Weekendul acesta';
+
+  @override
+  String get eventFinderNext2Weeks => 'Următoarele 2 săptămâni';
+
+  @override
+  String get eventFinderThisMonth => 'Luna aceasta';
+
+  @override
+  String get eventFinderNext3Months => 'Următoarele 3 luni';
+
+  @override
+  String get eventFinderDistance => 'Distanță';
+
+  @override
+  String get eventFinderAnyDistance => 'Orice distanță';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Listă';
+
+  @override
+  String get eventFinderMap => 'Hartă';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Alege când, unde și ce obiective, apoi atinge Caută.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'Niciun eveniment nu se potrivește acestor filtre.';
+
+  @override
+  String eventFinderAway(int km) {
+    return 'La $km km';
+  }
+
+  @override
+  String get eventFinderApply => 'Aplică';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online sau în afara hărții: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Încă nu există evenimente pentru acest obiectiv. Atinge Caută pentru a găsi.';
+
+  @override
+  String get eventFinderSeeAll => 'Vezi tot';
+
+  @override
+  String get generateMonth => 'Generează luna';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Planifică $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Fiecare zi de azi până la sfârșitul lunii este planificată ca o singură zi: orele tale, repetările necesare, evenimentele și săptămâna ta tip. Fiecare zi ține cont de repetările zilelor dinainte.';
+
+  @override
+  String get generateMonthKeepExisting => 'Păstrează zilele deja planificate';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Planific ziua $done din $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Zile planificate: $count';
+  }
+
+  @override
+  String get generateMonthNothing =>
+      'Fiecare zi din această lună avea deja un plan.';
 }

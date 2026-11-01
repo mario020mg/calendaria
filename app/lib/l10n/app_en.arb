@@ -1425,5 +1425,82 @@
   "settingsGroupNotifications": "Notifications",
   "settingsGroupCalendar": "Calendar & events",
   "settingsGroupAccount": "Account & sync",
-  "settingsGroupApp": "App"
+  "settingsGroupApp": "App",
+  "eventFinderTitle": "Find events",
+  "eventFinderSearch": "Search",
+  "eventFinderAllGoals": "All goals",
+  "eventFinderWhen": "When",
+  "eventFinderWhere": "Where",
+  "eventFinderAnyDay": "Any day",
+  "eventFinderWeekdays": "Days of the week",
+  "eventFinderPeriod": "Dates",
+  "eventFinderThisWeekend": "This weekend",
+  "eventFinderNext2Weeks": "Next 2 weeks",
+  "eventFinderThisMonth": "This month",
+  "eventFinderNext3Months": "Next 3 months",
+  "eventFinderDistance": "Distance",
+  "eventFinderAnyDistance": "Any distance",
+  "eventFinderKm": "{km} km",
+  "@eventFinderKm": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "eventFinderList": "List",
+  "eventFinderMap": "Map",
+  "eventFinderOnline": "Online",
+  "eventFinderEmpty": "Choose when, where and which goals, then tap Search.",
+  "eventFinderNoMatch": "No events match these filters.",
+  "eventFinderAway": "{km} km away",
+  "@eventFinderAway": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "eventFinderApply": "Apply",
+  "eventFinderNotOnMap": "Online or not on the map: {count}",
+  "@eventFinderNotOnMap": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventFinderNoEventsForGoal": "No events for this goal yet. Tap Search to look for some.",
+  "eventFinderSeeAll": "See all",
+  "generateMonth": "Generate month",
+  "generateMonthTitle": "Plan {month}",
+  "@generateMonthTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "generateMonthIntro": "Every day from today to the end of the month is planned like a single day: your hours, the reps due, events and your week template. Each day counts the reps of the days before it.",
+  "generateMonthKeepExisting": "Keep days already planned",
+  "generateMonthProgress": "Planning day {done} of {total}…",
+  "@generateMonthProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "generateMonthDone": "Days planned: {count}",
+  "@generateMonthDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "generateMonthNothing": "Every day of this month already had a plan."
 }

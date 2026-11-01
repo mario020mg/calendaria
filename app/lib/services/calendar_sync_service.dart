@@ -9,6 +9,7 @@ import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../utils/platform_support.dart';
+import 'calendar_engine/time_utils.dart';
 import 'calendar_sync_settings.dart';
 
 /// One calendar from an account on the device (Google, Apple/iCloud,
@@ -201,7 +202,11 @@ class CalendarSyncService {
 
     final date = plan.targetDate;
     final dayStart = DateTime(date.year, date.month, date.day);
-    final dayEnd = DateTime(date.year, date.month, date.day + 1);
+    // The plan's own span: when the day runs past midnight, from the end of
+    // the previous day's (which owns the early hours) to the end of its own.
+    final overnight = Duration(minutes: TimeUtils.nextDayUntil + 1);
+    final spanStart = dayStart.add(overnight);
+    final spanEnd = DateTime(date.year, date.month, date.day + 1).add(overnight);
     final store = Repository.instance.calendarSyncEvents;
 
     // The events written by the last save of this day...
@@ -211,12 +216,12 @@ class CalendarSyncService {
     }
     // ...plus any whose ID was lost (e.g. the app closed mid-write).
     final left = await _plugin.retrieveEvents(calendarId,
-        RetrieveEventsParams(startDate: dayStart, endDate: dayEnd));
+        RetrieveEventsParams(startDate: spanStart, endDate: spanEnd));
     for (final e in left.data ?? const <Event>[]) {
       final start = e.start;
       if (e.eventId == null || start == null) continue;
       final s = DateTime.fromMillisecondsSinceEpoch(start.millisecondsSinceEpoch);
-      if (s.isBefore(dayStart) || !s.isBefore(dayEnd)) continue;
+      if (s.isBefore(spanStart) || !s.isBefore(spanEnd)) continue;
       await _plugin.deleteEvent(calendarId, e.eventId);
     }
 
@@ -224,9 +229,9 @@ class CalendarSyncService {
     final written = <String>[];
     for (final b in plan.blocks) {
       if (b.isFree) continue;
-      final s = DateTime(
-          date.year, date.month, date.day, b.start.hour, b.start.minute);
-      var t = DateTime(date.year, date.month, date.day, b.end.hour, b.end.minute);
+      // On the next date when past midnight of a day that runs past it.
+      final s = TimeUtils.momentOn(dayStart, b.start);
+      var t = TimeUtils.momentOn(dayStart, b.end);
       // A block ending at 00:00 ends at the next midnight.
       if (!t.isAfter(s)) t = t.add(const Duration(days: 1));
       final r = await _plugin.createOrUpdateEvent(Event(

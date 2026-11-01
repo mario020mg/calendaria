@@ -350,7 +350,6 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
         d.unitCtrl.text = m['unit'] as String? ?? '';
         d.targetCtrl.text = (m['target'] as num?)?.toString() ?? '0';
         d.currentCtrl.text = '0';
-        d.descCtrl.text = m['action_description'] as String? ?? '';
         d.timePerAction.text =
             (m['minutes_per_unit'] as num?)?.toString() ?? '30';
         d.deadline = _deadline;
@@ -821,7 +820,6 @@ class _IndicatorDraft {
   final unitCtrl = TextEditingController();
   final targetCtrl = TextEditingController();
   final currentCtrl = TextEditingController(text: '0');
-  final descCtrl = TextEditingController();
   final timePerAction = TextEditingController();
   DateTime deadline = DateTime.now().add(const Duration(days: 90));
 
@@ -870,7 +868,6 @@ class _IndicatorDraft {
     unitCtrl.text = ind.unit;
     targetCtrl.text = ind.target.toString();
     currentCtrl.text = ind.current.toString();
-    descCtrl.text = ind.actionDescription;
     timePerAction.text = ind.timePerAction.toString();
     deadline = ind.deadline;
     maxRepsPerDay = ind.maxRepsPerDay;
@@ -897,7 +894,6 @@ class _IndicatorDraft {
   /// This draft's saved values, for the form's unsaved-changes check.
   List<Object?> snapshot() => [
         nameCtrl.text,
-        descCtrl.text,
         unitCtrl.text,
         targetCtrl.text,
         currentCtrl.text,
@@ -912,7 +908,6 @@ class _IndicatorDraft {
     unitCtrl.dispose();
     targetCtrl.dispose();
     currentCtrl.dispose();
-    descCtrl.dispose();
     timePerAction.dispose();
   }
 
@@ -939,7 +934,7 @@ class _IndicatorDraft {
         ObjectiveId: objectiveId,
         name: nameCtrl.text.trim(),
         unit: unitCtrl.text.trim(),
-        actionDescription: descCtrl.text.trim(),
+        actionDescription: '',
         target: parseDecimal(targetCtrl.text)!,
         current: parseDecimal(currentCtrl.text) ?? 0,
         // A loaded indicator keeps its start; a new one starts today.
@@ -1066,17 +1061,6 @@ class _IndicatorDraftTileState extends State<_IndicatorDraftTile> {
           ),
           // No "Tipo de bloque" dropdown (cycle #41): Metric has no action
           // field, so its value was never saved and reset on every edit.
-          const SizedBox(height: 8),
-          TextFormField(
-            controller: d.descCtrl,
-            enabled: widget.enabled,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: l.actionDescription,
-              hintText: l.actionDescriptionHint,
-              isDense: true,
-            ),
-          ),
           const SizedBox(height: 8),
           Row(children: [
             Expanded(

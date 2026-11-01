@@ -2326,4 +2326,117 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'App';
+
+  @override
+  String get eventFinderTitle => 'Sib avvenimenti';
+
+  @override
+  String get eventFinderSearch => 'Fittex';
+
+  @override
+  String get eventFinderAllGoals => 'L-għanijiet kollha';
+
+  @override
+  String get eventFinderWhen => 'Meta';
+
+  @override
+  String get eventFinderWhere => 'Fejn';
+
+  @override
+  String get eventFinderAnyDay => 'Kwalunkwe jum';
+
+  @override
+  String get eventFinderWeekdays => 'Il-ġranet tal-ġimgħa';
+
+  @override
+  String get eventFinderPeriod => 'Dati';
+
+  @override
+  String get eventFinderThisWeekend => 'Dan il-weekend';
+
+  @override
+  String get eventFinderNext2Weeks => 'Il-ġimagħtejn li ġejjin';
+
+  @override
+  String get eventFinderThisMonth => 'Dan ix-xahar';
+
+  @override
+  String get eventFinderNext3Months => 'It-3 xhur li ġejjin';
+
+  @override
+  String get eventFinderDistance => 'Distanza';
+
+  @override
+  String get eventFinderAnyDistance => 'Kwalunkwe distanza';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Lista';
+
+  @override
+  String get eventFinderMap => 'Mappa';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Agħżel meta, fejn u liema għanijiet, imbagħad agħfas Fittex.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'L-ebda avveniment ma jaqbel ma\' dawn il-filtri.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km \'il bogħod';
+  }
+
+  @override
+  String get eventFinderApply => 'Applika';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online jew mhux fuq il-mappa: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Għad m\'hemmx avvenimenti għal dan l-għan. Agħfas Fittex biex issib xi wħud.';
+
+  @override
+  String get eventFinderSeeAll => 'Ara kollha';
+
+  @override
+  String get generateMonth => 'Oħloq ix-xahar';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Ippjana $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Kull jum mil-lum sa tmiem ix-xahar jiġi ppjanat bħal jum wieħed: is-sigħat tiegħek, ir-repetizzjonijiet meħtieġa, l-avvenimenti u l-mudell tal-ġimgħa tiegħek. Kull jum jgħodd ir-repetizzjonijiet tal-jiem ta\' qablu.';
+
+  @override
+  String get generateMonthKeepExisting => 'Żomm il-jiem diġà ppjanati';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Qed nippjana jum $done minn $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Jiem ippjanati: $count';
+  }
+
+  @override
+  String get generateMonthNothing =>
+      'Kull jum ta\' dan ix-xahar diġà kellu pjan.';
 }

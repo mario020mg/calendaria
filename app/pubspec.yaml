@@ -52,7 +52,8 @@ dependencies:
   device_calendar: ^4.3.3
   geolocator: ^14.0.2
   geocoding: ^4.0.0
-
+  latlong2: ^0.10.1
+  maplibre_gl: ^0.27.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

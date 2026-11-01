@@ -176,7 +176,6 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
         _section('📏', l.demoMetricsTitle, [
           for (final m in demo.metrics)
             _item(m.name, [
-              if (m.action.isNotEmpty) m.action,
               l.demoMetricLine(m.target, m.unit, m.minutesPerRep),
             ]),
         ]),

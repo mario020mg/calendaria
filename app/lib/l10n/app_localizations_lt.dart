@@ -2325,4 +2325,116 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Programa';
+
+  @override
+  String get eventFinderTitle => 'Rasti renginius';
+
+  @override
+  String get eventFinderSearch => 'Ieškoti';
+
+  @override
+  String get eventFinderAllGoals => 'Visi tikslai';
+
+  @override
+  String get eventFinderWhen => 'Kada';
+
+  @override
+  String get eventFinderWhere => 'Kur';
+
+  @override
+  String get eventFinderAnyDay => 'Bet kuri diena';
+
+  @override
+  String get eventFinderWeekdays => 'Savaitės dienos';
+
+  @override
+  String get eventFinderPeriod => 'Datos';
+
+  @override
+  String get eventFinderThisWeekend => 'Šį savaitgalį';
+
+  @override
+  String get eventFinderNext2Weeks => 'Artimiausios 2 savaitės';
+
+  @override
+  String get eventFinderThisMonth => 'Šį mėnesį';
+
+  @override
+  String get eventFinderNext3Months => 'Artimiausi 3 mėnesiai';
+
+  @override
+  String get eventFinderDistance => 'Atstumas';
+
+  @override
+  String get eventFinderAnyDistance => 'Bet koks atstumas';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Sąrašas';
+
+  @override
+  String get eventFinderMap => 'Žemėlapis';
+
+  @override
+  String get eventFinderOnline => 'Internete';
+
+  @override
+  String get eventFinderEmpty =>
+      'Pasirinkite kada, kur ir kokius tikslus, tada palieskite Ieškoti.';
+
+  @override
+  String get eventFinderNoMatch => 'Nėra renginių, atitinkančių šiuos filtrus.';
+
+  @override
+  String eventFinderAway(int km) {
+    return 'Už $km km';
+  }
+
+  @override
+  String get eventFinderApply => 'Taikyti';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Internete arba ne žemėlapyje: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Šiam tikslui renginių dar nėra. Palieskite Ieškoti, kad rastumėte.';
+
+  @override
+  String get eventFinderSeeAll => 'Žiūrėti visus';
+
+  @override
+  String get generateMonth => 'Sukurti mėnesį';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Planuoti $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Kiekviena diena nuo šiandien iki mėnesio pabaigos planuojama kaip atskira diena: tavo valandos, reikiami kartojimai, renginiai ir tavo savaitės šablonas. Kiekviena diena įskaito ankstesnių dienų kartojimus.';
+
+  @override
+  String get generateMonthKeepExisting => 'Palikti jau suplanuotas dienas';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Planuojama $done diena iš $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Suplanuota dienų: $count';
+  }
+
+  @override
+  String get generateMonthNothing =>
+      'Kiekviena šio mėnesio diena jau turėjo planą.';
 }

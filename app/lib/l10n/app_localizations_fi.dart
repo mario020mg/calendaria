@@ -2324,4 +2324,117 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Sovellus';
+
+  @override
+  String get eventFinderTitle => 'Etsi tapahtumia';
+
+  @override
+  String get eventFinderSearch => 'Hae';
+
+  @override
+  String get eventFinderAllGoals => 'Kaikki tavoitteet';
+
+  @override
+  String get eventFinderWhen => 'Milloin';
+
+  @override
+  String get eventFinderWhere => 'Missä';
+
+  @override
+  String get eventFinderAnyDay => 'Mikä tahansa päivä';
+
+  @override
+  String get eventFinderWeekdays => 'Viikonpäivät';
+
+  @override
+  String get eventFinderPeriod => 'Päivämäärät';
+
+  @override
+  String get eventFinderThisWeekend => 'Tämä viikonloppu';
+
+  @override
+  String get eventFinderNext2Weeks => 'Seuraavat 2 viikkoa';
+
+  @override
+  String get eventFinderThisMonth => 'Tämä kuukausi';
+
+  @override
+  String get eventFinderNext3Months => 'Seuraavat 3 kuukautta';
+
+  @override
+  String get eventFinderDistance => 'Etäisyys';
+
+  @override
+  String get eventFinderAnyDistance => 'Mikä tahansa etäisyys';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Luettelo';
+
+  @override
+  String get eventFinderMap => 'Kartta';
+
+  @override
+  String get eventFinderOnline => 'Verkossa';
+
+  @override
+  String get eventFinderEmpty =>
+      'Valitse milloin, missä ja mitkä tavoitteet ja napauta Hae.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'Mikään tapahtuma ei vastaa näitä suodattimia.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km päässä';
+  }
+
+  @override
+  String get eventFinderApply => 'Käytä';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Verkossa tai ei kartalla: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Tälle tavoitteelle ei ole vielä tapahtumia. Napauta Hae löytääksesi.';
+
+  @override
+  String get eventFinderSeeAll => 'Näytä kaikki';
+
+  @override
+  String get generateMonth => 'Luo kuukausi';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Suunnittele $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Jokainen päivä tästä päivästä kuun loppuun suunnitellaan kuin yksittäinen päivä: tuntisi, tarvittavat toistot, tapahtumat ja viikkopohjasi. Jokainen päivä ottaa huomioon edellisten päivien toistot.';
+
+  @override
+  String get generateMonthKeepExisting => 'Säilytä jo suunnitellut päivät';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Suunnitellaan päivää $done/$total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Suunniteltuja päiviä: $count';
+  }
+
+  @override
+  String get generateMonthNothing =>
+      'Kuukauden jokaisella päivällä oli jo suunnitelma.';
 }

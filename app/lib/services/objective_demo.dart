@@ -10,15 +10,14 @@ import 'auth_service.dart';
 import 'billing_service.dart';
 import 'server_status.dart';
 
-/// One metric of the demo: what one rep is and how many until the deadline.
+/// One metric of the demo: its name and how many reps until the deadline.
 class DemoMetric {
   final String name;
-  final String action;
   final String unit;
   final int target;
   final int minutesPerRep;
   const DemoMetric(
-      this.name, this.action, this.unit, this.target, this.minutesPerRep);
+      this.name, this.unit, this.target, this.minutesPerRep);
 }
 
 class DemoStep {
@@ -56,7 +55,6 @@ class ObjectiveDemo {
         for (final m in _list('metrics'))
           DemoMetric(
               _s(m['name']),
-              _s(m['action']),
               _s(m['unit']),
               (m['target'] as num?)?.round() ?? 1,
               (m['minutesPerRep'] as num?)?.round() ?? 30),
@@ -92,7 +90,7 @@ class ObjectiveDemo {
             ObjectiveId: 0,
             name: m.name,
             unit: m.unit,
-            actionDescription: m.action,
+            actionDescription: '',
             target: m.target.toDouble(),
             startDate: now,
             deadline: deadline,

@@ -1,17 +1,27 @@
+import 'package:flutter/foundation.dart';
+
 import '../../models/models.dart';
+import '../../services/calendar_engine/time_utils.dart';
 import '../../services/calendar_sync_service.dart';
+import '../../services/month_widget.dart';
 import '../../services/plan_notifications.dart';
 import '../../services/progress_widget.dart';
 import '../../services/today_widget.dart';
 import '../app_database.dart';
 import '../change_tracker.dart';
 import 'objective_dao.dart';
+import 'user_config_dao.dart';
 
 class DayPlanDao {
   DayPlanDao(this._appDb);
   final AppDatabase _appDb;
 
+  /// [date]'s plan, its blocks in the day's order: after midnight last when
+  /// the usable hours run past it (`TimeUtils.planMinute`).
   Future<DayPlan?> getPlanForDate(DateTime date) async {
+    // Fresh usable hours, for the order below and for every caller that
+    // compares the plan's times.
+    await _refreshHours();
     final d = await _appDb.db;
     final dateStr = date.toIso8601String().substring(0, 10);
     final rows = await d.query('day_plans',
@@ -22,7 +32,30 @@ class DayPlanDao {
         where: 'plan_id = ? AND deleted = 0',
         whereArgs: [plan.id],
         orderBy: 'start ASC');
-    return plan.copyWith(blocks: blocks.map(DayBlock.fromMap).toList());
+    return plan.copyWith(blocks: sortedByDay(blocks.map(DayBlock.fromMap)));
+  }
+
+  /// Reads the usable hours so TimeUtils knows whether the day runs past
+  /// midnight. Best effort: a plan still loads and saves without them.
+  Future<void> _refreshHours() async {
+    try {
+      await UserConfigDao(_appDb).getConfig();
+    } catch (e) {
+      debugPrint('DayPlanDao: usable hours not read: $e');
+    }
+  }
+
+  /// [blocks] by start in the plan's day (stable, so equal starts keep
+  /// their order).
+  static List<DayBlock> sortedByDay(Iterable<DayBlock> blocks) {
+    final list = blocks.toList();
+    final keyed = [for (var i = 0; i < list.length; i++) (i, list[i])]
+      ..sort((a, b) {
+        final c = TimeUtils.planMinute(a.$2.start)
+            .compareTo(TimeUtils.planMinute(b.$2.start));
+        return c != 0 ? c : a.$1.compareTo(b.$1);
+      });
+    return [for (final (_, b) in keyed) b];
   }
 
   // The blocks are replaced in one transaction, so an error or app kill
@@ -33,6 +66,9 @@ class DayPlanDao {
   // whose reps stay counted. The returned DayPlan carries each block's
   // real id.
   Future<DayPlan> savePlan(DayPlan plan) async {
+    // Fresh usable hours: reminders and calendar events after midnight go
+    // on the next date.
+    await _refreshHours();
     final d = await _appDb.db;
     final tracker = await ChangeTracker.instance.ready(d);
     final dateStr = plan.targetDate.toIso8601String().substring(0, 10);
@@ -108,6 +144,8 @@ class DayPlanDao {
     TodayWidget.instance.refresh();
     // The Progress widget shows the reps due today (no-op until started).
     ProgressWidget.instance.refresh();
+    // The Month widget ticks the days whose goal blocks are all done.
+    MonthWidget.instance.refresh();
     return saved;
   }
 
@@ -118,9 +156,12 @@ class DayPlanDao {
   /// can't add its reps twice (say, from the widget and a notification at
   /// once, or the app showing a stale state). [now] is for tests.
   Future<bool> setBlockDone(int blockId, bool done, {DateTime? now}) async {
+    // Fresh usable hours: until a day that runs past midnight ends, its
+    // plan is still today's.
+    await _refreshHours();
     final d = await _appDb.db;
     final t = await ChangeTracker.instance.ready(d);
-    final today = (now ?? DateTime.now());
+    final today = TimeUtils.planDay(now ?? DateTime.now());
     final changed = await d.transaction((txn) async {
       final rows = await txn.rawQuery(
         'SELECT b.is_done, b.metric_id, b.reps, p.target_date '
@@ -147,6 +188,7 @@ class DayPlanDao {
     if (done) PlanNotifications.instance.cancelBlock(blockId);
     TodayWidget.instance.refresh();
     ProgressWidget.instance.refresh();
+    MonthWidget.instance.refresh();
     return true;
   }
 
@@ -166,6 +208,34 @@ class DayPlanDao {
     return {
       for (final row in rows)
         DateTime.parse((row['target_date'] as String).substring(0, 10)),
+    };
+  }
+
+  /// For each day between [from] and [to] (both inclusive, date only) whose
+  /// plan works on a goal: its goal blocks (those with an indicator) and
+  /// how many of them are done, keyed by `yyyy-MM-dd`. Used by the Month
+  /// widget, so no blocks are read.
+  Future<Map<String, ({int total, int done})>> getGoalBlockCountsBetween(
+      DateTime from, DateTime to) async {
+    final d = await _appDb.db;
+    final rows = await d.rawQuery(
+      'SELECT p.target_date AS day, COUNT(b.id) AS total, '
+      'SUM(b.is_done) AS done '
+      'FROM day_plans p JOIN day_blocks b ON b.plan_id = p.id '
+      'WHERE p.deleted = 0 AND b.deleted = 0 AND b.metric_id IS NOT NULL '
+      'AND p.target_date >= ? AND p.target_date <= ? '
+      'GROUP BY p.target_date',
+      [
+        from.toIso8601String().substring(0, 10),
+        to.toIso8601String().substring(0, 10),
+      ],
+    );
+    return {
+      for (final row in rows)
+        (row['day'] as String).substring(0, 10): (
+          total: (row['total'] as num?)?.toInt() ?? 0,
+          done: (row['done'] as num?)?.toInt() ?? 0,
+        ),
     };
   }
 

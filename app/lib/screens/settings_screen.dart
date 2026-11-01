@@ -26,29 +26,26 @@ import 'onboarding_screen.dart';
 import 'premium_screen.dart';
 import 'sign_in_screen.dart';
 
-/// Returns an error message if [end] is not strictly after [start]
-/// (compared by total minutes), or `null` if the window is valid.
+/// Returns an error message if the usable window [start]–[end] is empty or
+/// doesn't sit inside [wake]–[bed], or `null` if it is valid.
 ///
-/// `TimeUtils.usableMinutes` (lib/services/calendar_engine/time_utils.dart)
-/// computes `end - start` in raw minutes -- an overnight-style window (e.g.
-/// start 22:00, end 06:00) or an accidental equal-time save used to
-/// silently produce a negative or zero usable-minutes value with no
-/// feedback, corrupting the AI context, the activation-level minute
-/// bounds, and the generate-plan sheet's displayed hour ranges (cycle #26
-/// fix). Scoped to the usable-day window only -- the energy peak/valley
-/// pairs are purely descriptive strings in the AI context with no
-/// minute-math consumer. The window must also sit inside [wake]–[bed]; a
-/// [bed] at or before [wake] counts as after midnight. The message is in
-/// [l]'s language (the device's when omitted).
+/// An [end] before [start] runs past midnight (09:00–01:00), like a [bed]
+/// at or before [wake]: the planner reads those times as the end of the day
+/// that began at [start] (see `TimeUtils.planMinute`). An [end] equal to
+/// [start] would leave no time at all. Scoped to the usable-day window
+/// only -- the energy peak/valley pairs are purely descriptive strings in
+/// the AI context with no minute-math consumer. The message is in [l]'s
+/// language (the device's when omitted).
 String? validateUsableWindow(
     TimeOfDay start, TimeOfDay end, TimeOfDay wake, TimeOfDay bed,
     [AppLocalizations? l]) {
   int minutes(TimeOfDay t) => t.hour * 60 + t.minute;
   final startMinutes = minutes(start);
-  final endMinutes = minutes(end);
-  if (endMinutes <= startMinutes) {
+  var endMinutes = minutes(end);
+  if (endMinutes == startMinutes) {
     return (l ?? deviceL10n()).settingsWindowError;
   }
+  if (endMinutes < startMinutes) endMinutes += 24 * 60;
   final wakeMinutes = minutes(wake);
   var bedMinutes = minutes(bed);
   if (bedMinutes <= wakeMinutes) bedMinutes += 24 * 60;

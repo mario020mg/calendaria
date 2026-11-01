@@ -2338,4 +2338,117 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Aip';
+
+  @override
+  String get eventFinderTitle => 'Aimsigh imeachtaí';
+
+  @override
+  String get eventFinderSearch => 'Cuardaigh';
+
+  @override
+  String get eventFinderAllGoals => 'Gach sprioc';
+
+  @override
+  String get eventFinderWhen => 'Cathain';
+
+  @override
+  String get eventFinderWhere => 'Cén áit';
+
+  @override
+  String get eventFinderAnyDay => 'Aon lá';
+
+  @override
+  String get eventFinderWeekdays => 'Laethanta na seachtaine';
+
+  @override
+  String get eventFinderPeriod => 'Dátaí';
+
+  @override
+  String get eventFinderThisWeekend => 'An deireadh seachtaine seo';
+
+  @override
+  String get eventFinderNext2Weeks => 'An 2 sheachtain seo chugainn';
+
+  @override
+  String get eventFinderThisMonth => 'An mhí seo';
+
+  @override
+  String get eventFinderNext3Months => 'Na 3 mhí seo chugainn';
+
+  @override
+  String get eventFinderDistance => 'Fad';
+
+  @override
+  String get eventFinderAnyDistance => 'Aon fhad';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Liosta';
+
+  @override
+  String get eventFinderMap => 'Léarscáil';
+
+  @override
+  String get eventFinderOnline => 'Ar líne';
+
+  @override
+  String get eventFinderEmpty =>
+      'Roghnaigh cathain, cén áit agus cé na spriocanna, ansin tapáil Cuardaigh.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'Níl imeacht ar bith a oireann do na scagairí seo.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km uait';
+  }
+
+  @override
+  String get eventFinderApply => 'Cuir i bhfeidhm';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Ar líne nó gan a bheith ar an léarscáil: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Níl imeachtaí ann don sprioc seo fós. Tapáil Cuardaigh chun cuid a aimsiú.';
+
+  @override
+  String get eventFinderSeeAll => 'Féach ar gach ceann';
+
+  @override
+  String get generateMonth => 'Gin mí';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Pleanáil $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Pleanáiltear gach lá ó inniu go deireadh na míosa ar nós lá aonair: d\'uaireanta, na hathrá atá le déanamh, imeachtaí agus do theimpléad seachtaine. Áiríonn gach lá athrá na laethanta roimhe.';
+
+  @override
+  String get generateMonthKeepExisting =>
+      'Coinnigh na laethanta atá pleanáilte cheana';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Lá $done de $total á phleanáil…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Laethanta pleanáilte: $count';
+  }
+
+  @override
+  String get generateMonthNothing => 'Bhí plean ag gach lá den mhí seo cheana.';
 }

@@ -3988,6 +3988,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'App'**
   String get settingsGroupApp;
+
+  /// No description provided for @eventFinderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find events'**
+  String get eventFinderTitle;
+
+  /// No description provided for @eventFinderSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get eventFinderSearch;
+
+  /// No description provided for @eventFinderAllGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'All goals'**
+  String get eventFinderAllGoals;
+
+  /// No description provided for @eventFinderWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get eventFinderWhen;
+
+  /// No description provided for @eventFinderWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get eventFinderWhere;
+
+  /// No description provided for @eventFinderAnyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Any day'**
+  String get eventFinderAnyDay;
+
+  /// No description provided for @eventFinderWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of the week'**
+  String get eventFinderWeekdays;
+
+  /// No description provided for @eventFinderPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get eventFinderPeriod;
+
+  /// No description provided for @eventFinderThisWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekend'**
+  String get eventFinderThisWeekend;
+
+  /// No description provided for @eventFinderNext2Weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 2 weeks'**
+  String get eventFinderNext2Weeks;
+
+  /// No description provided for @eventFinderThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get eventFinderThisMonth;
+
+  /// No description provided for @eventFinderNext3Months.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 3 months'**
+  String get eventFinderNext3Months;
+
+  /// No description provided for @eventFinderDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get eventFinderDistance;
+
+  /// No description provided for @eventFinderAnyDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Any distance'**
+  String get eventFinderAnyDistance;
+
+  /// No description provided for @eventFinderKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String eventFinderKm(int km);
+
+  /// No description provided for @eventFinderList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get eventFinderList;
+
+  /// No description provided for @eventFinderMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get eventFinderMap;
+
+  /// No description provided for @eventFinderOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get eventFinderOnline;
+
+  /// No description provided for @eventFinderEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose when, where and which goals, then tap Search.'**
+  String get eventFinderEmpty;
+
+  /// No description provided for @eventFinderNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No events match these filters.'**
+  String get eventFinderNoMatch;
+
+  /// No description provided for @eventFinderAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String eventFinderAway(int km);
+
+  /// No description provided for @eventFinderApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get eventFinderApply;
+
+  /// No description provided for @eventFinderNotOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Online or not on the map: {count}'**
+  String eventFinderNotOnMap(int count);
+
+  /// No description provided for @eventFinderNoEventsForGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'No events for this goal yet. Tap Search to look for some.'**
+  String get eventFinderNoEventsForGoal;
+
+  /// No description provided for @eventFinderSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get eventFinderSeeAll;
+
+  /// No description provided for @generateMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate month'**
+  String get generateMonth;
+
+  /// No description provided for @generateMonthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan {month}'**
+  String generateMonthTitle(String month);
+
+  /// No description provided for @generateMonthIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day from today to the end of the month is planned like a single day: your hours, the reps due, events and your week template. Each day counts the reps of the days before it.'**
+  String get generateMonthIntro;
+
+  /// No description provided for @generateMonthKeepExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep days already planned'**
+  String get generateMonthKeepExisting;
+
+  /// No description provided for @generateMonthProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning day {done} of {total}…'**
+  String generateMonthProgress(int done, int total);
+
+  /// No description provided for @generateMonthDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Days planned: {count}'**
+  String generateMonthDone(int count);
+
+  /// No description provided for @generateMonthNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day of this month already had a plan.'**
+  String get generateMonthNothing;
 }
 
 class _AppLocalizationsDelegate

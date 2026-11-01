@@ -409,11 +409,14 @@ Always build the day in this order. daily_process already has the numbers
 for steps 1–5; follow them, don't recompute them.
 
 1. TIME AVAILABLE: usable_start–usable_end, at most target_active_max active
-   minutes at today's activation level.
+   minutes at today's activation level. A usable_end earlier than
+   usable_start runs past midnight (09:00–01:00): blocks after midnight
+   belong to this plan, written with their clock time ("00:30"), and come
+   after the evening's.
 2. REPS DUE TODAY: indicator_sessions lists, per indicator, the reps_today
    needed to reach its target by its deadline. This is the ONLY work to
    schedule besides steps 4–5. Do NOT invent tasks. Each session has:
-   indicator_id, action_description, reps_today, minutes_per_rep,
+   indicator_id, name, reps_today, minutes_per_rep,
    minutes_today, urgency (the same numbers appear per metric under
    objectives as allocated_reps_today / allocated_minutes_today).
 3. TIME THEY TAKE: minutes_today per session (reps × minutes_per_rep).
@@ -439,16 +442,16 @@ for steps 1–5; follow them, don't recompute them.
      fraction: that fraction goes in its last block.
    - Every indicator block must set "kind": "indicator", its "indicator_id"
      and its "reps".
-   - Higher urgency = earlier in the day. Cognitively demanding indicators
-     (learning, work, creative) go in energy_peak; lighter ones (admin,
-     personal) in energy_valley.
+   - Mental indicators (learning, work, creative, admin) start in
+     energy_peak; exercise starts in energy_valley; the rest anywhere.
+     Higher urgency gets the first pick of those hours.
    - Choose the block action (from the allowed action list) that best fits
-     the action_description.
-   - Keep similar work together: all mental blocks (learning, work,
-     creative, admin) back to back, all physical ones (exercise) back to
-     back. Never alternate them (no chess between two workouts). All
-     blocks of one indicator go together before the next indicator starts
-     (chess, then German — never chess, German, chess).
+     the indicator's name.
+   - Keep similar work together: all mental blocks back to back, all
+     physical ones (exercise) back to back. Never alternate them (no chess
+     between two workouts). All blocks of one objective go together before
+     the next objective starts (chess, then German — never chess, German,
+     chess), its indicators one after the other.
    - Between long indicator sessions you may add short rest blocks (at most
      15 min, "kind": "rest").
    - Respect transition_buffer between blocks.
@@ -632,6 +635,7 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
     Set<int> doneIndices = const {},
     Locale? locale,
   }) {
+    TimeUtils.useConfig(cfg);
     final blocks = plan.blocks;
     if (blockIndex < 0 || blockIndex >= blocks.length) return plan;
     bool isDone(int i) => blocks[i].isDone || doneIndices.contains(i);
@@ -739,7 +743,7 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
           reps: fitReps,
           description: fitReps == reps
               ? null
-              : '${_fmtReps(fitReps!)} × ${_repLabel(b)}',
+              : _repTitle(fitReps!, _repLabel(b)),
         ));
         cursor = start + minutes;
       }
@@ -783,6 +787,11 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
     );
   }
 
+  /// An indicator block's title for [reps] whole reps: "3 × Chess problems",
+  /// or just "Chess problems" for one, so the plan reads at a glance.
+  static String _repTitle(double reps, String label) =>
+      reps == 1 ? label : '${_fmtReps(reps)} × $label';
+
   /// An indicator block's title without its rep count: "3 × Chess
   /// problems" → "Chess problems", "Reading · 2.5 pages" → "Reading".
   static String _repLabel(DayBlock b) {
@@ -821,22 +830,26 @@ for a token effort. Build them in four steps:
    never shrink the work to make it look easy. Otherwise "warning" is "".
 4. Metrics: every profile attribute is built by at least one metric, and
    each metric must be:
-   - one concrete action that the user can start without thinking ("Run 5
-     km at an easy pace", not "Improve endurance"; "Learn 20 new words with
-     flashcards", not "Study vocabulary"), using the methods that work best
-     for this kind of goal (spaced repetition, progressive overload, past
-     exam papers, deliberate practice on weak points, real use of the
-     skill...);
-   - progressive: when it should get harder over time, the action says how
-     ("add 1 km every 2 weeks", "move to B1 texts after lesson 40");
+   - one concrete action that the user can start without thinking ("Easy 5
+     km run", not "Improve endurance"; "20 flashcards", not "Study
+     vocabulary"), using the methods that work best for this kind of goal
+     (spaced repetition, past exam papers, deliberate practice on weak
+     points, real use of the skill...);
+   - simple to follow through: one repetition is the same small action
+     every time, done in one sitting, with nothing to plan or decide on the
+     day. When the work must get harder, make the harder stage its own
+     metric ("Easy 5 km run", then "Easy 10 km run");
    - countable: one repetition is one unit, and the target says how many
      until the deadline;
    - directly causal: doing every repetition makes the goal very likely. No
      vague, decorative, "track your progress", "think about" or "review
-     your goals" metrics.
+     your goals" metrics; the checkpoint below is the only test allowed.
    Include exactly one checkpoint metric ("checkpoint": true) that tests
    the goal itself at regular intervals (a mock exam, a timed run, a real
    conversation, a weigh-in), so a plan that isn't working shows up early.
+   Each metric's "name" is that action, the only text the user sees, read at
+   a glance like a to-do: 2 to 4 words, at most 30 characters ("Easy 5 km
+   run", "20 flashcards", "Install one window").
 learning_rate: how much quicker a repetition gets with practice, as the
 exponent b of the power law of practice (repetition n takes
 minutes_per_unit × n^-b; minutes_per_unit is the FIRST repetition's time).
@@ -940,8 +953,6 @@ Return ONLY valid JSON, no markdown:
       "name": "Short name for the metric",
       "unit": "problems|books|sessions|hours|km…",
       "target": 10000,
-      "action_type": "work|exercise|learning|creative|personal|admin",
-      "action_description": "What exactly the person does in a session",
       "minutes_per_unit": 3,
       "once_per_day": false,
       "checkpoint": false,
@@ -950,19 +961,17 @@ Return ONLY valid JSON, no markdown:
   ]
 }
 
-action_type must be one of: work, meeting, exercise, meal, learning, admin, creative, rest, free, commute, personal.
 minutes_per_unit is how many minutes of focused work yield one unit of progress.
 once_per_day: true when doing it more than once on the same day makes no
 sense (a daily habit such as "drink 2 l of water", "take the vitamins",
 "sleep 8 hours"); its target is then the number of days.
-Write start, profile, dose, warning, name, unit and action_description in
-the language the user prompt's LANGUAGE line names; keep JSON keys and
-action_type values in English.
+Write start, profile, dose, warning, name and unit in
+the language the user prompt's LANGUAGE line names; keep JSON keys in
+English.
 ''';
 
   /// Returns raw metric maps with keys:
-  /// name, unit, target, action_type, action_description, minutes_per_unit.
-  /// `action_type` is not saved (Metric has no such field); callers ignore it.
+  /// name, unit, target, minutes_per_unit.
   /// Every map also carries `sequential`: true when the AI says the metrics
   /// must be done in the returned order (a step-by-step objective, see
   /// Objective.sequential). The form screen converts these into
@@ -1164,7 +1173,7 @@ objective. Never invent goals they didn't write, and never merge two
 different goals into one.
 
 For each objective:
-- name: short, in the user's language.
+- name: short.
 - unit and goal: what is measured and the number to reach (e.g. "kg", 10).
 - deadline: "YYYY-MM-DD". Use the user's date if they gave one; otherwise
   pick a realistic one after today.
@@ -1196,7 +1205,6 @@ Return ONLY valid JSON, no markdown:
           "name": "Short name for the metric",
           "unit": "sessions|pages|km…",
           "target": 60,
-          "action_description": "What exactly the person does in a session",
           "minutes_per_unit": 45,
           "once_per_day": false,
           "checkpoint": false,
@@ -1213,7 +1221,7 @@ once_per_day: true when doing the metric more than once on the same day makes
 no sense (a daily habit such as "drink 2 l of water", "take the vitamins",
 "sleep 8 hours"); its target is then the number of days.
 Write every text (start, profile, name, description, unit, dose, warning,
-metric names and action_description) in the language the user prompt's LANGUAGE line names;
+metric names) in the language the user prompt's LANGUAGE line names;
 keep JSON keys in English.
 ''';
 
@@ -1284,7 +1292,7 @@ keep JSON keys in English.
           ObjectiveId: 0,
           name: name,
           unit: map['unit']?.toString() ?? '',
-          actionDescription: map['action_description']?.toString() ?? '',
+          actionDescription: '',
           target: target,
           startDate: today,
           deadline: deadline,
@@ -1456,6 +1464,9 @@ keep JSON keys in English.
     Map<String, dynamic> ctx,
     UserConfig cfg,
   ) {
+    // Times after midnight are the end of the day when [cfg]'s usable
+    // hours run past it.
+    TimeUtils.useConfig(cfg);
     final clean = _stripMarkdownFences(raw);
     final Map<String, dynamic> data;
     try {
@@ -2156,7 +2167,7 @@ keep JSON keys in English.
           end: _addMinutes(start, (reps * s.minutesPerRep - 1e-9).ceil()),
           action: b.action,
           description: _isWholeReps(reps)
-              ? '${_fmtReps(reps)} × ${s.label}'
+              ? _repTitle(reps, s.label)
               : '${s.label} · ${_fmtReps(reps)} ${s.unit}',
           priority: b.priority,
           origin: 'indicator',
@@ -2371,6 +2382,9 @@ keep JSON keys in English.
       if (start == null || end == null) continue;
       final s = start.clamp(0, 24 * 60);
       final e = end.clamp(0, 24 * 60);
+      // Before the day's end after midnight: the night before, which isn't
+      // this plan's (its clock times would read as the end of the day).
+      if (s <= TimeUtils.nextDayUntil) continue;
       if (e > s) out.add((s, e));
     }
     return out..sort((a, b) => a.$1.compareTo(b.$1));
@@ -2560,8 +2574,14 @@ keep JSON keys in English.
     }
   }
 
+  /// Back to a clock time. Up to the end of a day that runs past midnight
+  /// (`TimeUtils.nextDayUntil`), minutes 1440 and up are the next day's
+  /// clock (1470 → 00:30); otherwise the day ends at 23:59.
   static TimeOfDay _fromMinutes(int m) {
-    final clamped = m.clamp(0, 24 * 60 - 1);
+    final last = TimeUtils.nextDayUntil < 0
+        ? 24 * 60 - 1
+        : 24 * 60 + TimeUtils.nextDayUntil;
+    final clamped = m.clamp(0, last) % (24 * 60);
     return TimeOfDay(hour: clamped ~/ 60, minute: clamped % 60);
   }
 
@@ -2589,7 +2609,10 @@ keep JSON keys in English.
     return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
   }
 
-  static int _minutesOf(TimeOfDay t) => t.hour * 60 + t.minute;
+  /// Minutes of the plan's day: past 1440 after midnight when the usable
+  /// hours run past it (see `TimeUtils.planMinute`), so 00:30 comes after
+  /// 23:00 in every comparison below.
+  static int _minutesOf(TimeOfDay t) => TimeUtils.planMinute(t);
 
   static String _formatTime(TimeOfDay t) =>
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
@@ -2619,9 +2642,7 @@ keep JSON keys in English.
   }
 
   static int _compareByStart(DayBlock a, DayBlock b) {
-    final am = a.start.hour * 60 + a.start.minute;
-    final bm = b.start.hour * 60 + b.start.minute;
-    return am.compareTo(bm);
+    return _minutesOf(a.start).compareTo(_minutesOf(b.start));
   }
 }
 
@@ -2648,9 +2669,7 @@ class _SessionSpec {
       : metricId = r['metric_id'] as int,
         objectiveId = r['objective_id'] as int?,
         name = r['name']?.toString() ?? '',
-        label = (r['action_description']?.toString().trim() ?? '').isNotEmpty
-            ? r['action_description'].toString().trim()
-            : r['name']?.toString() ?? '',
+        label = r['name']?.toString() ?? '',
         unit = r['unit']?.toString() ?? '',
         reps = (r['reps_today'] as num).toDouble(),
         requiredReps =

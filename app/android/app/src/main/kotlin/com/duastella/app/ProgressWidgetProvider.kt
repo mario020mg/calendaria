@@ -9,9 +9,6 @@ import android.content.Intent
 import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 // The "Progress" home-screen widget (lib/services/progress_widget.dart): one
 // goal's indicator progress (percentage + bar) and its reps due today. The
@@ -87,8 +84,9 @@ class ProgressWidgetProvider : AppWidgetProvider() {
                 context.getString(R.string.progress_widget_pct, pct))
             views.setProgressBar(R.id.bar, 100, pct, false)
 
-            // Today's reps only count while the data is today's.
-            val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            // Today's reps only count while the data is today's (past
+            // midnight of usable hours that run past it, the day before's).
+            val today = PlanDay.now(data.optInt("nextDayUntil", -1)).first
             val due = goal.optString("due", "0")
             val dueText = if (data.optString("day") != today || due == "0") {
                 context.getString(R.string.progress_widget_no_due)

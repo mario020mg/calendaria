@@ -43,6 +43,11 @@ object WidgetBackground {
                         if (json != null) ProgressWidgetProvider.store(app, json)
                         result.success(null)
                     }
+                    "updateMonth" -> {
+                        val json = call.arguments as? String
+                        if (json != null) MonthWidgetProvider.store(app, json)
+                        result.success(null)
+                    }
                     "finished" -> {
                         result.success(null)
                         main.post(finish)

@@ -2315,4 +2315,118 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'App';
+
+  @override
+  String get eventFinderTitle => 'Find begivenheder';
+
+  @override
+  String get eventFinderSearch => 'Søg';
+
+  @override
+  String get eventFinderAllGoals => 'Alle mål';
+
+  @override
+  String get eventFinderWhen => 'Hvornår';
+
+  @override
+  String get eventFinderWhere => 'Hvor';
+
+  @override
+  String get eventFinderAnyDay => 'Alle dage';
+
+  @override
+  String get eventFinderWeekdays => 'Ugedage';
+
+  @override
+  String get eventFinderPeriod => 'Datoer';
+
+  @override
+  String get eventFinderThisWeekend => 'Denne weekend';
+
+  @override
+  String get eventFinderNext2Weeks => 'Næste 2 uger';
+
+  @override
+  String get eventFinderThisMonth => 'Denne måned';
+
+  @override
+  String get eventFinderNext3Months => 'Næste 3 måneder';
+
+  @override
+  String get eventFinderDistance => 'Afstand';
+
+  @override
+  String get eventFinderAnyDistance => 'Enhver afstand';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Liste';
+
+  @override
+  String get eventFinderMap => 'Kort';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Vælg hvornår, hvor og hvilke mål, og tryk så på Søg.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'Ingen begivenheder passer til disse filtre.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km væk';
+  }
+
+  @override
+  String get eventFinderApply => 'Anvend';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online eller ikke på kortet: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Ingen begivenheder for dette mål endnu. Tryk på Søg for at finde nogle.';
+
+  @override
+  String get eventFinderSeeAll => 'Se alle';
+
+  @override
+  String get generateMonth => 'Opret måned';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Planlæg $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Hver dag fra i dag til slutningen af måneden planlægges som en enkelt dag: dine timer, de gentagelser der skal til, begivenheder og din ugeskabelon. Hver dag medregner gentagelserne fra dagene før.';
+
+  @override
+  String get generateMonthKeepExisting =>
+      'Behold dage, der allerede er planlagt';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Planlægger dag $done af $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Planlagte dage: $count';
+  }
+
+  @override
+  String get generateMonthNothing =>
+      'Hver dag i denne måned havde allerede en plan.';
 }

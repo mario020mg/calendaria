@@ -50,6 +50,12 @@ class MainActivity : FlutterActivity() {
                             if (json != null) ProgressWidgetProvider.store(applicationContext, json)
                             result.success(null)
                         }
+                        // The Month widget (lib/services/month_widget.dart).
+                        "updateMonth" -> {
+                            val json = call.arguments as? String
+                            if (json != null) MonthWidgetProvider.store(applicationContext, json)
+                            result.success(null)
+                        }
                         "takeLaunchBlock" -> result.success(takeBlock(intent))
                         else -> result.notImplemented()
                     }

@@ -11,6 +11,7 @@ import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../utils/platform_support.dart';
+import 'calendar_engine/time_utils.dart';
 import 'block_done.dart';
 
 /// "Time to …" reminders: one local notification when each block of a saved
@@ -238,8 +239,9 @@ class PlanNotifications {
         }
         return;
       }
-      final plan =
-          await Repository.instance.dayPlan.getPlanForDate(DateTime.now());
+      await Repository.instance.userConfig.getConfig();
+      final plan = await Repository.instance.dayPlan
+          .getPlanForDate(TimeUtils.planDay(DateTime.now()));
       if (plan != null) await schedulePlan(plan);
     } catch (e) {
       debugPrint('PlanNotifications.setCoachMode failed: $e');
@@ -299,8 +301,9 @@ class PlanNotifications {
       for (final b in plan.blocks) {
         final id = b.id;
         if (id == null || b.isFree || b.isDone) continue;
-        final at = tz.TZDateTime(tz.local, plan.targetDate.year,
-            plan.targetDate.month, plan.targetDate.day, b.start.hour, b.start.minute);
+        // On the next date when the block is past midnight of a day that
+        // runs past it.
+        final at = _zoned(TimeUtils.momentOn(plan.targetDate, b.start));
         final task =
             b.description.isEmpty ? l.notifDefaultTitle : b.description;
         if (at.isAfter(now)) {
@@ -334,8 +337,7 @@ class PlanNotifications {
         // ...and a "still on it?" check-in when it should end, also for a
         // block already under way. A block ending at or before its start
         // runs past midnight.
-        var endAt = tz.TZDateTime(tz.local, plan.targetDate.year,
-            plan.targetDate.month, plan.targetDate.day, b.end.hour, b.end.minute);
+        var endAt = _zoned(TimeUtils.momentOn(plan.targetDate, b.end));
         if (!endAt.isAfter(at)) endAt = endAt.add(const Duration(days: 1));
         if (endAt.isAfter(now)) {
           await _plugin.zonedSchedule(
@@ -368,6 +370,10 @@ class PlanNotifications {
   }
 
   static String _dayKey(DateTime d) => d.toIso8601String().substring(0, 10);
+
+  /// [local] (wall-clock) in the device's time zone.
+  static tz.TZDateTime _zoned(DateTime local) => tz.TZDateTime(tz.local,
+      local.year, local.month, local.day, local.hour, local.minute);
 
   static String _hm(TimeOfDay t) =>
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';

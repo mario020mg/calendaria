@@ -92,9 +92,8 @@ class _IntroHoursPageState extends State<IntroHoursPage> {
     if (cfg == null || !mounted) return;
     final l = context.l10n;
     final from = _shift(wake, 30);
-    final until = _min(bed) > _min(wake)
-        ? _shift(bed, -30)
-        : const TimeOfDay(hour: 23, minute: 30);
+    // Past midnight when bedtime is: the plan's day runs until then.
+    final until = _shift(bed, -30);
     final error = awakeMinutes(wake, bed) < 120
         ? l.introHoursTooShort
         : validateUsableWindow(from, until, wake, bed, l);

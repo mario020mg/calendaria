@@ -4,6 +4,8 @@ import 'l10n/l10n.dart';
 import 'db/app_database.dart';
 import 'db/repository.dart';
 import 'screens/home_screen.dart';
+import 'services/calendar_engine/time_utils.dart';
+import 'services/month_widget.dart';
 import 'services/plan_notifications.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/auth_service.dart';
@@ -29,6 +31,8 @@ void main() async {
   TodayWidget.instance.start();
   // Android's Progress home-screen widget: every goal's progress.
   ProgressWidget.instance.start();
+  // Android's Month home-screen widget: the days whose goals were done.
+  MonthWidget.instance.start();
 }
 
 /// Entry point of the Today widget's "Done" button: `WidgetBackground.kt`
@@ -42,8 +46,10 @@ Future<void> _initNotifications() async {
   if (!PlatformSupport.notifications) return;
   await PlanNotifications.instance.init();
   try {
-    final plan =
-        await Repository.instance.dayPlan.getPlanForDate(DateTime.now());
+    // Until a day that runs past midnight ends, its plan is today's.
+    await Repository.instance.userConfig.getConfig();
+    final plan = await Repository.instance.dayPlan
+        .getPlanForDate(TimeUtils.planDay(DateTime.now()));
     if (plan != null) await PlanNotifications.instance.schedulePlan(plan);
   } catch (e) {
     debugPrint('Reminder scheduling at start failed: $e');

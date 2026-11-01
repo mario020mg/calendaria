@@ -2329,4 +2329,116 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'App';
+
+  @override
+  String get eventFinderTitle => 'Evenementen zoeken';
+
+  @override
+  String get eventFinderSearch => 'Zoeken';
+
+  @override
+  String get eventFinderAllGoals => 'Alle doelen';
+
+  @override
+  String get eventFinderWhen => 'Wanneer';
+
+  @override
+  String get eventFinderWhere => 'Waar';
+
+  @override
+  String get eventFinderAnyDay => 'Elke dag';
+
+  @override
+  String get eventFinderWeekdays => 'Dagen van de week';
+
+  @override
+  String get eventFinderPeriod => 'Datums';
+
+  @override
+  String get eventFinderThisWeekend => 'Dit weekend';
+
+  @override
+  String get eventFinderNext2Weeks => 'Komende 2 weken';
+
+  @override
+  String get eventFinderThisMonth => 'Deze maand';
+
+  @override
+  String get eventFinderNext3Months => 'Komende 3 maanden';
+
+  @override
+  String get eventFinderDistance => 'Afstand';
+
+  @override
+  String get eventFinderAnyDistance => 'Elke afstand';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Lijst';
+
+  @override
+  String get eventFinderMap => 'Kaart';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Kies wanneer, waar en welke doelen, en tik dan op Zoeken.';
+
+  @override
+  String get eventFinderNoMatch =>
+      'Geen evenementen die bij deze filters passen.';
+
+  @override
+  String eventFinderAway(int km) {
+    return '$km km verderop';
+  }
+
+  @override
+  String get eventFinderApply => 'Toepassen';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online of niet op de kaart: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Nog geen evenementen voor dit doel. Tik op Zoeken om ze te vinden.';
+
+  @override
+  String get eventFinderSeeAll => 'Alles bekijken';
+
+  @override
+  String get generateMonth => 'Maand genereren';
+
+  @override
+  String generateMonthTitle(String month) {
+    return '$month plannen';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Elke dag van vandaag tot het einde van de maand wordt gepland zoals één dag: je uren, de herhalingen die nodig zijn, evenementen en je weeksjabloon. Elke dag telt de herhalingen van de dagen ervoor mee.';
+
+  @override
+  String get generateMonthKeepExisting => 'Al geplande dagen behouden';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Dag $done van $total plannen…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Geplande dagen: $count';
+  }
+
+  @override
+  String get generateMonthNothing => 'Elke dag van deze maand had al een plan.';
 }

@@ -1,4 +1,5 @@
 import '../../models/models.dart';
+import 'time_utils.dart';
 
 /// Analyses an already-built schedule (list of DayBlocks) for properties
 /// like how many times the user context-switches between actions.
@@ -14,8 +15,8 @@ class ScheduleAnalysis {
   /// Sorting here makes the function correct regardless of caller order.
   static int countSwitches(List<DayBlock> blocks) {
     final active = blocks.where((b) => !b.isFree).toList()
-      ..sort((a, b) => (a.start.hour * 60 + a.start.minute)
-          .compareTo(b.start.hour * 60 + b.start.minute));
+      ..sort((a, b) => TimeUtils.planMinute(a.start)
+          .compareTo(TimeUtils.planMinute(b.start)));
 
     var switches = 0;
     for (var i = 0; i < active.length - 1; i++) {

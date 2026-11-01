@@ -2320,4 +2320,115 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsGroupApp => 'Aplikacija';
+
+  @override
+  String get eventFinderTitle => 'Pronađi događaje';
+
+  @override
+  String get eventFinderSearch => 'Traži';
+
+  @override
+  String get eventFinderAllGoals => 'Svi ciljevi';
+
+  @override
+  String get eventFinderWhen => 'Kada';
+
+  @override
+  String get eventFinderWhere => 'Gdje';
+
+  @override
+  String get eventFinderAnyDay => 'Bilo koji dan';
+
+  @override
+  String get eventFinderWeekdays => 'Dani u tjednu';
+
+  @override
+  String get eventFinderPeriod => 'Datumi';
+
+  @override
+  String get eventFinderThisWeekend => 'Ovaj vikend';
+
+  @override
+  String get eventFinderNext2Weeks => 'Sljedeća 2 tjedna';
+
+  @override
+  String get eventFinderThisMonth => 'Ovaj mjesec';
+
+  @override
+  String get eventFinderNext3Months => 'Sljedeća 3 mjeseca';
+
+  @override
+  String get eventFinderDistance => 'Udaljenost';
+
+  @override
+  String get eventFinderAnyDistance => 'Bilo koja udaljenost';
+
+  @override
+  String eventFinderKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get eventFinderList => 'Popis';
+
+  @override
+  String get eventFinderMap => 'Karta';
+
+  @override
+  String get eventFinderOnline => 'Online';
+
+  @override
+  String get eventFinderEmpty =>
+      'Odaberite kada, gdje i koje ciljeve pa dodirnite Traži.';
+
+  @override
+  String get eventFinderNoMatch => 'Nijedan događaj ne odgovara ovim filtrima.';
+
+  @override
+  String eventFinderAway(int km) {
+    return 'Udaljeno $km km';
+  }
+
+  @override
+  String get eventFinderApply => 'Primijeni';
+
+  @override
+  String eventFinderNotOnMap(int count) {
+    return 'Online ili izvan karte: $count';
+  }
+
+  @override
+  String get eventFinderNoEventsForGoal =>
+      'Još nema događaja za ovaj cilj. Dodirnite Traži da ih pronađete.';
+
+  @override
+  String get eventFinderSeeAll => 'Prikaži sve';
+
+  @override
+  String get generateMonth => 'Izradi mjesec';
+
+  @override
+  String generateMonthTitle(String month) {
+    return 'Isplaniraj $month';
+  }
+
+  @override
+  String get generateMonthIntro =>
+      'Svaki dan od danas do kraja mjeseca planira se kao pojedinačni dan: tvoji sati, potrebna ponavljanja, događaji i tvoj predložak tjedna. Svaki dan uračunava ponavljanja prethodnih dana.';
+
+  @override
+  String get generateMonthKeepExisting => 'Zadrži već isplanirane dane';
+
+  @override
+  String generateMonthProgress(int done, int total) {
+    return 'Planiram dan $done od $total…';
+  }
+
+  @override
+  String generateMonthDone(int count) {
+    return 'Isplanirani dani: $count';
+  }
+
+  @override
+  String get generateMonthNothing => 'Svaki dan ovog mjeseca već je imao plan.';
 }

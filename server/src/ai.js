@@ -110,7 +110,8 @@ const DAY_MS = 86400000;
 const METRIC_METHOD = `Build the metrics in two steps:
 1. Picture someone who has ALREADY reached this goal. List their attributes: the skills, habits, capacity and results that make them different from the user today.
 2. For each key attribute, give the repeatable action that builds it. Each metric must be:
-   - one concrete action, the same every time, that the user can start without thinking ("Run 5 km at an easy pace", not "Improve endurance"; "Learn 20 new words with flashcards", not "Study vocabulary");
+   - one concrete action that the user can start without thinking ("Easy 5 km run", not "Improve endurance"; "20 flashcards", not "Study vocabulary");
+   - simple to follow through: one repetition is the same small action every time, done in one sitting, with nothing to plan or decide on the day;
    - countable: one repetition is one unit, and the target says how many until the deadline;
    - realistic in time per repetition and in total for the deadline;
    - directly causal: doing every repetition makes the goal very likely. No vague, decorative or "track your progress" metrics.`;
@@ -124,7 +125,7 @@ Answer with one JSON object only, no markdown, with exactly these fields, in thi
 {
   "profile": 3 to 5 short strings: the attributes of someone who has already reached this goal (step 1),
   "objective": { "name": short title (max 60 chars), "deadline": "YYYY-MM-DD" realistic, between 1 and 12 months from today, "unit": what the goal is measured in, "goal": number },
-  "metrics": 2 or 3 items { "builds": which profile attribute it builds, "name": short name, "action": exactly what one repetition is, specific enough to start right away, "unit": plural unit of one repetition, "target": total repetitions until the deadline (number), "minutesPerRep": minutes one repetition takes (5 to 120) },
+  "metrics": 2 or 3 items { "builds": which profile attribute it builds, "name": the action itself, read at a glance like a to-do, 2 to 4 words, max 30 chars, "unit": plural unit of one repetition, "target": total repetitions until the deadline (number), "minutesPerRep": minutes one repetition takes (5 to 120) },
   "steps": 3 or 4 items in order { "title", "until": "YYYY-MM-DD", "detail": one sentence }
 }`;
 }
@@ -169,7 +170,6 @@ function parseDemo(text, now) {
     },
     metrics: list(raw.metrics, 3).map((m) => ({
       name: str(m.name, 60),
-      action: str(m.action, 160),
       unit: str(m.unit, 30),
       target: Math.round(positive(m.target, 10000) || 0),
       minutesPerRep: Math.round(positive(m.minutesPerRep, 120) || 30),
