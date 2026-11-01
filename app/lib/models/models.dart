@@ -412,8 +412,20 @@ class Metric {
 
   /// This metric after [reps] were done (negative: undone) on [day]: the
   /// practice level decays to [day] first, then counts them. Undoing never
-  /// moves [lastPracticed].
+  /// moves [lastPracticed]. A [day] before [lastPracticed] (a morning
+  /// catch-up answer) never moves it back either: the reps count as faded
+  /// over the days from [day] to [lastPracticed] (as if none of them had
+  /// practice), so the fade keeps running from the later day.
   Metric practised(double reps, DateTime day) {
+    final last = lastPracticed;
+    if (last != null && _day(day).isBefore(_day(last))) {
+      final idle = _day(last).difference(_day(day)).inDays - 1;
+      final faded = idle <= 0
+          ? reps
+          : reps * math.pow(1 - kDailyDecay, idle).toDouble();
+      return copyWith(
+          practice: math.max(0.0, (practice ?? current) + faded));
+    }
     final level = math.max(0.0, levelOn(day) + reps);
     return copyWith(
       practice: level,
