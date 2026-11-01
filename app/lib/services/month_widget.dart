@@ -15,7 +15,10 @@ import 'calendar_engine/time_utils.dart';
 /// The app pushes, for each day of this month and the last one, whether its
 /// goal blocks were all done (`done`) or not (`partial`), through the
 /// `calendaria/widgets` method channel (`updateMonth`), like [TodayWidget]:
-/// every saved plan and every block marked (un)done calls [refresh]. Days
+/// every saved plan, every block marked (un)done and every morning catch-up
+/// answer (`DayPlanDao.confirmPastBlock`) calls [refresh]. Skipped blocks
+/// and partial ones short of their reps leave a day `partial` (see
+/// `DayPlanDao.getGoalBlockCountsBetween`). Days
 /// without goal blocks aren't sent. The widget decides by the clock itself
 /// that a past `partial` day was missed and which day is today, so a new day
 /// (or month) shows without the app. Widgets are Premium: without it the

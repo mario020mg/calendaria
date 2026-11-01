@@ -316,14 +316,20 @@ class DayPlanDao {
 
   /// For each day between [from] and [to] (both inclusive, date only) whose
   /// plan works on a goal: its goal blocks (those with an indicator) and
-  /// how many of them are done, keyed by `yyyy-MM-dd`. Used by the Month
+  /// how many of them are done, keyed by `yyyy-MM-dd`. A block counts as
+  /// done when ticked or answered done in the catch-up (`is_done`), or
+  /// answered partial with all its planned reps (`done_reps >= reps`). A
+  /// skipped block, a partial one short of its reps and an unconfirmed one
+  /// don't, so their day stays `partial` in the widget. Used by the Month
   /// widget, so no blocks are read.
   Future<Map<String, ({int total, int done})>> getGoalBlockCountsBetween(
       DateTime from, DateTime to) async {
     final d = await _appDb.db;
     final rows = await d.rawQuery(
       'SELECT p.target_date AS day, COUNT(b.id) AS total, '
-      'SUM(b.is_done) AS done '
+      'SUM(CASE WHEN b.is_done = 1 OR (b.done_reps IS NOT NULL '
+      'AND b.reps IS NOT NULL AND b.done_reps >= b.reps) '
+      'THEN 1 ELSE 0 END) AS done '
       'FROM day_plans p JOIN day_blocks b ON b.plan_id = p.id '
       'WHERE p.deleted = 0 AND b.deleted = 0 AND b.metric_id IS NOT NULL '
       'AND p.target_date >= ? AND p.target_date <= ? '
