@@ -712,6 +712,12 @@ class DayBlock {
   final int? metricId;
   final double? reps;
 
+  /// Reps actually done when the block was only partly done (null = not
+  /// answered as partial), and whether it was skipped. A block with
+  /// neither set and not [isDone] is unconfirmed (see [isUnconfirmed]).
+  final double? doneReps;
+  final bool isSkipped;
+
   const DayBlock({
     this.id,
     this.planId,
@@ -725,11 +731,21 @@ class DayBlock {
     this.isDone = false,
     this.metricId,
     this.reps,
+    this.doneReps,
+    this.isSkipped = false,
   });
 
   int get durationMinutes => _timeDiff(start, end);
 
-  DayBlock copyWith({bool? isDone}) => DayBlock(
+  /// Not done, not skipped and no partial reps entered.
+  bool get isUnconfirmed => !isDone && !isSkipped && doneReps == null;
+
+  DayBlock copyWith({
+    bool? isDone,
+    double? Function()? doneReps,
+    bool? isSkipped,
+  }) =>
+      DayBlock(
         id: id,
         planId: planId,
         start: start,
@@ -742,6 +758,8 @@ class DayBlock {
         isDone: isDone ?? this.isDone,
         metricId: metricId,
         reps: reps,
+        doneReps: doneReps != null ? doneReps() : this.doneReps,
+        isSkipped: isSkipped ?? this.isSkipped,
       );
 
   Map<String, dynamic> toMap() => {
@@ -757,6 +775,8 @@ class DayBlock {
         'is_done': isDone ? 1 : 0,
         if (metricId != null) 'metric_id': metricId,
         if (reps != null) 'reps': reps,
+        if (doneReps != null) 'done_reps': doneReps,
+        'is_skipped': isSkipped ? 1 : 0,
       };
 
   factory DayBlock.fromMap(Map<String, dynamic> m) {
@@ -773,6 +793,8 @@ class DayBlock {
       isDone: m['is_done'] == 1,
       metricId: m['metric_id'] as int?,
       reps: (m['reps'] as num?)?.toDouble(),
+      doneReps: (m['done_reps'] as num?)?.toDouble(),
+      isSkipped: m['is_skipped'] == 1,
     );
   }
 }

@@ -104,6 +104,8 @@ class DayPlanDao {
           isDone: b.isDone,
           metricId: b.metricId,
           reps: b.reps,
+          doneReps: b.doneReps,
+          isSkipped: b.isSkipped,
         );
         final blockId = await txn.insert('day_blocks', s.insert(block.toMap()));
         inserted.add(DayBlock(
@@ -119,6 +121,8 @@ class DayPlanDao {
           isDone: block.isDone,
           metricId: block.metricId,
           reps: block.reps,
+          doneReps: block.doneReps,
+          isSkipped: block.isSkipped,
         ));
       }
       return (id, inserted);

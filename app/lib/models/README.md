@@ -66,6 +66,9 @@ miscased identifier added to this file later.
   caller's `isDone`, mirroring how it already ignores the caller's `id`/
   `planId`). `fromMap` defaults it to `false` given a map with no `is_done`
   key, the same safe-default convention `is_free` already follows.
+  `DayBlock.doneReps` / `isSkipped` (v15 columns `done_reps` / `is_skipped`)
+  record a partly done or skipped outcome; a block with neither set and
+  `isDone == false` is unconfirmed (`isUnconfirmed`).
 - `ExternalBusyBlock` — a meeting read from a device calendar, clipped to
   one plan date (`start`/`end` as local `DateTime`, `title`, `calendarId`,
   `calendarName`). Not stored in the DB; `CalendarSyncService.busyBlocksFor`

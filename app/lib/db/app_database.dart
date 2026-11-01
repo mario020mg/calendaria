@@ -25,7 +25,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 14,
+      version: 15,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -110,6 +110,13 @@ class AppDatabase {
       await _createRepLog(db);
       await _addSyncColumnsTo(db, 'rep_log');
       await _relinkOrphanBlocks(db);
+    }
+    if (oldVersion < 15) {
+      // v15: a past block can be answered as partly done (reps entered) or
+      // skipped, not just done (see DayBlock.doneReps).
+      await db.execute('ALTER TABLE day_blocks ADD COLUMN done_reps REAL');
+      await db.execute('ALTER TABLE day_blocks '
+          'ADD COLUMN is_skipped INTEGER NOT NULL DEFAULT 0');
     }
   }
 
@@ -313,6 +320,8 @@ class AppDatabase {
         is_done INTEGER NOT NULL DEFAULT 0,
         metric_id INTEGER,
         reps REAL,
+        done_reps REAL,
+        is_skipped INTEGER NOT NULL DEFAULT 0,
         FOREIGN KEY (plan_id) REFERENCES day_plans(id) ON DELETE CASCADE
       )
     ''');
