@@ -2522,4 +2522,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Meine Planeinstellungen anhängen (anonymisiert)';
+
+  @override
+  String get feedbackAttachedPreview => 'Wird mit deiner Nachricht gesendet:';
 }

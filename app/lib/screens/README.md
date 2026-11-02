@@ -417,6 +417,13 @@ Pushed on top of a tab:
   spinner in the button and disables the fields, then `feedbackSent` (and
   the message is cleared) or `feedbackSendError` under the button. Sends
   through `FeedbackService.instance.send`; `send` is injectable for tests.
+  Every report carries `FeedbackInfo.attachments()` (the `app` and
+  `device` blocks). The `feedbackAttachSettings` checkbox, off by default,
+  adds `FeedbackInfo.settingsSummary(languageCode)` as `settings`. Under
+  `feedbackAttachedPreview` the form shows the exact JSON that goes along
+  (the same maps passed to `send`); Send stays disabled while a ticked
+  summary is still loading. `attachments` and `settingsSummary` are
+  injectable too.
 
 - `changelog_screen.dart` — "What's new" (`settingsWhatsNew`, also the
   title), opened from Settings' "App" card. Lists

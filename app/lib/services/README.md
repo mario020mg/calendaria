@@ -503,6 +503,20 @@
   session token when signed in. It trims the message and refuses an empty
   one; a refused or failed request throws `FeedbackException` (status `0`
   when the server couldn't be reached, `429` rate-limited).
+- `feedback_info.dart` — `FeedbackInfo`, what a feedback report attaches.
+  `attachments()` never throws and returns `app` (`version`, `build`) and
+  `device` (`platform`, `osVersion`, `manufacturer`, `model`). They come
+  from the `calendaria/device` method channel (`info` in `MainActivity.kt`
+  and `AppDelegate.swift`), because `pubspec.yaml` is locked and
+  `package_info_plus` / `device_info_plus` can't be added. Without the
+  channel (web, desktop), the version is the newest changelog entry's, the
+  build and model are null, and the OS version comes from `dart:io`.
+  `settingsSummary(languageCode)` is sent only when the person opts in. It
+  holds the hours (wake, bed, usable window, transition buffer, max context
+  switches), energy peak/valley, default activation, the counts of week
+  templates, goals and events, the AI mode and the language. It has no
+  names, notes, emails, keys, AI model or other free text. `summaryOf`
+  builds it from values already read.
 - `calendar_engine/` — pure, Flutter-light scheduling logic: activation
   pacing, annual-event windowing, context-switch analysis, plan
   summarization, and the AI prompt-context builder. See its own

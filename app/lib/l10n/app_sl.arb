@@ -692,5 +692,7 @@
   "feedbackEmail": "E-pošta za odgovor (neobvezno)",
   "feedbackSend": "Pošlji",
   "feedbackSent": "Hvala! Vaše sporočilo je bilo poslano.",
-  "feedbackSendError": "Sporočila ni bilo mogoče poslati. Poskusite znova."
+  "feedbackSendError": "Sporočila ni bilo mogoče poslati. Poskusite znova.",
+  "feedbackAttachSettings": "Priloži nastavitve mojega načrta (anonimizirano)",
+  "feedbackAttachedPreview": "Pošlje se skupaj s sporočilom:"
 }

@@ -2507,4 +2507,11 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Správu sa nepodarilo odoslať. Skúste to znova.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Priložiť nastavenia môjho plánu (anonymizovane)';
+
+  @override
+  String get feedbackAttachedPreview => 'Odošle sa spolu so správou:';
 }

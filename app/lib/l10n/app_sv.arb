@@ -692,5 +692,7 @@
   "feedbackEmail": "E-post för svar (valfritt)",
   "feedbackSend": "Skicka",
   "feedbackSent": "Tack! Ditt meddelande har skickats.",
-  "feedbackSendError": "Det gick inte att skicka meddelandet. Försök igen."
+  "feedbackSendError": "Det gick inte att skicka meddelandet. Försök igen.",
+  "feedbackAttachSettings": "Bifoga mina planinställningar (anonymiserade)",
+  "feedbackAttachedPreview": "Skickas med ditt meddelande:"
 }

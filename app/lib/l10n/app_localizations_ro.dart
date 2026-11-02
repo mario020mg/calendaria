@@ -2517,4 +2517,11 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Mesajul nu a putut fi trimis. Încearcă din nou.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Atașează setările planului meu (anonimizate)';
+
+  @override
+  String get feedbackAttachedPreview => 'Se trimite împreună cu mesajul:';
 }

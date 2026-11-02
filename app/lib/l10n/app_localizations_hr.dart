@@ -2497,4 +2497,11 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Poruku nije moguće poslati. Pokušajte ponovno.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Priloži postavke mog plana (anonimizirano)';
+
+  @override
+  String get feedbackAttachedPreview => 'Šalje se uz poruku:';
 }

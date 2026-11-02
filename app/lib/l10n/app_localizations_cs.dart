@@ -2494,4 +2494,11 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Zprávu se nepodařilo odeslat. Zkuste to znovu.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Přiložit nastavení mého plánu (anonymizovaně)';
+
+  @override
+  String get feedbackAttachedPreview => 'Odešle se se zprávou:';
 }

@@ -2497,4 +2497,11 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Съобщението не можа да бъде изпратено. Опитайте отново.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Прикачи настройките на плана ми (анонимизирани)';
+
+  @override
+  String get feedbackAttachedPreview => 'Изпраща се със съобщението ви:';
 }

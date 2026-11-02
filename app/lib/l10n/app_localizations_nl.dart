@@ -2506,4 +2506,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Je bericht kon niet worden verstuurd. Probeer het opnieuw.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Mijn planinstellingen bijvoegen (geanonimiseerd)';
+
+  @override
+  String get feedbackAttachedPreview => 'Wordt met je bericht meegestuurd:';
 }

@@ -2517,4 +2517,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Nie udało się wysłać wiadomości. Spróbuj ponownie.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Dołącz ustawienia mojego planu (zanonimizowane)';
+
+  @override
+  String get feedbackAttachedPreview => 'Wysyłane razem z wiadomością:';
 }

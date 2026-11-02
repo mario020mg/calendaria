@@ -2492,4 +2492,10 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Sõnumit ei õnnestunud saata. Proovi uuesti.';
+
+  @override
+  String get feedbackAttachSettings => 'Lisa minu plaani seaded (anonüümselt)';
+
+  @override
+  String get feedbackAttachedPreview => 'Saadetakse koos sõnumiga:';
 }

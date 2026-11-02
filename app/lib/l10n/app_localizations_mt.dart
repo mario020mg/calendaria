@@ -2504,4 +2504,11 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Il-messaġġ ma setax jintbagħat. Erġa\' pprova.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Ehmeż is-settings tal-pjan tiegħi (anonimizzati)';
+
+  @override
+  String get feedbackAttachedPreview => 'Jintbagħat mal-messaġġ tiegħek:';
 }

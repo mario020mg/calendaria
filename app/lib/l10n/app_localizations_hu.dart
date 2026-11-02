@@ -2501,4 +2501,11 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Nem sikerült elküldeni az üzenetet. Próbáld újra.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'A tervbeállításaim csatolása (névtelenítve)';
+
+  @override
+  String get feedbackAttachedPreview => 'Az üzenettel együtt elküldjük:';
 }

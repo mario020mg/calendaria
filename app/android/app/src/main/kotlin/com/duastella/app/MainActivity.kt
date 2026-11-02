@@ -3,6 +3,7 @@ package com.duastella.app
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -31,6 +32,32 @@ class MainActivity : FlutterActivity() {
                 } catch (e: ActivityNotFoundException) {
                     result.success(false)
                 }
+            }
+
+        // App version and device for feedback reports
+        // (lib/services/feedback_info.dart) without package_info_plus or
+        // device_info_plus.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "calendaria/device")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "info") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                val pkg = packageManager.getPackageInfo(packageName, 0)
+                val build = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    pkg.longVersionCode.toString()
+                } else {
+                    @Suppress("DEPRECATION") pkg.versionCode.toString()
+                }
+                result.success(
+                    mapOf(
+                        "version" to (pkg.versionName ?: ""),
+                        "build" to build,
+                        "osVersion" to "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})",
+                        "manufacturer" to Build.MANUFACTURER,
+                        "model" to Build.MODEL,
+                    )
+                )
             }
 
         // The Today widget (lib/services/today_widget.dart): stores today's

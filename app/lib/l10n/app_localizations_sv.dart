@@ -2492,4 +2492,11 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Det gick inte att skicka meddelandet. Försök igen.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Bifoga mina planinställningar (anonymiserade)';
+
+  @override
+  String get feedbackAttachedPreview => 'Skickas med ditt meddelande:';
 }

@@ -2520,4 +2520,11 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Δεν ήταν δυνατή η αποστολή του μηνύματος. Δοκιμάστε ξανά.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Επισύναψη των ρυθμίσεων του πλάνου μου (ανώνυμα)';
+
+  @override
+  String get feedbackAttachedPreview => 'Αποστέλλεται μαζί με το μήνυμά σας:';
 }

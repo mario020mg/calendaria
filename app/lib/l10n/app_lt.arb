@@ -692,5 +692,7 @@
   "feedbackEmail": "El. paštas atsakymui (neprivaloma)",
   "feedbackSend": "Siųsti",
   "feedbackSent": "Ačiū! Jūsų žinutė išsiųsta.",
-  "feedbackSendError": "Nepavyko išsiųsti žinutės. Bandykite dar kartą."
+  "feedbackSendError": "Nepavyko išsiųsti žinutės. Bandykite dar kartą.",
+  "feedbackAttachSettings": "Pridėti mano plano nustatymus (anonimiškai)",
+  "feedbackAttachedPreview": "Siunčiama kartu su žinute:"
 }

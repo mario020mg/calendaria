@@ -692,5 +692,7 @@
   "feedbackEmail": "Correo para responderte (opcional)",
   "feedbackSend": "Enviar",
   "feedbackSent": "¡Gracias! Tu mensaje se ha enviado.",
-  "feedbackSendError": "No se pudo enviar el mensaje. Inténtalo de nuevo."
+  "feedbackSendError": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+  "feedbackAttachSettings": "Adjuntar los ajustes de mi plan (anonimizados)",
+  "feedbackAttachedPreview": "Se envía con tu mensaje:"
 }

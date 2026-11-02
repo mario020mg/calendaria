@@ -2491,4 +2491,11 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Ziņojumu neizdevās nosūtīt. Mēģiniet vēlreiz.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Pievienot mana plāna iestatījumus (anonimizētus)';
+
+  @override
+  String get feedbackAttachedPreview => 'Tiek nosūtīts kopā ar ziņu:';
 }

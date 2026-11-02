@@ -692,5 +692,7 @@
   "feedbackEmail": "E-mail voor een antwoord (optioneel)",
   "feedbackSend": "Versturen",
   "feedbackSent": "Bedankt! Je bericht is verstuurd.",
-  "feedbackSendError": "Je bericht kon niet worden verstuurd. Probeer het opnieuw."
+  "feedbackSendError": "Je bericht kon niet worden verstuurd. Probeer het opnieuw.",
+  "feedbackAttachSettings": "Mijn planinstellingen bijvoegen (geanonimiseerd)",
+  "feedbackAttachedPreview": "Wordt met je bericht meegestuurd:"
 }

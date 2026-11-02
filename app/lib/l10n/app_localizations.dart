@@ -4300,6 +4300,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t send your message. Please try again.'**
   String get feedbackSendError;
+
+  /// No description provided for @feedbackAttachSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach my plan settings (anonymised)'**
+  String get feedbackAttachSettings;
+
+  /// No description provided for @feedbackAttachedPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with your message:'**
+  String get feedbackAttachedPreview;
 }
 
 class _AppLocalizationsDelegate

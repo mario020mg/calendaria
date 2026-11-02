@@ -2501,4 +2501,11 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Viestin lähettäminen epäonnistui. Yritä uudelleen.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Liitä suunnitelmani asetukset (anonymisoituina)';
+
+  @override
+  String get feedbackAttachedPreview => 'Lähetetään viestisi mukana:';
 }

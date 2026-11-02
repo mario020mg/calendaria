@@ -692,5 +692,7 @@
   "feedbackEmail": "E-mail do odpowiedzi (opcjonalnie)",
   "feedbackSend": "Wyślij",
   "feedbackSent": "Dziękujemy! Twoja wiadomość została wysłana.",
-  "feedbackSendError": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
+  "feedbackSendError": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
+  "feedbackAttachSettings": "Dołącz ustawienia mojego planu (zanonimizowane)",
+  "feedbackAttachedPreview": "Wysyłane razem z wiadomością:"
 }

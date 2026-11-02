@@ -692,5 +692,7 @@
   "feedbackEmail": "Email per la risposta (facoltativa)",
   "feedbackSend": "Invia",
   "feedbackSent": "Grazie! Il tuo messaggio è stato inviato.",
-  "feedbackSendError": "Impossibile inviare il messaggio. Riprova."
+  "feedbackSendError": "Impossibile inviare il messaggio. Riprova.",
+  "feedbackAttachSettings": "Allega le impostazioni del mio piano (anonimizzate)",
+  "feedbackAttachedPreview": "Inviato con il messaggio:"
 }

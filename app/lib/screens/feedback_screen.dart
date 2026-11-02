@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
+import '../services/feedback_info.dart';
 import '../services/feedback_service.dart';
 
 /// Sends a report to the server through [FeedbackService].
@@ -8,18 +11,36 @@ typedef SendFeedback = Future<int?> Function({
   required FeedbackType type,
   required String message,
   String? email,
+  Map<String, Object?>? app,
+  Map<String, Object?>? device,
+  Map<String, Object?>? settings,
 });
 
 /// "Send feedback / Report a problem", reached from Settings: a type choice,
 /// a required message (empty or whitespace-only is refused), an optional
-/// reply email and a send button. While sending the button shows a spinner;
-/// then a success or error message appears under it.
+/// reply email, an opt-in checkbox (off) for the anonymised plan settings,
+/// a preview of exactly what is attached (always the app version and device,
+/// plus the settings when ticked) and a send button. While sending the
+/// button shows a spinner; then a success or error message appears under it.
 class FeedbackScreen extends StatefulWidget {
-  const FeedbackScreen({super.key, this.send});
+  const FeedbackScreen({
+    super.key,
+    this.send,
+    this.attachments,
+    this.settingsSummary,
+  });
 
   /// Sends the report; tests can pass their own. Defaults to
   /// [FeedbackService.instance].
   final SendFeedback? send;
+
+  /// The app and device blocks; defaults to [FeedbackInfo.attachments].
+  final Future<FeedbackAttachments> Function()? attachments;
+
+  /// The opt-in settings summary for a language code; defaults to
+  /// [FeedbackInfo.settingsSummary].
+  final Future<Map<String, Object?>> Function(String languageCode)?
+      settingsSummary;
 
   @override
   State<FeedbackScreen> createState() => _FeedbackScreenState();
@@ -36,6 +57,23 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   /// before the first try or while editing again.
   bool? _sent;
 
+  /// The app and device blocks, always attached.
+  late final Future<FeedbackAttachments> _attachments =
+      (widget.attachments ?? FeedbackInfo.attachments)();
+  FeedbackAttachments? _loaded;
+
+  /// Whether the plan-settings summary goes along; off until ticked.
+  bool _withSettings = false;
+  Map<String, Object?>? _settings;
+
+  @override
+  void initState() {
+    super.initState();
+    _attachments.then((a) {
+      if (mounted) setState(() => _loaded = a);
+    });
+  }
+
   @override
   void dispose() {
     _message.dispose();
@@ -43,8 +81,33 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     super.dispose();
   }
 
+  Future<void> _toggleSettings(bool on) async {
+    setState(() => _withSettings = on);
+    if (!on || _settings != null) return;
+    final language = Localizations.localeOf(context).languageCode;
+    try {
+      final summary =
+          await (widget.settingsSummary ?? FeedbackInfo.settingsSummary)(
+              language);
+      if (mounted) setState(() => _settings = summary);
+    } catch (e) {
+      debugPrint('FeedbackScreen settings summary failed: $e');
+      if (mounted) setState(() => _withSettings = false);
+    }
+  }
+
+  /// Exactly what goes along with the message, as the preview shows it.
+  Map<String, Object?> _attached() => {
+        if (_loaded != null) 'app': _loaded!.app,
+        if (_loaded != null) 'device': _loaded!.device,
+        if (_withSettings && _settings != null) 'settings': _settings,
+      };
+
   Future<void> _submit() async {
     if (_sending || !_formKey.currentState!.validate()) return;
+    // Sending before the summary loaded would send something the preview
+    // didn't show.
+    if (_withSettings && _settings == null) return;
     setState(() {
       _sending = true;
       _sent = null;
@@ -52,7 +115,15 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     final send = widget.send ?? FeedbackService.instance.send;
     var ok = true;
     try {
-      await send(type: _type, message: _message.text, email: _email.text);
+      final attached = await _attachments;
+      await send(
+        type: _type,
+        message: _message.text,
+        email: _email.text,
+        app: attached.app,
+        device: attached.device,
+        settings: _withSettings ? _settings : null,
+      );
     } on FeedbackException {
       ok = false;
     }
@@ -122,9 +193,41 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               border: const OutlineInputBorder(),
             ),
           ),
+          CheckboxListTile(
+            value: _withSettings,
+            onChanged: _sending ? null : (v) => _toggleSettings(v ?? false),
+            controlAffinity: ListTileControlAffinity.leading,
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.feedbackAttachSettings),
+          ),
+          const SizedBox(height: 8),
+          Text(l.feedbackAttachedPreview, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: _loaded == null || (_withSettings && _settings == null)
+                ? const Center(
+                    child: SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
+                : SelectableText(
+                    const JsonEncoder.withIndent('  ').convert(_attached()),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(fontFamily: 'monospace'),
+                  ),
+          ),
           const SizedBox(height: 16),
           FilledButton.icon(
-            onPressed: _sending ? null : _submit,
+            onPressed: _sending || (_withSettings && _settings == null)
+                ? null
+                : _submit,
             icon: _sending
                 ? const SizedBox(
                     width: 18,

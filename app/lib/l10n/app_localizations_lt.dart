@@ -2503,4 +2503,11 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Nepavyko išsiųsti žinutės. Bandykite dar kartą.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Pridėti mano plano nustatymus (anonimiškai)';
+
+  @override
+  String get feedbackAttachedPreview => 'Siunčiama kartu su žinute:';
 }

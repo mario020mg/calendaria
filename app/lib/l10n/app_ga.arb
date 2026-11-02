@@ -692,5 +692,7 @@
   "feedbackEmail": "Ríomhphost le haghaidh freagra (roghnach)",
   "feedbackSend": "Seol",
   "feedbackSent": "Go raibh maith agat! Seoladh do theachtaireacht.",
-  "feedbackSendError": "Níorbh fhéidir do theachtaireacht a sheoladh. Bain triail eile as."
+  "feedbackSendError": "Níorbh fhéidir do theachtaireacht a sheoladh. Bain triail eile as.",
+  "feedbackAttachSettings": "Ceangail socruithe mo phlean (gan ainm)",
+  "feedbackAttachedPreview": "Seolfar é seo le do theachtaireacht:"
 }

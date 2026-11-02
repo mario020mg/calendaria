@@ -692,5 +692,7 @@
   "feedbackEmail": "E-mail na odpoveď (nepovinné)",
   "feedbackSend": "Odoslať",
   "feedbackSent": "Ďakujeme! Vaša správa bola odoslaná.",
-  "feedbackSendError": "Správu sa nepodarilo odoslať. Skúste to znova."
+  "feedbackSendError": "Správu sa nepodarilo odoslať. Skúste to znova.",
+  "feedbackAttachSettings": "Priložiť nastavenia môjho plánu (anonymizovane)",
+  "feedbackAttachedPreview": "Odošle sa spolu so správou:"
 }

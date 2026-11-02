@@ -27,6 +27,32 @@ import UIKit
         }
         UIApplication.shared.open(url, options: [:]) { ok in result(ok) }
       }
+
+      // App version and device for feedback reports
+      // (lib/services/feedback_info.dart) without package_info_plus or
+      // device_info_plus.
+      let device = FlutterMethodChannel(
+        name: "calendaria/device", binaryMessenger: controller.binaryMessenger)
+      device.setMethodCallHandler { call, result in
+        guard call.method == "info" else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        let info = Bundle.main.infoDictionary ?? [:]
+        // The hardware identifier, e.g. "iPhone15,2".
+        var system = utsname()
+        uname(&system)
+        let model = withUnsafePointer(to: &system.machine) {
+          $0.withMemoryRebound(to: CChar.self, capacity: 1) { String(cString: $0) }
+        }
+        result([
+          "version": info["CFBundleShortVersionString"] as? String ?? "",
+          "build": info["CFBundleVersion"] as? String ?? "",
+          "osVersion": "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)",
+          "manufacturer": "Apple",
+          "model": model,
+        ])
+      }
     }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

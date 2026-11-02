@@ -692,5 +692,7 @@
   "feedbackEmail": "Sähköposti vastausta varten (valinnainen)",
   "feedbackSend": "Lähetä",
   "feedbackSent": "Kiitos! Viestisi lähetettiin.",
-  "feedbackSendError": "Viestin lähettäminen epäonnistui. Yritä uudelleen."
+  "feedbackSendError": "Viestin lähettäminen epäonnistui. Yritä uudelleen.",
+  "feedbackAttachSettings": "Liitä suunnitelmani asetukset (anonymisoituina)",
+  "feedbackAttachedPreview": "Lähetetään viestisi mukana:"
 }

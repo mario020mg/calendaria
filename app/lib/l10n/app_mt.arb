@@ -692,5 +692,7 @@
   "feedbackEmail": "Email għat-tweġiba (mhux obbligatorja)",
   "feedbackSend": "Ibgħat",
   "feedbackSent": "Grazzi! Il-messaġġ tiegħek intbagħat.",
-  "feedbackSendError": "Il-messaġġ ma setax jintbagħat. Erġa' pprova."
+  "feedbackSendError": "Il-messaġġ ma setax jintbagħat. Erġa' pprova.",
+  "feedbackAttachSettings": "Ehmeż is-settings tal-pjan tiegħi (anonimizzati)",
+  "feedbackAttachedPreview": "Jintbagħat mal-messaġġ tiegħek:"
 }

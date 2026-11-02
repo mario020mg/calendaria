@@ -692,5 +692,7 @@
   "feedbackEmail": "E-mail pentru răspuns (opțional)",
   "feedbackSend": "Trimite",
   "feedbackSent": "Mulțumim! Mesajul a fost trimis.",
-  "feedbackSendError": "Mesajul nu a putut fi trimis. Încearcă din nou."
+  "feedbackSendError": "Mesajul nu a putut fi trimis. Încearcă din nou.",
+  "feedbackAttachSettings": "Atașează setările planului meu (anonimizate)",
+  "feedbackAttachedPreview": "Se trimite împreună cu mesajul:"
 }

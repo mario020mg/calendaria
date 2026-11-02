@@ -692,5 +692,7 @@
   "feedbackEmail": "E-mail a válaszhoz (nem kötelező)",
   "feedbackSend": "Küldés",
   "feedbackSent": "Köszönjük! Az üzenetedet elküldtük.",
-  "feedbackSendError": "Nem sikerült elküldeni az üzenetet. Próbáld újra."
+  "feedbackSendError": "Nem sikerült elküldeni az üzenetet. Próbáld újra.",
+  "feedbackAttachSettings": "A tervbeállításaim csatolása (névtelenítve)",
+  "feedbackAttachedPreview": "Az üzenettel együtt elküldjük:"
 }

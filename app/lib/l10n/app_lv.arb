@@ -692,5 +692,7 @@
   "feedbackEmail": "E-pasts atbildei (neobligāti)",
   "feedbackSend": "Sūtīt",
   "feedbackSent": "Paldies! Jūsu ziņojums ir nosūtīts.",
-  "feedbackSendError": "Ziņojumu neizdevās nosūtīt. Mēģiniet vēlreiz."
+  "feedbackSendError": "Ziņojumu neizdevās nosūtīt. Mēģiniet vēlreiz.",
+  "feedbackAttachSettings": "Pievienot mana plāna iestatījumus (anonimizētus)",
+  "feedbackAttachedPreview": "Tiek nosūtīts kopā ar ziņu:"
 }

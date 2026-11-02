@@ -692,5 +692,7 @@
   "feedbackEmail": "E-mail til svar (valgfrit)",
   "feedbackSend": "Send",
   "feedbackSent": "Tak! Din besked er sendt.",
-  "feedbackSendError": "Din besked kunne ikke sendes. Prøv igen."
+  "feedbackSendError": "Din besked kunne ikke sendes. Prøv igen.",
+  "feedbackAttachSettings": "Vedhæft mine planindstillinger (anonymiseret)",
+  "feedbackAttachedPreview": "Sendes med din besked:"
 }

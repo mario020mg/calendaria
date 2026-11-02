@@ -2516,4 +2516,11 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Níorbh fhéidir do theachtaireacht a sheoladh. Bain triail eile as.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Ceangail socruithe mo phlean (gan ainm)';
+
+  @override
+  String get feedbackAttachedPreview => 'Seolfar é seo le do theachtaireacht:';
 }

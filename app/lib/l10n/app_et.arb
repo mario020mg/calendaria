@@ -692,5 +692,7 @@
   "feedbackEmail": "E-post vastuseks (valikuline)",
   "feedbackSend": "Saada",
   "feedbackSent": "Aitäh! Sinu sõnum on saadetud.",
-  "feedbackSendError": "Sõnumit ei õnnestunud saata. Proovi uuesti."
+  "feedbackSendError": "Sõnumit ei õnnestunud saata. Proovi uuesti.",
+  "feedbackAttachSettings": "Lisa minu plaani seaded (anonüümselt)",
+  "feedbackAttachedPreview": "Saadetakse koos sõnumiga:"
 }

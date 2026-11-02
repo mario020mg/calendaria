@@ -2514,4 +2514,11 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Sporočila ni bilo mogoče poslati. Poskusite znova.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Priloži nastavitve mojega načrta (anonimizirano)';
+
+  @override
+  String get feedbackAttachedPreview => 'Pošlje se skupaj s sporočilom:';
 }

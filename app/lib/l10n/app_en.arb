@@ -1529,5 +1529,7 @@
   "feedbackEmail": "Reply email (optional)",
   "feedbackSend": "Send",
   "feedbackSent": "Thanks! Your message was sent.",
-  "feedbackSendError": "Couldn't send your message. Please try again."
+  "feedbackSendError": "Couldn't send your message. Please try again.",
+  "feedbackAttachSettings": "Attach my plan settings (anonymised)",
+  "feedbackAttachedPreview": "Sent with your message:"
 }

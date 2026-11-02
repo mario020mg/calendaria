@@ -2504,4 +2504,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'No se pudo enviar el mensaje. Inténtalo de nuevo.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Adjuntar los ajustes de mi plan (anonimizados)';
+
+  @override
+  String get feedbackAttachedPreview => 'Se envía con tu mensaje:';
 }

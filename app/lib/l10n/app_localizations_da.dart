@@ -2492,4 +2492,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get feedbackSendError => 'Din besked kunne ikke sendes. Prøv igen.';
+
+  @override
+  String get feedbackAttachSettings =>
+      'Vedhæft mine planindstillinger (anonymiseret)';
+
+  @override
+  String get feedbackAttachedPreview => 'Sendes med din besked:';
 }

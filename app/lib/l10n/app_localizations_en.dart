@@ -2488,4 +2488,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get feedbackSendError =>
       'Couldn\'t send your message. Please try again.';
+
+  @override
+  String get feedbackAttachSettings => 'Attach my plan settings (anonymised)';
+
+  @override
+  String get feedbackAttachedPreview => 'Sent with your message:';
 }
