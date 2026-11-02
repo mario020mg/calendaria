@@ -683,5 +683,14 @@
   "generateMonthNothing": "Selle kuu igal päeval oli juba plaan.",
   "settingsWhatsNew": "Mis on uut",
   "changelogLoadError": "Uudiseid ei õnnestunud laadida. Proovi uuesti.",
-  "changelogViewOnWebsite": "Vaata veebisaidil"
+  "changelogViewOnWebsite": "Vaata veebisaidil",
+  "settingsFeedback": "Saada tagasisidet / Teata probleemist",
+  "feedbackTypeFeedback": "Tagasiside",
+  "feedbackTypeProblem": "Probleem",
+  "feedbackMessage": "Sõnum",
+  "feedbackMessageRequired": "Palun kirjuta sõnum.",
+  "feedbackEmail": "E-post vastuseks (valikuline)",
+  "feedbackSend": "Saada",
+  "feedbackSent": "Aitäh! Sinu sõnum on saadetud.",
+  "feedbackSendError": "Sõnumit ei õnnestunud saata. Proovi uuesti."
 }

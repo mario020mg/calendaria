@@ -2489,4 +2489,32 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Vezi pe site';
+
+  @override
+  String get settingsFeedback => 'Trimite feedback / Raportează o problemă';
+
+  @override
+  String get feedbackTypeFeedback => 'Feedback';
+
+  @override
+  String get feedbackTypeProblem => 'Problemă';
+
+  @override
+  String get feedbackMessage => 'Mesaj';
+
+  @override
+  String get feedbackMessageRequired => 'Scrie un mesaj.';
+
+  @override
+  String get feedbackEmail => 'E-mail pentru răspuns (opțional)';
+
+  @override
+  String get feedbackSend => 'Trimite';
+
+  @override
+  String get feedbackSent => 'Mulțumim! Mesajul a fost trimis.';
+
+  @override
+  String get feedbackSendError =>
+      'Mesajul nu a putut fi trimis. Încearcă din nou.';
 }

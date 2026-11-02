@@ -2474,4 +2474,33 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Žiūrėti svetainėje';
+
+  @override
+  String get settingsFeedback =>
+      'Siųsti atsiliepimą / Pranešti apie problemą';
+
+  @override
+  String get feedbackTypeFeedback => 'Atsiliepimas';
+
+  @override
+  String get feedbackTypeProblem => 'Problema';
+
+  @override
+  String get feedbackMessage => 'Žinutė';
+
+  @override
+  String get feedbackMessageRequired => 'Parašykite žinutę.';
+
+  @override
+  String get feedbackEmail => 'El. paštas atsakymui (neprivaloma)';
+
+  @override
+  String get feedbackSend => 'Siųsti';
+
+  @override
+  String get feedbackSent => 'Ačiū! Jūsų žinutė išsiųsta.';
+
+  @override
+  String get feedbackSendError =>
+      'Nepavyko išsiųsti žinutės. Bandykite dar kartą.';
 }

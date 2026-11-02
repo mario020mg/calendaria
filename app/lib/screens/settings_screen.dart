@@ -23,6 +23,7 @@ import '../widgets/sync_card.dart';
 import '../widgets/sync_key_card.dart';
 import 'ai_settings_screen.dart';
 import 'changelog_screen.dart';
+import 'feedback_screen.dart';
 import 'onboarding_screen.dart';
 import 'premium_screen.dart';
 import 'sign_in_screen.dart';
@@ -327,6 +328,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _openChangelog() {
     Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => const ChangelogScreen()));
+  }
+
+  void _openFeedback() {
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const FeedbackScreen()));
   }
 
   Future<void> _signOut() async {
@@ -757,6 +763,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: const TextStyle(fontWeight: FontWeight.bold)),
             trailing: const Icon(Icons.chevron_right),
             onTap: _openChangelog,
+          ),
+          const Divider(height: 1),
+          ListTile(
+            title: Text('✉️ ${l.settingsFeedback}',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _openFeedback,
           ),
         ])),
         const SizedBox(height: 32),

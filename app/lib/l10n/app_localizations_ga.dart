@@ -2488,4 +2488,32 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Féach ar an suíomh gréasáin';
+
+  @override
+  String get settingsFeedback => 'Seol aiseolas / Tuairiscigh fadhb';
+
+  @override
+  String get feedbackTypeFeedback => 'Aiseolas';
+
+  @override
+  String get feedbackTypeProblem => 'Fadhb';
+
+  @override
+  String get feedbackMessage => 'Teachtaireacht';
+
+  @override
+  String get feedbackMessageRequired => 'Scríobh teachtaireacht, le do thoil.';
+
+  @override
+  String get feedbackEmail => 'Ríomhphost le haghaidh freagra (roghnach)';
+
+  @override
+  String get feedbackSend => 'Seol';
+
+  @override
+  String get feedbackSent => 'Go raibh maith agat! Seoladh do theachtaireacht.';
+
+  @override
+  String get feedbackSendError =>
+      'Níorbh fhéidir do theachtaireacht a sheoladh. Bain triail eile as.';
 }

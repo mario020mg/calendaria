@@ -2469,4 +2469,32 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Вижте на уебсайта';
+
+  @override
+  String get settingsFeedback => 'Изпратете отзив / Докладвайте проблем';
+
+  @override
+  String get feedbackTypeFeedback => 'Отзив';
+
+  @override
+  String get feedbackTypeProblem => 'Проблем';
+
+  @override
+  String get feedbackMessage => 'Съобщение';
+
+  @override
+  String get feedbackMessageRequired => 'Моля, напишете съобщение.';
+
+  @override
+  String get feedbackEmail => 'Имейл за отговор (по избор)';
+
+  @override
+  String get feedbackSend => 'Изпрати';
+
+  @override
+  String get feedbackSent => 'Благодарим! Съобщението ви е изпратено.';
+
+  @override
+  String get feedbackSendError =>
+      'Съобщението не можа да бъде изпратено. Опитайте отново.';
 }

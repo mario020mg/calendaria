@@ -2476,4 +2476,32 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Ara fuq is-sit web';
+
+  @override
+  String get settingsFeedback => 'Ibgħat feedback / Irrapporta problema';
+
+  @override
+  String get feedbackTypeFeedback => 'Feedback';
+
+  @override
+  String get feedbackTypeProblem => 'Problema';
+
+  @override
+  String get feedbackMessage => 'Messaġġ';
+
+  @override
+  String get feedbackMessageRequired => 'Jekk jogħġbok ikteb messaġġ.';
+
+  @override
+  String get feedbackEmail => 'Email għat-tweġiba (mhux obbligatorja)';
+
+  @override
+  String get feedbackSend => 'Ibgħat';
+
+  @override
+  String get feedbackSent => 'Grazzi! Il-messaġġ tiegħek intbagħat.';
+
+  @override
+  String get feedbackSendError =>
+      'Il-messaġġ ma setax jintbagħat. Erġa\' pprova.';
 }

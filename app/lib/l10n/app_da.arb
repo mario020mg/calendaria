@@ -683,5 +683,14 @@
   "generateMonthNothing": "Hver dag i denne måned havde allerede en plan.",
   "settingsWhatsNew": "Nyheder",
   "changelogLoadError": "Nyhederne kunne ikke indlæses. Prøv igen.",
-  "changelogViewOnWebsite": "Se på hjemmesiden"
+  "changelogViewOnWebsite": "Se på hjemmesiden",
+  "settingsFeedback": "Send feedback / Rapportér et problem",
+  "feedbackTypeFeedback": "Feedback",
+  "feedbackTypeProblem": "Problem",
+  "feedbackMessage": "Besked",
+  "feedbackMessageRequired": "Skriv venligst en besked.",
+  "feedbackEmail": "E-mail til svar (valgfrit)",
+  "feedbackSend": "Send",
+  "feedbackSent": "Tak! Din besked er sendt.",
+  "feedbackSendError": "Din besked kunne ikke sendes. Prøv igen."
 }

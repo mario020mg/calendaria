@@ -683,5 +683,14 @@
   "generateMonthNothing": "Всеки ден от този месец вече имаше план.",
   "settingsWhatsNew": "Какво ново",
   "changelogLoadError": "Новостите не можаха да се заредят. Опитайте отново.",
-  "changelogViewOnWebsite": "Вижте на уебсайта"
+  "changelogViewOnWebsite": "Вижте на уебсайта",
+  "settingsFeedback": "Изпратете отзив / Докладвайте проблем",
+  "feedbackTypeFeedback": "Отзив",
+  "feedbackTypeProblem": "Проблем",
+  "feedbackMessage": "Съобщение",
+  "feedbackMessageRequired": "Моля, напишете съобщение.",
+  "feedbackEmail": "Имейл за отговор (по избор)",
+  "feedbackSend": "Изпрати",
+  "feedbackSent": "Благодарим! Съобщението ви е изпратено.",
+  "feedbackSendError": "Съобщението не можа да бъде изпратено. Опитайте отново."
 }

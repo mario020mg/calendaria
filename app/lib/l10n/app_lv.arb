@@ -683,5 +683,14 @@
   "generateMonthNothing": "Katrai šī mēneša dienai jau bija plāns.",
   "settingsWhatsNew": "Jaunumi",
   "changelogLoadError": "Neizdevās ielādēt jaunumus. Mēģiniet vēlreiz.",
-  "changelogViewOnWebsite": "Skatīt tīmekļa vietnē"
+  "changelogViewOnWebsite": "Skatīt tīmekļa vietnē",
+  "settingsFeedback": "Sūtīt atsauksmi / Ziņot par problēmu",
+  "feedbackTypeFeedback": "Atsauksme",
+  "feedbackTypeProblem": "Problēma",
+  "feedbackMessage": "Ziņojums",
+  "feedbackMessageRequired": "Lūdzu, uzrakstiet ziņojumu.",
+  "feedbackEmail": "E-pasts atbildei (neobligāti)",
+  "feedbackSend": "Sūtīt",
+  "feedbackSent": "Paldies! Jūsu ziņojums ir nosūtīts.",
+  "feedbackSendError": "Ziņojumu neizdevās nosūtīt. Mēģiniet vēlreiz."
 }

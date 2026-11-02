@@ -4246,6 +4246,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View on the website'**
   String get changelogViewOnWebsite;
+
+  /// No description provided for @settingsFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback / Report a problem'**
+  String get settingsFeedback;
+
+  /// No description provided for @feedbackTypeFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get feedbackTypeFeedback;
+
+  /// No description provided for @feedbackTypeProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get feedbackTypeProblem;
+
+  /// No description provided for @feedbackMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get feedbackMessage;
+
+  /// No description provided for @feedbackMessageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write a message.'**
+  String get feedbackMessageRequired;
+
+  /// No description provided for @feedbackEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply email (optional)'**
+  String get feedbackEmail;
+
+  /// No description provided for @feedbackSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedbackSend;
+
+  /// No description provided for @feedbackSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! Your message was sent.'**
+  String get feedbackSent;
+
+  /// No description provided for @feedbackSendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your message. Please try again.'**
+  String get feedbackSendError;
 }
 
 class _AppLocalizationsDelegate

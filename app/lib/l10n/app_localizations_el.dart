@@ -2492,4 +2492,32 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Προβολή στον ιστότοπο';
+
+  @override
+  String get settingsFeedback => 'Αποστολή σχολίων / Αναφορά προβλήματος';
+
+  @override
+  String get feedbackTypeFeedback => 'Σχόλια';
+
+  @override
+  String get feedbackTypeProblem => 'Πρόβλημα';
+
+  @override
+  String get feedbackMessage => 'Μήνυμα';
+
+  @override
+  String get feedbackMessageRequired => 'Γράψτε ένα μήνυμα.';
+
+  @override
+  String get feedbackEmail => 'Email για απάντηση (προαιρετικό)';
+
+  @override
+  String get feedbackSend => 'Αποστολή';
+
+  @override
+  String get feedbackSent => 'Ευχαριστούμε! Το μήνυμά σας στάλθηκε.';
+
+  @override
+  String get feedbackSendError =>
+      'Δεν ήταν δυνατή η αποστολή του μηνύματος. Δοκιμάστε ξανά.';
 }

@@ -683,5 +683,14 @@
   "generateMonthNothing": "Varje dag den här månaden hade redan en plan.",
   "settingsWhatsNew": "Nyheter",
   "changelogLoadError": "Det gick inte att läsa in nyheterna. Försök igen.",
-  "changelogViewOnWebsite": "Visa på webbplatsen"
+  "changelogViewOnWebsite": "Visa på webbplatsen",
+  "settingsFeedback": "Skicka feedback / Rapportera ett problem",
+  "feedbackTypeFeedback": "Feedback",
+  "feedbackTypeProblem": "Problem",
+  "feedbackMessage": "Meddelande",
+  "feedbackMessageRequired": "Skriv ett meddelande.",
+  "feedbackEmail": "E-post för svar (valfritt)",
+  "feedbackSend": "Skicka",
+  "feedbackSent": "Tack! Ditt meddelande har skickats.",
+  "feedbackSendError": "Det gick inte att skicka meddelandet. Försök igen."
 }

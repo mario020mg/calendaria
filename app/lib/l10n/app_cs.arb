@@ -683,5 +683,14 @@
   "generateMonthNothing": "Každý den tohoto měsíce už měl plán.",
   "settingsWhatsNew": "Co je nového",
   "changelogLoadError": "Novinky se nepodařilo načíst. Zkuste to znovu.",
-  "changelogViewOnWebsite": "Zobrazit na webu"
+  "changelogViewOnWebsite": "Zobrazit na webu",
+  "settingsFeedback": "Odeslat zpětnou vazbu / Nahlásit problém",
+  "feedbackTypeFeedback": "Zpětná vazba",
+  "feedbackTypeProblem": "Problém",
+  "feedbackMessage": "Zpráva",
+  "feedbackMessageRequired": "Napište prosím zprávu.",
+  "feedbackEmail": "E-mail pro odpověď (nepovinné)",
+  "feedbackSend": "Odeslat",
+  "feedbackSent": "Děkujeme! Vaše zpráva byla odeslána.",
+  "feedbackSendError": "Zprávu se nepodařilo odeslat. Zkuste to znovu."
 }

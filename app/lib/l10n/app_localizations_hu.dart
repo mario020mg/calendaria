@@ -2472,4 +2472,33 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Megtekintés a weboldalon';
+
+  @override
+  String get settingsFeedback =>
+      'Visszajelzés küldése / Probléma bejelentése';
+
+  @override
+  String get feedbackTypeFeedback => 'Visszajelzés';
+
+  @override
+  String get feedbackTypeProblem => 'Probléma';
+
+  @override
+  String get feedbackMessage => 'Üzenet';
+
+  @override
+  String get feedbackMessageRequired => 'Kérjük, írj egy üzenetet.';
+
+  @override
+  String get feedbackEmail => 'E-mail a válaszhoz (nem kötelező)';
+
+  @override
+  String get feedbackSend => 'Küldés';
+
+  @override
+  String get feedbackSent => 'Köszönjük! Az üzenetedet elküldtük.';
+
+  @override
+  String get feedbackSendError =>
+      'Nem sikerült elküldeni az üzenetet. Próbáld újra.';
 }

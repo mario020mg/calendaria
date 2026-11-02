@@ -683,5 +683,14 @@
   "generateMonthNothing": "Κάθε μέρα αυτού του μήνα είχε ήδη πρόγραμμα.",
   "settingsWhatsNew": "Τι νέο υπάρχει",
   "changelogLoadError": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκιμάστε ξανά.",
-  "changelogViewOnWebsite": "Προβολή στον ιστότοπο"
+  "changelogViewOnWebsite": "Προβολή στον ιστότοπο",
+  "settingsFeedback": "Αποστολή σχολίων / Αναφορά προβλήματος",
+  "feedbackTypeFeedback": "Σχόλια",
+  "feedbackTypeProblem": "Πρόβλημα",
+  "feedbackMessage": "Μήνυμα",
+  "feedbackMessageRequired": "Γράψτε ένα μήνυμα.",
+  "feedbackEmail": "Email για απάντηση (προαιρετικό)",
+  "feedbackSend": "Αποστολή",
+  "feedbackSent": "Ευχαριστούμε! Το μήνυμά σας στάλθηκε.",
+  "feedbackSendError": "Δεν ήταν δυνατή η αποστολή του μηνύματος. Δοκιμάστε ξανά."
 }

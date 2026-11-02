@@ -2479,4 +2479,32 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Zobraziť na webe';
+
+  @override
+  String get settingsFeedback => 'Odoslať spätnú väzbu / Nahlásiť problém';
+
+  @override
+  String get feedbackTypeFeedback => 'Spätná väzba';
+
+  @override
+  String get feedbackTypeProblem => 'Problém';
+
+  @override
+  String get feedbackMessage => 'Správa';
+
+  @override
+  String get feedbackMessageRequired => 'Napíšte správu.';
+
+  @override
+  String get feedbackEmail => 'E-mail na odpoveď (nepovinné)';
+
+  @override
+  String get feedbackSend => 'Odoslať';
+
+  @override
+  String get feedbackSent => 'Ďakujeme! Vaša správa bola odoslaná.';
+
+  @override
+  String get feedbackSendError =>
+      'Správu sa nepodarilo odoslať. Skúste to znova.';
 }

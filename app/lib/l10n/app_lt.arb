@@ -683,5 +683,14 @@
   "generateMonthNothing": "Kiekviena šio mėnesio diena jau turėjo planą.",
   "settingsWhatsNew": "Kas naujo",
   "changelogLoadError": "Nepavyko įkelti naujienų. Bandykite dar kartą.",
-  "changelogViewOnWebsite": "Žiūrėti svetainėje"
+  "changelogViewOnWebsite": "Žiūrėti svetainėje",
+  "settingsFeedback": "Siųsti atsiliepimą / Pranešti apie problemą",
+  "feedbackTypeFeedback": "Atsiliepimas",
+  "feedbackTypeProblem": "Problema",
+  "feedbackMessage": "Žinutė",
+  "feedbackMessageRequired": "Parašykite žinutę.",
+  "feedbackEmail": "El. paštas atsakymui (neprivaloma)",
+  "feedbackSend": "Siųsti",
+  "feedbackSent": "Ačiū! Jūsų žinutė išsiųsta.",
+  "feedbackSendError": "Nepavyko išsiųsti žinutės. Bandykite dar kartą."
 }

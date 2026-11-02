@@ -2473,4 +2473,32 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Näytä verkkosivustolla';
+
+  @override
+  String get settingsFeedback => 'Lähetä palautetta / Ilmoita ongelmasta';
+
+  @override
+  String get feedbackTypeFeedback => 'Palaute';
+
+  @override
+  String get feedbackTypeProblem => 'Ongelma';
+
+  @override
+  String get feedbackMessage => 'Viesti';
+
+  @override
+  String get feedbackMessageRequired => 'Kirjoita viesti.';
+
+  @override
+  String get feedbackEmail => 'Sähköposti vastausta varten (valinnainen)';
+
+  @override
+  String get feedbackSend => 'Lähetä';
+
+  @override
+  String get feedbackSent => 'Kiitos! Viestisi lähetettiin.';
+
+  @override
+  String get feedbackSendError =>
+      'Viestin lähettäminen epäonnistui. Yritä uudelleen.';
 }

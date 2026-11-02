@@ -683,5 +683,14 @@
   "generateMonthNothing": "Fiecare zi din această lună avea deja un plan.",
   "settingsWhatsNew": "Noutăți",
   "changelogLoadError": "Noutățile nu au putut fi încărcate. Încearcă din nou.",
-  "changelogViewOnWebsite": "Vezi pe site"
+  "changelogViewOnWebsite": "Vezi pe site",
+  "settingsFeedback": "Trimite feedback / Raportează o problemă",
+  "feedbackTypeFeedback": "Feedback",
+  "feedbackTypeProblem": "Problemă",
+  "feedbackMessage": "Mesaj",
+  "feedbackMessageRequired": "Scrie un mesaj.",
+  "feedbackEmail": "E-mail pentru răspuns (opțional)",
+  "feedbackSend": "Trimite",
+  "feedbackSent": "Mulțumim! Mesajul a fost trimis.",
+  "feedbackSendError": "Mesajul nu a putut fi trimis. Încearcă din nou."
 }

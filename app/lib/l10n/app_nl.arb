@@ -683,5 +683,14 @@
   "generateMonthNothing": "Elke dag van deze maand had al een plan.",
   "settingsWhatsNew": "Wat is er nieuw",
   "changelogLoadError": "Het nieuws kon niet worden geladen. Probeer het opnieuw.",
-  "changelogViewOnWebsite": "Bekijk op de website"
+  "changelogViewOnWebsite": "Bekijk op de website",
+  "settingsFeedback": "Feedback sturen / Probleem melden",
+  "feedbackTypeFeedback": "Feedback",
+  "feedbackTypeProblem": "Probleem",
+  "feedbackMessage": "Bericht",
+  "feedbackMessageRequired": "Schrijf een bericht.",
+  "feedbackEmail": "E-mail voor een antwoord (optioneel)",
+  "feedbackSend": "Versturen",
+  "feedbackSent": "Bedankt! Je bericht is verstuurd.",
+  "feedbackSendError": "Je bericht kon niet worden verstuurd. Probeer het opnieuw."
 }

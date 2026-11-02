@@ -683,5 +683,14 @@
   "generateMonthNothing": "Todos los días de este mes ya tenían plan.",
   "settingsWhatsNew": "Novedades",
   "changelogLoadError": "No se pudieron cargar las novedades. Inténtalo de nuevo.",
-  "changelogViewOnWebsite": "Ver en el sitio web"
+  "changelogViewOnWebsite": "Ver en el sitio web",
+  "settingsFeedback": "Enviar comentarios / Informar de un problema",
+  "feedbackTypeFeedback": "Comentario",
+  "feedbackTypeProblem": "Problema",
+  "feedbackMessage": "Mensaje",
+  "feedbackMessageRequired": "Escribe un mensaje.",
+  "feedbackEmail": "Correo para responderte (opcional)",
+  "feedbackSend": "Enviar",
+  "feedbackSent": "¡Gracias! Tu mensaje se ha enviado.",
+  "feedbackSendError": "No se pudo enviar el mensaje. Inténtalo de nuevo."
 }

@@ -2464,4 +2464,32 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Vaata veebisaidil';
+
+  @override
+  String get settingsFeedback => 'Saada tagasisidet / Teata probleemist';
+
+  @override
+  String get feedbackTypeFeedback => 'Tagasiside';
+
+  @override
+  String get feedbackTypeProblem => 'Probleem';
+
+  @override
+  String get feedbackMessage => 'Sõnum';
+
+  @override
+  String get feedbackMessageRequired => 'Palun kirjuta sõnum.';
+
+  @override
+  String get feedbackEmail => 'E-post vastuseks (valikuline)';
+
+  @override
+  String get feedbackSend => 'Saada';
+
+  @override
+  String get feedbackSent => 'Aitäh! Sinu sõnum on saadetud.';
+
+  @override
+  String get feedbackSendError =>
+      'Sõnumit ei õnnestunud saata. Proovi uuesti.';
 }

@@ -2464,4 +2464,32 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Visa på webbplatsen';
+
+  @override
+  String get settingsFeedback => 'Skicka feedback / Rapportera ett problem';
+
+  @override
+  String get feedbackTypeFeedback => 'Feedback';
+
+  @override
+  String get feedbackTypeProblem => 'Problem';
+
+  @override
+  String get feedbackMessage => 'Meddelande';
+
+  @override
+  String get feedbackMessageRequired => 'Skriv ett meddelande.';
+
+  @override
+  String get feedbackEmail => 'E-post för svar (valfritt)';
+
+  @override
+  String get feedbackSend => 'Skicka';
+
+  @override
+  String get feedbackSent => 'Tack! Ditt meddelande har skickats.';
+
+  @override
+  String get feedbackSendError =>
+      'Det gick inte att skicka meddelandet. Försök igen.';
 }

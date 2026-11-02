@@ -408,8 +408,18 @@ Pushed on top of a tab:
   has its own message. Pops `true` once signed in. Opened from Settings'
   "Cuenta" card, the introduction's first page and `PremiumScreen`.
 
+- `feedback_screen.dart` — "Send feedback / Report a problem"
+  (`settingsFeedback`, also the title), opened by the last row of Settings'
+  "App" card. A `SegmentedButton` picks `FeedbackType.feedback` or
+  `.problem`; the message is required (the validator refuses empty or
+  whitespace-only text with `feedbackMessageRequired`, capped at
+  `FeedbackService.maxMessage`); the reply email is optional. Send shows a
+  spinner in the button and disables the fields, then `feedbackSent` (and
+  the message is cleared) or `feedbackSendError` under the button. Sends
+  through `FeedbackService.instance.send`; `send` is injectable for tests.
+
 - `changelog_screen.dart` — "What's new" (`settingsWhatsNew`, also the
-  title), opened by the last row of Settings' "App" card. Lists
+  title), opened from Settings' "App" card. Lists
   `Changelog.load()`'s entries (`assets/changelog.json`, the file the
   website also reads) newest first: version, date (`DateFormat.yMMMd` in
   `context.dateLocale`) and `textFor` the app's language code (English

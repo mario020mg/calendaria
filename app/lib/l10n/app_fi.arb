@@ -683,5 +683,14 @@
   "generateMonthNothing": "Kuukauden jokaisella päivällä oli jo suunnitelma.",
   "settingsWhatsNew": "Uutta",
   "changelogLoadError": "Uutuuksia ei voitu ladata. Yritä uudelleen.",
-  "changelogViewOnWebsite": "Näytä verkkosivustolla"
+  "changelogViewOnWebsite": "Näytä verkkosivustolla",
+  "settingsFeedback": "Lähetä palautetta / Ilmoita ongelmasta",
+  "feedbackTypeFeedback": "Palaute",
+  "feedbackTypeProblem": "Ongelma",
+  "feedbackMessage": "Viesti",
+  "feedbackMessageRequired": "Kirjoita viesti.",
+  "feedbackEmail": "Sähköposti vastausta varten (valinnainen)",
+  "feedbackSend": "Lähetä",
+  "feedbackSent": "Kiitos! Viestisi lähetettiin.",
+  "feedbackSendError": "Viestin lähettäminen epäonnistui. Yritä uudelleen."
 }

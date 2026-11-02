@@ -2478,4 +2478,32 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Vedi sul sito web';
+
+  @override
+  String get settingsFeedback => 'Invia un feedback / Segnala un problema';
+
+  @override
+  String get feedbackTypeFeedback => 'Feedback';
+
+  @override
+  String get feedbackTypeProblem => 'Problema';
+
+  @override
+  String get feedbackMessage => 'Messaggio';
+
+  @override
+  String get feedbackMessageRequired => 'Scrivi un messaggio.';
+
+  @override
+  String get feedbackEmail => 'Email per la risposta (facoltativa)';
+
+  @override
+  String get feedbackSend => 'Invia';
+
+  @override
+  String get feedbackSent => 'Grazie! Il tuo messaggio è stato inviato.';
+
+  @override
+  String get feedbackSendError =>
+      'Impossibile inviare il messaggio. Riprova.';
 }

@@ -2466,4 +2466,32 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Zobrazit na webu';
+
+  @override
+  String get settingsFeedback => 'Odeslat zpětnou vazbu / Nahlásit problém';
+
+  @override
+  String get feedbackTypeFeedback => 'Zpětná vazba';
+
+  @override
+  String get feedbackTypeProblem => 'Problém';
+
+  @override
+  String get feedbackMessage => 'Zpráva';
+
+  @override
+  String get feedbackMessageRequired => 'Napište prosím zprávu.';
+
+  @override
+  String get feedbackEmail => 'E-mail pro odpověď (nepovinné)';
+
+  @override
+  String get feedbackSend => 'Odeslat';
+
+  @override
+  String get feedbackSent => 'Děkujeme! Vaše zpráva byla odeslána.';
+
+  @override
+  String get feedbackSendError =>
+      'Zprávu se nepodařilo odeslat. Zkuste to znovu.';
 }

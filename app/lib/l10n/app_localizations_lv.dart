@@ -2463,4 +2463,32 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Skatīt tīmekļa vietnē';
+
+  @override
+  String get settingsFeedback => 'Sūtīt atsauksmi / Ziņot par problēmu';
+
+  @override
+  String get feedbackTypeFeedback => 'Atsauksme';
+
+  @override
+  String get feedbackTypeProblem => 'Problēma';
+
+  @override
+  String get feedbackMessage => 'Ziņojums';
+
+  @override
+  String get feedbackMessageRequired => 'Lūdzu, uzrakstiet ziņojumu.';
+
+  @override
+  String get feedbackEmail => 'E-pasts atbildei (neobligāti)';
+
+  @override
+  String get feedbackSend => 'Sūtīt';
+
+  @override
+  String get feedbackSent => 'Paldies! Jūsu ziņojums ir nosūtīts.';
+
+  @override
+  String get feedbackSendError =>
+      'Ziņojumu neizdevās nosūtīt. Mēģiniet vēlreiz.';
 }

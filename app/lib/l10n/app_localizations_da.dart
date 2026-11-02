@@ -2465,4 +2465,31 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Se på hjemmesiden';
+
+  @override
+  String get settingsFeedback => 'Send feedback / Rapportér et problem';
+
+  @override
+  String get feedbackTypeFeedback => 'Feedback';
+
+  @override
+  String get feedbackTypeProblem => 'Problem';
+
+  @override
+  String get feedbackMessage => 'Besked';
+
+  @override
+  String get feedbackMessageRequired => 'Skriv venligst en besked.';
+
+  @override
+  String get feedbackEmail => 'E-mail til svar (valgfrit)';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackSent => 'Tak! Din besked er sendt.';
+
+  @override
+  String get feedbackSendError => 'Din besked kunne ikke sendes. Prøv igen.';
 }

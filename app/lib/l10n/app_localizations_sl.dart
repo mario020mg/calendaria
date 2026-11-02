@@ -2485,4 +2485,33 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get changelogViewOnWebsite => 'Oglejte si na spletni strani';
+
+  @override
+  String get settingsFeedback =>
+      'Pošljite povratne informacije / Prijavite težavo';
+
+  @override
+  String get feedbackTypeFeedback => 'Povratne informacije';
+
+  @override
+  String get feedbackTypeProblem => 'Težava';
+
+  @override
+  String get feedbackMessage => 'Sporočilo';
+
+  @override
+  String get feedbackMessageRequired => 'Napišite sporočilo.';
+
+  @override
+  String get feedbackEmail => 'E-pošta za odgovor (neobvezno)';
+
+  @override
+  String get feedbackSend => 'Pošlji';
+
+  @override
+  String get feedbackSent => 'Hvala! Vaše sporočilo je bilo poslano.';
+
+  @override
+  String get feedbackSendError =>
+      'Sporočila ni bilo mogoče poslati. Poskusite znova.';
 }

@@ -683,5 +683,14 @@
   "generateMonthNothing": "Svaki dan ovog mjeseca već je imao plan.",
   "settingsWhatsNew": "Što je novo",
   "changelogLoadError": "Novosti se nisu mogle učitati. Pokušajte ponovno.",
-  "changelogViewOnWebsite": "Pogledajte na web-stranici"
+  "changelogViewOnWebsite": "Pogledajte na web-stranici",
+  "settingsFeedback": "Pošaljite povratne informacije / Prijavite problem",
+  "feedbackTypeFeedback": "Povratne informacije",
+  "feedbackTypeProblem": "Problem",
+  "feedbackMessage": "Poruka",
+  "feedbackMessageRequired": "Napišite poruku.",
+  "feedbackEmail": "E-pošta za odgovor (neobavezno)",
+  "feedbackSend": "Pošalji",
+  "feedbackSent": "Hvala! Vaša poruka je poslana.",
+  "feedbackSendError": "Poruku nije moguće poslati. Pokušajte ponovno."
 }

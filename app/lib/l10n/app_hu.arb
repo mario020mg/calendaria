@@ -683,5 +683,14 @@
   "generateMonthNothing": "A hónap minden napjának már volt terve.",
   "settingsWhatsNew": "Újdonságok",
   "changelogLoadError": "Nem sikerült betölteni az újdonságokat. Próbáld újra.",
-  "changelogViewOnWebsite": "Megtekintés a weboldalon"
+  "changelogViewOnWebsite": "Megtekintés a weboldalon",
+  "settingsFeedback": "Visszajelzés küldése / Probléma bejelentése",
+  "feedbackTypeFeedback": "Visszajelzés",
+  "feedbackTypeProblem": "Probléma",
+  "feedbackMessage": "Üzenet",
+  "feedbackMessageRequired": "Kérjük, írj egy üzenetet.",
+  "feedbackEmail": "E-mail a válaszhoz (nem kötelező)",
+  "feedbackSend": "Küldés",
+  "feedbackSent": "Köszönjük! Az üzenetedet elküldtük.",
+  "feedbackSendError": "Nem sikerült elküldeni az üzenetet. Próbáld újra."
 }
