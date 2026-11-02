@@ -89,6 +89,10 @@ const config = {
   smtpUser: process.env.SMTP_USER || '',
   smtpPass: process.env.SMTP_PASS || '',
   mailFrom: process.env.MAIL_FROM || 'Calendaria Duastella <no-reply@duastella.com>',
+  // Feedback (`POST /api/feedback`): reports allowed per client IP per hour,
+  // and the admin address each report is emailed to (empty = only stored).
+  feedbackPerHour: positiveInt(process.env.FEEDBACK_PER_HOUR, 10),
+  feedbackEmail: (process.env.FEEDBACK_EMAIL || '').trim(),
   // OAuth client IDs whose Google ID tokens are accepted (comma-separated):
   // the Web client the Android app passes as serverClientId, and the iOS
   // client. Empty = Google sign-in off (503).

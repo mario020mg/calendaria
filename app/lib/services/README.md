@@ -496,6 +496,13 @@
   `ChangelogEntry`s (version, date, text per language code), newest first;
   `textFor(languageCode)` falls back to English. `website/build.js` reads the
   same file, so release notes are written once, there, in all 24 languages.
+- `feedback_service.dart` — `FeedbackService.send(type, message, email?,
+  app?, device?, settings?)` posts a "Send feedback / Report a problem"
+  report to the server's `POST /api/feedback` (base URL from
+  `BillingService.getBaseUrl()`, i.e. `CALENDARIA_SERVER_URL`), with the
+  session token when signed in. It trims the message and refuses an empty
+  one; a refused or failed request throws `FeedbackException` (status `0`
+  when the server couldn't be reached, `429` rate-limited).
 - `calendar_engine/` — pure, Flutter-light scheduling logic: activation
   pacing, annual-event windowing, context-switch analysis, plan
   summarization, and the AI prompt-context builder. See its own

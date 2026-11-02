@@ -29,8 +29,10 @@ Node.js + Express backend for Calendaria Duastella. It:
 - `src/linkCheck.js` — checks that each suggested event's link answers.
 - `src/sync.js` — end-to-end encrypted sync between a person's devices: stores
   and returns ciphertext only.
+- `src/feedback.js` — "Send feedback / Report a problem" reports from the app.
 - `src/db.js` — SQLite storage (`customers`, `subscriptions`, `event_searches`,
-  `accounts`, `login_codes`, `sessions`, `demo_uses`, `sync_records`).
+  `accounts`, `login_codes`, `sessions`, `demo_uses`, `sync_records`,
+  `feedback`).
 - `test/` — `npm test` (Node's built-in test runner).
 - `.env.example` — every supported environment variable, documented.
 
@@ -87,6 +89,8 @@ automatically if it exists (it is git-ignored). See `.env.example`:
 | `EVENTS_SEARCH_PERIOD_DAYS` | `7`                 | Length of the rolling quota period, in days. |
 | `SYNC_MAX_ACCOUNT_MB`   | `50`                    | Encrypted sync data stored per account, in MB. |
 | `SYNC_REQUESTS_PER_MINUTE` | `120`                | Sync push/pull requests per account per minute. |
+| `FEEDBACK_PER_HOUR`     | `10`                    | Feedback reports per client IP per hour.   |
+| `FEEDBACK_EMAIL`        | —                       | Admin address each feedback report is emailed to (needs SMTP); empty = stored only. |
 
 Without `STRIPE_SECRET_KEY` the server still runs, but `POST /api/checkout`
 and the webhook answer `503`. Without an AI key, `POST /api/events/suggest`
@@ -118,6 +122,7 @@ then answers `503`.
 | `POST` | `/api/ai`                    | DuaStella AI. Bearer token; body `{ system, prompt, maxTokens?, images?: [{ mediaType, data }] }` (base64, up to 4, 12 MB body) → `{ text }`. `401` signed out, `403` not Premium, `503` no AI key, `429`/`502` the AI call failed. |
 | `POST` | `/api/sync/push`             | Bearer token; body `{ records: [{ id, updatedAt, deviceId, nonce, ciphertext }] }` (up to 500, 4 MB body) → `{ accepted, skipped, cursor }`. `400` invalid record, `401` signed out, `413` storage limit, `429` too many requests. |
 | `GET`  | `/api/sync/pull?since=&limit=` | Bearer token → `{ records: [{ id, updatedAt, deviceId, nonce, ciphertext }], cursor, more }`: the records stored after cursor `since` (default `0`), oldest first. |
+| `POST` | `/api/feedback`              | Bearer token optional; body `{ type, message, email?, app?, device?, settings? }` (32 KB body) → `201 { id }`. `400` invalid input, `429` too many reports. |
 
 ### Accounts
 
@@ -185,6 +190,29 @@ Limits: 500 records and 4 MB per push, `SYNC_MAX_ACCOUNT_MB` of ciphertext
 per account (a push that would go over is rejected whole with `413`), and
 `SYNC_REQUESTS_PER_MINUTE` push and pull requests per account (`429` with
 `Retry-After`). Deleting the account deletes its sync records.
+
+### Feedback
+
+The app's Settings has a "Send feedback / Report a problem" form that posts
+to `POST /api/feedback`. Signing in is not needed; with a Bearer token the
+report also stores the account id.
+
+- `type` — `feedback` or `problem`.
+- `message` — required, 1–5000 characters after trimming.
+- `email` — optional reply address (checked like sign-in emails).
+- `app` — optional object, e.g. `{ version, build }` (up to 512 characters of JSON).
+- `device` — optional object, e.g. `{ platform, osVersion, model }` (up to 1024).
+- `settings` — optional anonymised plan-settings summary, sent only when the
+  person ticks the opt-in box (up to 4096).
+
+Anything else answers `400` with `{ error }`. Each report is saved in the
+`feedback` table (`type`, `message`, `email`, `user_id`, the three
+attachments as JSON text, `created_at`) and answered `201 { id }`. At most
+`FEEDBACK_PER_HOUR` reports per client IP per hour (`429` with
+`Retry-After`). With `FEEDBACK_EMAIL` and SMTP set, each report is also
+emailed there (Reply-To: the sender's email); a failed email doesn't fail
+the request. Deleting an account keeps its reports but clears their
+`user_id`.
 
 ### Free demo
 

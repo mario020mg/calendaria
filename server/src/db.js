@@ -8,7 +8,9 @@
 // each email that used its free demo call (ai.js); it outlives the account.
 // `sync_records` holds each account's end-to-end encrypted sync blobs
 // (sync.js): an opaque record id, its change time, device id, nonce and
-// ciphertext, and no plaintext of the person's data.
+// ciphertext, and no plaintext of the person's data. `feedback` holds the
+// reports sent from the app's Settings (feedback.js), with the account id
+// when the sender was signed in.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -88,6 +90,17 @@ function openDatabase(databasePath) {
     );
     CREATE INDEX IF NOT EXISTS sync_records_account_seq
       ON sync_records (account_id, seq);
+    CREATE TABLE IF NOT EXISTS feedback (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      type       TEXT NOT NULL,
+      message    TEXT NOT NULL,
+      email      TEXT,
+      user_id    TEXT,
+      app        TEXT,
+      device     TEXT,
+      settings   TEXT,
+      created_at TEXT NOT NULL
+    );
   `);
   // Email + password sign-in (website): added to databases created before it.
   const accountColumns = db.prepare('PRAGMA table_info(accounts)').all().map((c) => c.name);
@@ -210,6 +223,12 @@ function openDatabase(databasePath) {
       'SELECT * FROM sync_records WHERE account_id = ? AND seq > ? ORDER BY seq LIMIT ?'
     ),
     deleteSyncRecordsOf: db.prepare('DELETE FROM sync_records WHERE account_id = ?'),
+
+    insertFeedback: db.prepare(`
+      INSERT INTO feedback (type, message, email, user_id, app, device, settings, created_at)
+      VALUES (@type, @message, @email, @userId, @app, @device, @settings, @createdAt)
+    `),
+    unlinkFeedbackOf: db.prepare('UPDATE feedback SET user_id = NULL WHERE user_id = ?'),
   };
 
   // The free demo is tracked by a hash of the email, not the account id, so
@@ -235,6 +254,7 @@ function openDatabase(databasePath) {
     stmts.deleteCustomerOf.run(accountId);
     stmts.deleteSearchesOf.run(accountId);
     stmts.deleteSyncRecordsOf.run(accountId);
+    stmts.unlinkFeedbackOf.run(accountId);
     stmts.deleteAccount.run(accountId);
   });
 
@@ -483,7 +503,8 @@ function openDatabase(databasePath) {
       return claimInstall(installId, accountId);
     },
 
-    // Removes the account and everything stored for it (sync records included).
+    // Removes the account and everything stored for it (sync records
+    // included); its feedback reports stay, no longer linked to it.
     deleteAccount(accountId) {
       deleteAccountData(accountId);
     },
@@ -504,6 +525,16 @@ function openDatabase(databasePath) {
     // Up to `limit` stored records with a cursor (`seq`) above `since`, oldest first.
     pullSyncRecords(accountId, since, limit) {
       return stmts.pullSyncRecords.all(accountId, since, limit);
+    },
+
+    // --- Feedback (see feedback.js) --------------------------------------
+
+    // Stores one report (`app`, `device`, `settings` as JSON text or null)
+    // and returns it with its `id` and `createdAt`.
+    saveFeedback({ type, message, email = null, userId = null, app = null, device = null, settings = null }) {
+      const row = { type, message, email, userId, app, device, settings, createdAt: new Date().toISOString() };
+      const { lastInsertRowid } = stmts.insertFeedback.run(row);
+      return { id: Number(lastInsertRowid), ...row };
     },
 
     close() {

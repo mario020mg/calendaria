@@ -60,6 +60,33 @@ function createMailer(config) {
         text: `${text}\n\nCalendaria Duastella · ${config.publicUrl}`,
       });
     },
+
+    // Forwards a stored feedback report (feedback.js) to the admin. The
+    // sender's email, if given, is the Reply-To.
+    async sendFeedback({ to, id, type, message, email, userId, app, device, settings, createdAt }) {
+      if (!transport) {
+        console.log(`[mailer] SMTP not configured. Feedback #${id} (${type}) stored only.`);
+        return;
+      }
+      const lines = [
+        message,
+        '',
+        `Type: ${type}`,
+        `Received: ${createdAt}`,
+        `Reply to: ${email || '—'}`,
+        `Account: ${userId || '—'}`,
+        `App: ${app || '—'}`,
+        `Device: ${device || '—'}`,
+        `Plan settings: ${settings || '—'}`,
+      ];
+      await transport.sendMail({
+        from: config.mailFrom,
+        to,
+        replyTo: email || undefined,
+        subject: `[${type}] #${id} — Calendaria Duastella`,
+        text: lines.join('\n'),
+      });
+    },
   };
 }
 

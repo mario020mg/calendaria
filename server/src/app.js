@@ -11,6 +11,7 @@ const { createAi } = require('./ai');
 const { createAuth } = require('./auth');
 const { createSync } = require('./sync');
 const { createMailer } = require('./mailer');
+const { createFeedback } = require('./feedback');
 
 // `deps.db` / `deps.stripe` / `deps.fetch` / `deps.mailer` can be injected; by
 // default the SQLite database at `config.databasePath` is opened, Stripe is
@@ -60,6 +61,7 @@ function createApp(config, deps = {}) {
   }
   const ai = createAi({ config, db, auth, fetchImpl: deps.fetch });
   const sync = createSync({ config, db, auth });
+  const feedback = createFeedback({ config, db, auth, mailer });
 
   const api = express.Router();
   // The webhook needs the raw body for signature checks, so it is registered
@@ -69,6 +71,8 @@ function createApp(config, deps = {}) {
   api.use(ai.router);
   // So does `/sync/push` (batches of encrypted records).
   api.use(sync.router);
+  // And `/feedback` (its own, smaller limit).
+  api.use(feedback.router);
   api.use(express.json());
 
   api.get('/health', (req, res) => {
