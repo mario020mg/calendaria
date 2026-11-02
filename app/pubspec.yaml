@@ -69,3 +69,6 @@ flutter:
   uses-material-design: true
   # App texts in the 24 EU languages: lib/l10n/*.arb -> AppLocalizations.
   generate: true
+  assets:
+    # The changelog, shared with website/build.js (services/changelog.dart).
+    - assets/changelog.json

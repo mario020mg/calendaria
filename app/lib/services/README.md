@@ -491,6 +491,11 @@
   block's action from the metric's `action_description`. The
   indicator-generation prompt still asks for `action_type`, but the
   objective form ignores it.
+- `changelog.dart` — `Changelog.load()` reads the bundled
+  `assets/changelog.json` (declared in `pubspec.yaml`) into
+  `ChangelogEntry`s (version, date, text per language code), newest first;
+  `textFor(languageCode)` falls back to English. `website/build.js` reads the
+  same file, so release notes are written once, there, in all 24 languages.
 - `calendar_engine/` — pure, Flutter-light scheduling logic: activation
   pacing, annual-event windowing, context-switch analysis, plan
   summarization, and the AI prompt-context builder. See its own

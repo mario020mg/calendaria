@@ -26,8 +26,14 @@ Node only, no packages, and writes:
 - `sitemap.xml`: the 24 homes, each with its `hreflang` alternates.
 - `robots.txt`: allows search engines and AI crawlers (named one by one),
   keeps `/api/` out, and points to the sitemap.
-- `llms.txt`: a plain-text summary of the app (features, prices, FAQ, links)
-  for AI assistants.
+- `llms.txt`: a plain-text summary of the app (features, latest release,
+  prices, FAQ, links) for AI assistants.
+
+The changelog has one source, `../app/assets/changelog.json`, which the app
+also bundles (`app/lib/services/changelog.dart`). Each entry in `entries` has
+a `version`, a `date` (`YYYY-MM-DD`) and a `text` for all 24 language codes.
+The build stops with an error if an entry is missing any of these. To add a
+release, add its entry there, not on the website or in the app.
 
 `site.config.json` holds the **Google Analytics 4** measurement ID
 (`gaMeasurementId`, `G-…`) and the **Search Console** verification code

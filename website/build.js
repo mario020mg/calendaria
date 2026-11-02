@@ -13,6 +13,7 @@
 //   sitemap.xml           every home, with its hreflang alternates
 //   robots.txt            allows search and AI crawlers, points to the sitemap
 //   llms.txt              a plain summary of the app for AI assistants
+//                         (with the latest entry of app/assets/changelog.json)
 //   js/site-config.js     the Google Analytics ID for js/analytics.js
 //
 // Each home gets a canonical URL, hreflang links to all 24 versions, Open
@@ -72,6 +73,23 @@ const urlFor = (lang) => SITE + pathFor(lang);
 const escHtml = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escAttr = (s) => escHtml(s).replace(/"/g, '&quot;');
+
+// The changelog the app also bundles (app/assets/changelog.json): one file
+// for both, so neither keeps its own copy. Entries newest first; each must
+// have a version, a YYYY-MM-DD date and text in all 24 languages.
+const CHANGELOG_FILE = path.join(DIR, '..', 'app', 'assets', 'changelog.json');
+
+function loadChangelog() {
+  const { entries } = JSON.parse(fs.readFileSync(CHANGELOG_FILE, 'utf8'));
+  for (const e of entries) {
+    if (!e.version || !/^\d{4}-\d{2}-\d{2}$/.test(e.date || '')) {
+      throw new Error(`Changelog entry needs a version and a YYYY-MM-DD date: ${JSON.stringify(e)}`);
+    }
+    const missing = CODES.filter((c) => !(e.text && e.text[c]));
+    if (missing.length) throw new Error(`Changelog ${e.version} has no text for: ${missing.join(', ')}`);
+  }
+  return entries.slice().sort((a, b) => b.date.localeCompare(a.date));
+}
 
 function loadDict(lang) {
   return JSON.parse(fs.readFileSync(path.join(DIR, 'i18n', `${lang}.json`), 'utf8'));
@@ -292,8 +310,9 @@ function robots() {
   ].join('\n');
 }
 
-function llms(en) {
+function llms(en, changelog) {
   const tr = translator(DEFAULT, en);
+  const latest = changelog[0];
   const plans = PLANS.map((p) =>
     `- ${tr.t(p.key)}: ${p.price} EUR`).join('\n');
   const faq = FAQ.map((n) => `### ${tr.t(`faq.q${n}`)}\n\n${tr.t(`faq.a${n}`)}`).join('\n\n');
@@ -309,7 +328,11 @@ ${tr.t('hero.lead')}
 
 ${features}
 
-## Pricing
+${latest ? `## What's new
+
+${latest.version} (${latest.date}): ${latest.text[DEFAULT]}
+
+` : ''}## Pricing
 
 Three plans: Free, Monthly and Yearly. Choosing one on the website asks you to sign in first (or create the account with an email code).
 
@@ -338,6 +361,7 @@ ${CODES.filter((c) => c !== DEFAULT).map((c) => `- [${LANGS[c][1]}](${urlFor(c)}
 function main() {
   const template = fs.readFileSync(path.join(DIR, 'src', 'index.html'), 'utf8');
   const en = loadDict(DEFAULT);
+  const changelog = loadChangelog();
   for (const lang of CODES) {
     const html = buildPage(template, lang, en);
     const out = lang === DEFAULT
@@ -348,7 +372,7 @@ function main() {
   }
   fs.writeFileSync(path.join(DIR, 'sitemap.xml'), sitemap());
   fs.writeFileSync(path.join(DIR, 'robots.txt'), robots());
-  fs.writeFileSync(path.join(DIR, 'llms.txt'), llms(en));
+  fs.writeFileSync(path.join(DIR, 'llms.txt'), llms(en, changelog));
   // Read by js/analytics.js on every page.
   fs.writeFileSync(path.join(DIR, 'js', 'site-config.js'),
     '// Written by build.js from site.config.json. Do not edit.\n'

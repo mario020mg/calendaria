@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-02",
+      "text": {
+        "bg": "Първа версия на Calendaria Duastella: планирайте всеки ден около целите, рутината и събитията си, с напомняния, джаджи за началния екран, лична синхронизация между устройствата и незадължителна помощ от ИИ.",
+        "cs": "První verze Calendaria Duastella: plánujte každý den podle svých cílů, rutiny a událostí, s připomínkami, widgety na domovské obrazovce, soukromou synchronizací mezi zařízeními a volitelnou pomocí AI.",
+        "da": "Første udgave af Calendaria Duastella: planlæg hver dag omkring dine mål, din rutine og dine begivenheder, med påmindelser, widgets til startskærmen, privat synkronisering mellem enheder og valgfri AI-hjælp.",
+        "de": "Erste Version von Calendaria Duastella: Plane jeden Tag rund um deine Ziele, deine Routine und deine Termine, mit Erinnerungen, Startbildschirm-Widgets, privater Synchronisierung zwischen Geräten und optionaler KI-Hilfe.",
+        "el": "Πρώτη έκδοση του Calendaria Duastella: οργανώστε κάθε μέρα γύρω από τους στόχους, τη ρουτίνα και τις εκδηλώσεις σας, με υπενθυμίσεις, γραφικά στοιχεία αρχικής οθόνης, ιδιωτικό συγχρονισμό μεταξύ συσκευών και προαιρετική βοήθεια από ΤΝ.",
+        "en": "First release of Calendaria Duastella: plan each day around your goals, routine and events, with reminders, home-screen widgets, private sync between devices and optional AI help.",
+        "es": "Primera versión de Calendaria Duastella: planifica cada día según tus objetivos, tu rutina y tus eventos, con recordatorios, widgets en la pantalla de inicio, sincronización privada entre dispositivos y ayuda opcional de IA.",
+        "et": "Calendaria Duastella esimene versioon: planeeri iga päev oma eesmärkide, rutiini ja sündmuste järgi. Kaasas meeldetuletused, avakuva vidinad, privaatne sünkroonimine seadmete vahel ja valikuline tehisintellekti abi.",
+        "fi": "Calendaria Duastellan ensimmäinen versio: suunnittele jokainen päivä tavoitteidesi, rutiinisi ja tapahtumiesi mukaan. Mukana muistutukset, aloitusnäytön widgetit, yksityinen synkronointi laitteiden välillä ja valinnainen tekoälyapu.",
+        "fr": "Première version de Calendaria Duastella : planifiez chaque journée autour de vos objectifs, de votre routine et de vos événements, avec des rappels, des widgets d'écran d'accueil, une synchronisation privée entre appareils et une aide IA facultative.",
+        "ga": "An chéad leagan de Calendaria Duastella: pleanáil gach lá timpeall ar do spriocanna, do ghnáthamh agus d'imeachtaí, le meabhrúcháin, giuirléidí don scáileán baile, sioncrónú príobháideach idir gléasanna agus cabhair roghnach ó IS.",
+        "hr": "Prva verzija aplikacije Calendaria Duastella: planirajte svaki dan prema svojim ciljevima, rutini i događajima, uz podsjetnike, widgete na početnom zaslonu, privatnu sinkronizaciju među uređajima i neobaveznu pomoć umjetne inteligencije.",
+        "hu": "A Calendaria Duastella első kiadása: tervezd meg minden napodat a céljaid, a rutinod és az eseményeid köré, emlékeztetőkkel, kezdőképernyő-widgetekkel, eszközök közötti privát szinkronizálással és választható MI-segítséggel.",
+        "it": "Prima versione di Calendaria Duastella: pianifica ogni giornata intorno ai tuoi obiettivi, alla tua routine e ai tuoi eventi, con promemoria, widget per la schermata Home, sincronizzazione privata tra dispositivi e aiuto facoltativo dell'IA.",
+        "lt": "Pirmoji Calendaria Duastella versija: planuokite kiekvieną dieną pagal savo tikslus, rutiną ir renginius, su priminimais, pradžios ekrano valdikliais, privačiu sinchronizavimu tarp įrenginių ir pasirenkama DI pagalba.",
+        "lv": "Pirmā Calendaria Duastella versija: plāno katru dienu atbilstoši saviem mērķiem, rutīnai un notikumiem, ar atgādinājumiem, sākuma ekrāna logrīkiem, privātu sinhronizāciju starp ierīcēm un izvēles MI palīdzību.",
+        "mt": "L-ewwel verżjoni ta' Calendaria Duastella: ippjana kull jum madwar l-għanijiet, ir-rutina u l-avvenimenti tiegħek, b'tfakkiriet, widgets fuq l-iskrin ewlieni, sinkronizzazzjoni privata bejn l-apparati u għajnuna fakultattiva mill-IA.",
+        "nl": "Eerste versie van Calendaria Duastella: plan elke dag rond je doelen, je routine en je afspraken, met herinneringen, widgets voor het startscherm, privé synchronisatie tussen apparaten en optionele AI-hulp.",
+        "pl": "Pierwsza wersja Calendaria Duastella: planuj każdy dzień wokół swoich celów, rutyny i wydarzeń, z przypomnieniami, widżetami na ekranie głównym, prywatną synchronizacją między urządzeniami i opcjonalną pomocą AI.",
+        "pt": "Primeira versão do Calendaria Duastella: planeie cada dia em torno dos seus objetivos, da sua rotina e dos seus eventos, com lembretes, widgets no ecrã principal, sincronização privada entre dispositivos e ajuda opcional de IA.",
+        "ro": "Prima versiune Calendaria Duastella: planifică fiecare zi în jurul obiectivelor, rutinei și evenimentelor tale, cu mementouri, widgeturi pe ecranul de pornire, sincronizare privată între dispozitive și ajutor opțional de la AI.",
+        "sk": "Prvá verzia Calendaria Duastella: plánujte každý deň podľa svojich cieľov, rutiny a udalostí, s pripomienkami, miniaplikáciami na domovskej obrazovke, súkromnou synchronizáciou medzi zariadeniami a voliteľnou pomocou AI.",
+        "sl": "Prva različica Calendaria Duastella: načrtujte vsak dan okoli svojih ciljev, rutine in dogodkov, z opomniki, pripomočki na začetnem zaslonu, zasebno sinhronizacijo med napravami in neobvezno pomočjo UI.",
+        "sv": "Första versionen av Calendaria Duastella: planera varje dag kring dina mål, din rutin och dina händelser, med påminnelser, widgetar för hemskärmen, privat synkronisering mellan enheter och valfri AI-hjälp."
+      }
+    }
+  ]
+}
