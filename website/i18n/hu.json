@@ -174,5 +174,11 @@
   "consent.text": "A Google Analytics sütijeit használjuk, hogy lássuk, hogyan használják az oldalt, és javíthassunk rajta. Csak akkor kerülnek mentésre, ha elfogadod.",
   "consent.accept": "Elfogadom",
   "consent.reject": "Elutasítom",
-  "consent.settings": "Süti-beállítások"
+  "consent.settings": "Süti-beállítások",
+  "changelog.title": "Újdonságok — Calendaria Duastella",
+  "changelog.description": "A Calendaria Duastella összes kiadása és hogy mi változott a napi tervező alkalmazásban, a legújabbal kezdve.",
+  "changelog.heading": "Újdonságok",
+  "changelog.intro": "Az alkalmazás összes kiadása, a legújabbal kezdve. Az alkalmazás ugyanezeket a megjegyzéseket mutatja a beállításaiban.",
+  "changelog.link": "Újdonságok",
+  "changelog.version": "{version} verzió"
 }

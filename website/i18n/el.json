@@ -174,5 +174,11 @@
   "consent.text": "Χρησιμοποιούμε cookies του Google Analytics για να βλέπουμε πώς χρησιμοποιείται ο ιστότοπος και να τον βελτιώνουμε. Ορίζονται μόνο αν συμφωνήσεις.",
   "consent.accept": "Αποδοχή",
   "consent.reject": "Απόρριψη",
-  "consent.settings": "Ρυθμίσεις cookies"
+  "consent.settings": "Ρυθμίσεις cookies",
+  "changelog.title": "Τι νέο υπάρχει — Calendaria Duastella",
+  "changelog.description": "Κάθε έκδοση του Calendaria Duastella και τι άλλαξε στην εφαρμογή ημερήσιου προγραμματισμού, με την πιο πρόσφατη πρώτη.",
+  "changelog.heading": "Τι νέο υπάρχει",
+  "changelog.intro": "Κάθε έκδοση της εφαρμογής, με την πιο πρόσφατη πρώτη. Η εφαρμογή δείχνει τις ίδιες σημειώσεις στις ρυθμίσεις της.",
+  "changelog.link": "Τι νέο υπάρχει",
+  "changelog.version": "Έκδοση {version}"
 }

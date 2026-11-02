@@ -174,5 +174,11 @@
   "consent.text": "Използваме бисквитки на Google Analytics, за да виждаме как се използва сайтът, и да го подобряваме. Задават се само ако приемеш.",
   "consent.accept": "Приемам",
   "consent.reject": "Отказвам",
-  "consent.settings": "Настройки за бисквитки"
+  "consent.settings": "Настройки за бисквитки",
+  "changelog.title": "Какво ново — Calendaria Duastella",
+  "changelog.description": "Всяка версия на Calendaria Duastella и какво се промени в приложението за дневно планиране, от най-новата.",
+  "changelog.heading": "Какво ново",
+  "changelog.intro": "Всяка версия на приложението, от най-новата. Приложението показва същите бележки в настройките си.",
+  "changelog.link": "Какво ново",
+  "changelog.version": "Версия {version}"
 }

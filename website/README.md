@@ -23,7 +23,17 @@ Node only, no packages, and writes:
   Graph and Twitter tags (image `img/og.png`), a footer link to every
   language, and JSON-LD: `Organization`, `WebSite`, `WebPage`,
   `MobileApplication` with its free and Premium offers, and `FAQPage`.
-- `sitemap.xml`: the 24 homes, each with its `hreflang` alternates.
+- `changelog.html` (English, served at `/changelog`) and `<lang>/changelog.html`
+  (`/<lang>/changelog`) for the other 23 languages, from `src/changelog.html`
+  and the shared changelog below: one section per release, newest first,
+  with the date formatted for the language. Headings come from the
+  `changelog.*` keys. Each has a canonical URL, `hreflang` links to all 24
+  versions and a footer link to every language's changelog. Every home's
+  footer links to its own language's changelog. The app's "View on the
+  website" link (`app/lib/screens/changelog_screen.dart`) opens these same
+  addresses, so don't move them.
+- `sitemap.xml`: the 24 homes and the 24 changelog pages, each with its
+  `hreflang` alternates.
 - `robots.txt`: allows search engines and AI crawlers (named one by one),
   keeps `/api/` out, and points to the sitemap.
 - `llms.txt`: a plain-text summary of the app (features, latest release,
@@ -49,6 +59,7 @@ Don't edit the generated files by hand. The images (`img/og.png`,
 
 ## Layout
 
+- `src/changelog.html`: the changelog page template (see above).
 - `src/index.html`: the landing page template. It has a hero, features, a
   **privacy** section (`#privacy`: "Works offline. Syncs privately. Your AI key
   never leaves your device.", with a comparison table against

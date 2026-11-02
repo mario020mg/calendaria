@@ -174,5 +174,11 @@
   "consent.text": "Mēs izmantojam Google Analytics sīkdatnes, lai redzētu, kā vietne tiek lietota, un to uzlabotu. Tās tiek iestatītas tikai tad, ja piekrīti.",
   "consent.accept": "Piekrist",
   "consent.reject": "Noraidīt",
-  "consent.settings": "Sīkdatņu iestatījumi"
+  "consent.settings": "Sīkdatņu iestatījumi",
+  "changelog.title": "Jaunumi — Calendaria Duastella",
+  "changelog.description": "Visas Calendaria Duastella versijas un kas mainījies dienas plānošanas lietotnē, jaunākās vispirms.",
+  "changelog.heading": "Jaunumi",
+  "changelog.intro": "Visas lietotnes versijas, jaunākās vispirms. Lietotne rāda tās pašas piezīmes savos iestatījumos.",
+  "changelog.link": "Jaunumi",
+  "changelog.version": "Versija {version}"
 }

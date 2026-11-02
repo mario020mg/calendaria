@@ -174,5 +174,11 @@
   "consent.text": "Vi bruger cookies fra Google Analytics til at se, hvordan siden bruges, og forbedre den. De sættes kun, hvis du accepterer.",
   "consent.accept": "Accepter",
   "consent.reject": "Afvis",
-  "consent.settings": "Cookieindstillinger"
+  "consent.settings": "Cookieindstillinger",
+  "changelog.title": "Nyheder — Calendaria Duastella",
+  "changelog.description": "Alle udgaver af Calendaria Duastella og hvad der er ændret i dagsplanlæggeren, nyeste først.",
+  "changelog.heading": "Nyheder",
+  "changelog.intro": "Alle udgaver af appen, nyeste først. Appen viser de samme noter i sine indstillinger.",
+  "changelog.link": "Nyheder",
+  "changelog.version": "Version {version}"
 }

@@ -174,5 +174,11 @@
   "consent.text": "Folosim cookie-uri Google Analytics ca să vedem cum este folosit site-ul și să-l îmbunătățim. Sunt setate doar dacă accepți.",
   "consent.accept": "Accept",
   "consent.reject": "Refuz",
-  "consent.settings": "Setări cookie-uri"
+  "consent.settings": "Setări cookie-uri",
+  "changelog.title": "Noutăți — Calendaria Duastella",
+  "changelog.description": "Toate versiunile Calendaria Duastella și ce s-a schimbat în aplicația de planificare zilnică, cele mai noi primele.",
+  "changelog.heading": "Noutăți",
+  "changelog.intro": "Toate versiunile aplicației, cele mai noi primele. Aplicația arată aceleași note în setările sale.",
+  "changelog.link": "Noutăți",
+  "changelog.version": "Versiunea {version}"
 }

@@ -174,5 +174,11 @@
   "consent.text": "Koristimo kolačiće Google Analyticsa kako bismo vidjeli kako se stranica koristi i poboljšali je. Postavljaju se samo ako prihvatiš.",
   "consent.accept": "Prihvati",
   "consent.reject": "Odbij",
-  "consent.settings": "Postavke kolačića"
+  "consent.settings": "Postavke kolačića",
+  "changelog.title": "Što je novo — Calendaria Duastella",
+  "changelog.description": "Sve verzije aplikacije Calendaria Duastella i što se promijenilo u aplikaciji za dnevno planiranje, od najnovije.",
+  "changelog.heading": "Što je novo",
+  "changelog.intro": "Sve verzije aplikacije, od najnovije. Aplikacija prikazuje iste bilješke u svojim postavkama.",
+  "changelog.link": "Što je novo",
+  "changelog.version": "Verzija {version}"
 }

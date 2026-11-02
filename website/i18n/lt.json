@@ -174,5 +174,11 @@
   "consent.text": "Naudojame „Google Analytics“ slapukus, kad matytume, kaip naudojamasi svetaine, ir ją tobulintume. Jie įrašomi tik jei sutinki.",
   "consent.accept": "Sutinku",
   "consent.reject": "Atmetu",
-  "consent.settings": "Slapukų nustatymai"
+  "consent.settings": "Slapukų nustatymai",
+  "changelog.title": "Kas naujo — Calendaria Duastella",
+  "changelog.description": "Visos Calendaria Duastella versijos ir kas pasikeitė dienos planavimo programėlėje, naujausios pirmiausia.",
+  "changelog.heading": "Kas naujo",
+  "changelog.intro": "Visos programėlės versijos, naujausios pirmiausia. Programėlė rodo tas pačias pastabas savo nustatymuose.",
+  "changelog.link": "Kas naujo",
+  "changelog.version": "Versija {version}"
 }

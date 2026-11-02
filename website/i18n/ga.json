@@ -174,5 +174,11 @@
   "consent.text": "Úsáidimid fianáin Google Analytics chun feiceáil conas a úsáidtear an suíomh agus é a fheabhsú. Ní shocraítear iad ach má ghlacann tú leo.",
   "consent.accept": "Glac leo",
   "consent.reject": "Diúltaigh",
-  "consent.settings": "Socruithe fianán"
+  "consent.settings": "Socruithe fianán",
+  "changelog.title": "Cad atá nua — Calendaria Duastella",
+  "changelog.description": "Gach leagan de Calendaria Duastella agus a bhfuil athraithe san aip pleanála laethúil, an ceann is nuaí ar dtús.",
+  "changelog.heading": "Cad atá nua",
+  "changelog.intro": "Gach leagan den aip, an ceann is nuaí ar dtús. Taispeánann an aip na nótaí céanna ina socruithe.",
+  "changelog.link": "Cad atá nua",
+  "changelog.version": "Leagan {version}"
 }

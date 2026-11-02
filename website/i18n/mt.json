@@ -174,5 +174,11 @@
   "consent.text": "Nużaw cookies ta’ Google Analytics biex naraw kif jintuża s-sit u ntejbuh. Jiġu ssettjati biss jekk taċċetta.",
   "consent.accept": "Naċċetta",
   "consent.reject": "Ma naċċettax",
-  "consent.settings": "Settings tal-cookies"
+  "consent.settings": "Settings tal-cookies",
+  "changelog.title": "X’hemm ġdid — Calendaria Duastella",
+  "changelog.description": "Kull verżjoni ta’ Calendaria Duastella u x’inbidel fl-app tal-ippjanar ta’ kuljum, l-aktar riċenti l-ewwel.",
+  "changelog.heading": "X’hemm ġdid",
+  "changelog.intro": "Kull verżjoni tal-app, l-aktar riċenti l-ewwel. L-app turi l-istess noti fis-settings tagħha.",
+  "changelog.link": "X’hemm ġdid",
+  "changelog.version": "Verżjoni {version}"
 }

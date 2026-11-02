@@ -10,7 +10,9 @@
 //   <lang>/index.html     one home per language, text already translated, so
 //                         search engines and AI crawlers (most don't run
 //                         JavaScript) see every language
-//   sitemap.xml           every home, with its hreflang alternates
+//   changelog.html        English changelog (from app/assets/changelog.json)
+//   <lang>/changelog.html one changelog per language, from src/changelog.html
+//   sitemap.xml           every home and changelog, with its hreflang alternates
 //   robots.txt            allows search and AI crawlers, points to the sitemap
 //   llms.txt              a plain summary of the app for AI assistants
 //                         (with the latest entry of app/assets/changelog.json)
@@ -69,6 +71,10 @@ const FEATURES = ['goals', 'routine', 'events', 'energy', 'ai', 'privacy', 'sugg
 
 const pathFor = (lang) => (lang === DEFAULT ? '/' : `/${lang}/`);
 const urlFor = (lang) => SITE + pathFor(lang);
+// The changelog pages. The app links to these same addresses
+// (ChangelogScreen.webChangelogUrl), so keep them in step.
+const changelogPathFor = (lang) => (lang === DEFAULT ? '/changelog' : `/${lang}/changelog`);
+const changelogUrlFor = (lang) => SITE + changelogPathFor(lang);
 
 const escHtml = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -251,10 +257,10 @@ function seoHead(lang, tr) {
   return lines.join('\n  ');
 }
 
-function langLinks(lang) {
+function langLinks(lang, pathOf = pathFor) {
   const links = CODES.map((c) => {
     const current = c === lang ? ' aria-current="page"' : '';
-    return `<a href="${pathFor(c)}" hreflang="${c}" lang="${c}"${current}>${LANGS[c][1]}</a>`;
+    return `<a href="${pathOf(c)}" hreflang="${c}" lang="${c}"${current}>${LANGS[c][1]}</a>`;
   });
   return `<nav class="container lang-links" aria-label="Languages">\n      ${links.join('\n      ')}\n    </nav>`;
 }
@@ -268,21 +274,71 @@ function buildPage(template, lang, en) {
   html = html.replace(/<!-- @seo-head:[^>]*-->/, seoHead(lang, tr));
   html = html.replace(/<!-- @lang-links:[^>]*-->/, langLinks(lang));
   html = html.replace('<a class="brand" href="/">', `<a class="brand" href="${pathFor(lang)}">`);
+  html = html.replace('href="/changelog"', `href="${changelogPathFor(lang)}"`);
+  return html;
+}
+
+// Canonical, hreflang and Open Graph tags of one changelog page.
+function changelogHead(lang, tr) {
+  const url = changelogUrlFor(lang);
+  const lines = [
+    `<link rel="canonical" href="${url}">`,
+    ...CODES.map((c) => `<link rel="alternate" hreflang="${c}" href="${changelogUrlFor(c)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${changelogUrlFor(DEFAULT)}">`,
+    '<meta name="robots" content="index, follow">',
+    ...(SITE_VERIFICATION
+      ? [`<meta name="google-site-verification" content="${escAttr(SITE_VERIFICATION)}">`]
+      : []),
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="${NAME}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:title" content="${escAttr(tr.t('changelog.title'))}">`,
+    `<meta property="og:description" content="${escAttr(tr.t('changelog.description'))}">`,
+    `<meta property="og:image" content="${SITE}/img/og.png">`,
+    `<meta property="og:locale" content="${LANGS[lang][0]}">`,
+  ];
+  return lines.join('\n  ');
+}
+
+// One section per release, newest first, in the page's language.
+function changelogEntries(lang, tr, changelog) {
+  const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
+  return changelog.map((e) => [
+    '<section class="changelog-entry">',
+    `        <h2>${escHtml(tr.t('changelog.version', { version: e.version }))}</h2>`,
+    `        <p class="legal-updated"><time datetime="${e.date}">${escHtml(date.format(new Date(`${e.date}T00:00:00Z`)))}</time></p>`,
+    `        <p>${escHtml(e.text[lang])}</p>`,
+    '      </section>',
+  ].join('\n')).join('\n      ');
+}
+
+function buildChangelogPage(template, lang, en, changelog) {
+  const tr = translator(lang, en);
+  let html = translate(template, tr);
+  html = html.replace(/<html lang="[^"]*">/, `<html lang="${lang}" data-page-lang="${lang}">`);
+  html = html.replace(/<!-- @seo-head:[^>]*-->/, changelogHead(lang, tr));
+  html = html.replace(/<!-- @changelog-entries:[^>]*-->/, changelogEntries(lang, tr, changelog));
+  html = html.replace(/<!-- @lang-links:[^>]*-->/, langLinks(lang, changelogPathFor));
+  html = html.replace('<a class="brand" href="/">', `<a class="brand" href="${pathFor(lang)}">`);
+  html = html.replace('<a class="home-link" href="/"', `<a class="home-link" href="${pathFor(lang)}"`);
   return html;
 }
 
 function sitemap() {
-  const alternates = CODES.map((c) =>
-    `    <xhtml:link rel="alternate" hreflang="${c}" href="${urlFor(c)}"/>`)
-    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(DEFAULT)}"/>`)
-    .join('\n');
-  const urls = CODES.map((c) => [
-    '  <url>',
-    `    <loc>${urlFor(c)}</loc>`,
-    `    <lastmod>${TODAY}</lastmod>`,
-    alternates,
-    '  </url>',
-  ].join('\n'));
+  // Every home, then every changelog page, each with its 24 alternates.
+  const urls = [urlFor, changelogUrlFor].flatMap((urlOf) => {
+    const alternates = CODES.map((c) =>
+      `    <xhtml:link rel="alternate" hreflang="${c}" href="${urlOf(c)}"/>`)
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(DEFAULT)}"/>`)
+      .join('\n');
+    return CODES.map((c) => [
+      '  <url>',
+      `    <loc>${urlOf(c)}</loc>`,
+      `    <lastmod>${TODAY}</lastmod>`,
+      alternates,
+      '  </url>',
+    ].join('\n'));
+  });
   return '<?xml version="1.0" encoding="UTF-8"?>\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
     + 'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -369,6 +425,13 @@ function main() {
       : path.join(DIR, lang, 'index.html');
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
+  }
+  const changelogTemplate = fs.readFileSync(path.join(DIR, 'src', 'changelog.html'), 'utf8');
+  for (const lang of CODES) {
+    const out = lang === DEFAULT
+      ? path.join(DIR, 'changelog.html')
+      : path.join(DIR, lang, 'changelog.html');
+    fs.writeFileSync(out, buildChangelogPage(changelogTemplate, lang, en, changelog));
   }
   fs.writeFileSync(path.join(DIR, 'sitemap.xml'), sitemap());
   fs.writeFileSync(path.join(DIR, 'robots.txt'), robots());

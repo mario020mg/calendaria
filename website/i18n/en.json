@@ -174,5 +174,11 @@
   "consent.text": "We use Google Analytics cookies to see how the site is used and improve it. They are only set if you accept.",
   "consent.accept": "Accept",
   "consent.reject": "Reject",
-  "consent.settings": "Cookie settings"
+  "consent.settings": "Cookie settings",
+  "changelog.title": "What’s new — Calendaria Duastella",
+  "changelog.description": "Every Calendaria Duastella release and what changed in the daily planner app, newest first.",
+  "changelog.heading": "What’s new",
+  "changelog.intro": "Every release of the app, newest first. The app shows the same notes in its settings.",
+  "changelog.link": "What’s new",
+  "changelog.version": "Version {version}"
 }

@@ -174,5 +174,11 @@
   "consent.text": "Używamy plików cookie Google Analytics, by sprawdzać, jak korzystasz ze strony, i ją ulepszać. Zapisujemy je tylko, jeśli się zgodzisz.",
   "consent.accept": "Akceptuję",
   "consent.reject": "Odrzucam",
-  "consent.settings": "Ustawienia cookie"
+  "consent.settings": "Ustawienia cookie",
+  "changelog.title": "Co nowego — Calendaria Duastella",
+  "changelog.description": "Wszystkie wersje Calendaria Duastella i co zmieniło się w aplikacji do planowania dnia, od najnowszej.",
+  "changelog.heading": "Co nowego",
+  "changelog.intro": "Wszystkie wersje aplikacji, od najnowszej. Aplikacja pokazuje te same informacje w swoich ustawieniach.",
+  "changelog.link": "Co nowego",
+  "changelog.version": "Wersja {version}"
 }

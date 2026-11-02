@@ -174,5 +174,11 @@
   "consent.text": "Používame cookies Google Analytics, aby sme videli, ako sa web používa, a mohli ho zlepšovať. Ukladajú sa, len ak súhlasíš.",
   "consent.accept": "Prijať",
   "consent.reject": "Odmietnuť",
-  "consent.settings": "Nastavenia cookies"
+  "consent.settings": "Nastavenia cookies",
+  "changelog.title": "Čo je nové — Calendaria Duastella",
+  "changelog.description": "Všetky verzie Calendaria Duastella a čo sa zmenilo v aplikácii na denné plánovanie, od najnovšej.",
+  "changelog.heading": "Čo je nové",
+  "changelog.intro": "Všetky verzie aplikácie, od najnovšej. Aplikácia zobrazuje rovnaké poznámky vo svojich nastaveniach.",
+  "changelog.link": "Čo je nové",
+  "changelog.version": "Verzia {version}"
 }

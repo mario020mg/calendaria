@@ -174,5 +174,11 @@
   "consent.text": "Kasutame Google Analyticsi küpsiseid, et näha, kuidas saiti kasutatakse, ja seda paremaks teha. Need lisatakse ainult siis, kui nõustud.",
   "consent.accept": "Nõustu",
   "consent.reject": "Keeldu",
-  "consent.settings": "Küpsiste seaded"
+  "consent.settings": "Küpsiste seaded",
+  "changelog.title": "Mis on uut — Calendaria Duastella",
+  "changelog.description": "Kõik Calendaria Duastella versioonid ja mis päevaplaneerija rakenduses muutus, uusimad eespool.",
+  "changelog.heading": "Mis on uut",
+  "changelog.intro": "Kõik rakenduse versioonid, uusimad eespool. Rakendus näitab samu märkmeid oma seadetes.",
+  "changelog.link": "Mis on uut",
+  "changelog.version": "Versioon {version}"
 }

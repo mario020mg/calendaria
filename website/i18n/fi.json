@@ -174,5 +174,11 @@
   "consent.text": "Käytämme Google Analyticsin evästeitä nähdäksemme, miten sivustoa käytetään, ja parantaaksemme sitä. Ne otetaan käyttöön vain, jos hyväksyt.",
   "consent.accept": "Hyväksy",
   "consent.reject": "Hylkää",
-  "consent.settings": "Evästeasetukset"
+  "consent.settings": "Evästeasetukset",
+  "changelog.title": "Uutta — Calendaria Duastella",
+  "changelog.description": "Kaikki Calendaria Duastellan versiot ja mitä päivänsuunnittelusovelluksessa muuttui, uusin ensin.",
+  "changelog.heading": "Uutta",
+  "changelog.intro": "Kaikki sovelluksen versiot, uusin ensin. Sovellus näyttää samat tiedot asetuksissaan.",
+  "changelog.link": "Uutta",
+  "changelog.version": "Versio {version}"
 }

@@ -174,5 +174,11 @@
   "consent.text": "Usiamo i cookie di Google Analytics per capire come viene usato il sito e migliorarlo. Vengono attivati solo se accetti.",
   "consent.accept": "Accetta",
   "consent.reject": "Rifiuta",
-  "consent.settings": "Impostazioni cookie"
+  "consent.settings": "Impostazioni cookie",
+  "changelog.title": "Novità — Calendaria Duastella",
+  "changelog.description": "Tutte le versioni di Calendaria Duastella e cosa è cambiato nell’app di pianificazione giornaliera, dalla più recente.",
+  "changelog.heading": "Novità",
+  "changelog.intro": "Tutte le versioni dell’app, dalla più recente. L’app mostra le stesse note nelle sue impostazioni.",
+  "changelog.link": "Novità",
+  "changelog.version": "Versione {version}"
 }
