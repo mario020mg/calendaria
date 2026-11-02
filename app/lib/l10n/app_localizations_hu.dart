@@ -2462,4 +2462,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'A hónap minden napjának már volt terve.';
+
+  @override
+  String get settingsWhatsNew => 'Újdonságok';
+
+  @override
+  String get changelogLoadError =>
+      'Nem sikerült betölteni az újdonságokat. Próbáld újra.';
 }

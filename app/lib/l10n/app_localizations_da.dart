@@ -2456,4 +2456,10 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Hver dag i denne måned havde allerede en plan.';
+
+  @override
+  String get settingsWhatsNew => 'Nyheder';
+
+  @override
+  String get changelogLoadError => 'Nyhederne kunne ikke indlæses. Prøv igen.';
 }

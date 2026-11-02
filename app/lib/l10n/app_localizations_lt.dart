@@ -2464,4 +2464,11 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Kiekviena šio mėnesio diena jau turėjo planą.';
+
+  @override
+  String get settingsWhatsNew => 'Kas naujo';
+
+  @override
+  String get changelogLoadError =>
+      'Nepavyko įkelti naujienų. Bandykite dar kartą.';
 }

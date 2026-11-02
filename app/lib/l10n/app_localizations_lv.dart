@@ -2453,4 +2453,11 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'Katrai šī mēneša dienai jau bija plāns.';
+
+  @override
+  String get settingsWhatsNew => 'Jaunumi';
+
+  @override
+  String get changelogLoadError =>
+      'Neizdevās ielādēt jaunumus. Mēģiniet vēlreiz.';
 }

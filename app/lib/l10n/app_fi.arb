@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Säilytä jo suunnitellut päivät",
   "generateMonthProgress": "Suunnitellaan päivää {done}/{total}…",
   "generateMonthDone": "Suunniteltuja päiviä: {count}",
-  "generateMonthNothing": "Kuukauden jokaisella päivällä oli jo suunnitelma."
+  "generateMonthNothing": "Kuukauden jokaisella päivällä oli jo suunnitelma.",
+  "settingsWhatsNew": "Uutta",
+  "changelogLoadError": "Uutuuksia ei voitu ladata. Yritä uudelleen."
 }

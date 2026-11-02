@@ -2466,4 +2466,11 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Kull jum ta\' dan ix-xahar diġà kellu pjan.';
+
+  @override
+  String get settingsWhatsNew => 'X\'hemm ġdid';
+
+  @override
+  String get changelogLoadError =>
+      'Ma setax jitgħabba x\'hemm ġdid. Erġa\' pprova.';
 }

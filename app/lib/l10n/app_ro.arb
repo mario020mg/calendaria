@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Păstrează zilele deja planificate",
   "generateMonthProgress": "Planific ziua {done} din {total}…",
   "generateMonthDone": "Zile planificate: {count}",
-  "generateMonthNothing": "Fiecare zi din această lună avea deja un plan."
+  "generateMonthNothing": "Fiecare zi din această lună avea deja un plan.",
+  "settingsWhatsNew": "Noutăți",
+  "changelogLoadError": "Noutățile nu au putut fi încărcate. Încearcă din nou."
 }

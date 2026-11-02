@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Mantieni i giorni già pianificati",
   "generateMonthProgress": "Pianifico il giorno {done} di {total}…",
   "generateMonthDone": "Giorni pianificati: {count}",
-  "generateMonthNothing": "Ogni giorno di questo mese aveva già un piano."
+  "generateMonthNothing": "Ogni giorno di questo mese aveva già un piano.",
+  "settingsWhatsNew": "Novità",
+  "changelogLoadError": "Impossibile caricare le novità. Riprova."
 }

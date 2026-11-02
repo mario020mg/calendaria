@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Behold dage, der allerede er planlagt",
   "generateMonthProgress": "Planlægger dag {done} af {total}…",
   "generateMonthDone": "Planlagte dage: {count}",
-  "generateMonthNothing": "Hver dag i denne måned havde allerede en plan."
+  "generateMonthNothing": "Hver dag i denne måned havde allerede en plan.",
+  "settingsWhatsNew": "Nyheder",
+  "changelogLoadError": "Nyhederne kunne ikke indlæses. Prøv igen."
 }

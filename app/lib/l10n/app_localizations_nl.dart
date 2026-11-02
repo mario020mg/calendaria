@@ -2468,4 +2468,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'Elke dag van deze maand had al een plan.';
+
+  @override
+  String get settingsWhatsNew => 'Wat is er nieuw';
+
+  @override
+  String get changelogLoadError =>
+      'Het nieuws kon niet worden geladen. Probeer het opnieuw.';
 }

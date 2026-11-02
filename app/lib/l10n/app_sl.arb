@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Ohrani že načrtovane dneve",
   "generateMonthProgress": "Načrtujem dan {done} od {total}…",
   "generateMonthDone": "Načrtovani dnevi: {count}",
-  "generateMonthNothing": "Vsak dan tega meseca je že imel načrt."
+  "generateMonthNothing": "Vsak dan tega meseca je že imel načrt.",
+  "settingsWhatsNew": "Kaj je novega",
+  "changelogLoadError": "Novosti ni bilo mogoče naložiti. Poskusite znova."
 }

@@ -2479,4 +2479,11 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Fiecare zi din această lună avea deja un plan.';
+
+  @override
+  String get settingsWhatsNew => 'Noutăți';
+
+  @override
+  String get changelogLoadError =>
+      'Noutățile nu au putut fi încărcate. Încearcă din nou.';
 }

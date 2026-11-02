@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Mantener los días ya planificados",
   "generateMonthProgress": "Planificando día {done} de {total}…",
   "generateMonthDone": "Días planificados: {count}",
-  "generateMonthNothing": "Todos los días de este mes ya tenían plan."
+  "generateMonthNothing": "Todos los días de este mes ya tenían plan.",
+  "settingsWhatsNew": "Novedades",
+  "changelogLoadError": "No se pudieron cargar las novedades. Inténtalo de nuevo."
 }

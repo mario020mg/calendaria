@@ -2456,4 +2456,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'Každý den tohoto měsíce už měl plán.';
+
+  @override
+  String get settingsWhatsNew => 'Co je nového';
+
+  @override
+  String get changelogLoadError =>
+      'Novinky se nepodařilo načíst. Zkuste to znovu.';
 }

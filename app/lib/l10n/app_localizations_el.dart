@@ -2482,4 +2482,11 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Κάθε μέρα αυτού του μήνα είχε ήδη πρόγραμμα.';
+
+  @override
+  String get settingsWhatsNew => 'Τι νέο υπάρχει';
+
+  @override
+  String get changelogLoadError =>
+      'Δεν ήταν δυνατή η φόρτωση των νέων. Δοκιμάστε ξανά.';
 }

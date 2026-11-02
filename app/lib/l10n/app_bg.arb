@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Запази вече планираните дни",
   "generateMonthProgress": "Планиране на ден {done} от {total}…",
   "generateMonthDone": "Планирани дни: {count}",
-  "generateMonthNothing": "Всеки ден от този месец вече имаше план."
+  "generateMonthNothing": "Всеки ден от този месец вече имаше план.",
+  "settingsWhatsNew": "Какво ново",
+  "changelogLoadError": "Новостите не можаха да се заредят. Опитайте отново."
 }

@@ -2454,4 +2454,11 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'Selle kuu igal päeval oli juba plaan.';
+
+  @override
+  String get settingsWhatsNew => 'Mis on uut';
+
+  @override
+  String get changelogLoadError =>
+      'Uudiseid ei õnnestunud laadida. Proovi uuesti.';
 }

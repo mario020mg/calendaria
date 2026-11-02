@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Διατήρηση ημερών που έχουν ήδη πρόγραμμα",
   "generateMonthProgress": "Προγραμματισμός ημέρας {done} από {total}…",
   "generateMonthDone": "Ημέρες με πρόγραμμα: {count}",
-  "generateMonthNothing": "Κάθε μέρα αυτού του μήνα είχε ήδη πρόγραμμα."
+  "generateMonthNothing": "Κάθε μέρα αυτού του μήνα είχε ήδη πρόγραμμα.",
+  "settingsWhatsNew": "Τι νέο υπάρχει",
+  "changelogLoadError": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκιμάστε ξανά."
 }

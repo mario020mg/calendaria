@@ -2450,4 +2450,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Every day of this month already had a plan.';
+
+  @override
+  String get settingsWhatsNew => 'What\'s new';
+
+  @override
+  String get changelogLoadError =>
+      'Couldn\'t load what\'s new. Please try again.';
 }

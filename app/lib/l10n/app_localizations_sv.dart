@@ -2454,4 +2454,11 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Varje dag den här månaden hade redan en plan.';
+
+  @override
+  String get settingsWhatsNew => 'Nyheter';
+
+  @override
+  String get changelogLoadError =>
+      'Det gick inte att läsa in nyheterna. Försök igen.';
 }

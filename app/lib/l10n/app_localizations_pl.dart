@@ -2479,4 +2479,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'Każdy dzień tego miesiąca miał już plan.';
+
+  @override
+  String get settingsWhatsNew => 'Co nowego';
+
+  @override
+  String get changelogLoadError =>
+      'Nie udało się wczytać nowości. Spróbuj ponownie.';
 }

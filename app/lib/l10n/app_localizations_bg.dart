@@ -2459,4 +2459,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'Всеки ден от този месец вече имаше план.';
+
+  @override
+  String get settingsWhatsNew => 'Какво ново';
+
+  @override
+  String get changelogLoadError =>
+      'Новостите не можаха да се заредят. Опитайте отново.';
 }

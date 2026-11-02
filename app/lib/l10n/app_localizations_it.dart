@@ -2469,4 +2469,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Ogni giorno di questo mese aveva già un piano.';
+
+  @override
+  String get settingsWhatsNew => 'Novità';
+
+  @override
+  String get changelogLoadError => 'Impossibile caricare le novità. Riprova.';
 }

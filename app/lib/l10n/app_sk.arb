@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Ponechať už naplánované dni",
   "generateMonthProgress": "Plánujem deň {done} z {total}…",
   "generateMonthDone": "Naplánované dni: {count}",
-  "generateMonthNothing": "Každý deň tohto mesiaca už mal plán."
+  "generateMonthNothing": "Každý deň tohto mesiaca už mal plán.",
+  "settingsWhatsNew": "Čo je nové",
+  "changelogLoadError": "Novinky sa nepodarilo načítať. Skúste to znova."
 }

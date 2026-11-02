@@ -2482,4 +2482,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Chaque jour de ce mois avait déjà un plan.';
+
+  @override
+  String get settingsWhatsNew => 'Nouveautés';
+
+  @override
+  String get changelogLoadError =>
+      'Impossible de charger les nouveautés. Réessayez.';
 }

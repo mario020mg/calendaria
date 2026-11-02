@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "A már megtervezett napok megtartása",
   "generateMonthProgress": "{done}/{total}. nap tervezése…",
   "generateMonthDone": "Megtervezett napok: {count}",
-  "generateMonthNothing": "A hónap minden napjának már volt terve."
+  "generateMonthNothing": "A hónap minden napjának már volt terve.",
+  "settingsWhatsNew": "Újdonságok",
+  "changelogLoadError": "Nem sikerült betölteni az újdonságokat. Próbáld újra."
 }

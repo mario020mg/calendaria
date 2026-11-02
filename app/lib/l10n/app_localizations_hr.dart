@@ -2458,4 +2458,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'Svaki dan ovog mjeseca već je imao plan.';
+
+  @override
+  String get settingsWhatsNew => 'Što je novo';
+
+  @override
+  String get changelogLoadError =>
+      'Novosti se nisu mogle učitati. Pokušajte ponovno.';
 }

@@ -2478,4 +2478,11 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get generateMonthNothing => 'Bhí plean ag gach lá den mhí seo cheana.';
+
+  @override
+  String get settingsWhatsNew => 'Cad atá nua';
+
+  @override
+  String get changelogLoadError =>
+      'Níorbh fhéidir an nuacht a lódáil. Bain triail eile as.';
 }

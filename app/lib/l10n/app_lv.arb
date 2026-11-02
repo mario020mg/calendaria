@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Paturēt jau plānotās dienas",
   "generateMonthProgress": "Plānoju dienu {done} no {total}…",
   "generateMonthDone": "Plānotās dienas: {count}",
-  "generateMonthNothing": "Katrai šī mēneša dienai jau bija plāns."
+  "generateMonthNothing": "Katrai šī mēneša dienai jau bija plāns.",
+  "settingsWhatsNew": "Jaunumi",
+  "changelogLoadError": "Neizdevās ielādēt jaunumus. Mēģiniet vēlreiz."
 }

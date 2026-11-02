@@ -4228,6 +4228,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every day of this month already had a plan.'**
   String get generateMonthNothing;
+
+  /// No description provided for @settingsWhatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get settingsWhatsNew;
+
+  /// No description provided for @changelogLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load what\'s new. Please try again.'**
+  String get changelogLoadError;
 }
 
 class _AppLocalizationsDelegate

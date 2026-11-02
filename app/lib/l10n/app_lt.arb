@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Palikti jau suplanuotas dienas",
   "generateMonthProgress": "Planuojama {done} diena iš {total}…",
   "generateMonthDone": "Suplanuota dienų: {count}",
-  "generateMonthNothing": "Kiekviena šio mėnesio diena jau turėjo planą."
+  "generateMonthNothing": "Kiekviena šio mėnesio diena jau turėjo planą.",
+  "settingsWhatsNew": "Kas naujo",
+  "changelogLoadError": "Nepavyko įkelti naujienų. Bandykite dar kartą."
 }

@@ -408,6 +408,14 @@ Pushed on top of a tab:
   has its own message. Pops `true` once signed in. Opened from Settings'
   "Cuenta" card, the introduction's first page and `PremiumScreen`.
 
+- `changelog_screen.dart` — "What's new" (`settingsWhatsNew`, also the
+  title), opened by the last row of Settings' "App" card. Lists
+  `Changelog.load()`'s entries (`assets/changelog.json`, the file the
+  website also reads) newest first: version, date (`DateFormat.yMMMd` in
+  `context.dateLocale`) and `textFor` the app's language code (English
+  fallback). A load failure shows `changelogLoadError` with "Reintentar".
+  `load` is injectable for tests.
+
 - `onboarding_screen.dart` — the introduction. It starts with the welcome
   page (`onboardingWelcomeText`: the app plans your day from your
   objectives, dates, routine and energy, and uses AI), then the account

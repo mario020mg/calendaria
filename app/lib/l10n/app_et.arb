@@ -680,5 +680,7 @@
   "generateMonthKeepExisting": "Jäta juba planeeritud päevad alles",
   "generateMonthProgress": "Planeerin päeva {done}/{total}…",
   "generateMonthDone": "Planeeritud päevi: {count}",
-  "generateMonthNothing": "Selle kuu igal päeval oli juba plaan."
+  "generateMonthNothing": "Selle kuu igal päeval oli juba plaan.",
+  "settingsWhatsNew": "Mis on uut",
+  "changelogLoadError": "Uudiseid ei õnnestunud laadida. Proovi uuesti."
 }

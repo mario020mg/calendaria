@@ -2464,4 +2464,10 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get generateMonthNothing =>
       'Kuukauden jokaisella päivällä oli jo suunnitelma.';
+
+  @override
+  String get settingsWhatsNew => 'Uutta';
+
+  @override
+  String get changelogLoadError => 'Uutuuksia ei voitu ladata. Yritä uudelleen.';
 }
