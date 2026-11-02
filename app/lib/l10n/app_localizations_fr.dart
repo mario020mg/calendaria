@@ -2489,4 +2489,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Impossible de charger les nouveautés. Réessayez.';
+
+  @override
+  String get changelogViewOnWebsite => 'Voir sur le site web';
 }

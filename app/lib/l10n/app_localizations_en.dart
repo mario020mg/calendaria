@@ -2457,4 +2457,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Couldn\'t load what\'s new. Please try again.';
+
+  @override
+  String get changelogViewOnWebsite => 'View on the website';
 }

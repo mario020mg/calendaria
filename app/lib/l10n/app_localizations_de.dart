@@ -2491,4 +2491,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Die Neuigkeiten konnten nicht geladen werden. Bitte versuche es erneut.';
+
+  @override
+  String get changelogViewOnWebsite => 'Auf der Website ansehen';
 }

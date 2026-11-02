@@ -682,5 +682,6 @@
   "generateMonthDone": "Планирани дни: {count}",
   "generateMonthNothing": "Всеки ден от този месец вече имаше план.",
   "settingsWhatsNew": "Какво ново",
-  "changelogLoadError": "Новостите не можаха да се заредят. Опитайте отново."
+  "changelogLoadError": "Новостите не можаха да се заредят. Опитайте отново.",
+  "changelogViewOnWebsite": "Вижте на уебсайта"
 }

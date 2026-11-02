@@ -4240,6 +4240,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load what\'s new. Please try again.'**
   String get changelogLoadError;
+
+  /// No description provided for @changelogViewOnWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'View on the website'**
+  String get changelogViewOnWebsite;
 }
 
 class _AppLocalizationsDelegate

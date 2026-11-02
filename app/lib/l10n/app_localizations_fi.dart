@@ -2470,4 +2470,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get changelogLoadError => 'Uutuuksia ei voitu ladata. Yritä uudelleen.';
+
+  @override
+  String get changelogViewOnWebsite => 'Näytä verkkosivustolla';
 }

@@ -2489,4 +2489,7 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Δεν ήταν δυνατή η φόρτωση των νέων. Δοκιμάστε ξανά.';
+
+  @override
+  String get changelogViewOnWebsite => 'Προβολή στον ιστότοπο';
 }

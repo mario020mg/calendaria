@@ -682,5 +682,6 @@
   "generateMonthDone": "Planlagte dage: {count}",
   "generateMonthNothing": "Hver dag i denne måned havde allerede en plan.",
   "settingsWhatsNew": "Nyheder",
-  "changelogLoadError": "Nyhederne kunne ikke indlæses. Prøv igen."
+  "changelogLoadError": "Nyhederne kunne ikke indlæses. Prøv igen.",
+  "changelogViewOnWebsite": "Se på hjemmesiden"
 }

@@ -2460,4 +2460,7 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Neizdevās ielādēt jaunumus. Mēģiniet vēlreiz.';
+
+  @override
+  String get changelogViewOnWebsite => 'Skatīt tīmekļa vietnē';
 }

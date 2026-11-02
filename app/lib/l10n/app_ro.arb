@@ -682,5 +682,6 @@
   "generateMonthDone": "Zile planificate: {count}",
   "generateMonthNothing": "Fiecare zi din această lună avea deja un plan.",
   "settingsWhatsNew": "Noutăți",
-  "changelogLoadError": "Noutățile nu au putut fi încărcate. Încearcă din nou."
+  "changelogLoadError": "Noutățile nu au putut fi încărcate. Încearcă din nou.",
+  "changelogViewOnWebsite": "Vezi pe site"
 }

@@ -2466,4 +2466,7 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Новостите не можаха да се заредят. Опитайте отново.';
+
+  @override
+  String get changelogViewOnWebsite => 'Вижте на уебсайта';
 }

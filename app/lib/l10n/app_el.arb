@@ -682,5 +682,6 @@
   "generateMonthDone": "Ημέρες με πρόγραμμα: {count}",
   "generateMonthNothing": "Κάθε μέρα αυτού του μήνα είχε ήδη πρόγραμμα.",
   "settingsWhatsNew": "Τι νέο υπάρχει",
-  "changelogLoadError": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκιμάστε ξανά."
+  "changelogLoadError": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκιμάστε ξανά.",
+  "changelogViewOnWebsite": "Προβολή στον ιστότοπο"
 }

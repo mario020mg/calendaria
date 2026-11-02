@@ -2473,4 +2473,7 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Ma setax jitgħabba x\'hemm ġdid. Erġa\' pprova.';
+
+  @override
+  String get changelogViewOnWebsite => 'Ara fuq is-sit web';
 }

@@ -2469,4 +2469,7 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Nem sikerült betölteni az újdonságokat. Próbáld újra.';
+
+  @override
+  String get changelogViewOnWebsite => 'Megtekintés a weboldalon';
 }

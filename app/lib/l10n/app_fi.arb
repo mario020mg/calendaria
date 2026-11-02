@@ -682,5 +682,6 @@
   "generateMonthDone": "Suunniteltuja päiviä: {count}",
   "generateMonthNothing": "Kuukauden jokaisella päivällä oli jo suunnitelma.",
   "settingsWhatsNew": "Uutta",
-  "changelogLoadError": "Uutuuksia ei voitu ladata. Yritä uudelleen."
+  "changelogLoadError": "Uutuuksia ei voitu ladata. Yritä uudelleen.",
+  "changelogViewOnWebsite": "Näytä verkkosivustolla"
 }

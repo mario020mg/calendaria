@@ -2475,4 +2475,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get changelogLoadError => 'Impossibile caricare le novità. Riprova.';
+
+  @override
+  String get changelogViewOnWebsite => 'Vedi sul sito web';
 }

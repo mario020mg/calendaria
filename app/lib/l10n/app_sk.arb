@@ -682,5 +682,6 @@
   "generateMonthDone": "Naplánované dni: {count}",
   "generateMonthNothing": "Každý deň tohto mesiaca už mal plán.",
   "settingsWhatsNew": "Čo je nové",
-  "changelogLoadError": "Novinky sa nepodarilo načítať. Skúste to znova."
+  "changelogLoadError": "Novinky sa nepodarilo načítať. Skúste to znova.",
+  "changelogViewOnWebsite": "Zobraziť na webe"
 }

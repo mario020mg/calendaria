@@ -682,5 +682,6 @@
   "generateMonthDone": "Načrtovani dnevi: {count}",
   "generateMonthNothing": "Vsak dan tega meseca je že imel načrt.",
   "settingsWhatsNew": "Kaj je novega",
-  "changelogLoadError": "Novosti ni bilo mogoče naložiti. Poskusite znova."
+  "changelogLoadError": "Novosti ni bilo mogoče naložiti. Poskusite znova.",
+  "changelogViewOnWebsite": "Oglejte si na spletni strani"
 }

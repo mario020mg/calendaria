@@ -2475,4 +2475,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Het nieuws kon niet worden geladen. Probeer het opnieuw.';
+
+  @override
+  String get changelogViewOnWebsite => 'Bekijk op de website';
 }

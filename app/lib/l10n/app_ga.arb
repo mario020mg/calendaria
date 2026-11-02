@@ -682,5 +682,6 @@
   "generateMonthDone": "Laethanta pleanáilte: {count}",
   "generateMonthNothing": "Bhí plean ag gach lá den mhí seo cheana.",
   "settingsWhatsNew": "Cad atá nua",
-  "changelogLoadError": "Níorbh fhéidir an nuacht a lódáil. Bain triail eile as."
+  "changelogLoadError": "Níorbh fhéidir an nuacht a lódáil. Bain triail eile as.",
+  "changelogViewOnWebsite": "Féach ar an suíomh gréasáin"
 }

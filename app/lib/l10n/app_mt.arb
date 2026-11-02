@@ -682,5 +682,6 @@
   "generateMonthDone": "Jiem ippjanati: {count}",
   "generateMonthNothing": "Kull jum ta' dan ix-xahar diġà kellu pjan.",
   "settingsWhatsNew": "X'hemm ġdid",
-  "changelogLoadError": "Ma setax jitgħabba x'hemm ġdid. Erġa' pprova."
+  "changelogLoadError": "Ma setax jitgħabba x'hemm ġdid. Erġa' pprova.",
+  "changelogViewOnWebsite": "Ara fuq is-sit web"
 }

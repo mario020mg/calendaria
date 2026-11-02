@@ -414,7 +414,12 @@ Pushed on top of a tab:
   website also reads) newest first: version, date (`DateFormat.yMMMd` in
   `context.dateLocale`) and `textFor` the app's language code (English
   fallback). A load failure shows `changelogLoadError` with "Reintentar".
-  `load` is injectable for tests.
+  `load` is injectable for tests. Under the list, "View on the website"
+  (`changelogViewOnWebsite`) opens `webChangelogUrl(languageCode)` —
+  `https://duastella.com/<lang>/changelog`, no prefix for English — through
+  `BillingService.openExternalUrl` (the `calendaria/browser` channel, so no
+  `url_launcher`); if nothing opens it, a snackbar shows
+  `eventsSuggestedOpenError`.
 
 - `onboarding_screen.dart` — the introduction. It starts with the welcome
   page (`onboardingWelcomeText`: the app plans your day from your

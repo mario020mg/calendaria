@@ -1519,5 +1519,6 @@
   },
   "generateMonthNothing": "Every day of this month already had a plan.",
   "settingsWhatsNew": "What's new",
-  "changelogLoadError": "Couldn't load what's new. Please try again."
+  "changelogLoadError": "Couldn't load what's new. Please try again.",
+  "changelogViewOnWebsite": "View on the website"
 }

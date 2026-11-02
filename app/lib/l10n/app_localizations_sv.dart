@@ -2461,4 +2461,7 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Det gick inte att läsa in nyheterna. Försök igen.';
+
+  @override
+  String get changelogViewOnWebsite => 'Visa på webbplatsen';
 }

@@ -682,5 +682,6 @@
   "generateMonthDone": "Plānotās dienas: {count}",
   "generateMonthNothing": "Katrai šī mēneša dienai jau bija plāns.",
   "settingsWhatsNew": "Jaunumi",
-  "changelogLoadError": "Neizdevās ielādēt jaunumus. Mēģiniet vēlreiz."
+  "changelogLoadError": "Neizdevās ielādēt jaunumus. Mēģiniet vēlreiz.",
+  "changelogViewOnWebsite": "Skatīt tīmekļa vietnē"
 }

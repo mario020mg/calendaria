@@ -2461,4 +2461,7 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Uudiseid ei õnnestunud laadida. Proovi uuesti.';
+
+  @override
+  String get changelogViewOnWebsite => 'Vaata veebisaidil';
 }

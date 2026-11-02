@@ -2482,4 +2482,7 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Novosti ni bilo mogoče naložiti. Poskusite znova.';
+
+  @override
+  String get changelogViewOnWebsite => 'Oglejte si na spletni strani';
 }

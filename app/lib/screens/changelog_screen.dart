@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../l10n/l10n.dart';
+import '../services/billing_service.dart';
 import '../services/changelog.dart';
 
 /// "What's new": the bundled changelog (`assets/changelog.json`, shared with
@@ -21,6 +22,24 @@ class _ChangelogScreenState extends State<ChangelogScreen> {
   late Future<List<ChangelogEntry>> _entries = widget.load();
 
   void _retry() => setState(() => _entries = widget.load());
+
+  /// The website's changelog page in [languageCode]; English pages have no
+  /// language prefix.
+  static Uri webChangelogUrl(String languageCode) => Uri.parse(
+      languageCode == 'en'
+          ? 'https://duastella.com/changelog'
+          : 'https://duastella.com/$languageCode/changelog');
+
+  Future<void> _openWebsite(String languageCode) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final error = context.l10n.eventsSuggestedOpenError;
+    try {
+      await BillingService.instance
+          .openExternalUrl(webChangelogUrl(languageCode));
+    } on BillingException {
+      messenger.showSnackBar(SnackBar(content: Text(error)));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +69,18 @@ class _ChangelogScreenState extends State<ChangelogScreen> {
           final entries = snapshot.data!;
           return ListView.separated(
             padding: const EdgeInsets.all(16),
-            itemCount: entries.length,
+            itemCount: entries.length + 1,
             separatorBuilder: (_, __) => const SizedBox(height: 12),
             itemBuilder: (context, i) {
+              if (i == entries.length) {
+                return Center(
+                  child: TextButton.icon(
+                    onPressed: () => _openWebsite(languageCode),
+                    icon: const Icon(Icons.open_in_new),
+                    label: Text(l.changelogViewOnWebsite),
+                  ),
+                );
+              }
               final entry = entries[i];
               final theme = Theme.of(context);
               return Card(

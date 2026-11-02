@@ -2471,4 +2471,7 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Nepavyko įkelti naujienų. Bandykite dar kartą.';
+
+  @override
+  String get changelogViewOnWebsite => 'Žiūrėti svetainėje';
 }

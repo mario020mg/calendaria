@@ -682,5 +682,6 @@
   "generateMonthDone": "Planeeritud päevi: {count}",
   "generateMonthNothing": "Selle kuu igal päeval oli juba plaan.",
   "settingsWhatsNew": "Mis on uut",
-  "changelogLoadError": "Uudiseid ei õnnestunud laadida. Proovi uuesti."
+  "changelogLoadError": "Uudiseid ei õnnestunud laadida. Proovi uuesti.",
+  "changelogViewOnWebsite": "Vaata veebisaidil"
 }

@@ -2463,4 +2463,7 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Novinky se nepodařilo načíst. Zkuste to znovu.';
+
+  @override
+  String get changelogViewOnWebsite => 'Zobrazit na webu';
 }

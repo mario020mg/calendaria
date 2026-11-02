@@ -682,5 +682,6 @@
   "generateMonthDone": "Días planificados: {count}",
   "generateMonthNothing": "Todos los días de este mes ya tenían plan.",
   "settingsWhatsNew": "Novedades",
-  "changelogLoadError": "No se pudieron cargar las novedades. Inténtalo de nuevo."
+  "changelogLoadError": "No se pudieron cargar las novedades. Inténtalo de nuevo.",
+  "changelogViewOnWebsite": "Ver en el sitio web"
 }

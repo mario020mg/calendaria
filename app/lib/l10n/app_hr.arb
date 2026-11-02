@@ -682,5 +682,6 @@
   "generateMonthDone": "Isplanirani dani: {count}",
   "generateMonthNothing": "Svaki dan ovog mjeseca već je imao plan.",
   "settingsWhatsNew": "Što je novo",
-  "changelogLoadError": "Novosti se nisu mogle učitati. Pokušajte ponovno."
+  "changelogLoadError": "Novosti se nisu mogle učitati. Pokušajte ponovno.",
+  "changelogViewOnWebsite": "Pogledajte na web-stranici"
 }

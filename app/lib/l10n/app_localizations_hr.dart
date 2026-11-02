@@ -2465,4 +2465,7 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Novosti se nisu mogle učitati. Pokušajte ponovno.';
+
+  @override
+  String get changelogViewOnWebsite => 'Pogledajte na web-stranici';
 }

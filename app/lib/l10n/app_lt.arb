@@ -682,5 +682,6 @@
   "generateMonthDone": "Suplanuota dienų: {count}",
   "generateMonthNothing": "Kiekviena šio mėnesio diena jau turėjo planą.",
   "settingsWhatsNew": "Kas naujo",
-  "changelogLoadError": "Nepavyko įkelti naujienų. Bandykite dar kartą."
+  "changelogLoadError": "Nepavyko įkelti naujienų. Bandykite dar kartą.",
+  "changelogViewOnWebsite": "Žiūrėti svetainėje"
 }

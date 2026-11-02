@@ -2472,4 +2472,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Não foi possível carregar as novidades. Tente novamente.';
+
+  @override
+  String get changelogViewOnWebsite => 'Ver no site';
 }

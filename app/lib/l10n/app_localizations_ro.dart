@@ -2486,4 +2486,7 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Noutățile nu au putut fi încărcate. Încearcă din nou.';
+
+  @override
+  String get changelogViewOnWebsite => 'Vezi pe site';
 }

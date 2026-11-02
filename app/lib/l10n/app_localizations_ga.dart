@@ -2485,4 +2485,7 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Níorbh fhéidir an nuacht a lódáil. Bain triail eile as.';
+
+  @override
+  String get changelogViewOnWebsite => 'Féach ar an suíomh gréasáin';
 }

@@ -2486,4 +2486,7 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Nie udało się wczytać nowości. Spróbuj ponownie.';
+
+  @override
+  String get changelogViewOnWebsite => 'Zobacz na stronie internetowej';
 }

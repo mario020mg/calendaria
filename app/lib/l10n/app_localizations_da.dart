@@ -2462,4 +2462,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get changelogLoadError => 'Nyhederne kunne ikke indlæses. Prøv igen.';
+
+  @override
+  String get changelogViewOnWebsite => 'Se på hjemmesiden';
 }

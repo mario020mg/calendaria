@@ -682,5 +682,6 @@
   "generateMonthDone": "Megtervezett napok: {count}",
   "generateMonthNothing": "A hónap minden napjának már volt terve.",
   "settingsWhatsNew": "Újdonságok",
-  "changelogLoadError": "Nem sikerült betölteni az újdonságokat. Próbáld újra."
+  "changelogLoadError": "Nem sikerült betölteni az újdonságokat. Próbáld újra.",
+  "changelogViewOnWebsite": "Megtekintés a weboldalon"
 }

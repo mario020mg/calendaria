@@ -2476,4 +2476,7 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get changelogLoadError =>
       'Novinky sa nepodarilo načítať. Skúste to znova.';
+
+  @override
+  String get changelogViewOnWebsite => 'Zobraziť na webe';
 }

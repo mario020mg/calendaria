@@ -682,5 +682,6 @@
   "generateMonthDone": "Geplande dagen: {count}",
   "generateMonthNothing": "Elke dag van deze maand had al een plan.",
   "settingsWhatsNew": "Wat is er nieuw",
-  "changelogLoadError": "Het nieuws kon niet worden geladen. Probeer het opnieuw."
+  "changelogLoadError": "Het nieuws kon niet worden geladen. Probeer het opnieuw.",
+  "changelogViewOnWebsite": "Bekijk op de website"
 }
