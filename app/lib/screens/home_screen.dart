@@ -25,8 +25,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
-  // Tab order of the bottom bar (then Semana = 3, Ajustes = 4).
-  static const _today = 0, _objectives = 1, _events = 2;
+  // Tab order of the bottom bar: Objetivos = 0, Semana = 1, Hoy = 2 (middle),
+  // Eventos = 3, Ajustes = 4.
+  static const _objectives = 0, _today = 2, _events = 3;
 
   int _idx = 0;
 
@@ -45,10 +46,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     _screens = [
-      TodayScreen(aiService: _aiService),
       ObjectivesScreen(aiService: _aiService, refresh: _objectivesOpened),
-      const EventsScreen(),
       const TemplatesScreen(),
+      TodayScreen(aiService: _aiService),
+      const EventsScreen(),
       SettingsScreen(aiService: _aiService),
     ];
     _guide.addListener(_onGuideChanged);
@@ -259,18 +260,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final destinations = [
-      (icon: Icons.today_outlined, activeIcon: Icons.today, label: l.navToday),
       (
         icon: Icons.trending_up_outlined,
         activeIcon: Icons.trending_up,
         label: l.navObjectives
       ),
-      (icon: Icons.event_outlined, activeIcon: Icons.event, label: l.navEvents),
       (
         icon: Icons.view_week_outlined,
         activeIcon: Icons.view_week,
         label: l.navWeek
       ),
+      (icon: Icons.today_outlined, activeIcon: Icons.today, label: l.navToday),
+      (icon: Icons.event_outlined, activeIcon: Icons.event, label: l.navEvents),
       (
         icon: Icons.settings_outlined,
         activeIcon: Icons.settings,
