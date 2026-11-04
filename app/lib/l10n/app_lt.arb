@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Pasiruošimo dienos",
   "enterNumberAtLeastZero": "Įvesk skaičių ≥ 0",
   "moreOptions": "Daugiau parinkčių",
+  "goalColor": "Tikslo spalva",
   "eventMinActivation": "Mažiausias aktyvacijos lygis",
   "eventNoMinimum": "Be minimumo",
   "notes": "Pastabos",

@@ -123,6 +123,7 @@ class _ObjectivesScreenState extends State<ObjectivesScreen> {
           aiService: widget.aiService,
           objectiveDao: _dao,
           starter: starter,
+          usedColors: [for (final o in _objectives) o.color],
         ),
       ),
     );
@@ -177,6 +178,7 @@ class _ObjectivesScreenState extends State<ObjectivesScreen> {
               aiService: widget.aiService,
               objectiveDao: _dao,
               starter: retryObjective(saved),
+              usedColors: [for (final o in _objectives) o.color],
             ),
           ),
         );

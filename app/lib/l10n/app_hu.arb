@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Felkészülési napok",
   "enterNumberAtLeastZero": "Adj meg ≥ 0 számot",
   "moreOptions": "További lehetőségek",
+  "goalColor": "A cél színe",
   "eventMinActivation": "Minimális aktiváltsági szint",
   "eventNoMinimum": "Nincs minimum",
   "notes": "Jegyzetek",

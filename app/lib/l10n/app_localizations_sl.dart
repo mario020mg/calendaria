@@ -865,6 +865,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get moreOptions => 'Več možnosti';
 
   @override
+  String get goalColor => 'Barva cilja';
+
+  @override
   String get eventMinActivation => 'Najnižja raven aktivacije';
 
   @override

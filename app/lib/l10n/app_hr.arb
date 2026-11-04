@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Dani pripreme",
   "enterNumberAtLeastZero": "Unesi broj ≥ 0",
   "moreOptions": "Više opcija",
+  "goalColor": "Boja cilja",
   "eventMinActivation": "Najniža razina aktivacije",
   "eventNoMinimum": "Bez minimuma",
   "notes": "Bilješke",

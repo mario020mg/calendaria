@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Jours de préparation",
   "enterNumberAtLeastZero": "Saisis un nombre ≥ 0",
   "moreOptions": "Plus d'options",
+  "goalColor": "Couleur de l'objectif",
   "eventMinActivation": "Niveau d'activation minimum",
   "eventNoMinimum": "Pas de minimum",
   "notes": "Notes",

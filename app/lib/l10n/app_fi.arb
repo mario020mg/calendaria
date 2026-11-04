@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Valmistelupäivät",
   "enterNumberAtLeastZero": "Anna luku ≥ 0",
   "moreOptions": "Lisää vaihtoehtoja",
+  "goalColor": "Tavoitteen väri",
   "eventMinActivation": "Vähimmäisaktivointitaso",
   "eventNoMinimum": "Ei vähimmäistasoa",
   "notes": "Muistiinpanot",

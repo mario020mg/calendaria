@@ -859,6 +859,9 @@ class AppLocalizationsGa extends AppLocalizations {
   String get moreOptions => 'Tuilleadh roghanna';
 
   @override
+  String get goalColor => 'Dath an sprioc';
+
+  @override
   String get eventMinActivation => 'Leibhéal íosta gníomhachtaithe';
 
   @override

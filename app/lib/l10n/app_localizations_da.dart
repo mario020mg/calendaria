@@ -851,6 +851,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get moreOptions => 'Flere muligheder';
 
   @override
+  String get goalColor => 'Målets farve';
+
+  @override
   String get eventMinActivation => 'Minimalt aktiveringsniveau';
 
   @override

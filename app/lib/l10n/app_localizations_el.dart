@@ -859,6 +859,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get moreOptions => 'Περισσότερες επιλογές';
 
   @override
+  String get goalColor => 'Χρώμα στόχου';
+
+  @override
   String get eventMinActivation => 'Ελάχιστο επίπεδο ενεργοποίησης';
 
   @override

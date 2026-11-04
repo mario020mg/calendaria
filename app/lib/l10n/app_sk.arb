@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Dni prípravy",
   "enterNumberAtLeastZero": "Zadaj číslo ≥ 0",
   "moreOptions": "Ďalšie možnosti",
+  "goalColor": "Farba cieľa",
   "eventMinActivation": "Minimálna úroveň aktivácie",
   "eventNoMinimum": "Bez minima",
   "notes": "Poznámky",

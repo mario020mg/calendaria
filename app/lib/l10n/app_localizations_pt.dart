@@ -854,6 +854,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get moreOptions => 'Mais opções';
 
   @override
+  String get goalColor => 'Cor do objetivo';
+
+  @override
   String get eventMinActivation => 'Nível mínimo de ativação';
 
   @override

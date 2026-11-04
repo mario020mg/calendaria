@@ -864,6 +864,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get moreOptions => 'Mai multe opțiuni';
 
   @override
+  String get goalColor => 'Culoarea obiectivului';
+
+  @override
   String get eventMinActivation => 'Nivel minim de activare';
 
   @override

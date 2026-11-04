@@ -1523,6 +1523,12 @@ abstract class AppLocalizations {
   /// **'More options'**
   String get moreOptions;
 
+  /// No description provided for @goalColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal color'**
+  String get goalColor;
+
   /// No description provided for @eventMinActivation.
   ///
   /// In en, this message translates to:

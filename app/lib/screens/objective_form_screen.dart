@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../l10n/l10n.dart';
+import '../models/goal_palette.dart';
 import '../models/models.dart';
 import '../widgets/goal_loading.dart';
 
@@ -106,6 +107,10 @@ class ObjectiveFormScreen extends StatefulWidget {
   /// the introduction's demo; saved as new. Ignored when [objective] is set.
   final Objective? starter;
 
+  /// The colors of the goals that already exist. A new goal starts with the
+  /// first palette color not among them (see [nextGoalColor]).
+  final List<int> usedColors;
+
   const ObjectiveFormScreen({
     super.key,
     this.objective,
@@ -113,6 +118,7 @@ class ObjectiveFormScreen extends StatefulWidget {
     this.objectiveDao,
     this.userConfigDao,
     this.starter,
+    this.usedColors = const [],
   });
 
   @override
@@ -130,6 +136,10 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
   final _initCtrl = TextEditingController();
 
   DateTime _deadline = DateTime.now().add(const Duration(days: 90));
+
+  /// The goal's color (ARGB, from [kGoalPalette]). Edit mode keeps the goal's
+  /// own; a new goal starts with an unused palette color.
+  late int _color;
   bool _isSaving = false;
   bool _isGenerating = false;
 
@@ -160,6 +170,7 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
     _dao = widget.objectiveDao ?? Repository.instance.objective;
     _userConfigDao = widget.userConfigDao ?? Repository.instance.userConfig;
     _showDetails = _isEdit;
+    _color = widget.objective?.color ?? nextGoalColor(widget.usedColors);
     final m = widget.objective ?? widget.starter;
     if (m != null) {
       _nameCtrl.text = m.name;
@@ -191,6 +202,7 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
         _goalCtrl.text,
         _initCtrl.text,
         snapshotDate(_deadline),
+        _color,
         _sequential,
         _metrics.length,
         for (final d in _metrics) ...d.snapshot(),
@@ -466,6 +478,7 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
         goal: parseDecimal(_goalCtrl.text)!,
         deadline: _deadline,
         sequential: _sequential && _metrics.length > 1,
+        color: _color,
       );
       // The user's verdict stays while every indicator is still done (not
       // after raising a target, say).
@@ -634,6 +647,20 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
               subtitle: Text(deadlineStr),
               trailing: const Icon(Icons.calendar_today_outlined, size: 18),
               onTap: busy ? null : _pickDeadline,
+            ),
+            const SizedBox(height: 8),
+
+            // ── Color ─────────────────────────────────────────────────
+            Text(
+              l.goalColor,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 8),
+            _GoalColorPicker(
+              selected: _color,
+              onChanged:
+                  busy ? null : (c) => setState(() => _color = c),
             ),
             const SizedBox(height: 24),
 
@@ -1399,6 +1426,57 @@ class _IndicatorDraftTileState extends State<_IndicatorDraftTile> {
             ),
         ]),
       ),
+    );
+  }
+}
+
+// ── Color picker ───────────────────────────────────────────────────────────────
+
+/// A row of [kGoalPalette] swatches; the [selected] one has a ring and a check.
+class _GoalColorPicker extends StatelessWidget {
+  const _GoalColorPicker({required this.selected, required this.onChanged});
+  final int selected;
+  final ValueChanged<int>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final ringColor = Theme.of(context).colorScheme.onSurface;
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      children: [
+        for (final c in kGoalPalette)
+          Semantics(
+            button: true,
+            selected: c == selected,
+            child: GestureDetector(
+              onTap: onChanged == null ? null : () => onChanged!(c),
+              child: Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: goalColorOf(c),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: c == selected ? ringColor : Colors.transparent,
+                    width: 3,
+                  ),
+                ),
+                child: c == selected
+                    ? Icon(
+                        Icons.check,
+                        size: 18,
+                        color: ThemeData.estimateBrightnessForColor(
+                                    goalColorOf(c)) ==
+                                Brightness.dark
+                            ? Colors.white
+                            : Colors.black87,
+                      )
+                    : null,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

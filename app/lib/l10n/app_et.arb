@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Ettevalmistuspäevad",
   "enterNumberAtLeastZero": "Sisesta arv ≥ 0",
   "moreOptions": "Rohkem valikuid",
+  "goalColor": "Eesmärgi värv",
   "eventMinActivation": "Minimaalne aktiveerituse tase",
   "eventNoMinimum": "Miinimumita",
   "notes": "Märkmed",

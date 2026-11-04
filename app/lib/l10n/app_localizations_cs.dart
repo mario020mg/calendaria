@@ -857,6 +857,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get moreOptions => 'Další možnosti';
 
   @override
+  String get goalColor => 'Barva cíle';
+
+  @override
   String get eventMinActivation => 'Minimální úroveň aktivace';
 
   @override

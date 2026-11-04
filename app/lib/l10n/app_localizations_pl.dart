@@ -863,6 +863,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get moreOptions => 'Więcej opcji';
 
   @override
+  String get goalColor => 'Kolor celu';
+
+  @override
   String get eventMinActivation => 'Minimalny poziom aktywacji';
 
   @override

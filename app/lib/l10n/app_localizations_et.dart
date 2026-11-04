@@ -852,6 +852,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get moreOptions => 'Rohkem valikuid';
 
   @override
+  String get goalColor => 'Eesmärgi värv';
+
+  @override
   String get eventMinActivation => 'Minimaalne aktiveerituse tase';
 
   @override

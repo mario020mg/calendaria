@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Voorbereidingsdagen",
   "enterNumberAtLeastZero": "Voer een getal ≥ 0 in",
   "moreOptions": "Meer opties",
+  "goalColor": "Kleur van het doel",
   "eventMinActivation": "Minimaal activatieniveau",
   "eventNoMinimum": "Geen minimum",
   "notes": "Notities",

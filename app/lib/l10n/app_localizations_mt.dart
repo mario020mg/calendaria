@@ -857,6 +857,9 @@ class AppLocalizationsMt extends AppLocalizations {
   String get moreOptions => 'Aktar għażliet';
 
   @override
+  String get goalColor => 'Kulur tal-għan';
+
+  @override
   String get eventMinActivation => 'Livell minimu ta\' attivazzjoni';
 
   @override

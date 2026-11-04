@@ -854,6 +854,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get moreOptions => 'Още опции';
 
   @override
+  String get goalColor => 'Цвят на целта';
+
+  @override
   String get eventMinActivation => 'Минимално ниво на активиране';
 
   @override

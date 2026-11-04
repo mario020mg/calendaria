@@ -855,6 +855,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get moreOptions => 'Više opcija';
 
   @override
+  String get goalColor => 'Boja cilja';
+
+  @override
   String get eventMinActivation => 'Najniža razina aktivacije';
 
   @override

@@ -860,6 +860,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get moreOptions => 'Ďalšie možnosti';
 
   @override
+  String get goalColor => 'Farba cieľa';
+
+  @override
   String get eventMinActivation => 'Minimálna úroveň aktivácie';
 
   @override

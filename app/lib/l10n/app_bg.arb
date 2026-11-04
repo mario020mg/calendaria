@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Дни за подготовка",
   "enterNumberAtLeastZero": "Въведи число ≥ 0",
   "moreOptions": "Още опции",
+  "goalColor": "Цвят на целта",
   "eventMinActivation": "Минимално ниво на активиране",
   "eventNoMinimum": "Без минимум",
   "notes": "Бележки",

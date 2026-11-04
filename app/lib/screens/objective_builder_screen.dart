@@ -5,6 +5,7 @@ import '../db/daos/objective_dao.dart';
 import '../db/daos/user_config_dao.dart';
 import '../db/repository.dart';
 import '../l10n/l10n.dart';
+import '../models/goal_palette.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
 import '../services/goal_context.dart';
@@ -101,7 +102,16 @@ class _ObjectiveBuilderScreenState extends State<ObjectiveBuilderScreen> {
     if (drafts == null || drafts.isEmpty || _saving) return;
     setState(() => _saving = true);
     try {
-      await _dao.insertObjectives(drafts);
+      // Each new goal gets its own palette color, unused by the saved goals
+      // and by the goals before it in this batch.
+      final used = [for (final o in await _dao.getObjectives()) o.color];
+      final colored = <Objective>[];
+      for (final o in drafts) {
+        final c = nextGoalColor(used);
+        used.add(c);
+        colored.add(o.copyWith(color: c));
+      }
+      await _dao.insertObjectives(colored);
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       debugPrint('ObjectiveBuilderScreen._createAll failed: $e');

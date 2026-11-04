@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Zile de pregătire",
   "enterNumberAtLeastZero": "Introdu un număr ≥ 0",
   "moreOptions": "Mai multe opțiuni",
+  "goalColor": "Culoarea obiectivului",
   "eventMinActivation": "Nivel minim de activare",
   "eventNoMinimum": "Fără minim",
   "notes": "Note",

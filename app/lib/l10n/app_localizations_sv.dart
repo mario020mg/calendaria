@@ -853,6 +853,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get moreOptions => 'Fler alternativ';
 
   @override
+  String get goalColor => 'Målets färg';
+
+  @override
   String get eventMinActivation => 'Lägsta aktiveringsnivå';
 
   @override

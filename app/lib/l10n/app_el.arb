@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Ημέρες προετοιμασίας",
   "enterNumberAtLeastZero": "Γράψε αριθμό ≥ 0",
   "moreOptions": "Περισσότερες επιλογές",
+  "goalColor": "Χρώμα στόχου",
   "eventMinActivation": "Ελάχιστο επίπεδο ενεργοποίησης",
   "eventNoMinimum": "Χωρίς ελάχιστο",
   "notes": "Σημειώσεις",

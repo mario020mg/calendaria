@@ -849,6 +849,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get moreOptions => 'Vairāk iespēju';
 
   @override
+  String get goalColor => 'Mērķa krāsa';
+
+  @override
   String get eventMinActivation => 'Minimālais aktivācijas līmenis';
 
   @override

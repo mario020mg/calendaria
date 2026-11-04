@@ -851,6 +851,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get moreOptions => 'Lisää vaihtoehtoja';
 
   @override
+  String get goalColor => 'Tavoitteen väri';
+
+  @override
   String get eventMinActivation => 'Vähimmäisaktivointitaso';
 
   @override

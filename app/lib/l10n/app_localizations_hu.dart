@@ -852,6 +852,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get moreOptions => 'További lehetőségek';
 
   @override
+  String get goalColor => 'A cél színe';
+
+  @override
   String get eventMinActivation => 'Minimális aktiváltsági szint';
 
   @override

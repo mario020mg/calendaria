@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Sagatavošanās dienas",
   "enterNumberAtLeastZero": "Ievadi skaitli ≥ 0",
   "moreOptions": "Vairāk iespēju",
+  "goalColor": "Mērķa krāsa",
   "eventMinActivation": "Minimālais aktivācijas līmenis",
   "eventNoMinimum": "Bez minimuma",
   "notes": "Piezīmes",

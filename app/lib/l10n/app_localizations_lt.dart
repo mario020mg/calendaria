@@ -857,6 +857,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get moreOptions => 'Daugiau parinkčių';
 
   @override
+  String get goalColor => 'Tikslo spalva';
+
+  @override
   String get eventMinActivation => 'Mažiausias aktyvacijos lygis';
 
   @override

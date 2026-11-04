@@ -230,6 +230,7 @@
   "eventPrepDaysLabel": "Förberedelsedagar",
   "enterNumberAtLeastZero": "Ange ett tal ≥ 0",
   "moreOptions": "Fler alternativ",
+  "goalColor": "Målets färg",
   "eventMinActivation": "Lägsta aktiveringsnivå",
   "eventNoMinimum": "Inget minimum",
   "notes": "Anteckningar",
