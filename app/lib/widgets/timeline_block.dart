@@ -27,6 +27,8 @@ class TimelineBlock extends StatelessWidget {
   // Titles are read at a glance: longer ones end in "…"; the long-press
   // menu shows the whole text.
   static const int _kMaxTitleLines = 2;
+  // A goal-linked tile's "Goal · Indicator" line under the title.
+  static const double _kCaptionFontSize = 11;
   static const StrutStyle _kStrut = StrutStyle(
     fontSize: _kFontSize,
     height: _kLineHeight,
@@ -86,6 +88,31 @@ class TimelineBlock extends StatelessWidget {
         decoration: isDone ? TextDecoration.lineThrough : null,
       );
 
+  static TextStyle _captionStyle(bool isDone) => TextStyle(
+        fontSize: _kCaptionFontSize,
+        fontWeight: FontWeight.w500,
+        color: isDone ? const Color(0xFF4A4A60) : const Color(0xFFB0B0CC),
+        decoration: isDone ? TextDecoration.lineThrough : null,
+      );
+
+  /// "Goal · Indicator" for a goal-linked block (just the goal when it has
+  /// no indicator); null for a block with no goal.
+  static String? _goalCaption(String? goalName, String? indicatorName) {
+    if (goalName == null || goalName.isEmpty) return null;
+    return indicatorName == null || indicatorName.isEmpty
+        ? goalName
+        : '$goalName · $indicatorName';
+  }
+
+  /// Height of the caption line when it is [contentWidth] wide (one line,
+  /// plus the gap above it).
+  static double _captionHeight(
+      BuildContext context, String caption, double contentWidth) {
+    final text = _measure(context, caption, _captionStyle(false),
+        contentWidth > 1 ? contentWidth : 1, 1);
+    return _kStackedGap + text.height;
+  }
+
   static Size _measure(BuildContext context, String text, TextStyle style,
       [double maxWidth = double.infinity, int? maxLines]) {
     final painter = TextPainter(
@@ -138,7 +165,10 @@ class TimelineBlock extends StatelessWidget {
     DayBlock block, {
     required double width,
     required double durationHeight,
+    String? goalName,
+    String? indicatorName,
   }) {
+    final caption = _goalCaption(goalName, indicatorName);
     double need(bool compact) {
       final toggle = _toggleSize(compact);
       final contentWidth = width -
@@ -147,6 +177,9 @@ class TimelineBlock extends StatelessWidget {
           2 * _kHPad -
           (block.isFree ? 0 : _kToggleGap + toggle);
       var content = _textHeight(context, block, contentWidth);
+      if (caption != null) {
+        content += _captionHeight(context, caption, contentWidth);
+      }
       if (!block.isFree && toggle > content) content = toggle;
       return content + 2 * _vPad(compact) + _kOuterBottom;
     }
@@ -168,6 +201,7 @@ class TimelineBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     // A goal-linked block takes its goal's color; others keep the action's.
     final color = goalColor ?? block.action.color;
+    final caption = _goalCaption(goalName, indicatorName);
     final isCompact = height < _kCompactBelow;
     final opacity = isDone ? 0.38 : 1.0;
     final toggleSize = _toggleSize(isCompact);
@@ -233,27 +267,45 @@ class TimelineBlock extends StatelessWidget {
                         );
                         final inlineWidth =
                             constraints.maxWidth - _prefixWidth(context, block);
-                        if (inlineWidth >= _kMinInlineTitleWidth) {
-                          return Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [prefix, Expanded(child: title)],
-                          );
-                        }
+                        final head = inlineWidth >= _kMinInlineTitleWidth
+                            ? Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [prefix, Expanded(child: title)],
+                              )
+                            : Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Clipped rather than overflowing if even
+                                  // the time alone is wider than the tile.
+                                  ClipRect(
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      child: prefix,
+                                    ),
+                                  ),
+                                  const SizedBox(height: _kStackedGap),
+                                  title,
+                                ],
+                              );
+                        if (caption == null) return head;
+                        // Goal-linked tiles name their goal and indicator
+                        // on a line under the title.
                         return Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Clipped rather than overflowing if even the
-                            // time alone is wider than the tile.
-                            ClipRect(
-                              child: SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                physics: const NeverScrollableScrollPhysics(),
-                                child: prefix,
-                              ),
-                            ),
+                            head,
                             const SizedBox(height: _kStackedGap),
-                            title,
+                            Text(
+                              caption,
+                              strutStyle: _kStrut,
+                              style: _captionStyle(isDone),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ],
                         );
                       }),

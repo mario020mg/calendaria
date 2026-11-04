@@ -1732,22 +1732,28 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         // title needs more room -- see TimelineBlock.heightFor and
         // ExternalEventBlock.heightFor.
         final tileWidth = constraints.maxWidth - _kAxisWidth;
-        final layout = _TimelineLayout(items, [
-          for (final item in items)
-            item.block != null
-                ? TimelineBlock.heightFor(
-                    context,
-                    item.block!,
-                    width: tileWidth,
-                    durationHeight:
-                        (item.end - item.start) * _TimelineLayout.minuteHeight,
-                  )
-                : ExternalEventBlock.heightFor(
-                    context,
-                    durationHeight:
-                        (item.end - item.start) * _TimelineLayout.minuteHeight,
-                  ),
-        ]);
+        final layout = _TimelineLayout(
+            items,
+            items.map((item) {
+              final block = item.block;
+              final durationHeight =
+                  (item.end - item.start) * _TimelineLayout.minuteHeight;
+              if (block == null) {
+                return ExternalEventBlock.heightFor(
+                  context,
+                  durationHeight: durationHeight,
+                );
+              }
+              final goal = _goalFor(block);
+              return TimelineBlock.heightFor(
+                context,
+                block,
+                width: tileWidth,
+                durationHeight: durationHeight,
+                goalName: goal?.objective.name,
+                indicatorName: goal?.metric.name,
+              );
+            }).toList());
         _timelineLayout = layout;
         final totalHeight = layout.totalHeight;
 
