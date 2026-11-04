@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
-import '../models/goal_palette.dart';
 import '../models/models.dart';
 import '../services/calendar_engine/objective_pacing.dart';
 import '../utils/number_input.dart';
@@ -155,20 +154,11 @@ class ObjectiveCard extends StatelessWidget {
         ? null
         : ObjectivePacing.isObjectiveOnTrack(objective, DateTime.now());
 
-    // Background tinted with the goal's color: a light wash of it blended
-    // over the card's normal surface, so text contrast holds in both themes.
-    final goalColor = goalColorOf(objective.color);
-    final cardBase = theme.cardTheme.color ?? cs.surface;
-    final tintedBackground =
-        Color.alphaBlend(goalColor.withValues(alpha: 0.14), cardBase);
-
+    // Same tint and border as every other goal-name box (goal_dot.dart).
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      color: tintedBackground,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: goalColorOf(objective.color), width: 1.5),
-      ),
+      color: goalTintOf(context, objective.color),
+      shape: goalBorderShape(objective.color),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onTap,

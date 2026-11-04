@@ -991,14 +991,19 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                     style: const TextStyle(color: Color(0xFF9090A8))),
                 for (final i in items) ...[
                   const SizedBox(height: 14),
-                  Row(children: [
-                    GoalDot(color: i.goalColor),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(i.name,
-                          style: const TextStyle(fontWeight: FontWeight.w600)),
-                    ),
-                  ]),
+                  GoalNameBox(
+                    color: i.goalColor,
+                    base: const Color(0xFF1A1A26),
+                    child: Row(children: [
+                      GoalDot(color: i.goalColor),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(i.name,
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w600)),
+                      ),
+                    ]),
+                  ),
                   const SizedBox(height: 2),
                   CountUp(
                     builder: (_, t) => Column(
@@ -1511,24 +1516,37 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                   color: Colors.white)),
           const SizedBox(height: 4),
           for (final u in unplaced)
-            Row(children: [
-              // The goal's color, so each leftover names its goal at a glance.
-              if (_goalByMetric[u.metricId] case final goal?) ...[
-                GoalDot(color: goal.objective.color),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: Text('${u.name} · ${formatDecimal(u.reps)}',
-                    style: const TextStyle(
-                        fontSize: 13, color: Color(0xFF9090C0))),
-              ),
-              TextButton(
-                onPressed: _addingUnplaced ? null : () => _addUnplaced(u),
-                child: Text(l.add),
-              ),
-            ]),
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: _unplacedRow(l, u),
+            ),
         ],
       ),
+    );
+  }
+
+  Widget _unplacedRow(dynamic l, UnplacedReps u) {
+    final goal = _goalByMetric[u.metricId];
+    final row = Row(children: [
+      // The goal's color, so each leftover names its goal at a glance.
+      if (goal != null) ...[
+        GoalDot(color: goal.objective.color),
+        const SizedBox(width: 8),
+      ],
+      Expanded(
+        child: Text('${u.name} · ${formatDecimal(u.reps)}',
+            style: const TextStyle(fontSize: 13, color: Color(0xFF9090C0))),
+      ),
+      TextButton(
+        onPressed: _addingUnplaced ? null : () => _addUnplaced(u),
+        child: Text(l.add),
+      ),
+    ]);
+    if (goal == null) return row;
+    return GoalNameBox(
+      color: goal.objective.color,
+      base: const Color(0xFF13131E),
+      child: row,
     );
   }
 
