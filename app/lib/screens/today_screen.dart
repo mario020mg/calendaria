@@ -31,6 +31,7 @@ import '../widgets/catch_up_sheet.dart';
 import '../widgets/celebration.dart';
 import '../widgets/count_up.dart';
 import '../widgets/external_event_block.dart';
+import '../widgets/goal_dot.dart';
 import '../widgets/plan_breakdown_card.dart';
 import '../widgets/timeline_block.dart';
 import '../widgets/timeline_motion.dart';
@@ -983,8 +984,14 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                     style: const TextStyle(color: Color(0xFF9090A8))),
                 for (final i in items) ...[
                   const SizedBox(height: 14),
-                  Text(i.name,
-                      style: const TextStyle(fontWeight: FontWeight.w600)),
+                  Row(children: [
+                    GoalDot(color: i.goalColor),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(i.name,
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                    ),
+                  ]),
                   const SizedBox(height: 2),
                   CountUp(
                     builder: (_, t) => Column(
@@ -1498,6 +1505,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           const SizedBox(height: 4),
           for (final u in unplaced)
             Row(children: [
+              // The goal's color, so each leftover names its goal at a glance.
+              if (_goalByMetric[u.metricId] case final goal?) ...[
+                GoalDot(color: goal.objective.color),
+                const SizedBox(width: 8),
+              ],
               Expanded(
                 child: Text('${u.name} · ${formatDecimal(u.reps)}',
                     style: const TextStyle(

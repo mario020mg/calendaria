@@ -5,6 +5,7 @@ import '../models/models.dart';
 import '../services/calendar_engine/objective_pacing.dart';
 import '../utils/number_input.dart';
 import 'animated_progress.dart';
+import 'goal_dot.dart';
 
 /// Compact card shown in the Objectives list.
 ///
@@ -167,6 +168,8 @@ class ObjectiveCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  GoalDot(color: objective.color),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       objective.name,

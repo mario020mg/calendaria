@@ -30,6 +30,10 @@ class RecapItem {
   final double? goalBeforePct;
   final double? goalNowPct;
 
+  /// The goal's color (ARGB, as Objective.color), for the marker next to
+  /// the item's name.
+  final int goalColor;
+
   const RecapItem({
     required this.name,
     required this.unit,
@@ -37,6 +41,7 @@ class RecapItem {
     required this.now,
     required this.target,
     required this.closerPct,
+    required this.goalColor,
     this.before,
     this.goalName,
     this.goalBeforePct,
@@ -96,6 +101,7 @@ class YesterdayRecap {
           now: m.current,
           target: m.target,
           closerPct: done / m.target * 100,
+          goalColor: o.color,
           goalName: last ? o.name : null,
           goalBeforePct: last ? goalBefore / o.metrics.length * 100 : null,
           goalNowPct: last ? goalNow / o.metrics.length * 100 : null,
@@ -126,6 +132,7 @@ class YesterdayRecap {
         target: o.goal,
         before: before,
         closerPct: (change / gap * 100).clamp(0, 100).toDouble(),
+        goalColor: o.color,
       ));
     }
     return items;
