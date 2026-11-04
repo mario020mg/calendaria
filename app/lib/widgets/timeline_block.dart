@@ -166,7 +166,8 @@ class TimelineBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = block.action.color;
+    // A goal-linked block takes its goal's color; others keep the action's.
+    final color = goalColor ?? block.action.color;
     final isCompact = height < _kCompactBelow;
     final opacity = isDone ? 0.38 : 1.0;
     final toggleSize = _toggleSize(isCompact);
