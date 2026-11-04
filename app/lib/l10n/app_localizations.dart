@@ -3833,6 +3833,18 @@ abstract class AppLocalizations {
   /// **'{percent}% closer to the goal'**
   String recapCloser(String percent);
 
+  /// No description provided for @recapCloserIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% closer to this indicator\'s target'**
+  String recapCloserIndicator(String percent);
+
+  /// No description provided for @recapGoalChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal · {goal}: {before}% → {now}%'**
+  String recapGoalChange(String goal, String before, String now);
+
   /// No description provided for @recapContinue.
   ///
   /// In en, this message translates to:
@@ -4312,6 +4324,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent with your message:'**
   String get feedbackAttachedPreview;
+
+  /// No description provided for @eventAiButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my event'**
+  String get eventAiButton;
+
+  /// No description provided for @eventAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your event'**
+  String get eventAiTitle;
+
+  /// No description provided for @eventAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. City marathon on 15 March at 9:00, I need a month to prepare. Dentist next Friday at 17:00.'**
+  String get eventAiHint;
+
+  /// No description provided for @eventAiCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in'**
+  String get eventAiCreate;
+
+  /// No description provided for @eventAiFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in. Check it and save.'**
+  String get eventAiFilled;
+
+  /// No description provided for @eventAiNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in, but there was no date: choose one and save.'**
+  String get eventAiNoDate;
+
+  /// No description provided for @eventAiNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find an event there. Try with a name and a date.'**
+  String get eventAiNone;
+
+  /// No description provided for @eventAiManyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add these events?'**
+  String get eventAiManyTitle;
+
+  /// No description provided for @eventAiAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Events added: {count}'**
+  String eventAiAdded(int count);
+
+  /// No description provided for @eventAiChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get eventAiChooseDate;
+
+  /// No description provided for @catchUpAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get catchUpAllDone;
+
+  /// No description provided for @catchUpAllSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'All skipped'**
+  String get catchUpAllSkipped;
+
+  /// No description provided for @indicatorWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get indicatorWhen;
+
+  /// No description provided for @indicatorWhenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan only places it in these hours.'**
+  String get indicatorWhenHint;
+
+  /// No description provided for @whenAnyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get whenAnyTime;
+
+  /// No description provided for @whenMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get whenMorning;
+
+  /// No description provided for @whenAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get whenAfternoon;
+
+  /// No description provided for @whenEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get whenEvening;
+
+  /// No description provided for @whenCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom hours'**
+  String get whenCustom;
+
+  /// No description provided for @indicatorWhenTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'These hours are shorter than one rep.'**
+  String get indicatorWhenTooShort;
+
+  /// No description provided for @indicatorPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority in this goal'**
+  String get indicatorPriority;
+
+  /// No description provided for @indicatorPriorityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes before this goal\'s other indicators and uses the goal\'s free time first. Other goals are not affected.'**
+  String get indicatorPriorityHint;
 }
 
 class _AppLocalizationsDelegate

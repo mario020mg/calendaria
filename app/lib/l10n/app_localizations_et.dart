@@ -2231,6 +2231,16 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent% selle näitaja sihile lähemal';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Eesmärk · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Läheme';
 
   @override
@@ -2490,12 +2500,83 @@ class AppLocalizationsEt extends AppLocalizations {
   String get feedbackSent => 'Aitäh! Sinu sõnum on saadetud.';
 
   @override
-  String get feedbackSendError =>
-      'Sõnumit ei õnnestunud saata. Proovi uuesti.';
+  String get feedbackSendError => 'Sõnumit ei õnnestunud saata. Proovi uuesti.';
 
   @override
   String get feedbackAttachSettings => 'Lisa minu plaani seaded (anonüümselt)';
 
   @override
   String get feedbackAttachedPreview => 'Saadetakse koos sõnumiga:';
+
+  @override
+  String get eventAiButton => 'Kirjuta minu sündmus';
+
+  @override
+  String get eventAiTitle => 'Kirjelda oma sündmust';
+
+  @override
+  String get eventAiHint =>
+      'Nt linnamaraton 15. märtsil kell 9:00, ettevalmistuseks kulub kuu. Hambaarst järgmisel reedel kell 17:00.';
+
+  @override
+  String get eventAiCreate => 'Täida';
+
+  @override
+  String get eventAiFilled => 'Täidetud. Kontrolli ja salvesta.';
+
+  @override
+  String get eventAiNoDate =>
+      'Täidetud, kuid kuupäev puudus: vali see ja salvesta.';
+
+  @override
+  String get eventAiNone => 'Sündmust ei leitud. Proovi nime ja kuupäevaga.';
+
+  @override
+  String get eventAiManyTitle => 'Kas lisada need sündmused?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Lisatud sündmusi: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Vali kuupäev';
+
+  @override
+  String get catchUpAllDone => 'Kõik tehtud';
+
+  @override
+  String get catchUpAllSkipped => 'Kõik vahele jäetud';
+
+  @override
+  String get indicatorWhen => 'Millal';
+
+  @override
+  String get indicatorWhenHint =>
+      'Plaan paigutab selle ainult nendele tundidele.';
+
+  @override
+  String get whenAnyTime => 'Igal ajal';
+
+  @override
+  String get whenMorning => 'Hommikul';
+
+  @override
+  String get whenAfternoon => 'Pärastlõunal';
+
+  @override
+  String get whenEvening => 'Õhtul';
+
+  @override
+  String get whenCustom => 'Kindlad tunnid';
+
+  @override
+  String get indicatorWhenTooShort => 'Need tunnid on lühemad kui üks kordus.';
+
+  @override
+  String get indicatorPriority => 'Prioriteet selles eesmärgis';
+
+  @override
+  String get indicatorPriorityHint =>
+      'See tuleb enne selle eesmärgi teisi näitajaid ja kasutab esimesena selle vaba aega. Teised eesmärgid ei muutu.';
 }

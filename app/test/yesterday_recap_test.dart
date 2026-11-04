@@ -72,6 +72,42 @@ void main() {
     expect(items.single.closerPct, closeTo(5, 1e-9));
   });
 
+  test('the goal moves by the average of its indicators, shown once', () {
+    Metric metric(int id, double target, double current) => Metric(
+          id: id,
+          ObjectiveId: 3,
+          name: 'Indicator $id',
+          unit: 'reps',
+          actionDescription: 'Rep',
+          target: target,
+          current: current,
+          startDate: DateTime(2030, 1, 1),
+          deadline: DateTime(2030, 12, 31),
+          timePerAction: 30,
+        );
+    final goal = Objective(
+      id: 3,
+      name: 'Run a marathon',
+      unit: 'km',
+      goal: 42,
+      deadline: DateTime(2030, 12, 31),
+      metrics: [metric(1, 100, 30), metric(2, 100, 50), metric(3, 100, 10)],
+    );
+    final items = YesterdayRecap.build(
+      yesterdayPlan: plan([block(1, 20), block(2, 10)]),
+      objectives: [goal],
+      today: today,
+    );
+    expect(items, hasLength(2));
+    expect(items[0].closerPct, closeTo(20, 1e-9));
+    expect(items[0].goalName, isNull);
+    expect(items[1].closerPct, closeTo(10, 1e-9));
+    expect(items[1].goalName, 'Run a marathon');
+    expect(items[1].goalBeforePct, closeTo(20, 1e-9));
+    expect(items[1].goalNowPct, closeTo(30, 1e-9));
+    expect(items[1].goalNowPct, closeTo(goal.progressPct * 100, 1e-9));
+  });
+
   test('a value logged yesterday that moved toward the goal', () {
     final items = YesterdayRecap.build(
       yesterdayPlan: null,

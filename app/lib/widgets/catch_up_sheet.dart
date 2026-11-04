@@ -28,9 +28,11 @@ bool _asked(DayBlock b) =>
 
 /// Shows the morning catch-up for [byDay] (already filtered with
 /// [catchUpBlocks]): each past block with "Done", "Part" (whole reps) and
-/// "Skipped". Every answer is saved at once through
-/// `DayPlanDao.confirmPastBlock`. True once every listed block is answered
-/// and the user goes on; false when the sheet was closed before that.
+/// "Skipped", plus "All done" and "All skipped" for the whole list. Every
+/// answer is saved at once through `DayPlanDao.confirmPastBlock`, and pressing
+/// another one changes it (`DayPlanDao.changePastBlock`). True once every
+/// listed block is answered and the user goes on; false when the sheet was
+/// closed before that.
 Future<bool> showCatchUpSheet(
   BuildContext context, {
   required Map<DateTime, List<DayBlock>> byDay,
@@ -65,85 +67,102 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
   /// Each answered block's outcome, by block id.
   final _answers = <int, BlockOutcome>{};
 
+  /// The reps entered for each block answered "Part", by block id.
+  final _partReps = <int, double>{};
+
   /// Block ids whose answer is being saved.
   final _saving = <int>{};
+
+  /// True while "All done" or "All skipped" goes through the list.
+  bool _answeringAll = false;
 
   int get _total => widget.byDay.values.fold(0, (n, l) => n + l.length);
 
   bool get _allAnswered => _answers.length >= _total;
 
+  /// Pressing the current answer again changes nothing, except "Part", which
+  /// asks for the reps again.
   Future<void> _answer(DayBlock block, BlockOutcome outcome) async {
     final id = block.id!;
-    if (_saving.contains(id) || _answers.containsKey(id)) return;
+    if (_saving.contains(id) || _answeringAll) return;
+    if (_answers[id] == outcome && outcome != BlockOutcome.partial) return;
     double? reps;
     if (outcome == BlockOutcome.partial) {
       reps = await _askReps(block);
       if (reps == null || !mounted) return;
     }
+    await _save(block, outcome, reps);
+  }
+
+  /// "All done" / "All skipped": answers every listed block, replacing the
+  /// answers it already has. Stops at the first one that can't be saved.
+  Future<void> _answerAll(BlockOutcome outcome) async {
+    if (_answeringAll || _saving.isNotEmpty) return;
+    setState(() => _answeringAll = true);
+    for (final blocks in widget.byDay.values) {
+      for (final b in blocks) {
+        if (_answers[b.id!] == outcome) continue;
+        if (!await _save(b, outcome, null)) {
+          if (mounted) setState(() => _answeringAll = false);
+          return;
+        }
+        if (!mounted) return;
+      }
+    }
+    setState(() => _answeringAll = false);
+  }
+
+  /// Saves one answer: the first one for this block, or a change of it. False
+  /// when it couldn't be saved.
+  Future<bool> _save(DayBlock block, BlockOutcome outcome, double? reps) async {
+    final id = block.id!;
+    final changing = _answers.containsKey(id);
     setState(() => _saving.add(id));
     try {
-      // False means the block was answered elsewhere meanwhile: it is no
-      // longer waiting either way.
-      await widget.dayPlanDao.confirmPastBlock(id, outcome, reps: reps);
-      if (mounted) setState(() => _answers[id] = outcome);
+      // A first answer returning false means the block was answered elsewhere
+      // meanwhile: it is no longer waiting either way.
+      if (changing) {
+        if (!await widget.dayPlanDao
+            .changePastBlock(id, outcome, reps: reps)) {
+          return true;
+        }
+      } else {
+        await widget.dayPlanDao.confirmPastBlock(id, outcome, reps: reps);
+      }
+      if (mounted) {
+        setState(() {
+          _answers[id] = outcome;
+          if (reps != null) {
+            _partReps[id] = reps;
+          } else {
+            _partReps.remove(id);
+          }
+        });
+      }
+      return true;
     } catch (e) {
-      debugPrint('CatchUpSheet._answer failed: $e');
+      debugPrint('CatchUpSheet._save failed: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(context.l10n.blockStateSaveError)));
       }
+      return false;
     } finally {
       if (mounted) setState(() => _saving.remove(id));
     }
   }
 
   /// Asks how many whole reps of [block] were done (0 up to its planned
-  /// reps); null when cancelled.
+  /// reps), starting from those already entered; null when cancelled.
   Future<double?> _askReps(DayBlock block) async {
-    final l = context.l10n;
-    final max = block.reps!.floor();
-    final ctrl = TextEditingController();
-    final reps = await showDialog<double>(
+    return showDialog<double>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A26),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(_label(block)),
-        content: TextField(
-          controller: ctrl,
-          autofocus: true,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          decoration: InputDecoration(
-            labelText: l.catchUpRepsDone,
-            suffixText: '/ $max',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l.cancel),
-          ),
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: ctrl,
-            builder: (_, v, __) {
-              final n = int.tryParse(v.text);
-              return FilledButton(
-                style: FilledButton.styleFrom(
-                    minimumSize: compactButtonSize,
-                    backgroundColor: const Color(0xFF7C6AF7)),
-                onPressed: n == null || n > max
-                    ? null
-                    : () => Navigator.pop(ctx, n.toDouble()),
-                child: Text(l.confirm),
-              );
-            },
-          ),
-        ],
+      builder: (_) => _RepsDialog(
+        title: _label(block),
+        max: block.reps!.floor(),
+        initial: _partReps[block.id!],
       ),
     );
-    ctrl.dispose();
-    return reps;
   }
 
   String _label(DayBlock b) => b.description.isNotEmpty
@@ -182,6 +201,34 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
             Text(l.catchUpIntro,
                 style: const TextStyle(color: Color(0xFF9090A8))),
             const SizedBox(height: 12),
+            if (_total > 1) ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: const Key('catchUpAllDone'),
+                      onPressed: _answeringAll
+                          ? null
+                          : () => _answerAll(BlockOutcome.done),
+                      icon: const Icon(Icons.done_all, size: 18),
+                      label: Text(l.catchUpAllDone),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: const Key('catchUpAllSkipped'),
+                      onPressed: _answeringAll
+                          ? null
+                          : () => _answerAll(BlockOutcome.skipped),
+                      icon: const Icon(Icons.redo, size: 18),
+                      label: Text(l.catchUpAllSkipped),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+            ],
             Flexible(
               child: ListView(
                 shrinkWrap: true,
@@ -202,8 +249,9 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14)),
                 ),
-                onPressed:
-                    _allAnswered ? () => Navigator.pop(context, true) : null,
+                onPressed: _allAnswered && !_answeringAll && _saving.isEmpty
+                    ? () => Navigator.pop(context, true)
+                    : null,
                 child: Text(l.catchUpContinue),
               ),
             ),
@@ -223,11 +271,12 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
       return Padding(
         padding: const EdgeInsets.only(right: 6),
         child: ChoiceChip(
+          key: Key('catchUp_${id}_${outcome.name}'),
           label: Text(text),
           selected: chosen,
           selectedColor: const Color(0xFF7C6AF7).withAlpha(90),
           onSelected:
-              answer != null || busy ? null : (_) => _answer(b, outcome),
+              busy || _answeringAll ? null : (_) => _answer(b, outcome),
         ),
       );
     }
@@ -253,7 +302,11 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               choice(BlockOutcome.done, l.catchUpDone),
-              choice(BlockOutcome.partial, l.catchUpPart),
+              choice(
+                  BlockOutcome.partial,
+                  _partReps[id] == null
+                      ? l.catchUpPart
+                      : '${l.catchUpPart} · ${formatDecimal(_partReps[id]!)}'),
               choice(BlockOutcome.skipped, l.catchUpSkipped),
               if (busy)
                 const SizedBox(
@@ -264,6 +317,71 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Asks for a whole number of reps from 0 to [max]; pops with it, or with
+/// null when cancelled.
+class _RepsDialog extends StatefulWidget {
+  final String title;
+  final int max;
+  final double? initial;
+
+  const _RepsDialog({required this.title, required this.max, this.initial});
+
+  @override
+  State<_RepsDialog> createState() => _RepsDialogState();
+}
+
+class _RepsDialogState extends State<_RepsDialog> {
+  late final _ctrl = TextEditingController(
+      text: widget.initial == null ? '' : formatDecimal(widget.initial!));
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AlertDialog(
+      backgroundColor: const Color(0xFF1A1A26),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      title: Text(widget.title),
+      content: TextField(
+        controller: _ctrl,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        decoration: InputDecoration(
+          labelText: l.catchUpRepsDone,
+          suffixText: '/ ${widget.max}',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l.cancel),
+        ),
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _ctrl,
+          builder: (_, v, __) {
+            final n = int.tryParse(v.text);
+            return FilledButton(
+              style: FilledButton.styleFrom(
+                  minimumSize: compactButtonSize,
+                  backgroundColor: const Color(0xFF7C6AF7)),
+              onPressed: n == null || n > widget.max
+                  ? null
+                  : () => Navigator.pop(context, n.toDouble()),
+              child: Text(l.confirm),
+            );
+          },
+        ),
+      ],
     );
   }
 }

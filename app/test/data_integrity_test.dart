@@ -366,4 +366,57 @@ void main() {
       await repo.userConfig.saveConfig(saved);
     }
   });
+
+  test('a catch-up answer can be changed, and reps never count twice', () async {
+    final o = await goal([metric('Catch up')]);
+    final day = inDays(-220);
+    final id = (await plan([block(o.metrics.single.id, reps: 5)], day: day))
+        .blocks
+        .single
+        .id!;
+    Future<double> current() async => (await reload(o)).metrics.single.current;
+    Future<DayBlock> saved() async =>
+        (await repo.dayPlan.getPlanForDate(day))!.blocks.single;
+
+    // Skipped by mistake, then done.
+    expect(await repo.dayPlan.confirmPastBlock(id, BlockOutcome.skipped), isTrue);
+    expect(await current(), 0);
+    expect(await repo.dayPlan.changePastBlock(id, BlockOutcome.done), isTrue);
+    expect(await current(), 5);
+    expect((await saved()).isDone, isTrue);
+    expect((await saved()).isSkipped, isFalse);
+
+    // Pressing done again adds nothing.
+    expect(await repo.dayPlan.changePastBlock(id, BlockOutcome.done), isTrue);
+    expect(await current(), 5);
+
+    // Done to part, then other reps: only the difference moves.
+    await repo.dayPlan.changePastBlock(id, BlockOutcome.partial, reps: 2);
+    expect(await current(), 2);
+    expect((await saved()).isDone, isFalse);
+    expect((await saved()).doneReps, 2);
+    await repo.dayPlan.changePastBlock(id, BlockOutcome.partial, reps: 4);
+    expect(await current(), 4);
+
+    // Part to skipped takes its reps back.
+    await repo.dayPlan.changePastBlock(id, BlockOutcome.skipped);
+    expect(await current(), 0);
+    expect((await saved()).isSkipped, isTrue);
+    expect((await saved()).doneReps, isNull);
+
+    // A first answer still can't overwrite one already given.
+    expect(await repo.dayPlan.confirmPastBlock(id, BlockOutcome.done), isFalse);
+    expect(await current(), 0);
+  });
+
+  test("a day that hasn't passed can't be changed through the catch-up",
+      () async {
+    final o = await goal([metric('Not past')]);
+    final id = (await plan([block(o.metrics.single.id)], day: inDays(1)))
+        .blocks
+        .single
+        .id!;
+    expect(await repo.dayPlan.changePastBlock(id, BlockOutcome.done), isFalse);
+    expect((await reload(o)).metrics.single.current, 0);
+  });
 }

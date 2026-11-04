@@ -2,6 +2,7 @@ import 'package:ai_calendar/db/daos/objective_dao.dart';
 import 'package:ai_calendar/db/daos/user_config_dao.dart';
 import 'package:ai_calendar/db/repository.dart';
 import 'package:ai_calendar/services/ai_service.dart';
+import 'package:ai_calendar/services/calendar_engine/time_utils.dart';
 import 'package:ai_calendar/services/goal_context.dart';
 import 'package:ai_calendar/utils/number_input.dart';
 import 'package:ai_calendar/utils/rep_split.dart';
@@ -783,6 +784,9 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
                 draft: _metrics[i],
                 index: i,
                 isStep: _sequential && _metrics.length > 1,
+                // Priority is over the goal's other indicators: without any,
+                // or when they go in order anyway, it means nothing.
+                showPriority: !_sequential && _metrics.length > 1,
                 objectiveDeadline: _deadline,
                 onRemove: () => _removeIndicator(i),
                 onMoveUp: i > 0 ? () => _moveIndicator(i, -1) : null,
@@ -836,6 +840,49 @@ class _IndicatorDraft {
   double? practice;
   DateTime? lastPracticed;
 
+  /// See [Metric.timeFrom]; set by the "When" field.
+  String? timeFrom;
+  String? timeTo;
+
+  /// See [Metric.isPriority]; set by the "Priority" switch.
+  bool isPriority = false;
+
+  /// The "When" option these hours are.
+  _WhenChoice get when {
+    final afternoon = TimeUtils.slotAfternoonStart.format();
+    final evening = TimeUtils.slotEveningStart.format();
+    if (timeFrom == null && timeTo == null) return _WhenChoice.anyTime;
+    if (timeFrom == null && timeTo == afternoon) return _WhenChoice.morning;
+    if (timeFrom == afternoon && timeTo == evening) {
+      return _WhenChoice.afternoon;
+    }
+    if (timeFrom == evening && timeTo == null) return _WhenChoice.evening;
+    return _WhenChoice.custom;
+  }
+
+  /// Sets the hours of [choice]; [_WhenChoice.custom] has its own.
+  void setWhen(_WhenChoice choice) {
+    final afternoon = TimeUtils.slotAfternoonStart.format();
+    final evening = TimeUtils.slotEveningStart.format();
+    final (from, to) = switch (choice) {
+      _WhenChoice.morning => (null, afternoon),
+      _WhenChoice.afternoon => (afternoon, evening),
+      _WhenChoice.evening => (evening, null),
+      _ => (null, null),
+    };
+    timeFrom = from;
+    timeTo = to;
+  }
+
+  /// Minutes between [timeFrom] and [timeTo] when both are set.
+  int? get timeRangeMinutes {
+    final from = _clockOf(timeFrom);
+    final to = _clockOf(timeTo);
+    if (from == null || to == null) return null;
+    final minutes = (to.hour - from.hour) * 60 + to.minute - from.minute;
+    return minutes > 0 ? minutes : minutes + 24 * 60;
+  }
+
   /// The loaded indicator's id and start date, so saving updates it in
   /// place: plan blocks stay linked to it and its pace keeps counting from
   /// when it really started. Null for a new indicator.
@@ -874,6 +921,9 @@ class _IndicatorDraft {
     learningRate = ind.learningRate;
     practice = ind.practice;
     lastPracticed = ind.lastPracticed;
+    timeFrom = ind.timeFrom;
+    timeTo = ind.timeTo;
+    isPriority = ind.isPriority;
     id = ind.id;
     startDate = ind.startDate;
     loadedCurrent = currentCtrl.text;
@@ -901,6 +951,9 @@ class _IndicatorDraft {
         snapshotDate(deadline),
         maxRepsPerDay,
         learningRate,
+        timeFrom,
+        timeTo,
+        isPriority,
       ];
 
   void dispose() {
@@ -945,8 +998,28 @@ class _IndicatorDraft {
         learningRate: learningRate,
         practice: practice,
         lastPracticed: lastPracticed,
+        timeFrom: timeFrom,
+        timeTo: timeTo,
+        isPriority: isPriority,
       );
 }
+
+/// The options of an indicator's "When" field.
+enum _WhenChoice { anyTime, morning, afternoon, evening, custom }
+
+/// "HH:mm" as a time of day; null when empty.
+TimeOfDay? _clockOf(String? hhmm) {
+  final parts = hhmm?.split(':');
+  if (parts == null || parts.length != 2) return null;
+  final hour = int.tryParse(parts[0]);
+  final minute = int.tryParse(parts[1]);
+  return hour == null || minute == null
+      ? null
+      : TimeOfDay(hour: hour, minute: minute);
+}
+
+String _hhmmOf(TimeOfDay t) =>
+    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
 // ── Indicator draft tile ───────────────────────────────────────────────────────
 
@@ -956,6 +1029,9 @@ class _IndicatorDraftTile extends StatefulWidget {
 
   /// Shown as "Paso N" with up/down arrows (a step-by-step objective).
   final bool isStep;
+
+  /// Whether the "Priority in this goal" switch is shown.
+  final bool showPriority;
   final DateTime objectiveDeadline;
   final VoidCallback onRemove;
   final VoidCallback? onMoveUp;
@@ -967,6 +1043,7 @@ class _IndicatorDraftTile extends StatefulWidget {
     required this.draft,
     required this.index,
     this.isStep = false,
+    this.showPriority = false,
     required this.objectiveDeadline,
     required this.onRemove,
     this.onMoveUp,
@@ -979,6 +1056,52 @@ class _IndicatorDraftTile extends StatefulWidget {
 }
 
 class _IndicatorDraftTileState extends State<_IndicatorDraftTile> {
+  /// Bumped to show the draft's hours again after picking them (or not).
+  int _whenRev = 0;
+
+  String _whenLabel(_WhenChoice c, AppLocalizations l) {
+    final afternoon = TimeUtils.slotAfternoonStart.format();
+    final evening = TimeUtils.slotEveningStart.format();
+    final d = widget.draft;
+    return switch (c) {
+      _WhenChoice.anyTime => l.whenAnyTime,
+      _WhenChoice.morning => '${l.whenMorning} (– $afternoon)',
+      _WhenChoice.afternoon => '${l.whenAfternoon} ($afternoon – $evening)',
+      _WhenChoice.evening => '${l.whenEvening} ($evening –)',
+      _WhenChoice.custom => d.when == _WhenChoice.custom
+          ? '${l.whenCustom} (${d.timeFrom ?? ''} – ${d.timeTo ?? ''})'
+          : l.whenCustom,
+    };
+  }
+
+  /// Asks for the start and end of the indicator's own hours.
+  Future<void> _pickWhenHours() async {
+    final d = widget.draft;
+    final l = context.l10n;
+    final from = await showTimePicker(
+      context: context,
+      helpText: l.start,
+      initialTime: _clockOf(d.timeFrom) ?? const TimeOfDay(hour: 9, minute: 0),
+    );
+    if (!mounted) return;
+    final to = from == null
+        ? null
+        : await showTimePicker(
+            context: context,
+            helpText: l.end,
+            initialTime: _clockOf(d.timeTo) ??
+                TimeOfDay(hour: (from.hour + 1) % 24, minute: from.minute),
+          );
+    if (!mounted) return;
+    setState(() {
+      if (from != null && to != null && from != to) {
+        d.timeFrom = _hhmmOf(from);
+        d.timeTo = _hhmmOf(to);
+      }
+      _whenRev++;
+    });
+  }
+
   Future<void> _pickDeadline() async {
     final now = DateTime.now();
     final lastDate = widget.objectiveDeadline;
@@ -1176,6 +1299,66 @@ class _IndicatorDraftTileState extends State<_IndicatorDraftTile> {
                 ? (on) =>
                     setState(() => d.maxRepsPerDay = on ? d.oneRepPerDay : null)
                 : null,
+          ),
+          // The plan tries to finish it before the goal's other indicators,
+          // which still get the reps their pace needs.
+          if (widget.showPriority)
+            SwitchListTile(
+              key: const Key('indicatorPriority'),
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: Text(l.indicatorPriority,
+                  style: const TextStyle(fontSize: 13)),
+              subtitle: Text(l.indicatorPriorityHint,
+                  style: const TextStyle(fontSize: 12)),
+              value: d.isPriority,
+              onChanged: widget.enabled
+                  ? (on) => setState(() => d.isPriority = on)
+                  : null,
+            ),
+          // Things that only make sense at some time of day: the plan never
+          // puts them anywhere else.
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: DropdownButtonFormField<_WhenChoice>(
+              key: ValueKey('indicatorWhen_$_whenRev'),
+              initialValue: d.when,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: l.indicatorWhen,
+                helperText: l.indicatorWhenHint,
+                helperMaxLines: 2,
+              ),
+              items: [
+                for (final c in _WhenChoice.values)
+                  DropdownMenuItem(
+                    value: c,
+                    // Also when it's already selected: that edits the hours.
+                    // After this tap the menu closes, so the picker must wait
+                    // or the menu's pop would close the picker instead.
+                    onTap: c == _WhenChoice.custom
+                        ? () => Future.delayed(Duration.zero, _pickWhenHours)
+                        : null,
+                    child: Text(_whenLabel(c, l)),
+                  ),
+              ],
+              validator: (_) {
+                final room = d.timeRangeMinutes;
+                final rep = parseDecimal(d.timePerAction.text);
+                // As saved: a rep over 2 hours is split into shorter ones.
+                return room != null &&
+                        rep != null &&
+                        rep / repSplitParts(rep) > room
+                    ? l.indicatorWhenTooShort
+                    : null;
+              },
+              onChanged: widget.enabled
+                  ? (c) {
+                      if (c == null || c == _WhenChoice.custom) return;
+                      setState(() => d.setWhen(c));
+                    }
+                  : null,
+            ),
           ),
           // The same task repeated gets quicker (power law of practice):
           // later reps get shorter blocks, so more of them fit in a day.

@@ -31,8 +31,8 @@ else is free and stays free.
 - **Other days:** day picker, next/previous day, and "Upcoming months", a
   three-month calendar with event dots and saved-plan ticks. It can plan a
   whole month at once, spreading the reps across the days.
-- **Yesterday recap:** how much closer each goal got yesterday, with the
-  numbers counting up.
+- **Yesterday recap:** how much closer each indicator got to its target
+  yesterday and how far its goal moved overall, with the numbers counting up.
 - **"Doesn't fit today"** lists the reps that didn't fit.
 
 ### Goals (Objetivos tab)

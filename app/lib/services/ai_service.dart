@@ -398,6 +398,66 @@ Future<T> withRetry<T>(
   throw StateError('Retry loop exited unexpectedly');
 }
 
+/// An event read from the user's own words, to fill the event form for
+/// review. [month] and [day] are null when the words give no date.
+class EventDraft {
+  final String name;
+  final int? month;
+  final int? day;
+
+  /// The year of a one-off event; null = it repeats every year.
+  final int? year;
+  final int? durationMinutes;
+  final EventSlot? slot;
+  final int prepDays;
+  final String notes;
+  final ActivationLevel? minActivation;
+  final List<PostEventAction> postActions;
+
+  const EventDraft({
+    required this.name,
+    this.month,
+    this.day,
+    this.year,
+    this.durationMinutes,
+    this.slot,
+    this.prepDays = 0,
+    this.notes = '',
+    this.minActivation,
+    this.postActions = const [],
+  });
+
+  bool get hasDate => month != null && day != null;
+
+  /// This event on the given date; everything else stays the same.
+  EventDraft onDate(int month, int day, int? year) => EventDraft(
+        name: name,
+        month: month,
+        day: day,
+        year: year,
+        durationMinutes: durationMinutes,
+        slot: slot,
+        prepDays: prepDays,
+        notes: notes,
+        minActivation: minActivation,
+        postActions: postActions,
+      );
+
+  /// The event to save. Only for a draft that [hasDate].
+  AnnualEvent toEvent() => AnnualEvent(
+        name: name,
+        month: month!,
+        day: day!,
+        year: year,
+        durationMinutes: durationMinutes,
+        slot: slot,
+        prepDays: prepDays,
+        notes: notes,
+        minActivation: minActivation,
+        postActions: postActions,
+      );
+}
+
 // ── Main service ───────────────────────────────────────────────────────────────
 
 class AiService {
@@ -1062,6 +1122,187 @@ creative, rest, free, commute, personal.
       }
     }
     return result;
+  }
+
+  // ── Event from text ────────────────────────────────────────────────────────
+
+  static const _eventSystemPrompt = '''
+You turn a person's description of one or more events into the fields of
+calendar events. Use the date you are told is today to work out relative dates
+("next Friday", "in two weeks").
+
+Return ONLY valid JSON, no markdown:
+{
+  "events": [
+    {
+      "name": "Short name of the event",
+      "month": 3,
+      "day": 15,
+      "year": 2027,
+      "slot": null,
+      "duration_minutes": 240,
+      "prep_days": 30,
+      "notes": "Place, start time and other details they gave",
+      "min_activation": null,
+      "post_actions": [
+        {
+          "description": "What to do after the event",
+          "deadline_hours": 24,
+          "action_type": "admin"
+        }
+      ]
+    }
+  ]
+}
+
+Rules:
+- events: one entry per event they describe, in their order; never merge two
+  events into one. The same event on several dates is one entry per date. If
+  they describe no event, the list is empty.
+- name: what the event is, without the date or the place.
+- month, day: only from their words. If they give no date, both are null;
+  never guess one. A date without a year is its next occurrence from today.
+- year: the year of an event that happens once (an exam, a race, a trip, an
+  appointment). null for one that repeats every year (a birthday, an
+  anniversary, a national holiday).
+- slot: morning, afternoon, evening or allDay when the event takes that whole
+  part of the day (a wedding, a day trip), otherwise null. With a slot,
+  duration_minutes is null.
+- duration_minutes: how long they say it takes; if they don't say, a realistic
+  estimate for that kind of event. null when it reserves no time of its own
+  (someone else's birthday, a deadline).
+- prep_days: days before the event they need to prepare, as they say; if they
+  don't say, a realistic estimate (an exam or a race needs days or weeks, a
+  dentist appointment 0).
+- notes: the place, the start time and other details from their words; empty
+  if there are none. Never invent any.
+- min_activation: recovery, soft, normal, intense or sprint, only if they ask
+  for that level of energy on the day; otherwise null.
+- post_actions: only what they say must be done after the event, otherwise [].
+  action_type is one of: work, meeting, exercise, meal, learning, admin,
+  creative, rest, free, commute, personal.
+''';
+
+  /// Turns a free-text description of one or more events ("maratón de
+  /// Valencia el 15 de marzo, 4 horas; dentista el viernes") into
+  /// [EventDraft]s. [today] is what relative dates count from. The result may
+  /// be empty.
+  Future<List<EventDraft>> generateEventDrafts({
+    required String text,
+    required UserConfig cfg,
+    // The app's active locale; name and notes come back in its language.
+    Locale? locale,
+    DateTime? today,
+  }) async {
+    final now = today ?? DateTime.now();
+    final prompt = 'Today is ${_weekdayNames[now.weekday - 1]} '
+        '${now.year}-${now.month.toString().padLeft(2, '0')}-'
+        '${now.day.toString().padLeft(2, '0')}.\n'
+        'My events:\n${text.trim()}\n\n'
+        '${aiLanguageInstruction(aiLanguage(locale))}';
+    final raw = await _callWithRetry(cfg, prompt,
+        systemPrompt: _eventSystemPrompt, maxTokens: 4096);
+    return parseEventDrafts(raw);
+  }
+
+  static const _weekdayNames = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+  ];
+
+  /// The most prep days and post-event hours an answer may set.
+  static const _maxPrepDays = 365;
+  static const _maxDeadlineHours = 24.0 * 365;
+
+  /// Reads [generateEventDrafts]'s answer. Entries without a name are
+  /// skipped, a date that doesn't exist counts as no date, and a value out of
+  /// range as not given.
+  @visibleForTesting
+  static List<EventDraft> parseEventDrafts(String raw) {
+    final Object? data;
+    try {
+      data = jsonDecode(_stripMarkdownFences(raw));
+    } catch (e) {
+      throw AiParseException('Invalid JSON in event response', raw);
+    }
+    final events = data is Map ? data['events'] : null;
+    if (events is! List) {
+      throw AiParseException('"events" missing or not a list', raw);
+    }
+    return [
+      for (final e in events)
+        if (e is Map) _parseEventDraft(e),
+    ].whereType<EventDraft>().toList();
+  }
+
+  static EventDraft? _parseEventDraft(Map decoded) {
+    final name = decoded['name']?.toString().trim() ?? '';
+    if (name.isEmpty) return null;
+
+    int? whole(Object? v) => v is num ? v.toInt() : null;
+    var month = whole(decoded['month']);
+    var day = whole(decoded['day']);
+    var year = whole(decoded['year']);
+    // Feb 29 of an annual event exists: check it against a leap year.
+    final check = year ?? 2024;
+    if (month == null ||
+        day == null ||
+        month < 1 ||
+        month > 12 ||
+        day < 1 ||
+        DateTime(check, month, day).month != month) {
+      month = null;
+      day = null;
+      year = null;
+    }
+
+    EventSlot? slot;
+    for (final s in EventSlot.values) {
+      if (s.name == decoded['slot']) slot = s;
+    }
+    ActivationLevel? activation;
+    for (final a in ActivationLevel.values) {
+      if (a.name == decoded['min_activation']) activation = a;
+    }
+    final duration = whole(decoded['duration_minutes']);
+    final prep = whole(decoded['prep_days']);
+    final actions = decoded['post_actions'];
+    return EventDraft(
+      name: name,
+      month: month,
+      day: day,
+      year: year,
+      slot: slot,
+      // A slot already says how long the event takes.
+      durationMinutes: slot == null &&
+              duration != null &&
+              duration >= 1 &&
+              duration <= 24 * 60
+          ? duration
+          : null,
+      prepDays: prep != null && prep >= 0 && prep <= _maxPrepDays ? prep : 0,
+      notes: decoded['notes']?.toString().trim() ?? '',
+      minActivation: activation,
+      postActions: [
+        for (final a in actions is List ? actions : const [])
+          if (a is Map && (a['description']?.toString().trim() ?? '').isNotEmpty)
+            PostEventAction(
+              eventId: 0,
+              description: a['description'].toString().trim(),
+              deadlineHours: switch (a['deadline_hours']) {
+                final num h when h > 0 && h <= _maxDeadlineHours => h.toDouble(),
+                _ => 24,
+              },
+              actionType:
+                  ActionType.fromString(a['action_type']?.toString() ?? 'admin'),
+            ),
+      ],
+    );
   }
 
   Future<List<Map<String, dynamic>>> generateIndicators({
@@ -1851,7 +2092,29 @@ keep JSON keys in English.
     List<DayBlock> blocks,
     Map<String, dynamic> ctx,
   ) =>
-          _fillFreeTime(blocks, ctx, _placeSessions(blocks, ctx));
+          _fillFreeTime(blocks, ctx, _placeWithPriority(blocks, ctx));
+
+  /// [_placeSessions], with indicators limited to some hours placed first,
+  /// since the others can go around them. Only when that leaves out reps due
+  /// today of a priority indicator is it done again with priority indicators
+  /// ahead of everything else in their goal, keeping whichever leaves out
+  /// fewer of those.
+  static (List<DayBlock>, List<String>, List<UnplacedReps>) _placeWithPriority(
+    List<DayBlock> blocks,
+    Map<String, dynamic> ctx,
+  ) {
+    final priority = {
+      for (final r in (ctx['indicator_sessions'] as List? ?? const []).cast<Map>())
+        if (r['priority'] == true) r['metric_id'],
+    };
+    double missed(List<UnplacedReps> u) => u
+        .where((r) => priority.contains(r.metricId))
+        .fold(0.0, (sum, r) => sum + r.reps * r.minutesPerRep);
+    final usual = _placeSessions(blocks, ctx);
+    if (missed(usual.$3) < 1e-6) return usual;
+    final first = _placeSessions(blocks, {...ctx, '_priority_first': true});
+    return missed(first.$3) < missed(usual.$3) - 1e-6 ? first : usual;
+  }
 
   /// Fills the time [placed] left free with the `extra_reps` of indicators
   /// without a daily limit (or below it): a goal of 200 lessons isn't one
@@ -1859,7 +2122,11 @@ keep JSON keys in English.
   /// share of the free time, and the plan is placed again with those reps
   /// on top. Extra reps that don't fit are just left out (they're never
   /// "No caben hoy"), and when they'd crowd out reps due today the shares
-  /// are halved, down to keeping [placed] as it was.
+  /// shrink, down to keeping [placed] as it was. An indicator limited to some
+  /// hours can't use more than those, so what it can't use goes to the
+  /// others. Inside a goal, its priority indicators use the shares of all
+  /// its indicators first and the rest get what those can't use; each goal
+  /// keeps the same time as without priorities.
   static (List<DayBlock>, List<String>, List<UnplacedReps>) _fillFreeTime(
     List<DayBlock> blocks,
     Map<String, dynamic> ctx,
@@ -1869,13 +2136,14 @@ keep JSON keys in English.
     if (raw is! List) return placed;
     final sessions = raw.cast<Map>();
     double extraOf(Map r) => (r['extra_reps'] as num?)?.toDouble() ?? 0;
-    final fillable = sessions
-        .where((r) =>
-            r['metric_id'] is int &&
+    final fillable = [
+      for (final r in sessions)
+        if (r['metric_id'] is int &&
             extraOf(r) > 0 &&
             ((r['minutes_per_rep'] as num?) ?? 0) > 0)
-        .length;
-    if (fillable == 0) return placed;
+          r,
+    ];
+    if (fillable.isEmpty) return placed;
 
     final (windowStart, windowEnd, buffer) = _windowOf(ctx);
     final meetings = [
@@ -1897,20 +2165,66 @@ keep JSON keys in English.
         u.fold(0.0, (sum, r) => sum + r.reps * r.minutesPerRep);
     final missedBefore = missedMinutes(placed.$3);
 
-    for (var share = free / fillable; share >= 1; share /= 2) {
-      final filled = _placeSessions(blocks, {
+    // Shares [total] equally among [list], smallest limit first: what one
+    // can't use goes to the ones after it. Returns what's left.
+    final fullShare = <int, double>{};
+    double shareOut(List<Map> list, double total, double Function(Map) limit) {
+      final byLimit = [for (final r in list) (r, limit(r))]
+        ..sort((a, b) => a.$2.compareTo(b.$2));
+      var unshared = total;
+      for (final (i, (r, max)) in byLimit.indexed) {
+        final share = math.min(max, unshared / (byLimit.length - i));
+        fullShare[r['metric_id'] as int] = share;
+        unshared -= share;
+      }
+      return unshared;
+    }
+
+    double roomOf(Map r) =>
+        _SessionSpec.fromJson(r).roomIn(windowStart, windowEnd).toDouble();
+    shareOut(fillable, free.toDouble(), roomOf);
+
+    // Inside each goal, its priority indicators use the goal's shares first.
+    final byGoal = <Object, List<Map>>{};
+    for (final r in fillable) {
+      (byGoal[r['objective_id'] ?? 'metric ${r['metric_id']}'] ??= []).add(r);
+    }
+    for (final goal in byGoal.values) {
+      final first = goal.where((r) => r['priority'] == true).toList();
+      if (first.isEmpty) continue;
+      final pool = goal.fold(
+          0.0, (sum, r) => sum + fullShare[r['metric_id'] as int]!);
+      final left = shareOut(
+          first,
+          pool,
+          (r) => math.min(
+              roomOf(r), extraOf(r) * (r['minutes_per_rep'] as num).toDouble()));
+      shareOut(
+          goal.where((r) => r['priority'] != true).toList(), left, roomOf);
+    }
+
+    // Fine steps: halving could give up half the day just because all of it
+    // was slightly too much.
+    for (var part = 1.0;
+        free * part / fillable.length >= 1;
+        part = part > 0.15 ? part - 0.1 : part / 2) {
+      final filled = _placeWithPriority(blocks, {
         ...ctx,
         'indicator_sessions': [
           for (final r in sessions)
-            if (extraOf(r) <= 0 || r['metric_id'] is! int)
+            if (!fullShare.containsKey(r['metric_id']))
               r
             else
               {
                 ...r,
                 'required_reps': r['reps_today'],
                 'reps_today': (r['reps_today'] as num).toDouble() +
-                    math.min(extraOf(r),
-                        (share / (r['minutes_per_rep'] as num)).ceilToDouble()),
+                    math.min(
+                        extraOf(r),
+                        (fullShare[r['metric_id']]! *
+                                part /
+                                (r['minutes_per_rep'] as num))
+                            .ceilToDouble()),
               },
         ],
       });
@@ -2194,9 +2508,12 @@ keep JSON keys in English.
         }
         if (reps <= 1e-9) continue;
         final block = indicatorBlock(b, s, b.start, reps);
-        // In the past, off hours or on top of something else: re-placed in
-        // step 4.
-        if (!fits(block)) continue;
+        // In the past, off hours, outside the indicator's own hours or on
+        // top of something else: re-placed in step 4.
+        if (!fits(block) ||
+            !s.allows(_minutesOf(block.start), _minutesOf(block.end))) {
+          continue;
+        }
         keep(block);
         left -= reps;
       }
@@ -2209,14 +2526,17 @@ keep JSON keys in English.
       warnings.add('⚠️ ${texts.warnDroppedBlocks(dropped)}');
     }
     // Places [left] reps of [s] in the free gaps from minute [start] on,
-    // earliest first. Returns the reps that didn't fit and where the last
+    // earliest first, never outside its own hours. Returns the reps that didn't fit and where the last
     // placed block ends.
     (double, int) placeReps(
         _SessionSpec s, double left, DayBlock template, int start) {
       final brk = math.max(buffer, _minBreakMinutes);
       var lastEnd = start;
-      for (final (gapStart, gapEnd)
-          in _gaps(kept, math.max(windowStart, start), windowEnd, buffer)) {
+      for (final (gapStart, gapEnd) in _gaps(
+          kept,
+          math.max(math.max(windowStart, start), s.earliest ?? 0),
+          math.min(windowEnd, s.latest ?? windowEnd),
+          buffer)) {
         // Keep a break from this indicator's own blocks around the gap.
         var from = gapStart;
         var to = gapEnd;
@@ -2248,9 +2568,49 @@ keep JSON keys in English.
     final peakStart = startOf(ctx['energy_peak']);
     final valleyStart = startOf(ctx['energy_valley']);
 
-    // Sessions in urgency order (most behind first), so the most urgent
-    // ones get their preferred hours.
-    for (final s in sessions) {
+    // The order sessions are placed in: those limited to some hours first
+    // (tightest limit first), since anything else can go around them but they
+    // have nowhere else to go. Inside a goal, its priority indicators then
+    // take the places of its others, so other goals don't move: among those
+    // limited and among those not, or with `_priority_first` (see
+    // _placeWithPriority) across the whole goal.
+    final priorityFirst = ctx['_priority_first'] == true;
+    List<_SessionSpec> placingOrder(Iterable<_SessionSpec> list) {
+      final all = list.toList();
+      int room(_SessionSpec s) =>
+          s.isLimited ? s.roomIn(windowStart, windowEnd) : 1 << 30;
+      final sorted = all.toList()
+        ..sort((a, b) {
+          final byRoom = room(a).compareTo(room(b));
+          return byRoom != 0
+              ? byRoom
+              : all.indexOf(a).compareTo(all.indexOf(b));
+        });
+      Object keyOf(_SessionSpec s) {
+        final goal = s.objectiveId ?? -s.metricId;
+        return priorityFirst ? goal : (goal, s.isLimited);
+      }
+
+      final inGoal = <Object, List<_SessionSpec>>{};
+      for (final s in sorted) {
+        (inGoal[keyOf(s)] ??= []).add(s);
+      }
+      final queues = {
+        for (final e in inGoal.entries)
+          e.key: [
+            ...e.value.where((s) => s.isPriority),
+            ...e.value.where((s) => !s.isPriority),
+          ].iterator,
+      };
+      return [
+        for (final s in sorted)
+          (queues[keyOf(s)]!..moveNext()).current,
+      ];
+    }
+
+    // Inside each group in urgency order (most behind first), so the most
+    // urgent ones get their preferred hours.
+    for (final s in placingOrder(sessions)) {
       var left = missing[s.metricId] ?? 0;
       if (left <= 1e-9) continue;
       final template = actionFor[s.metricId] ??
@@ -2323,9 +2683,20 @@ keep JSON keys in English.
         });
 
       kept.removeWhere(movable.contains);
-      var cursor = _minutesOf(movable.first.start);
-      for (final id in order) {
-        final s = sessionById[id]!;
+      final firstStart = _minutesOf(movable.first.start);
+      var cursor = firstStart;
+      // Sessions limited to some hours go in those hours: that matters more
+      // than staying next to their subject. Inside a goal, priority ones go
+      // ahead of the others.
+      for (final s
+          in placingOrder([for (final id in order) sessionById[id]!])) {
+        final id = s.metricId;
+        if (s.isLimited) {
+          final template = templateOf[id]!;
+          final (left, _) = placeReps(s, s.reps, template, firstStart);
+          if (left > 1e-9) placeReps(s, left, template, windowStart);
+          continue;
+        }
         // Everything due today, including reps the first pass couldn't fit.
         // Right after the previous subject, never waiting for its preferred
         // hour: the energy peak/valley only decided the order and where the
@@ -2665,6 +3036,14 @@ class _SessionSpec {
   final double requiredReps;
   final double minutesPerRep;
 
+  /// The only minutes it may be placed in, as plan minutes; null = no limit
+  /// on that side (see Metric.timeFrom).
+  final int? earliest;
+  final int? latest;
+
+  /// See Metric.isPriority.
+  final bool isPriority;
+
   _SessionSpec.fromJson(Map r)
       : metricId = r['metric_id'] as int,
         objectiveId = r['objective_id'] as int?,
@@ -2674,5 +3053,29 @@ class _SessionSpec {
         reps = (r['reps_today'] as num).toDouble(),
         requiredReps =
             ((r['required_reps'] ?? r['reps_today']) as num).toDouble(),
-        minutesPerRep = (r['minutes_per_rep'] as num).toDouble();
+        minutesPerRep = (r['minutes_per_rep'] as num).toDouble(),
+        earliest = AiService._tryMinutes(r['time_from']),
+        latest = _latestOf(r),
+        isPriority = r['priority'] == true;
+
+  /// `time_to` in plan minutes: on the next day when it's before `time_from`.
+  static int? _latestOf(Map r) {
+    final from = AiService._tryMinutes(r['time_from']);
+    final to = AiService._tryMinutes(r['time_to']);
+    return from != null && to != null && to <= from ? to + 24 * 60 : to;
+  }
+
+  bool get isLimited => earliest != null || latest != null;
+
+  /// Whether a block over `[start, end)` is inside its hours.
+  bool allows(int start, int end) =>
+      (earliest == null || start >= earliest!) &&
+      (latest == null || end <= latest!);
+
+  /// Minutes of `[windowStart, windowEnd)` it may be placed in.
+  int roomIn(int windowStart, int windowEnd) {
+    final room = math.min<int>(windowEnd, latest ?? windowEnd) -
+        math.max<int>(windowStart, earliest ?? windowStart);
+    return math.max<int>(0, room);
+  }
 }

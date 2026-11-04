@@ -371,6 +371,21 @@ class Metric {
   final double? practice;
   final DateTime? lastPracticed;
 
+  /// The hours ("HH:mm") the plan may place this indicator in, for things
+  /// that only make sense at some time of day. Either end may be null: no
+  /// [timeFrom] = from the start of the usable hours, no [timeTo] = until
+  /// their end, neither = any time. A [timeTo] before [timeFrom] is the next
+  /// day's (22:00–01:00). A hard limit: reps that don't fit in these hours
+  /// are left out, never placed at another time.
+  final String? timeFrom;
+  final String? timeTo;
+
+  /// The plan tries to finish this indicator before the others of its goal:
+  /// it's placed ahead of them and uses the goal's share of the free time
+  /// first. Other goals are not affected, and the goal's other indicators
+  /// still get the reps their pace needs whenever those fit.
+  final bool isPriority;
+
   const Metric({
     this.id,
     required this.ObjectiveId,
@@ -386,6 +401,9 @@ class Metric {
     this.learningRate = 0,
     this.practice,
     this.lastPracticed,
+    this.timeFrom,
+    this.timeTo,
+    this.isPriority = false,
   });
 
   /// The fastest a rep gets with endless practice, as a share of the first
@@ -488,6 +506,9 @@ class Metric {
     double? learningRate,
     double? practice,
     DateTime? lastPracticed,
+    String? timeFrom,
+    String? timeTo,
+    bool? isPriority,
   }) {
     return Metric(
       id: id ?? this.id,
@@ -505,6 +526,9 @@ class Metric {
       learningRate: learningRate ?? this.learningRate,
       practice: practice ?? this.practice,
       lastPracticed: lastPracticed ?? this.lastPracticed,
+      timeFrom: timeFrom ?? this.timeFrom,
+      timeTo: timeTo ?? this.timeTo,
+      isPriority: isPriority ?? this.isPriority,
     );
   }
 
@@ -523,6 +547,9 @@ class Metric {
         'learning_rate': learningRate,
         'practice': practice,
         'last_practiced': lastPracticed?.toIso8601String().substring(0, 10),
+        'time_from': timeFrom,
+        'time_to': timeTo,
+        'is_priority': isPriority ? 1 : 0,
       };
 
   factory Metric.fromMap(Map<String, dynamic> m) {
@@ -541,6 +568,9 @@ class Metric {
       learningRate: (m['learning_rate'] as num?)?.toDouble() ?? 0,
       practice: (m['practice'] as num?)?.toDouble(),
       lastPracticed: DateTime.tryParse(m['last_practiced'] as String? ?? ''),
+      timeFrom: m['time_from'] as String?,
+      timeTo: m['time_to'] as String?,
+      isPriority: m['is_priority'] == 1,
     );
   }
 }

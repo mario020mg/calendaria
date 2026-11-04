@@ -117,8 +117,10 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   blocks move no goal) and shows `../widgets/catch_up_sheet.dart`'s
   `showCatchUpSheet`: each block (date, title, planned reps) with "Done",
   "Part" (a whole-number reps dialog, 0 to the planned reps) and "Skipped",
-  each saved at once with `confirmPastBlock`. "Plan today" turns on once
-  every block is answered. It opens by itself once per day when `_load`
+  each saved at once with `confirmPastBlock`. Until the sheet closes, pressing
+  another answer changes it (`changePastBlock`), and "All done" / "All
+  skipped" answer every listed block, replacing earlier answers. "Plan today"
+  turns on once every block is answered. It opens by itself once per day when `_load`
   finds no plan for today (`_offerCatchUp`), and `_showGenerateSheet`
   runs it first for today: closing it with blocks left returns without
   opening the generate sheet. Nothing to answer (or a read error) lets
@@ -126,7 +128,9 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   it: it isn't shown (nor marked seen) while a catch-up is open or a past
   goal block is unanswered; `_offerCatchUp` shows it once the catch-up
   finishes, and `YesterdayRecap.build` counts done reps, "Part" reps
-  (`doneReps`) and nothing for skipped blocks.
+  (`doneReps`) and nothing for skipped blocks. An indicator's % is of its
+  own target; the goal's overall change (the `Objective.progressPct`
+  average) follows its last indicator that moved.
 - `upcoming_months_screen.dart` (cycle #62) — `UpcomingMonthsScreen`: the
   current month and the next two (`monthCount`) as Monday-first grids. A
   dot marks days with an annual event (`AnnualEventDao.getEvents()` +
@@ -144,8 +148,10 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   "Aprobar un examen" and "Leer 6 libros" (`starterObjective`). A tap opens
   `ObjectiveFormScreen(starter: …)` filled in; saving it is what turns the
   guide's "Siguiente" on.
-- `events_screen.dart` ("Eventos") — lists `AnnualEvent`s grouped by
-  month. Takes an optional `annualEventDao` constructor param (cycle #10),
+- `events_screen.dart` ("Eventos") — lists the events still to come
+  (`upcomingEvents`), soonest first, under a header per month (with the year
+  for another year). A one-off event whose date has passed isn't shown; an
+  annual one that already happened this year shows on its date next year. Takes an optional `annualEventDao` constructor param (cycle #10),
   defaulting to `Repository.instance.annualEvent`.
   Event search (cycle #108): optional `objectiveDao`/`suggestionService`/
   `billingService` params default to `Repository.instance.objective` and the
@@ -160,22 +166,17 @@ Top-level tabs (held alive in `HomeScreen`'s `IndexedStack`):
   on its own. It also checks again when `BillingService.premium` changes.
   This screen is in `HomeScreen`'s `IndexedStack`, so the check runs at app
   start. An automatic search only shows a snackbar when it found something.
-  Without Premium, the same spot shows `_PremiumEventsTeaser` instead: "Events
-  for your goals", saying Premium finds all the real events related to the
-  user's objectives, with a "Ver Premium" button (`_openPremium`).
-  "Sugeridos" (cycle #110): for Premium users only (a
-  `ValueListenableBuilder` on `BillingService.premium` around the body),
-  upcoming `_suggested` entries (today onwards, soonest first) are listed
-  above the months as `_SuggestedCard`s, via `_GroupedEventList.header`.
-  Each card shows name, date, place and the link's host. Tapping the link
-  opens it with `BillingService.openExternalUrl` (the same native
-  `calendaria/browser` channel as Stripe Checkout, so no `url_launcher`).
-  "Añadir" saves the suggestion through `_dao.insertEvent` as a one-off
-  `AnnualEvent` (`year` set). Its `durationMinutes` is
-  `_suggestedDurationMinutes` (120), so the day plan reserves time for it,
-  and its notes hold the place and link. The list then reloads. A
-  suggestion that matches a saved event (same name and date) shows a check
-  instead of the button, and `_adding` blocks a double tap.
+  The body lists only the user's own events: search results appear only in
+  `event_finder_screen.dart`, opened from that button. Without Premium the
+  button explains Premium (`_showPremiumRequired`, `_openPremium`).
+  The finder's links open with `BillingService.openExternalUrl` (the same
+  native `calendaria/browser` channel as Stripe Checkout, so no
+  `url_launcher`). Its "Añadir" saves the suggestion through
+  `_dao.insertEvent` as a one-off `AnnualEvent` (`year` set). Its
+  `durationMinutes` is `_suggestedDurationMinutes` (120), so the day plan
+  reserves time for it, and its notes hold the place and link. The list then
+  reloads. A suggestion that matches a saved event (same name and date) shows
+  a check instead of the button, and `_adding` blocks a double tap.
 - `templates_screen.dart` ("Semana") — lists `WeekTemplate`s. Takes an
   optional `weekTemplateDao` constructor param (cycle #11), defaulting to
   `Repository.instance.weekTemplate`. Its "+" has the "Nueva semana tipo"
@@ -735,6 +736,14 @@ Pushed on top of a tab:
   `annualEventDao` at its single push site (`_openForm`, used by both the
   "+" button and tap-to-edit), so a fake dao given to `EventsScreen` in
   tests is also the one used once a user opens the create/edit form.
+  On a new event, "✨ Escribir mi evento" (`_writeEvent`, optional
+  `aiService`/`userConfigDao`) asks for one or more events in the user's own
+  words (`AiService.generateEventDrafts`). One event fills the form for
+  review; nothing is saved until "Guardar". Words without a date leave the
+  date as it is and the snackbar asks the user to choose one. Several events
+  open `_EventDraftsDialog`, a ticked list where each date can be changed; an
+  event without a date stays unticked until one is picked, which makes it a
+  one-off. "Añadir" saves the ticked events and closes the form.
   The "Duración" dropdown has presets plus a "Personalizada…" entry that
   opens `_CustomDurationDialog` (hours + minutes, 1 min–24 h). Cancelling
   bumps `_durationFieldRev` so the dropdown shows the previous value again.

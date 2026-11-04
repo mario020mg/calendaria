@@ -2257,6 +2257,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent % plus près de la cible de cet indicateur';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Objectif · $goal: $before % → $now %';
+  }
+
+  @override
   String get recapContinue => 'C\'est parti';
 
   @override
@@ -2527,4 +2537,77 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Envoyé avec le message :';
+
+  @override
+  String get eventAiButton => 'Écrire mon événement';
+
+  @override
+  String get eventAiTitle => 'Décris ton événement';
+
+  @override
+  String get eventAiHint =>
+      'Ex. Marathon de la ville le 15 mars à 9:00, il me faut un mois de préparation. Dentiste vendredi prochain à 17:00.';
+
+  @override
+  String get eventAiCreate => 'Remplir';
+
+  @override
+  String get eventAiFilled => 'Rempli. Vérifie et enregistre.';
+
+  @override
+  String get eventAiNoDate =>
+      'Rempli, mais il n\'y avait pas de date : choisis-en une et enregistre.';
+
+  @override
+  String get eventAiNone =>
+      'Aucun événement trouvé. Essaie avec un nom et une date.';
+
+  @override
+  String get eventAiManyTitle => 'Ajouter ces événements ?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Événements ajoutés : $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Choisis une date';
+
+  @override
+  String get catchUpAllDone => 'Tout fait';
+
+  @override
+  String get catchUpAllSkipped => 'Tout sauté';
+
+  @override
+  String get indicatorWhen => 'Quand';
+
+  @override
+  String get indicatorWhenHint => 'Le plan ne le place que pendant ces heures.';
+
+  @override
+  String get whenAnyTime => 'À toute heure';
+
+  @override
+  String get whenMorning => 'Matin';
+
+  @override
+  String get whenAfternoon => 'Après-midi';
+
+  @override
+  String get whenEvening => 'Soir';
+
+  @override
+  String get whenCustom => 'Heures précises';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Ces heures sont plus courtes qu’une répétition.';
+
+  @override
+  String get indicatorPriority => 'Priorité dans cet objectif';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Il passe avant les autres indicateurs de cet objectif et utilise d’abord son temps libre. Les autres objectifs ne changent pas.';
 }

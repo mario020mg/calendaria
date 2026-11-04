@@ -2230,6 +2230,16 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return 'par $percent% tuvāk šī rādītāja mērķim';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Mērķis · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Aiziet';
 
   @override
@@ -2498,4 +2508,77 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Tiek nosūtīts kopā ar ziņu:';
+
+  @override
+  String get eventAiButton => 'Aprakstīt manu notikumu';
+
+  @override
+  String get eventAiTitle => 'Apraksti savu notikumu';
+
+  @override
+  String get eventAiHint =>
+      'Piem., pilsētas maratons 15. martā plkst. 9:00, sagatavošanās prasa mēnesi. Zobārsts nākamajā piektdienā plkst. 17:00.';
+
+  @override
+  String get eventAiCreate => 'Aizpildīt';
+
+  @override
+  String get eventAiFilled => 'Aizpildīts. Pārbaudi un saglabā.';
+
+  @override
+  String get eventAiNoDate =>
+      'Aizpildīts, bet nebija datuma: izvēlies to un saglabā.';
+
+  @override
+  String get eventAiNone =>
+      'Notikums netika atrasts. Mēģini ar nosaukumu un datumu.';
+
+  @override
+  String get eventAiManyTitle => 'Vai pievienot šos notikumus?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Pievienotie notikumi: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Izvēlies datumu';
+
+  @override
+  String get catchUpAllDone => 'Viss izdarīts';
+
+  @override
+  String get catchUpAllSkipped => 'Viss izlaists';
+
+  @override
+  String get indicatorWhen => 'Kad';
+
+  @override
+  String get indicatorWhenHint => 'Plāns to ievieto tikai šajās stundās.';
+
+  @override
+  String get whenAnyTime => 'Jebkurā laikā';
+
+  @override
+  String get whenMorning => 'No rīta';
+
+  @override
+  String get whenAfternoon => 'Pēcpusdienā';
+
+  @override
+  String get whenEvening => 'Vakarā';
+
+  @override
+  String get whenCustom => 'Izvēlētas stundas';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Šīs stundas ir īsākas par vienu atkārtojumu.';
+
+  @override
+  String get indicatorPriority => 'Prioritāte šajā mērķī';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Tas ir pirms citiem šī mērķa rādītājiem un pirmais izmanto tā brīvo laiku. Citi mērķi nemainās.';
 }

@@ -366,6 +366,10 @@ class AiContextBuilder {
             'minutes_per_rep': s.metric.minutesPerRepNext(s.reps, date),
             if (s.metric.maxRepsPerDay != null)
               'max_reps_per_day': s.metric.maxRepsPerDay,
+            // The only hours it may go in (see Metric.timeFrom).
+            if (s.metric.timeFrom != null) 'time_from': s.metric.timeFrom,
+            if (s.metric.timeTo != null) 'time_to': s.metric.timeTo,
+            if (s.metric.isPriority) 'priority': true,
             'minutes_today': s.minutes,
             // More reps the app adds itself into time still free once
             // every session is placed (see AiService._fillFreeTime).
@@ -396,7 +400,9 @@ class AiContextBuilder {
           'duration_minutes first, then every indicator_sessions entry: '
           'exactly reps_today reps, minutes_today minutes, in whole reps, '
           'all inside usable_start–usable_end (least urgent reps are left '
-          'out if they do not fit). Nothing else besides short rests.',
+          'out if they do not fit). An entry with time_from or time_to only '
+          'goes between those times. An entry with priority goes before the '
+          'others with its objective_id. Nothing else besides short rests.',
 
       'recent_days': PlanSummary.summariseRecentPlans(recentPlans),
       'recent_days_note':

@@ -25,7 +25,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 15,
+      version: 17,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -117,6 +117,18 @@ class AppDatabase {
       await db.execute('ALTER TABLE day_blocks ADD COLUMN done_reps REAL');
       await db.execute('ALTER TABLE day_blocks '
           'ADD COLUMN is_skipped INTEGER NOT NULL DEFAULT 0');
+    }
+    if (oldVersion < 16) {
+      // v16: the hours an indicator may be placed in (see Metric.timeFrom);
+      // null = any time.
+      await db.execute('ALTER TABLE metrics ADD COLUMN time_from TEXT');
+      await db.execute('ALTER TABLE metrics ADD COLUMN time_to TEXT');
+    }
+    if (oldVersion < 17) {
+      // v17: indicators the plan tries to finish first (see
+      // Metric.isPriority).
+      await db.execute('ALTER TABLE metrics '
+          'ADD COLUMN is_priority INTEGER NOT NULL DEFAULT 0');
     }
   }
 
@@ -343,6 +355,9 @@ class AppDatabase {
         practice REAL,
         last_practiced TEXT,
         current_base REAL,
+        time_from TEXT,
+        time_to TEXT,
+        is_priority INTEGER NOT NULL DEFAULT 0,
         FOREIGN KEY (Objective_id) REFERENCES Objectives(id) ON DELETE CASCADE
       )
     ''');

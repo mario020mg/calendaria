@@ -2230,6 +2230,16 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent % närmare den här indikatorns mål';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Mål · $goal: $before % → $now %';
+  }
+
+  @override
   String get recapContinue => 'Nu kör vi';
 
   @override
@@ -2499,4 +2509,77 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Skickas med ditt meddelande:';
+
+  @override
+  String get eventAiButton => 'Skriv min händelse';
+
+  @override
+  String get eventAiTitle => 'Beskriv din händelse';
+
+  @override
+  String get eventAiHint =>
+      'T.ex. Stadsmaraton den 15 mars kl. 9:00, jag behöver en månad för att förbereda mig. Tandläkare nästa fredag kl. 17:00.';
+
+  @override
+  String get eventAiCreate => 'Fyll i';
+
+  @override
+  String get eventAiFilled => 'Ifyllt. Kontrollera och spara.';
+
+  @override
+  String get eventAiNoDate =>
+      'Ifyllt, men det fanns inget datum: välj ett och spara.';
+
+  @override
+  String get eventAiNone =>
+      'Ingen händelse hittades. Försök med ett namn och ett datum.';
+
+  @override
+  String get eventAiManyTitle => 'Lägga till dessa händelser?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Händelser tillagda: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Välj ett datum';
+
+  @override
+  String get catchUpAllDone => 'Alla klara';
+
+  @override
+  String get catchUpAllSkipped => 'Alla överhoppade';
+
+  @override
+  String get indicatorWhen => 'När';
+
+  @override
+  String get indicatorWhenHint => 'Planen lägger det bara under dessa timmar.';
+
+  @override
+  String get whenAnyTime => 'När som helst';
+
+  @override
+  String get whenMorning => 'Morgon';
+
+  @override
+  String get whenAfternoon => 'Eftermiddag';
+
+  @override
+  String get whenEvening => 'Kväll';
+
+  @override
+  String get whenCustom => 'Egna tider';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Dessa timmar är kortare än en repetition.';
+
+  @override
+  String get indicatorPriority => 'Prioritet i det här målet';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Den kommer före målets andra indikatorer och använder målets lediga tid först. Andra mål påverkas inte.';
 }

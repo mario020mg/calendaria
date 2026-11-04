@@ -2240,6 +2240,16 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent % lähempänä tämän mittarin tavoitetta';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Tavoite · $goal: $before % → $now %';
+  }
+
+  @override
   String get recapContinue => 'Mennään';
 
   @override
@@ -2469,7 +2479,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsWhatsNew => 'Uutta';
 
   @override
-  String get changelogLoadError => 'Uutuuksia ei voitu ladata. Yritä uudelleen.';
+  String get changelogLoadError =>
+      'Uutuuksia ei voitu ladata. Yritä uudelleen.';
 
   @override
   String get changelogViewOnWebsite => 'Näytä verkkosivustolla';
@@ -2508,4 +2519,78 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Lähetetään viestisi mukana:';
+
+  @override
+  String get eventAiButton => 'Kirjoita tapahtumani';
+
+  @override
+  String get eventAiTitle => 'Kuvaile tapahtumasi';
+
+  @override
+  String get eventAiHint =>
+      'Esim. kaupunkimaraton 15. maaliskuuta klo 9:00, tarvitsen kuukauden valmistautumiseen. Hammaslääkäri ensi perjantaina klo 17:00.';
+
+  @override
+  String get eventAiCreate => 'Täytä';
+
+  @override
+  String get eventAiFilled => 'Täytetty. Tarkista ja tallenna.';
+
+  @override
+  String get eventAiNoDate =>
+      'Täytetty, mutta päivämäärä puuttui: valitse se ja tallenna.';
+
+  @override
+  String get eventAiNone =>
+      'Tapahtumaa ei löytynyt. Kokeile nimellä ja päivämäärällä.';
+
+  @override
+  String get eventAiManyTitle => 'Lisätäänkö nämä tapahtumat?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Tapahtumia lisätty: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Valitse päivämäärä';
+
+  @override
+  String get catchUpAllDone => 'Kaikki tehty';
+
+  @override
+  String get catchUpAllSkipped => 'Kaikki ohitettu';
+
+  @override
+  String get indicatorWhen => 'Milloin';
+
+  @override
+  String get indicatorWhenHint =>
+      'Suunnitelma sijoittaa sen vain näille tunneille.';
+
+  @override
+  String get whenAnyTime => 'Milloin tahansa';
+
+  @override
+  String get whenMorning => 'Aamulla';
+
+  @override
+  String get whenAfternoon => 'Iltapäivällä';
+
+  @override
+  String get whenEvening => 'Illalla';
+
+  @override
+  String get whenCustom => 'Omat kellonajat';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Nämä tunnit ovat lyhyempiä kuin yksi toisto.';
+
+  @override
+  String get indicatorPriority => 'Tärkeä tässä tavoitteessa';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Se tulee ennen tavoitteen muita mittareita ja käyttää ensin sen vapaan ajan. Muut tavoitteet eivät muutu.';
 }

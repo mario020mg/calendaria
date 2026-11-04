@@ -2241,6 +2241,16 @@ class AppLocalizationsMt extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent% eqreb lejn il-mira ta\' dan l-indikatur';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Għan · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Ejja';
 
   @override
@@ -2511,4 +2521,77 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Jintbagħat mal-messaġġ tiegħek:';
+
+  @override
+  String get eventAiButton => 'Ikteb l-avveniment tiegħi';
+
+  @override
+  String get eventAiTitle => 'Iddeskrivi l-avveniment tiegħek';
+
+  @override
+  String get eventAiHint =>
+      'Eż. Maratona tal-belt fil-15 ta’ Marzu fid-9:00, għandi bżonn xahar biex nipprepara. Dentist il-Ġimgħa d-dieħla fil-17:00.';
+
+  @override
+  String get eventAiCreate => 'Imla';
+
+  @override
+  String get eventAiFilled => 'Mimli. Iċċekkjah u ssejvja.';
+
+  @override
+  String get eventAiNoDate =>
+      'Mimli, imma ma kienx hemm data: agħżel waħda u ssejvja.';
+
+  @override
+  String get eventAiNone =>
+      'Ma nstab l-ebda avveniment. Ipprova b’isem u data.';
+
+  @override
+  String get eventAiManyTitle => 'Trid iżżid dawn l-avvenimenti?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Avvenimenti miżjuda: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Agħżel data';
+
+  @override
+  String get catchUpAllDone => 'Kollox lest';
+
+  @override
+  String get catchUpAllSkipped => 'Kollox maqbuż';
+
+  @override
+  String get indicatorWhen => 'Meta';
+
+  @override
+  String get indicatorWhenHint => 'Il-pjan ipoġġih biss f’dawn is-sigħat.';
+
+  @override
+  String get whenAnyTime => 'Fi kwalunkwe ħin';
+
+  @override
+  String get whenMorning => 'Filgħodu';
+
+  @override
+  String get whenAfternoon => 'Wara nofsinhar';
+
+  @override
+  String get whenEvening => 'Filgħaxija';
+
+  @override
+  String get whenCustom => 'Sigħat speċifiċi';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Dawn is-sigħat huma iqsar minn ripetizzjoni waħda.';
+
+  @override
+  String get indicatorPriority => 'Prijorità f’dan l-għan';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Jiġi qabel l-indikaturi l-oħra ta’ dan l-għan u juża l-ħin liberu tiegħu l-ewwel. L-għanijiet l-oħra ma jinbidlux.';
 }

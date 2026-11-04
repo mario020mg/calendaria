@@ -7,8 +7,10 @@
   work (learning/work/creative/admin, guessed from the indicator's name by
   `_guessAction`) from the energy peak, exercise from the energy valley,
   each subject in one run — inside the usable hours. No API key or network.
-  The AI is only used for free-text restrictions, "Ajustar plan", and
-  creating objectives. For indicator plans the context's
+  The AI is only used for free-text restrictions, "Ajustar plan", creating
+  objectives and filling a form from the user's words (a week template's
+  blocks, or events: `generateEventDrafts`, which never guesses a date).
+  For indicator plans the context's
   `metrics_exceed_available_time` forecast isn't shown (the breakdown's
   budget is now the whole usable window); only reps that really didn't fit
   are reported.

@@ -2253,6 +2253,16 @@ class AppLocalizationsGa extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent% níos gaire do sprioc an táscaire seo';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Sprioc · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Ar aghaidh linn';
 
   @override
@@ -2523,4 +2533,78 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Seolfar é seo le do theachtaireacht:';
+
+  @override
+  String get eventAiButton => 'Scríobh m’imeacht';
+
+  @override
+  String get eventAiTitle => 'Déan cur síos ar d’imeacht';
+
+  @override
+  String get eventAiHint =>
+      'M.sh. Maratón na cathrach ar an 15 Márta ag 9:00, teastaíonn mí uaim chun ullmhú. Fiaclóir Dé hAoine seo chugainn ag 17:00.';
+
+  @override
+  String get eventAiCreate => 'Líon isteach';
+
+  @override
+  String get eventAiFilled => 'Líonta isteach. Seiceáil é agus sábháil.';
+
+  @override
+  String get eventAiNoDate =>
+      'Líonta isteach, ach ní raibh dáta ann: roghnaigh ceann agus sábháil.';
+
+  @override
+  String get eventAiNone =>
+      'Níor aimsíodh aon imeacht. Bain triail as ainm agus dáta.';
+
+  @override
+  String get eventAiManyTitle => 'An gcuirfear na himeachtaí seo leis?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Imeachtaí curtha leis: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Roghnaigh dáta';
+
+  @override
+  String get catchUpAllDone => 'Gach rud déanta';
+
+  @override
+  String get catchUpAllSkipped => 'Gach rud scipeáilte';
+
+  @override
+  String get indicatorWhen => 'Cathain';
+
+  @override
+  String get indicatorWhenHint =>
+      'Ní chuireann an plean é ach sna huaireanta seo.';
+
+  @override
+  String get whenAnyTime => 'Am ar bith';
+
+  @override
+  String get whenMorning => 'Maidin';
+
+  @override
+  String get whenAfternoon => 'Tráthnóna';
+
+  @override
+  String get whenEvening => 'Oíche';
+
+  @override
+  String get whenCustom => 'Uaireanta saincheaptha';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Tá na huaireanta seo níos giorra ná athdhéanamh amháin.';
+
+  @override
+  String get indicatorPriority => 'Tosaíocht sa sprioc seo';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Téann sé roimh tháscairí eile na sprice seo agus úsáideann sé a cuid ama shaor ar dtús. Ní athraíonn spriocanna eile.';
 }

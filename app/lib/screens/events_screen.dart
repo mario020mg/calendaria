@@ -398,19 +398,27 @@ class _EventsScreenState extends State<EventsScreen> {
     _load();
   }
 
-  // Groups events by month for section headers.
-  Map<int, List<AnnualEvent>> get _byMonth {
-    final map = <int, List<AnnualEvent>>{};
-    for (final e in _events) {
-      (map[e.month] ??= []).add(e);
+  /// The events still to come, under a header per month in the order they
+  /// happen. A month of another year shows its year.
+  List<(String, List<AnnualEvent>)> _sections(BuildContext context) {
+    final now = DateTime.now();
+    final thisYear = DateFormat('LLLL', context.dateLocale);
+    final otherYear = DateFormat.yMMMM(context.dateLocale);
+    final sections = <(String, List<AnnualEvent>)>[];
+    DateTime? month;
+    for (final (date, event) in upcomingEvents(_events, now)) {
+      if (month == null ||
+          date.year != month.year ||
+          date.month != month.month) {
+        month = DateTime(date.year, date.month);
+        final label = date.year == now.year
+            ? thisYear.format(month)
+            : otherYear.format(month);
+        sections.add((label, []));
+      }
+      sections.last.$2.add(event);
     }
-    return map;
-  }
-
-  /// Month names (index 1 = January) in the active language.
-  List<String> _monthNames(BuildContext context) {
-    final format = DateFormat('LLLL', context.dateLocale);
-    return ['', for (var m = 1; m <= 12; m++) format.format(DateTime(2024, m))];
+    return sections;
   }
 
   @override
@@ -473,424 +481,62 @@ class _EventsScreenState extends State<EventsScreen> {
           ),
         ],
       ),
+      // Only the user's own events: search results live in the finder.
+      // Events that already happened aren't shown.
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          // "Sugeridos" is a Premium feature, like the search itself.
-          : ValueListenableBuilder<bool>(
-              valueListenable: _billing.premium,
-              builder: (context, premium, _) {
-                final upcoming =
-                    premium ? _upcomingSuggested : const <SuggestedEvent>[];
-                // Without Premium, say what it adds here.
-                final Widget? suggested = !premium
-                    ? _PremiumEventsTeaser(onSeePremium: _openPremium)
-                    : upcoming.isEmpty
-                        ? null
-                        : _SuggestedSection(
-                            suggestions: upcoming,
-                            isAdding: _adding.contains,
-                            onAdd: _addSuggestion,
-                            onOpenLink: _openLink,
-                            onOpenFinder: () => _openFinder(),
-                          );
-                // A search takes up to a minute: say so on top.
-                final Widget? header = premium && _searching
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const _SearchingBanner(),
-                          if (suggested != null) suggested,
-                        ],
-                      )
-                    : suggested;
-                if (_events.isEmpty) {
-                  if (header == null) {
-                    return _EmptyState(onAdd: () => _openForm());
-                  }
-                  return ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                    children: [
-                      header,
-                      const SizedBox(height: 32),
-                      _EmptyState(onAdd: () => _openForm()),
-                    ],
-                  );
-                }
-                return RefreshIndicator(
-                  onRefresh: _load,
-                  child: _GroupedEventList(
-                    header: header,
-                    byMonth: _byMonth,
-                    monthNames: _monthNames(context),
-                    onTap: (e) => _openForm(event: e),
-                  ),
-                );
-              },
-            ),
+          : Builder(builder: (context) {
+              final sections = _sections(context);
+              if (sections.isEmpty) {
+                return _EmptyState(onAdd: () => _openForm());
+              }
+              return RefreshIndicator(
+                onRefresh: _load,
+                child: _GroupedEventList(
+                  sections: sections,
+                  onTap: (e) => _openForm(event: e),
+                ),
+              );
+            }),
     );
   }
 }
 
-// ── Suggested events ──────────────────────────────────────────────────────────
-
-/// Shown without Premium: Premium finds real events related to the user's
-/// objectives, and a button opens the Premium screen.
-class _PremiumEventsTeaser extends StatelessWidget {
-  const _PremiumEventsTeaser({required this.onSeePremium});
-
-  final VoidCallback onSeePremium;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final colorScheme = Theme.of(context).colorScheme;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: colorScheme.primary.withValues(alpha: 0.5)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              Icon(Icons.travel_explore, color: colorScheme.primary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(l.eventsPremiumTeaserTitle,
-                    style: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold)),
-              ),
-            ]),
-            const SizedBox(height: 8),
-            Text(l.eventsPremiumTeaserText,
-                style: TextStyle(color: colorScheme.onSurfaceVariant)),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: onSeePremium,
-                child: Text(l.eventsSearchSeePremium),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The search results above the user's events, as one horizontal row so
-/// they never push the user's own events down. Two cards fit side by side
-/// and the edge of a third peeks in at the right, so it's clear the row
-/// scrolls.
-class _SuggestedSection extends StatelessWidget {
-  const _SuggestedSection({
-    required this.suggestions,
-    required this.isAdding,
-    required this.onAdd,
-    required this.onOpenLink,
-    required this.onOpenFinder,
-  });
-
-  final List<SuggestedEvent> suggestions;
-  final bool Function(SuggestedEvent) isAdding;
-  final void Function(SuggestedEvent) onAdd;
-  final void Function(SuggestedEvent) onOpenLink;
-  final VoidCallback onOpenFinder;
-
-  /// Space between cards, and the list's side padding the row bleeds into.
-  static const _gap = 8.0;
-  static const _sidePadding = 16.0;
-
-  /// Cards that fit from the row's start to the screen edge: two whole
-  /// ones plus a third cut by the edge.
-  static const _visibleCards = 2.35;
-
-  /// Asks what to do with a tapped suggestion: open its page or add it.
-  Future<void> _choose(BuildContext context, SuggestedEvent s) async {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final muted = theme.textTheme.bodyMedium
-        ?.copyWith(color: colorScheme.onSurfaceVariant);
-    final host = (Uri.tryParse(s.url)?.host ?? '').replaceFirst('www.', '');
-
-    Widget info(IconData icon, String text) => Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, size: 16, color: colorScheme.onSurfaceVariant),
-              const SizedBox(width: 8),
-              Expanded(child: Text(text, style: muted)),
-            ],
-          ),
-        );
-
-    final action = await showModalBottomSheet<_SuggestionAction>(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                s.name,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              info(Icons.event,
-                  DateFormat.yMMMMEEEEd(context.dateLocale).format(s.date)),
-              if (s.place.trim().isNotEmpty)
-                info(Icons.place_outlined, s.place.trim()),
-              if (s.objective != null) info(Icons.flag_outlined, s.objective!),
-              if (host.isNotEmpty) info(Icons.link, host),
-              const SizedBox(height: 20),
-              FilledButton.icon(
-                onPressed: () => Navigator.pop(ctx, _SuggestionAction.add),
-                icon: const Icon(Icons.event_available),
-                label: Text(l.eventsSuggestedAdd),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: () => Navigator.pop(ctx, _SuggestionAction.open),
-                icon: const Icon(Icons.open_in_new),
-                label: Text(l.eventsSuggestedOpenLink),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    switch (action) {
-      case _SuggestionAction.add:
-        onAdd(s);
-      case _SuggestionAction.open:
-        onOpenLink(s);
-      case null:
-        break;
+/// The events still to come from [today] on, each with the date it happens
+/// next, soonest first. A one-off event whose date has passed is left out;
+/// an annual one that already happened this year comes back next year (an
+/// annual Feb 29 in the next leap year). Today's events are still to come.
+List<(DateTime, AnnualEvent)> upcomingEvents(
+    List<AnnualEvent> events, DateTime today) {
+  final day = DateTime(today.year, today.month, today.day);
+  bool exists(int year, int month, int d) =>
+      DateTime(year, month, d).month == month;
+  final upcoming = <(DateTime, AnnualEvent)>[];
+  for (final e in events) {
+    final year = e.year;
+    if (year != null) {
+      final date = DateTime(year, e.month, e.day);
+      if (!date.isBefore(day)) upcoming.add((date, e));
+      continue;
+    }
+    // Within 8 years there is always a Feb 29.
+    for (var y = day.year; y <= day.year + 8; y++) {
+      if (!exists(y, e.month, e.day)) continue;
+      final date = DateTime(y, e.month, e.day);
+      if (date.isBefore(day)) continue;
+      upcoming.add((date, e));
+      break;
     }
   }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    // Room for a 3-line name, place and goal, growing with the font size.
-    final cardHeight = MediaQuery.textScalerOf(context).scale(160);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 12, bottom: 8),
-          child: Row(
-            children: [
-              Icon(Icons.auto_awesome, size: 18, color: colorScheme.primary),
-              const SizedBox(width: 8),
-              Text(
-                l.eventsSuggested,
-                style: theme.textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(width: 8),
-              Badge(
-                label: Text('${suggestions.length}'),
-                backgroundColor: colorScheme.secondaryContainer,
-                textColor: colorScheme.onSecondaryContainer,
-              ),
-              const Spacer(),
-              TextButton(
-                onPressed: onOpenFinder,
-                child: Text(l.eventFinderSeeAll),
-              ),
-            ],
-          ),
-        ),
-        LayoutBuilder(builder: (context, constraints) {
-          // The row runs past the list's side padding to the screen edges,
-          // so the third card is cut by the edge itself.
-          final rowWidth = constraints.maxWidth + 2 * _sidePadding;
-          final cardWidth =
-              (rowWidth - _sidePadding - 2 * _gap) / _visibleCards;
-          return SizedBox(
-            height: cardHeight,
-            child: OverflowBox(
-              maxWidth: rowWidth,
-              minWidth: rowWidth,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: _sidePadding),
-                itemCount: suggestions.length,
-                separatorBuilder: (_, __) => const SizedBox(width: _gap),
-                itemBuilder: (context, i) {
-                  final s = suggestions[i];
-                  return SizedBox(
-                    width: cardWidth,
-                    child: _SuggestedCard(
-                      suggestion: s,
-                      adding: isAdding(s),
-                      onTap: () => _choose(context, s),
-                    ),
-                  );
-                },
-              ),
-            ),
-          );
-        }),
-        const SizedBox(height: 8),
-        const Divider(height: 16),
-      ],
-    );
-  }
-}
-
-enum _SuggestionAction { add, open }
-
-/// While an event search runs: it searches the web and checks every link,
-/// so it takes a while.
-class _SearchingBanner extends StatelessWidget {
-  const _SearchingBanner();
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      color: cs.primaryContainer.withAlpha(90),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(children: [
-              Icon(Icons.travel_explore, size: 20, color: cs.primary),
-              const SizedBox(width: 10),
-              Expanded(child: Text(context.l10n.eventsSearching)),
-            ]),
-            const SizedBox(height: 10),
-            const LinearProgressIndicator(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// One search result in the horizontal row: date, name, place and the
-/// goal it was found for. Tapping it asks whether to add it or open its
-/// page; while it's being added a spinner covers it.
-class _SuggestedCard extends StatelessWidget {
-  const _SuggestedCard({
-    required this.suggestion,
-    required this.adding,
-    required this.onTap,
-  });
-
-  final SuggestedEvent suggestion;
-  final bool adding;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final s = suggestion;
-    final muted = theme.textTheme.bodySmall
-        ?.copyWith(color: colorScheme.onSurfaceVariant);
-    final date = DateFormat.MMMEd(context.dateLocale).format(s.date);
-
-    Widget info(IconData icon, String text, {Color? color}) => Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Row(
-            children: [
-              Icon(icon,
-                  size: 13, color: color ?? colorScheme.onSurfaceVariant),
-              const SizedBox(width: 4),
-              Expanded(
-                child: Text(
-                  text,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: color == null ? muted : muted?.copyWith(color: color),
-                ),
-              ),
-            ],
-          ),
-        );
-
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      color: colorScheme.secondaryContainer.withAlpha(60),
-      child: InkWell(
-        onTap: adding ? null : onTap,
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: colorScheme.secondaryContainer,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      date,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: colorScheme.onSecondaryContainer,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    child: Text(
-                      s.name,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                  if (s.place.trim().isNotEmpty)
-                    info(Icons.place_outlined, s.place.trim()),
-                  if (s.objective != null)
-                    info(Icons.flag_outlined, s.objective!,
-                        color: colorScheme.primary),
-                ],
-              ),
-            ),
-            if (adding)
-              Positioned.fill(
-                child: ColoredBox(
-                  color: colorScheme.surface.withAlpha(160),
-                  child: const Center(
-                    child: SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
+  return upcoming
+    ..sort((a, b) {
+      final byDate = a.$1.compareTo(b.$1);
+      if (byDate != 0) return byDate;
+      // Same day: annual events first, then by name.
+      final byKind = (a.$2.year == null ? 0 : 1)
+          .compareTo(b.$2.year == null ? 0 : 1);
+      return byKind != 0 ? byKind : a.$2.name.compareTo(b.$2.name);
+    });
 }
 
 // ── Empty state ───────────────────────────────────────────────────────────────
@@ -941,38 +587,27 @@ class _EmptyState extends StatelessWidget {
 
 class _GroupedEventList extends StatelessWidget {
   const _GroupedEventList({
-    this.header,
-    required this.byMonth,
-    required this.monthNames,
+    required this.sections,
     required this.onTap,
   });
 
-  /// Shown above the months (the "Sugeridos" section), if any.
-  final Widget? header;
-  final Map<int, List<AnnualEvent>> byMonth;
-  final List<String> monthNames;
+  /// Each month's header and its events, in order.
+  final List<(String, List<AnnualEvent>)> sections;
   final void Function(AnnualEvent) onTap;
 
   @override
   Widget build(BuildContext context) {
-    final months = byMonth.keys.toList()..sort();
-    final offset = header == null ? 0 : 1;
-
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-      itemCount: offset +
-          months.fold<int>(0, (sum, m) => sum + 1 + byMonth[m]!.length),
+      itemCount: sections.fold<int>(0, (sum, s) => sum + 1 + s.$2.length),
       itemBuilder: (context, index) {
-        if (index < offset) return header!;
-        index -= offset;
         // Flatten months + their events into a single index space.
         int cursor = 0;
-        for (final month in months) {
+        for (final (label, events) in sections) {
           if (index == cursor) {
-            return _MonthHeader(label: monthNames[month]);
+            return _MonthHeader(label: label);
           }
           cursor++;
-          final events = byMonth[month]!;
           if (index < cursor + events.length) {
             return _EventCard(
               event: events[index - cursor],
@@ -1139,7 +774,7 @@ class _EventCard extends StatelessWidget {
 // ── Date badge ────────────────────────────────────────────────────────────────
 
 /// Day and short month on a coloured tile, with an optional small [footer]
-/// (a one-off event's year, a suggestion's weekday).
+/// (a one-off event's year).
 class _DateBadge extends StatelessWidget {
   const _DateBadge({
     required this.day,

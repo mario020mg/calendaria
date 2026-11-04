@@ -7,13 +7,26 @@ import '../theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../db/daos/annual_event_dao.dart';
+import '../db/daos/user_config_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../services/ai_service.dart';
 
 class EventFormScreen extends StatefulWidget {
   final AnnualEvent? event;
   final AnnualEventDao? annualEventDao;
-  const EventFormScreen({super.key, this.event, this.annualEventDao});
+
+  /// Reads the event from the user's own words ("Escribir mi evento");
+  /// defaults to a fresh [AiService].
+  final AiService? aiService;
+  final UserConfigDao? userConfigDao;
+  const EventFormScreen({
+    super.key,
+    this.event,
+    this.annualEventDao,
+    this.aiService,
+    this.userConfigDao,
+  });
 
   @override
   State<EventFormScreen> createState() => _EventFormScreenState();
@@ -54,6 +67,11 @@ class _EventFormScreenState extends State<EventFormScreen> {
   // opciones" button unless the loaded event already uses them.
   bool _showAdvanced = false;
   late final AnnualEventDao _dao;
+  late final AiService _ai = widget.aiService ?? AiService();
+  bool _generating = false;
+
+  /// Bumped when the AI fills the form, so the dropdowns show its values.
+  int _aiFillRev = 0;
 
   @override
   void initState() {
@@ -201,6 +219,144 @@ class _EventFormScreenState extends State<EventFormScreen> {
 
   bool _isLeapYear(int year) =>
       (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+
+  // ── Write the event (AI) ──────────────────────────────────────────────────
+
+  /// "✨ Escribir mi evento": the user describes one or more events in their
+  /// own words (AiService.generateEventDrafts). One event fills the form for
+  /// review; nothing is saved until "Guardar", and words without a date leave
+  /// the date as it is, and say so. Several events open [_EventDraftsDialog],
+  /// which adds the chosen ones and closes the form.
+  Future<void> _writeEvent() async {
+    final l = context.l10n;
+    final ctrl = TextEditingController(text: _nameCtrl.text);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialog) => AlertDialog(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          title: Text(l.eventAiTitle),
+          content: TextField(
+            key: const Key('eventAiText'),
+            controller: ctrl,
+            autofocus: true,
+            minLines: 3,
+            maxLines: 6,
+            textCapitalization: TextCapitalization.sentences,
+            onChanged: (_) => setDialog(() {}),
+            decoration: InputDecoration(
+              hintText: l.eventAiHint,
+              hintMaxLines: 3,
+              border: const OutlineInputBorder(),
+            ),
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+            FilledButton.icon(
+              key: const Key('eventAiFill'),
+              style: compactFilledButton,
+              onPressed: ctrl.text.trim().isEmpty
+                  ? null
+                  : () => Navigator.pop(ctx, true),
+              icon: const Icon(Icons.auto_awesome),
+              label: Text(l.eventAiCreate),
+            ),
+          ],
+        ),
+      ),
+    );
+    final text = ctrl.text.trim();
+    if (ok != true || !mounted) return;
+
+    // The name and notes come back in the app's language.
+    final locale = Localizations.localeOf(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _generating = true);
+    try {
+      final cfg = await (widget.userConfigDao ?? Repository.instance.userConfig)
+          .getConfig();
+      final drafts =
+          await _ai.generateEventDrafts(text: text, cfg: cfg, locale: locale);
+      if (!mounted) return;
+      if (drafts.length > 1) {
+        // The AI is done: no spinner behind the list.
+        setState(() => _generating = false);
+        await _addSeveral(drafts);
+        return;
+      }
+      if (drafts.isNotEmpty) _fillFrom(drafts.single);
+      final message = drafts.isEmpty
+          ? l.eventAiNone
+          : drafts.single.hasDate
+              ? l.eventAiFilled
+              : l.eventAiNoDate;
+      messenger.showSnackBar(SnackBar(content: Text(message)));
+    } catch (e) {
+      debugPrint('EventFormScreen._writeEvent failed: $e');
+      if (mounted) {
+        messenger.showSnackBar(
+            SnackBar(content: Text(AiService.describeError(e, l))));
+      }
+    } finally {
+      if (mounted) setState(() => _generating = false);
+    }
+  }
+
+  /// Asks which of [drafts] to add and saves them. Cancelling leaves the form
+  /// as it was. If one fails, those before it stay saved, the snackbar says
+  /// how many were, and the form stays open.
+  Future<void> _addSeveral(List<EventDraft> drafts) async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final chosen = await showDialog<List<EventDraft>>(
+      context: context,
+      builder: (_) => _EventDraftsDialog(drafts: drafts),
+    );
+    if (chosen == null || chosen.isEmpty || !mounted) return;
+    setState(() => _isSaving = true);
+    var added = 0;
+    try {
+      for (final draft in chosen) {
+        await _dao.insertEvent(draft.toEvent());
+        added++;
+      }
+    } catch (e) {
+      debugPrint('EventFormScreen._addSeveral failed: $e');
+      if (mounted) setState(() => _isSaving = false);
+      messenger.showSnackBar(SnackBar(
+          content: Text(added == 0
+              ? l.saveError
+              : '${l.eventAiAdded(added)} · ${l.saveError}')));
+      return;
+    }
+    messenger.showSnackBar(SnackBar(content: Text(l.eventAiAdded(added))));
+    if (mounted) Navigator.pop(context);
+  }
+
+  void _fillFrom(EventDraft draft) {
+    setState(() {
+      _nameCtrl.text = draft.name;
+      if (draft.hasDate) {
+        _month = draft.month!;
+        _day = draft.day!;
+        _year = draft.year;
+      }
+      _slot = draft.slot;
+      _durationMinutes = draft.durationMinutes;
+      _prepCtrl.text = '${draft.prepDays}';
+      _minActivation = draft.minActivation;
+      // What the user already wrote here stays if the AI has nothing to add.
+      if (draft.notes.isNotEmpty) _notesCtrl.text = draft.notes;
+      if (draft.postActions.isNotEmpty) _postActions = draft.postActions;
+      if (_minActivation != null || _notesCtrl.text.isNotEmpty) {
+        _showAdvanced = true;
+      }
+      _durationFieldRev++;
+      _aiFillRev++;
+    });
+  }
 
   // ── Post-action dialog ────────────────────────────────────────────────────
 
@@ -432,6 +588,23 @@ class _EventFormScreenState extends State<EventFormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            // ── Describe it in words instead of field by field ────────────
+            if (!isEdit) ...[
+              OutlinedButton.icon(
+                key: const Key('eventAiButton'),
+                onPressed: _generating || _isSaving ? null : _writeEvent,
+                icon: _generating
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.auto_awesome),
+                label: Text(l.eventAiButton),
+              ),
+              const SizedBox(height: 16),
+            ],
+
             // ── Name ──────────────────────────────────────────────────────
             TextFormField(
               controller: _nameCtrl,
@@ -485,19 +658,22 @@ class _EventFormScreenState extends State<EventFormScreen> {
             const SizedBox(height: 8),
 
             // ── Slot ──────────────────────────────────────────────────────
-            DropdownButtonFormField<EventSlot?>(
-              key: const Key('eventSlotField'),
-              initialValue: _slot,
-              decoration: InputDecoration(
-                labelText: l.eventSlot,
-                helperText: l.eventSlotHelper,
+            KeyedSubtree(
+              key: ValueKey('eventSlotRev_$_aiFillRev'),
+              child: DropdownButtonFormField<EventSlot?>(
+                key: const Key('eventSlotField'),
+                initialValue: _slot,
+                decoration: InputDecoration(
+                  labelText: l.eventSlot,
+                  helperText: l.eventSlotHelper,
+                ),
+                items: [
+                  DropdownMenuItem(value: null, child: Text(l.eventNoSlot)),
+                  for (final s in EventSlot.values)
+                    DropdownMenuItem(value: s, child: Text(s.localized(l))),
+                ],
+                onChanged: _isSaving ? null : (v) => setState(() => _slot = v),
               ),
-              items: [
-                DropdownMenuItem(value: null, child: Text(l.eventNoSlot)),
-                for (final s in EventSlot.values)
-                  DropdownMenuItem(value: s, child: Text(s.localized(l))),
-              ],
-              onChanged: _isSaving ? null : (v) => setState(() => _slot = v),
             ),
             const SizedBox(height: 16),
 
@@ -564,6 +740,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
             ] else ...[
               // ── Min activation ──────────────────────────────────────────
               DropdownButtonFormField<ActivationLevel?>(
+                key: ValueKey('eventMinActivationRev_$_aiFillRev'),
                 initialValue: _minActivation,
                 decoration: InputDecoration(
                   labelText: l.eventMinActivation,
@@ -641,6 +818,114 @@ class _EventFormScreenState extends State<EventFormScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The events the AI read from the user's words, all ticked. One without a
+/// date can't be added until the user picks one, which makes it a one-off
+/// event; tapping its row or the calendar icon asks for the date. Pops the
+/// ticked drafts, or null on cancel.
+class _EventDraftsDialog extends StatefulWidget {
+  final List<EventDraft> drafts;
+  const _EventDraftsDialog({required this.drafts});
+
+  @override
+  State<_EventDraftsDialog> createState() => _EventDraftsDialogState();
+}
+
+class _EventDraftsDialogState extends State<_EventDraftsDialog> {
+  late final List<EventDraft> _drafts = List.of(widget.drafts);
+  late final List<bool> _ticked = [for (final d in _drafts) d.hasDate];
+
+  Future<void> _pickDate(int i) async {
+    final d = _drafts[i];
+    final now = DateTime.now();
+    // Any leap year can show an annual Feb 29.
+    final year = d.year ??
+        (d.month == 2 && d.day == 29 ? 2024 : now.year);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: d.hasDate ? DateTime(year, d.month!, d.day!) : now,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      // An annual event stays annual.
+      _drafts[i] = d.onDate(picked.month, picked.day,
+          d.hasDate && d.year == null ? null : picked.year);
+      _ticked[i] = true;
+    });
+  }
+
+  String _details(BuildContext context, EventDraft d) {
+    final l = context.l10n;
+    final date = !d.hasDate
+        ? l.eventAiChooseDate
+        : d.year != null
+            ? DateFormat.yMMMMd(context.dateLocale)
+                .format(DateTime(d.year!, d.month!, d.day!))
+            : DateFormat.MMMMd(context.dateLocale)
+                .format(DateTime(2024, d.month!, d.day!));
+    return [
+      date,
+      if (d.slot != null) d.slot!.localized(l),
+      if (d.durationMinutes != null) formatMinutes(d.durationMinutes!),
+      if (d.prepDays > 0) l.eventsPrepDays(d.prepDays),
+    ].join(' · ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final count = _ticked.where((t) => t).length;
+    return AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      title: Text(l.eventAiManyTitle),
+      contentPadding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
+      content: SizedBox(
+        width: double.maxFinite,
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: _drafts.length,
+          itemBuilder: (context, i) {
+            final d = _drafts[i];
+            return CheckboxListTile(
+              key: Key('eventDraft_$i'),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+              controlAffinity: ListTileControlAffinity.leading,
+              value: _ticked[i],
+              title: Text(d.name),
+              subtitle: Text(_details(context, d)),
+              secondary: IconButton(
+                key: Key('eventDraftDate_$i'),
+                tooltip: l.eventDate,
+                icon: const Icon(Icons.calendar_today, size: 20),
+                onPressed: () => _pickDate(i),
+              ),
+              onChanged: (v) => d.hasDate
+                  ? setState(() => _ticked[i] = v ?? false)
+                  : _pickDate(i),
+            );
+          },
+        ),
+      ),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
+        FilledButton(
+          key: const Key('eventDraftsAdd'),
+          style: compactFilledButton,
+          onPressed: count == 0
+              ? null
+              : () => Navigator.pop(context, [
+                    for (var i = 0; i < _drafts.length; i++)
+                      if (_ticked[i]) _drafts[i],
+                  ]),
+          child: Text('${l.add} ($count)'),
+        ),
+      ],
     );
   }
 }

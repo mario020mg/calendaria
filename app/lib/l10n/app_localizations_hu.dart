@@ -2238,6 +2238,16 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent%-kal közelebb ennek a mutatónak a céljához';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Cél · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Gyerünk';
 
   @override
@@ -2474,8 +2484,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get changelogViewOnWebsite => 'Megtekintés a weboldalon';
 
   @override
-  String get settingsFeedback =>
-      'Visszajelzés küldése / Probléma bejelentése';
+  String get settingsFeedback => 'Visszajelzés küldése / Probléma bejelentése';
 
   @override
   String get feedbackTypeFeedback => 'Visszajelzés';
@@ -2508,4 +2517,76 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Az üzenettel együtt elküldjük:';
+
+  @override
+  String get eventAiButton => 'Eseményem megírása';
+
+  @override
+  String get eventAiTitle => 'Írd le az eseményedet';
+
+  @override
+  String get eventAiHint =>
+      'Pl. Városi maraton március 15-én 9:00-kor, egy hónap kell a felkészüléshez. Fogorvos jövő pénteken 17:00-kor.';
+
+  @override
+  String get eventAiCreate => 'Kitöltés';
+
+  @override
+  String get eventAiFilled => 'Kitöltve. Ellenőrizd és mentsd.';
+
+  @override
+  String get eventAiNoDate =>
+      'Kitöltve, de nem volt dátum: válassz egyet és mentsd.';
+
+  @override
+  String get eventAiNone =>
+      'Nem található esemény. Próbáld névvel és dátummal.';
+
+  @override
+  String get eventAiManyTitle => 'Hozzáadod ezeket az eseményeket?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Hozzáadott események: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Válassz dátumot';
+
+  @override
+  String get catchUpAllDone => 'Mind kész';
+
+  @override
+  String get catchUpAllSkipped => 'Mind kihagyva';
+
+  @override
+  String get indicatorWhen => 'Mikor';
+
+  @override
+  String get indicatorWhenHint => 'A terv csak ezekre az órákra teszi.';
+
+  @override
+  String get whenAnyTime => 'Bármikor';
+
+  @override
+  String get whenMorning => 'Reggel';
+
+  @override
+  String get whenAfternoon => 'Délután';
+
+  @override
+  String get whenEvening => 'Este';
+
+  @override
+  String get whenCustom => 'Egyéni időpont';
+
+  @override
+  String get indicatorWhenTooShort => 'Ez az időszak rövidebb egy ismétlésnél.';
+
+  @override
+  String get indicatorPriority => 'Prioritás ebben a célban';
+
+  @override
+  String get indicatorPriorityHint =>
+      'A cél többi mutatója előtt kerül sorra, és először ez használja a cél szabad idejét. A többi cél nem változik.';
 }

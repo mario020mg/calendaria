@@ -2226,6 +2226,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent% closer to this indicator\'s target';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Goal · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Let\'s go';
 
   @override
@@ -2494,4 +2504,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Sent with your message:';
+
+  @override
+  String get eventAiButton => 'Write my event';
+
+  @override
+  String get eventAiTitle => 'Describe your event';
+
+  @override
+  String get eventAiHint =>
+      'E.g. City marathon on 15 March at 9:00, I need a month to prepare. Dentist next Friday at 17:00.';
+
+  @override
+  String get eventAiCreate => 'Fill in';
+
+  @override
+  String get eventAiFilled => 'Filled in. Check it and save.';
+
+  @override
+  String get eventAiNoDate =>
+      'Filled in, but there was no date: choose one and save.';
+
+  @override
+  String get eventAiNone =>
+      'Couldn\'t find an event there. Try with a name and a date.';
+
+  @override
+  String get eventAiManyTitle => 'Add these events?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Events added: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Choose a date';
+
+  @override
+  String get catchUpAllDone => 'All done';
+
+  @override
+  String get catchUpAllSkipped => 'All skipped';
+
+  @override
+  String get indicatorWhen => 'When';
+
+  @override
+  String get indicatorWhenHint => 'The plan only places it in these hours.';
+
+  @override
+  String get whenAnyTime => 'Any time';
+
+  @override
+  String get whenMorning => 'Morning';
+
+  @override
+  String get whenAfternoon => 'Afternoon';
+
+  @override
+  String get whenEvening => 'Evening';
+
+  @override
+  String get whenCustom => 'Custom hours';
+
+  @override
+  String get indicatorWhenTooShort => 'These hours are shorter than one rep.';
+
+  @override
+  String get indicatorPriority => 'Priority in this goal';
+
+  @override
+  String get indicatorPriorityHint =>
+      'It goes before this goal\'s other indicators and uses the goal\'s free time first. Other goals are not affected.';
 }

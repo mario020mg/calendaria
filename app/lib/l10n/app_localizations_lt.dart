@@ -2240,6 +2240,16 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent % arčiau šio rodiklio tikslo';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Tikslas · $goal: $before % → $now %';
+  }
+
+  @override
   String get recapContinue => 'Pirmyn';
 
   @override
@@ -2476,8 +2486,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get changelogViewOnWebsite => 'Žiūrėti svetainėje';
 
   @override
-  String get settingsFeedback =>
-      'Siųsti atsiliepimą / Pranešti apie problemą';
+  String get settingsFeedback => 'Siųsti atsiliepimą / Pranešti apie problemą';
 
   @override
   String get feedbackTypeFeedback => 'Atsiliepimas';
@@ -2510,4 +2519,77 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Siunčiama kartu su žinute:';
+
+  @override
+  String get eventAiButton => 'Aprašyti mano renginį';
+
+  @override
+  String get eventAiTitle => 'Aprašyk savo renginį';
+
+  @override
+  String get eventAiHint =>
+      'Pvz., miesto maratonas kovo 15 d. 9:00, pasiruošti reikia mėnesio. Odontologas kitą penktadienį 17:00.';
+
+  @override
+  String get eventAiCreate => 'Užpildyti';
+
+  @override
+  String get eventAiFilled => 'Užpildyta. Patikrink ir išsaugok.';
+
+  @override
+  String get eventAiNoDate =>
+      'Užpildyta, bet nebuvo datos: pasirink ją ir išsaugok.';
+
+  @override
+  String get eventAiNone =>
+      'Renginys nerastas. Pabandyk su pavadinimu ir data.';
+
+  @override
+  String get eventAiManyTitle => 'Pridėti šiuos renginius?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Pridėta renginių: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Pasirink datą';
+
+  @override
+  String get catchUpAllDone => 'Viskas atlikta';
+
+  @override
+  String get catchUpAllSkipped => 'Viskas praleista';
+
+  @override
+  String get indicatorWhen => 'Kada';
+
+  @override
+  String get indicatorWhenHint => 'Planas tai deda tik į šias valandas.';
+
+  @override
+  String get whenAnyTime => 'Bet kada';
+
+  @override
+  String get whenMorning => 'Rytą';
+
+  @override
+  String get whenAfternoon => 'Po pietų';
+
+  @override
+  String get whenEvening => 'Vakare';
+
+  @override
+  String get whenCustom => 'Pasirinktos valandos';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Šios valandos trumpesnės už vieną pakartojimą.';
+
+  @override
+  String get indicatorPriority => 'Prioritetas šiame tiksle';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Eina prieš kitus šio tikslo rodiklius ir pirmas naudoja jo laisvą laiką. Kiti tikslai nesikeičia.';
 }

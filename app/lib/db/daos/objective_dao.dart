@@ -367,6 +367,9 @@ class ObjectiveDao {
           'timePerAction': m.timePerAction,
           'max_reps_per_day': m.maxRepsPerDay,
           'learning_rate': m.learningRate,
+          'time_from': m.timeFrom,
+          'time_to': m.timeTo,
+          'is_priority': m.isPriority ? 1 : 0,
         };
         if (e.setCurrent) {
           row['current_base'] = m.current - await _loggedSum(txn, old.id!);

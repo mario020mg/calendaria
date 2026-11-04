@@ -2245,6 +2245,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent% più vicino al traguardo di questo indicatore';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Obiettivo · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Andiamo';
 
   @override
@@ -2504,8 +2514,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get feedbackSent => 'Grazie! Il tuo messaggio è stato inviato.';
 
   @override
-  String get feedbackSendError =>
-      'Impossibile inviare il messaggio. Riprova.';
+  String get feedbackSendError => 'Impossibile inviare il messaggio. Riprova.';
 
   @override
   String get feedbackAttachSettings =>
@@ -2513,4 +2522,77 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Inviato con il messaggio:';
+
+  @override
+  String get eventAiButton => 'Scrivi il mio evento';
+
+  @override
+  String get eventAiTitle => 'Descrivi il tuo evento';
+
+  @override
+  String get eventAiHint =>
+      'Es. Maratona cittadina il 15 marzo alle 9:00, mi serve un mese per prepararmi. Dentista venerdì prossimo alle 17:00.';
+
+  @override
+  String get eventAiCreate => 'Compila';
+
+  @override
+  String get eventAiFilled => 'Compilato. Controlla e salva.';
+
+  @override
+  String get eventAiNoDate =>
+      'Compilato, ma mancava la data: scegline una e salva.';
+
+  @override
+  String get eventAiNone =>
+      'Nessun evento trovato. Prova con un nome e una data.';
+
+  @override
+  String get eventAiManyTitle => 'Aggiungere questi eventi?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Eventi aggiunti: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Scegli una data';
+
+  @override
+  String get catchUpAllDone => 'Tutto fatto';
+
+  @override
+  String get catchUpAllSkipped => 'Tutto saltato';
+
+  @override
+  String get indicatorWhen => 'Quando';
+
+  @override
+  String get indicatorWhenHint => 'Il piano lo colloca solo in queste ore.';
+
+  @override
+  String get whenAnyTime => 'A qualsiasi ora';
+
+  @override
+  String get whenMorning => 'Mattina';
+
+  @override
+  String get whenAfternoon => 'Pomeriggio';
+
+  @override
+  String get whenEvening => 'Sera';
+
+  @override
+  String get whenCustom => 'Orari precisi';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Queste ore sono più brevi di una ripetizione.';
+
+  @override
+  String get indicatorPriority => 'Priorità in questo obiettivo';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Viene prima degli altri indicatori di questo obiettivo e ne usa per primo il tempo libero. Gli altri obiettivi non cambiano.';
 }

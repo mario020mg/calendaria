@@ -58,6 +58,9 @@ Objective retryObjective(Objective o, [DateTime? now]) {
           timePerAction: m.timePerAction,
           maxRepsPerDay: m.maxRepsPerDay,
           learningRate: m.learningRate,
+          timeFrom: m.timeFrom,
+          timeTo: m.timeTo,
+          isPriority: m.isPriority,
           // The skill built the first time stays, faded by the time since.
           practice: m.levelOn(today),
           lastPracticed: today,

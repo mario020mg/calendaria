@@ -2252,6 +2252,16 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent % bližje cilju tega kazalnika';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Cilj · $goal: $before % → $now %';
+  }
+
+  @override
   String get recapContinue => 'Gremo';
 
   @override
@@ -2521,4 +2531,76 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Pošlje se skupaj s sporočilom:';
+
+  @override
+  String get eventAiButton => 'Napiši moj dogodek';
+
+  @override
+  String get eventAiTitle => 'Opiši svoj dogodek';
+
+  @override
+  String get eventAiHint =>
+      'Npr. Mestni maraton 15. marca ob 9:00, za pripravo potrebujem mesec dni. Zobozdravnik naslednji petek ob 17:00.';
+
+  @override
+  String get eventAiCreate => 'Izpolni';
+
+  @override
+  String get eventAiFilled => 'Izpolnjeno. Preveri in shrani.';
+
+  @override
+  String get eventAiNoDate =>
+      'Izpolnjeno, a datuma ni bilo: izberi ga in shrani.';
+
+  @override
+  String get eventAiNone =>
+      'Dogodka ni bilo mogoče najti. Poskusi z imenom in datumom.';
+
+  @override
+  String get eventAiManyTitle => 'Dodam te dogodke?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Dodani dogodki: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Izberi datum';
+
+  @override
+  String get catchUpAllDone => 'Vse opravljeno';
+
+  @override
+  String get catchUpAllSkipped => 'Vse preskočeno';
+
+  @override
+  String get indicatorWhen => 'Kdaj';
+
+  @override
+  String get indicatorWhenHint => 'Načrt to umesti samo v te ure.';
+
+  @override
+  String get whenAnyTime => 'Kadar koli';
+
+  @override
+  String get whenMorning => 'Zjutraj';
+
+  @override
+  String get whenAfternoon => 'Popoldne';
+
+  @override
+  String get whenEvening => 'Zvečer';
+
+  @override
+  String get whenCustom => 'Izbrane ure';
+
+  @override
+  String get indicatorWhenTooShort => 'Te ure so krajše od ene ponovitve.';
+
+  @override
+  String get indicatorPriority => 'Prednost v tem cilju';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Pride pred drugimi kazalniki tega cilja in prvi uporabi njegov prosti čas. Drugi cilji se ne spremenijo.';
 }

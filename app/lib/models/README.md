@@ -69,6 +69,16 @@ miscased identifier added to this file later.
   `DayBlock.doneReps` / `isSkipped` (v15 columns `done_reps` / `is_skipped`)
   record a partly done or skipped outcome; a block with neither set and
   `isDone == false` is unconfirmed (`isUnconfirmed`).
+- `Metric.timeFrom` / `timeTo` (v16 columns `time_from` / `time_to`, "HH:mm",
+  null = open on that side) — the only hours the plan may place an indicator
+  in, set by the "When" field of the goal form. A hard limit: `AiService`
+  places these indicators first and leaves out reps that don't fit (shown
+  under "No caben hoy") rather than move them to another time.
+- `Metric.isPriority` (v17 column `is_priority`) — the plan tries to finish
+  this indicator before the others of its goal: it's placed ahead of them and
+  uses the goal's share of the free time first. Other goals are not affected.
+  The goal's other indicators keep their reps due today; only their extra
+  reps wait.
 - `ExternalBusyBlock` — a meeting read from a device calendar, clipped to
   one plan date (`start`/`end` as local `DateTime`, `title`, `calendarId`,
   `calendarName`). Not stored in the DB; `CalendarSyncService.busyBlocksFor`

@@ -51,7 +51,9 @@ entity.
     `confirmPastBlock(blockId, BlockOutcome, reps:)` — answers one of
     those blocks done / partial / skipped and, in the same transaction,
     adds the full or entered reps (clamped 0..planned) to its indicator as
-    practice on the block's own date; skipped adds nothing)
+    practice on the block's own date; skipped adds nothing;
+    `changePastBlock` — the same for a block already answered, moving its
+    indicator by the difference)
 
   `WeekTemplateDao.insertTemplate`/`updateTemplate`,
   `AnnualEventDao.insertEvent`/`updateEvent`, and `DayPlanDao.savePlan`

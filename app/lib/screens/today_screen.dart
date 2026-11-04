@@ -964,10 +964,26 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                                   '${n(i.target)} ${i.unit}'),
                           style: const TextStyle(color: Color(0xFF9090A8)),
                         ),
-                        Text(l.recapCloser(n(i.closerPct * t)),
+                        Text(
+                            i.before == null
+                                ? l.recapCloserIndicator(n(i.closerPct * t))
+                                : l.recapCloser(n(i.closerPct * t)),
                             style: const TextStyle(
                                 color: Color(0xFF4ADE80),
                                 fontWeight: FontWeight.w600)),
+                        if (i.goalName != null &&
+                            n(i.goalBeforePct!) != n(i.goalNowPct!))
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              l.recapGoalChange(
+                                  i.goalName!,
+                                  n(i.goalBeforePct!),
+                                  n(i.goalBeforePct! +
+                                      (i.goalNowPct! - i.goalBeforePct!) * t)),
+                              style: const TextStyle(color: Color(0xFF9090A8)),
+                            ),
+                          ),
                       ],
                     ),
                   ),

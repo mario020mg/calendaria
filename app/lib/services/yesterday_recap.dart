@@ -23,6 +23,13 @@ class RecapItem {
   /// what was left to go for a logged value).
   final double closerPct;
 
+  /// The goal an indicator belongs to and how far along it went yesterday,
+  /// in % (the same average as [Objective.progressPct]). Set once per goal, on
+  /// its last indicator that moved; null otherwise and for a logged value.
+  final String? goalName;
+  final double? goalBeforePct;
+  final double? goalNowPct;
+
   const RecapItem({
     required this.name,
     required this.unit,
@@ -31,6 +38,9 @@ class RecapItem {
     required this.target,
     required this.closerPct,
     this.before,
+    this.goalName,
+    this.goalBeforePct,
+    this.goalNowPct,
   });
 }
 
@@ -63,9 +73,22 @@ class YesterdayRecap {
       repsById[id] = (repsById[id] ?? 0) + reps;
     }
     for (final o in objectives) {
+      final moved = o.metrics
+          .where((m) => repsById[m.id] != null && m.target > 0)
+          .toList();
+      if (moved.isEmpty) continue;
+      var goalBefore = 0.0;
+      var goalNow = 0.0;
       for (final m in o.metrics) {
-        final done = repsById[m.id];
-        if (done == null || m.target <= 0) continue;
+        goalNow += m.progressPct;
+        if (m.target > 0) {
+          goalBefore +=
+              ((m.current - (repsById[m.id] ?? 0)) / m.target).clamp(0, 1);
+        }
+      }
+      for (final m in moved) {
+        final done = repsById[m.id]!;
+        final last = identical(m, moved.last);
         items.add(RecapItem(
           name: m.name,
           unit: m.unit,
@@ -73,6 +96,9 @@ class YesterdayRecap {
           now: m.current,
           target: m.target,
           closerPct: done / m.target * 100,
+          goalName: last ? o.name : null,
+          goalBeforePct: last ? goalBefore / o.metrics.length * 100 : null,
+          goalNowPct: last ? goalNow / o.metrics.length * 100 : null,
         ));
       }
     }

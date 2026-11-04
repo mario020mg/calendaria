@@ -120,5 +120,24 @@ void main() {
     final m = (await repo.objective.getObjectives()).single.metrics.single;
     expect(m.id, 2);
     expect(m.current, 9);
+
+    // The upgrade added the indicator's hours (v16): none yet, and they save.
+    expect(m.timeFrom, isNull);
+    expect(m.timeTo, isNull);
+    final objective = (await repo.objective.getObjectives()).single;
+    await repo.objective.updateObjectiveWithIndicators(objective, [
+      (
+        metric: m.copyWith(
+            timeFrom: '08:00', timeTo: '09:30', isPriority: true),
+        setCurrent: false,
+        setPractice: false,
+      ),
+    ]);
+    final saved = (await repo.objective.getObjectives()).single.metrics.single;
+    expect(saved.id, 2);
+    expect(saved.timeFrom, '08:00');
+    expect(saved.timeTo, '09:30');
+    expect(m.isPriority, isFalse); // v17's default
+    expect(saved.isPriority, isTrue);
   });
 }

@@ -2236,6 +2236,16 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return '$percent% по-близо до целта на този показател';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Цел · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Напред';
 
   @override
@@ -2504,4 +2514,75 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Изпраща се със съобщението ви:';
+
+  @override
+  String get eventAiButton => 'Опиши събитието ми';
+
+  @override
+  String get eventAiTitle => 'Опиши своето събитие';
+
+  @override
+  String get eventAiHint =>
+      'Напр. Градски маратон на 15 март в 9:00, трябва ми месец за подготовка. Зъболекар следващия петък в 17:00.';
+
+  @override
+  String get eventAiCreate => 'Попълни';
+
+  @override
+  String get eventAiFilled => 'Попълнено. Провери и запази.';
+
+  @override
+  String get eventAiNoDate => 'Попълнено, но няма дата: избери дата и запази.';
+
+  @override
+  String get eventAiNone => 'Не беше открито събитие. Опитай с име и дата.';
+
+  @override
+  String get eventAiManyTitle => 'Да добавя ли тези събития?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Добавени събития: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Избери дата';
+
+  @override
+  String get catchUpAllDone => 'Всичко готово';
+
+  @override
+  String get catchUpAllSkipped => 'Всичко пропуснато';
+
+  @override
+  String get indicatorWhen => 'Кога';
+
+  @override
+  String get indicatorWhenHint => 'Планът го поставя само в тези часове.';
+
+  @override
+  String get whenAnyTime => 'По всяко време';
+
+  @override
+  String get whenMorning => 'Сутрин';
+
+  @override
+  String get whenAfternoon => 'Следобед';
+
+  @override
+  String get whenEvening => 'Вечер';
+
+  @override
+  String get whenCustom => 'Избрани часове';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Тези часове са по-кратки от едно повторение.';
+
+  @override
+  String get indicatorPriority => 'Приоритет в тази цел';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Идва преди другите показатели на тази цел и първо използва свободното ѝ време. Другите цели не се променят.';
 }

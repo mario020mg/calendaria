@@ -2245,6 +2245,16 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return 'o $percent % bližšie k cieľu tohto ukazovateľa';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Cieľ · $goal: $before % → $now %';
+  }
+
+  @override
   String get recapContinue => 'Ideme na to';
 
   @override
@@ -2514,4 +2524,75 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Odošle sa spolu so správou:';
+
+  @override
+  String get eventAiButton => 'Napísať moju udalosť';
+
+  @override
+  String get eventAiTitle => 'Opíš svoju udalosť';
+
+  @override
+  String get eventAiHint =>
+      'Napr. Mestský maratón 15. marca o 9:00, na prípravu potrebujem mesiac. Zubár budúci piatok o 17:00.';
+
+  @override
+  String get eventAiCreate => 'Vyplniť';
+
+  @override
+  String get eventAiFilled => 'Vyplnené. Skontroluj a ulož.';
+
+  @override
+  String get eventAiNoDate => 'Vyplnené, ale chýbal dátum: vyber ho a ulož.';
+
+  @override
+  String get eventAiNone => 'Nenašla sa žiadna udalosť. Skús názov a dátum.';
+
+  @override
+  String get eventAiManyTitle => 'Pridať tieto udalosti?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Pridané udalosti: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Vyber dátum';
+
+  @override
+  String get catchUpAllDone => 'Všetko hotovo';
+
+  @override
+  String get catchUpAllSkipped => 'Všetko preskočené';
+
+  @override
+  String get indicatorWhen => 'Kedy';
+
+  @override
+  String get indicatorWhenHint => 'Plán to zaradí len do týchto hodín.';
+
+  @override
+  String get whenAnyTime => 'Kedykoľvek';
+
+  @override
+  String get whenMorning => 'Ráno';
+
+  @override
+  String get whenAfternoon => 'Popoludní';
+
+  @override
+  String get whenEvening => 'Večer';
+
+  @override
+  String get whenCustom => 'Vlastné hodiny';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Tieto hodiny sú kratšie ako jedno opakovanie.';
+
+  @override
+  String get indicatorPriority => 'Priorita v tomto cieli';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Ide pred ostatné ukazovatele tohto cieľa a ako prvý využíva jeho voľný čas. Ostatné ciele sa nemenia.';
 }

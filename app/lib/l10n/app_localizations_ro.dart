@@ -2254,6 +2254,16 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String recapCloserIndicator(String percent) {
+    return 'cu $percent% mai aproape de ținta acestui indicator';
+  }
+
+  @override
+  String recapGoalChange(String goal, String before, String now) {
+    return 'Obiectiv · $goal: $before% → $now%';
+  }
+
+  @override
   String get recapContinue => 'Să mergem';
 
   @override
@@ -2524,4 +2534,77 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get feedbackAttachedPreview => 'Se trimite împreună cu mesajul:';
+
+  @override
+  String get eventAiButton => 'Scrie evenimentul meu';
+
+  @override
+  String get eventAiTitle => 'Descrie evenimentul tău';
+
+  @override
+  String get eventAiHint =>
+      'De ex. Maratonul orașului pe 15 martie la 9:00, am nevoie de o lună de pregătire. Dentist vinerea viitoare la 17:00.';
+
+  @override
+  String get eventAiCreate => 'Completează';
+
+  @override
+  String get eventAiFilled => 'Completat. Verifică și salvează.';
+
+  @override
+  String get eventAiNoDate =>
+      'Completat, dar nu exista o dată: alege una și salvează.';
+
+  @override
+  String get eventAiNone =>
+      'Nu s-a găsit niciun eveniment. Încearcă cu un nume și o dată.';
+
+  @override
+  String get eventAiManyTitle => 'Adaugi aceste evenimente?';
+
+  @override
+  String eventAiAdded(int count) {
+    return 'Evenimente adăugate: $count';
+  }
+
+  @override
+  String get eventAiChooseDate => 'Alege o dată';
+
+  @override
+  String get catchUpAllDone => 'Tot făcut';
+
+  @override
+  String get catchUpAllSkipped => 'Tot sărit';
+
+  @override
+  String get indicatorWhen => 'Când';
+
+  @override
+  String get indicatorWhenHint => 'Planul îl pune doar în aceste ore.';
+
+  @override
+  String get whenAnyTime => 'Oricând';
+
+  @override
+  String get whenMorning => 'Dimineața';
+
+  @override
+  String get whenAfternoon => 'După-amiaza';
+
+  @override
+  String get whenEvening => 'Seara';
+
+  @override
+  String get whenCustom => 'Ore alese';
+
+  @override
+  String get indicatorWhenTooShort =>
+      'Aceste ore sunt mai scurte decât o repetare.';
+
+  @override
+  String get indicatorPriority => 'Prioritate în acest obiectiv';
+
+  @override
+  String get indicatorPriorityHint =>
+      'Vine înaintea celorlalți indicatori ai obiectivului și folosește primul timpul lui liber. Celelalte obiective nu se schimbă.';
 }

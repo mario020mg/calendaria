@@ -208,7 +208,21 @@ class DayPlanDao {
   /// twice and today's blocks stay with [setBlockDone]; otherwise false is
   /// returned. [now] is for tests.
   Future<bool> confirmPastBlock(int blockId, BlockOutcome outcome,
-      {double? reps, DateTime? now}) async {
+          {double? reps, DateTime? now}) =>
+      _answerPastBlock(blockId, outcome,
+          reps: reps, now: now, onlyUnconfirmed: true);
+
+  /// Changes the answer of past block [blockId] (the user pressed the wrong
+  /// one in the catch-up): the block takes the new [outcome] and its indicator
+  /// the difference in reps, on the block's own date, so nothing counts twice.
+  /// False for a plan day that isn't before today's. [now] is for tests.
+  Future<bool> changePastBlock(int blockId, BlockOutcome outcome,
+          {double? reps, DateTime? now}) =>
+      _answerPastBlock(blockId, outcome,
+          reps: reps, now: now, onlyUnconfirmed: false);
+
+  Future<bool> _answerPastBlock(int blockId, BlockOutcome outcome,
+      {double? reps, DateTime? now, required bool onlyUnconfirmed}) async {
     // Fresh usable hours: planDay depends on them.
     await _refreshHours();
     final d = await _appDb.db;
@@ -218,37 +232,53 @@ class DayPlanDao {
         .substring(0, 10);
     final changed = await d.transaction((txn) async {
       final rows = await txn.rawQuery(
-        'SELECT b.metric_id, b.reps, p.target_date '
+        'SELECT b.metric_id, b.reps, b.is_done, b.is_skipped, b.done_reps, '
+        'p.target_date '
         'FROM day_blocks b JOIN day_plans p ON p.id = b.plan_id '
-        'WHERE b.id = ? AND b.deleted = 0 AND p.deleted = 0 '
-        'AND b.is_done = 0 AND b.is_skipped = 0 AND b.done_reps IS NULL',
+        'WHERE b.id = ? AND b.deleted = 0 AND p.deleted = 0',
         [blockId],
       );
       if (rows.isEmpty) return false;
+      final isDone = rows.first['is_done'] == 1;
+      final isSkipped = rows.first['is_skipped'] == 1;
+      final doneReps = (rows.first['done_reps'] as num?)?.toDouble();
+      if (onlyUnconfirmed && (isDone || isSkipped || doneReps != null)) {
+        return false;
+      }
       final dayStr = (rows.first['target_date'] as String).substring(0, 10);
       if (dayStr.compareTo(todayStr) >= 0) return false;
       final metricId = rows.first['metric_id'] as int?;
       final planned = (rows.first['reps'] as num?)?.toDouble();
+      // What its current answer already added to the indicator.
+      final before = planned == null || isSkipped
+          ? 0.0
+          : isDone
+              ? planned
+              : doneReps ?? 0.0;
       final double counted;
       final Map<String, Object?> row;
       switch (outcome) {
         case BlockOutcome.done:
           counted = planned ?? 0;
-          row = {'is_done': 1};
+          row = {'is_done': 1, 'is_skipped': 0, 'done_reps': null};
         case BlockOutcome.partial:
           final entered = math.max(0.0, reps ?? 0);
           counted = planned == null ? 0 : math.min(entered, planned);
-          row = {'done_reps': planned == null ? entered : counted};
+          row = {
+            'is_done': 0,
+            'is_skipped': 0,
+            'done_reps': planned == null ? entered : counted,
+          };
         case BlockOutcome.skipped:
           counted = 0;
-          row = {'is_skipped': 1};
+          row = {'is_done': 0, 'is_skipped': 1, 'done_reps': null};
       }
       final s = t.next();
       await txn.update('day_blocks', s.update(row),
           where: 'id = ?', whereArgs: [blockId]);
-      if (metricId != null && counted > 0) {
+      if (metricId != null && counted != before) {
         await ObjectiveDao.applyProgress(
-            txn, s, metricId, counted, DateTime.parse(dayStr));
+            txn, s, metricId, counted - before, DateTime.parse(dayStr));
       }
       return true;
     });
