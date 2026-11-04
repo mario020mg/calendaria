@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // Eventos = 3, Ajustes = 4.
   static const _objectives = 0, _today = 2, _events = 3;
 
-  int _idx = 0;
+  int _idx = _today;
 
   // Single instance shared across all screens that need it.
   final _aiService = AiService();
