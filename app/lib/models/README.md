@@ -57,6 +57,7 @@ miscased identifier added to this file later.
   `Metric.engineId` (`id?.toString() ?? name`) is the stable string key
   used to look up a metric's allocation elsewhere — see
   `lib/services/calendar_engine/objective_pacing.dart`.
+- `Objective.color` (v18 column `color`, ARGB int, default violet) — the goal's color. `goal_palette.dart` holds `kGoalPalette` and `nextGoalColor(usedColors)` (first unused palette color, else the least used); the v18 migration uses it to give existing goals distinct colors, and new-goal paths should use it too.
 - `DayBlock` / `DayPlan` — a single scheduled block and the full plan for
   a date (blocks, activation level, context-switch count, AI reasoning,
   warnings). `DayBlock.isDone` (cycle #25) persists whether the block has

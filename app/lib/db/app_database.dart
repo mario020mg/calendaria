@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 
+import '../models/goal_palette.dart';
 import 'change_tracker.dart';
 import 'db_factory.dart';
 
@@ -25,7 +26,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 17,
+      version: 18,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -129,6 +130,20 @@ class AppDatabase {
       // Metric.isPriority).
       await db.execute('ALTER TABLE metrics '
           'ADD COLUMN is_priority INTEGER NOT NULL DEFAULT 0');
+    }
+    if (oldVersion < 18) {
+      // v18: each goal has a color (see Objective.color). Existing goals get
+      // distinct palette colors, in creation order.
+      await db.execute('ALTER TABLE Objectives '
+          'ADD COLUMN color INTEGER NOT NULL DEFAULT ${kGoalPalette.first}');
+      final rows = await db.query('Objectives', columns: ['id'], orderBy: 'id');
+      final used = <int>[];
+      for (final r in rows) {
+        final c = nextGoalColor(used);
+        used.add(c);
+        await db.update('Objectives', {'color': c},
+            where: 'id = ?', whereArgs: [r['id']]);
+      }
     }
   }
 
@@ -289,7 +304,8 @@ class AppDatabase {
         deadline TEXT NOT NULL,
         sequential INTEGER NOT NULL DEFAULT 0,
         outcome TEXT,
-        outcome_note TEXT
+        outcome_note TEXT,
+        color INTEGER NOT NULL DEFAULT ${kGoalPalette.first}
       )
     ''');
 

@@ -598,6 +598,10 @@ class Objective {
   final ObjectiveOutcome? outcome;
   final String outcomeNote;
 
+  /// The goal's color as an ARGB int (see `goal_palette.dart`); shown on its
+  /// Today blocks and cards.
+  final int color;
+
   const Objective({
     this.id,
     required this.name,
@@ -610,6 +614,7 @@ class Objective {
     this.sequential = false,
     this.outcome,
     this.outcomeNote = '',
+    this.color = 0xFF7C6FF7,
   });
 
   /// Every indicator is done but the user hasn't said yet whether that
@@ -684,6 +689,7 @@ class Objective {
     bool? sequential,
     ObjectiveOutcome? outcome,
     String? outcomeNote,
+    int? color,
   }) {
     return Objective(
       id: id ?? this.id,
@@ -697,6 +703,7 @@ class Objective {
       sequential: sequential ?? this.sequential,
       outcome: outcome ?? this.outcome,
       outcomeNote: outcomeNote ?? this.outcomeNote,
+      color: color ?? this.color,
     );
   }
 
@@ -712,6 +719,7 @@ class Objective {
         'sequential': sequential ? 1 : 0,
         'outcome': outcome?.name,
         'outcome_note': outcomeNote,
+        'color': color,
       };
 
   factory Objective.fromMap(Map<String, dynamic> m) {
@@ -727,6 +735,7 @@ class Objective {
       sequential: m['sequential'] == 1,
       outcome: ObjectiveOutcome.values.asNameMap()[m['outcome']],
       outcomeNote: m['outcome_note'] as String? ?? '',
+      color: (m['color'] as num?)?.toInt() ?? 0xFF7C6FF7,
     );
   }
 }
