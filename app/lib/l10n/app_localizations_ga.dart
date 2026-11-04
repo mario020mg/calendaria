@@ -2610,4 +2610,11 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Téann sé roimh tháscairí eile na sprice seo agus úsáideann sé a cuid ama shaor ar dtús. Ní athraíonn spriocanna eile.';
+
+  @override
+  String get settingsSameDay => 'An lá céanna gach lá';
+
+  @override
+  String get settingsSameDayHint =>
+      'Coinníonn pleananna nua gach táscaire ag an am céanna agus a bhí ar do lá comhchosúil deireanach. Nuair a chríochnaítear ceann, tógann ceann eile den sprioc a áit.';
 }

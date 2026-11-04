@@ -695,6 +695,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         doneBlocks: _doneBlocksToday(),
         locale: locale,
         busyBlocks: busyBlocks,
+        sameDayAs: cfg.sameDayEveryDay
+            ? await _dayPlanDao.getSameDayReference(date, template?.id)
+            : null,
       );
 
       // The app builds the plan itself (no AI, no API key needed). Only
@@ -789,6 +792,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         doneBlocks: _doneBlocksToday(),
         locale: locale,
         busyBlocks: busyBlocks,
+        sameDayAs: cfg.sameDayEveryDay
+            ? await _dayPlanDao.getSameDayReference(
+                current.targetDate, template?.id)
+            : null,
       );
 
       var plan = await _aiService.adjustPlan(

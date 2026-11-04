@@ -719,5 +719,7 @@
   "whenCustom": "Egna tider",
   "indicatorWhenTooShort": "Dessa timmar är kortare än en repetition.",
   "indicatorPriority": "Prioritet i det här målet",
-  "indicatorPriorityHint": "Den kommer före målets andra indikatorer och använder målets lediga tid först. Andra mål påverkas inte."
+  "indicatorPriorityHint": "Den kommer före målets andra indikatorer och använder målets lediga tid först. Andra mål påverkas inte.",
+  "settingsSameDay": "Samma dag varje dag",
+  "settingsSameDayHint": "Nya planer håller varje indikator på samma tid som din senaste liknande dag. När en är klar tar en annan från målet dess plats."
 }

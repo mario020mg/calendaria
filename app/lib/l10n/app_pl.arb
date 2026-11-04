@@ -719,5 +719,7 @@
   "whenCustom": "Wybrane godziny",
   "indicatorWhenTooShort": "Te godziny są krótsze niż jedno powtórzenie.",
   "indicatorPriority": "Priorytet w tym celu",
-  "indicatorPriorityHint": "Idzie przed innymi wskaźnikami tego celu i jako pierwszy korzysta z jego wolnego czasu. Inne cele się nie zmieniają."
+  "indicatorPriorityHint": "Idzie przed innymi wskaźnikami tego celu i jako pierwszy korzysta z jego wolnego czasu. Inne cele się nie zmieniają.",
+  "settingsSameDay": "Codziennie tak samo",
+  "settingsSameDayHint": "Nowe plany zostawiają każdy wskaźnik o tej samej porze co w ostatni podobny dzień. Gdy jeden się skończy, jego miejsce zajmuje inny z tego samego celu."
 }

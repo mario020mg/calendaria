@@ -719,5 +719,7 @@
   "whenCustom": "Egyéni időpont",
   "indicatorWhenTooShort": "Ez az időszak rövidebb egy ismétlésnél.",
   "indicatorPriority": "Prioritás ebben a célban",
-  "indicatorPriorityHint": "A cél többi mutatója előtt kerül sorra, és először ez használja a cél szabad idejét. A többi cél nem változik."
+  "indicatorPriorityHint": "A cél többi mutatója előtt kerül sorra, és először ez használja a cél szabad idejét. A többi cél nem változik.",
+  "settingsSameDay": "Minden nap ugyanaz",
+  "settingsSameDayHint": "Az új tervek minden mutatót ugyanarra az időre teszik, mint a legutóbbi hasonló napodon. Ha egy elkészül, a cél egy másik mutatója veszi át a helyét."
 }

@@ -2610,4 +2610,11 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Vine înaintea celorlalți indicatori ai obiectivului și folosește primul timpul lui liber. Celelalte obiective nu se schimbă.';
+
+  @override
+  String get settingsSameDay => 'Aceeași zi în fiecare zi';
+
+  @override
+  String get settingsSameDayHint =>
+      'Planurile noi păstrează fiecare indicator la aceeași oră ca în ultima zi asemănătoare. Când unul e gata, îi ia locul altul din același obiectiv.';
 }

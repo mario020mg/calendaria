@@ -719,5 +719,7 @@
   "whenCustom": "Izvēlētas stundas",
   "indicatorWhenTooShort": "Šīs stundas ir īsākas par vienu atkārtojumu.",
   "indicatorPriority": "Prioritāte šajā mērķī",
-  "indicatorPriorityHint": "Tas ir pirms citiem šī mērķa rādītājiem un pirmais izmanto tā brīvo laiku. Citi mērķi nemainās."
+  "indicatorPriorityHint": "Tas ir pirms citiem šī mērķa rādītājiem un pirmais izmanto tā brīvo laiku. Citi mērķi nemainās.",
+  "settingsSameDay": "Katru dienu tas pats",
+  "settingsSameDayHint": "Jaunie plāni katru rādītāju patur tajā pašā laikā kā pēdējā līdzīgajā dienā. Kad viens ir pabeigts, tā vietu ieņem cits tā paša mērķa rādītājs."
 }

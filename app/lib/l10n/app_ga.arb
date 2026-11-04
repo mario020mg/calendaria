@@ -719,5 +719,7 @@
   "whenCustom": "Uaireanta saincheaptha",
   "indicatorWhenTooShort": "Tá na huaireanta seo níos giorra ná athdhéanamh amháin.",
   "indicatorPriority": "Tosaíocht sa sprioc seo",
-  "indicatorPriorityHint": "Téann sé roimh tháscairí eile na sprice seo agus úsáideann sé a cuid ama shaor ar dtús. Ní athraíonn spriocanna eile."
+  "indicatorPriorityHint": "Téann sé roimh tháscairí eile na sprice seo agus úsáideann sé a cuid ama shaor ar dtús. Ní athraíonn spriocanna eile.",
+  "settingsSameDay": "An lá céanna gach lá",
+  "settingsSameDayHint": "Coinníonn pleananna nua gach táscaire ag an am céanna agus a bhí ar do lá comhchosúil deireanach. Nuair a chríochnaítear ceann, tógann ceann eile den sprioc a áit."
 }

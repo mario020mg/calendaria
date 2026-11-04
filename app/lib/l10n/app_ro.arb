@@ -719,5 +719,7 @@
   "whenCustom": "Ore alese",
   "indicatorWhenTooShort": "Aceste ore sunt mai scurte decât o repetare.",
   "indicatorPriority": "Prioritate în acest obiectiv",
-  "indicatorPriorityHint": "Vine înaintea celorlalți indicatori ai obiectivului și folosește primul timpul lui liber. Celelalte obiective nu se schimbă."
+  "indicatorPriorityHint": "Vine înaintea celorlalți indicatori ai obiectivului și folosește primul timpul lui liber. Celelalte obiective nu se schimbă.",
+  "settingsSameDay": "Aceeași zi în fiecare zi",
+  "settingsSameDayHint": "Planurile noi păstrează fiecare indicator la aceeași oră ca în ultima zi asemănătoare. Când unul e gata, îi ia locul altul din același obiectiv."
 }

@@ -4462,6 +4462,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It goes before this goal\'s other indicators and uses the goal\'s free time first. Other goals are not affected.'**
   String get indicatorPriorityHint;
+
+  /// No description provided for @settingsSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Same day every day'**
+  String get settingsSameDay;
+
+  /// No description provided for @settingsSameDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New plans keep each indicator at the same time as your last similar day. When one is finished, another from its goal takes its place.'**
+  String get settingsSameDayHint;
 }
 
 class _AppLocalizationsDelegate

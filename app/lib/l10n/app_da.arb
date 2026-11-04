@@ -719,5 +719,7 @@
   "whenCustom": "Bestemte timer",
   "indicatorWhenTooShort": "Disse timer er kortere end én gentagelse.",
   "indicatorPriority": "Prioritet i dette mål",
-  "indicatorPriorityHint": "Den kommer før målets andre indikatorer og bruger først målets ledige tid. Andre mål påvirkes ikke."
+  "indicatorPriorityHint": "Den kommer før målets andre indikatorer og bruger først målets ledige tid. Andre mål påvirkes ikke.",
+  "settingsSameDay": "Samme dag hver dag",
+  "settingsSameDayHint": "Nye planer holder hver indikator på samme tid som din seneste lignende dag. Når en er færdig, tager en anden fra målet dens plads."
 }

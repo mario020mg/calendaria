@@ -26,7 +26,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 18,
+      version: 19,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -145,6 +145,12 @@ class AppDatabase {
             where: 'id = ?', whereArgs: [r['id']]);
       }
     }
+    if (oldVersion < 19) {
+      // v19: new plans can repeat the last similar day (see
+      // UserConfig.sameDayEveryDay).
+      await db.execute('ALTER TABLE user_config '
+          'ADD COLUMN same_day_every_day INTEGER NOT NULL DEFAULT 0');
+    }
   }
 
   /// Logged reps, one row per tick or untick (see
@@ -242,7 +248,8 @@ class AppDatabase {
         energy_valley_start TEXT NOT NULL,
         energy_valley_end TEXT NOT NULL,
         ai_provider TEXT NOT NULL,
-        ai_model TEXT NOT NULL
+        ai_model TEXT NOT NULL,
+        same_day_every_day INTEGER NOT NULL DEFAULT 0
       )
     ''');
 

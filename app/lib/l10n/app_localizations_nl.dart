@@ -2599,4 +2599,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Het komt vóór de andere indicatoren van dit doel en gebruikt eerst de vrije tijd ervan. Andere doelen veranderen niet.';
+
+  @override
+  String get settingsSameDay => 'Elke dag hetzelfde';
+
+  @override
+  String get settingsSameDayHint =>
+      'Nieuwe plannen houden elke indicator op dezelfde tijd als je laatste vergelijkbare dag. Als er een klaar is, neemt een andere van dat doel zijn plaats in.';
 }

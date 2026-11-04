@@ -2606,4 +2606,11 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Pride pred drugimi kazalniki tega cilja in prvi uporabi njegov prosti čas. Drugi cilji se ne spremenijo.';
+
+  @override
+  String get settingsSameDay => 'Vsak dan enako';
+
+  @override
+  String get settingsSameDayHint =>
+      'Novi načrti ohranijo vsak kazalnik ob isti uri kot na vaš zadnji podoben dan. Ko je eden končan, njegovo mesto prevzame drug iz istega cilja.';
 }

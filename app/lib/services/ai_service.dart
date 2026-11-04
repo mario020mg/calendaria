@@ -2098,7 +2098,8 @@ keep JSON keys in English.
   /// since the others can go around them. Only when that leaves out reps due
   /// today of a priority indicator is it done again with priority indicators
   /// ahead of everything else in their goal, keeping whichever leaves out
-  /// fewer of those.
+  /// fewer of those. Repeating the last similar day (`same_day_blocks`) gives
+  /// way too when keeping those times leaves out reps due today.
   static (List<DayBlock>, List<String>, List<UnplacedReps>) _placeWithPriority(
     List<DayBlock> blocks,
     Map<String, dynamic> ctx,
@@ -2110,7 +2111,14 @@ keep JSON keys in English.
     double missed(List<UnplacedReps> u) => u
         .where((r) => priority.contains(r.metricId))
         .fold(0.0, (sum, r) => sum + r.reps * r.minutesPerRep);
-    final usual = _placeSessions(blocks, ctx);
+    double missedAny(List<UnplacedReps> u) =>
+        u.fold(0.0, (sum, r) => sum + r.reps * r.minutesPerRep);
+    var usual = _placeSessions(blocks, ctx);
+    if (ctx['same_day_blocks'] != null && missedAny(usual.$3) > 1e-6) {
+      final loose =
+          _placeSessions(blocks, {...ctx}..remove('same_day_blocks'));
+      if (missedAny(loose.$3) < missedAny(usual.$3) - 1e-6) usual = loose;
+    }
     if (missed(usual.$3) < 1e-6) return usual;
     final first = _placeSessions(blocks, {...ctx, '_priority_first': true});
     return missed(first.$3) < missed(usual.$3) - 1e-6 ? first : usual;
@@ -2608,6 +2616,78 @@ keep JSON keys in English.
       ];
     }
 
+    // "Same day every day": reps go at the times they had on the day being
+    // repeated, before anything is placed by the usual rules, and stay there
+    // (the regrouping below leaves them alone). A time that isn't possible
+    // today (a meeting, the past, the indicator's own hours) just isn't used.
+    // The time of an indicator with nothing left to do goes to one of the same
+    // goal: the next step, or another that still has reps.
+    final pinned = <int, double>{};
+    final pinnedBlocks = <DayBlock>[];
+    void pin(_SessionSpec s, Map slot, {required bool own}) {
+      final id = s.metricId;
+      final left = missing[id] ?? 0;
+      final start = _tryMinutes(slot['start']);
+      final end = _tryMinutes(slot['end']);
+      if (left <= 1e-9 || start == null || end == null || end <= start) return;
+      final template = actionFor[id] ??
+          DayBlock(
+              start: const TimeOfDay(hour: 0, minute: 0),
+              end: const TimeOfDay(hour: 0, minute: 0),
+              action: own
+                  ? ActionType.fromString(slot['action']?.toString() ?? 'work')
+                  : _guessAction(s),
+              priority: 1);
+      final stated = (slot['reps'] as num?)?.toDouble();
+      for (final reps in [
+        // The same reps, even if they take a little more or less time now;
+        // else what fits in the time it had.
+        if (own && stated != null && stated > 0)
+          repsFor(math.min(stated, left) * s.minutesPerRep, s, left),
+        repsFor((end - start).toDouble(), s, left),
+      ]) {
+        if (reps <= 1e-9 || reps * s.minutesPerRep < 1) continue;
+        final block = indicatorBlock(template, s, _fromMinutes(start), reps);
+        if (!fits(block) ||
+            !s.allows(_minutesOf(block.start), _minutesOf(block.end))) {
+          continue;
+        }
+        keep(block);
+        pinnedBlocks.add(block);
+        pinned[id] = (pinned[id] ?? 0) + reps;
+        actionFor[id] ??= template;
+        final rest = left - reps;
+        if (rest * s.minutesPerRep >= 1) {
+          missing[id] = rest;
+        } else {
+          missing.remove(id);
+        }
+        return;
+      }
+    }
+
+    final sameDay = priorityFirst
+        ? const <Map>[]
+        : (listOf(ctx['same_day_blocks']).toList()
+          ..sort((a, b) => (_tryMinutes(a['start']) ?? 0)
+              .compareTo(_tryMinutes(b['start']) ?? 0)));
+    for (final s in placingOrder(sessions)) {
+      for (final slot in sameDay.where((x) => x['metric_id'] == s.metricId)) {
+        pin(s, slot, own: true);
+      }
+    }
+    for (final slot
+        in sameDay.where((x) => !sessionById.containsKey(x['metric_id']))) {
+      final goal = slot['objective_id'];
+      if (goal == null) continue;
+      for (final s in placingOrder(sessions)) {
+        if (s.objectiveId == goal && (missing[s.metricId] ?? 0) > 1e-9) {
+          pin(s, slot, own: false);
+          break;
+        }
+      }
+    }
+
     // Inside each group in urgency order (most behind first), so the most
     // urgent ones get their preferred hours.
     for (final s in placingOrder(sessions)) {
@@ -2640,7 +2720,10 @@ keep JSON keys in English.
     // together. The work is rebuilt from the first indicator block on;
     // fixed, done and event blocks stay where they are.
     final movable = kept
-        .where((b) => b.origin == 'indicator' && !b.isDone)
+        .where((b) =>
+            b.origin == 'indicator' &&
+            !b.isDone &&
+            !pinnedBlocks.any((p) => identical(p, b)))
         .toList()
       ..sort(_compareByStart);
     final doneToday = kept
@@ -2691,9 +2774,11 @@ keep JSON keys in English.
       for (final s
           in placingOrder([for (final id in order) sessionById[id]!])) {
         final id = s.metricId;
+        // Reps staying at the day's repeated times aren't placed again.
+        final toPlace = s.reps - (pinned[id] ?? 0);
         if (s.isLimited) {
           final template = templateOf[id]!;
-          final (left, _) = placeReps(s, s.reps, template, firstStart);
+          final (left, _) = placeReps(s, toPlace, template, firstStart);
           if (left > 1e-9) placeReps(s, left, template, windowStart);
           continue;
         }
@@ -2701,7 +2786,7 @@ keep JSON keys in English.
         // Right after the previous subject, never waiting for its preferred
         // hour: the energy peak/valley only decided the order and where the
         // day's work starts, not idle gaps between subjects.
-        final (_, lastEnd) = placeReps(s, s.reps, templateOf[id]!, cursor);
+        final (_, lastEnd) = placeReps(s, toPlace, templateOf[id]!, cursor);
         cursor = math.max(cursor, lastEnd);
       }
     }

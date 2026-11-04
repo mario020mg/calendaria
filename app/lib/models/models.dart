@@ -102,6 +102,10 @@ class UserConfig {
   final AIProvider aiProvider;
   final String aiModel;
 
+  /// New plans try to repeat the last similar day: each indicator stays at
+  /// the time it had then (see `DayPlanDao.getSameDayReference`).
+  final bool sameDayEveryDay;
+
   const UserConfig({
     this.id,
     this.wakeTime = const TimeOfDay(hour: 7, minute: 0),
@@ -125,6 +129,7 @@ class UserConfig {
     // error. See ai_settings_screen.dart's matching _onProviderChanged fix.
     // Cycle #54: must stay equal to defaultModelFor(aiProvider's default).
     this.aiModel = kDefaultAnthropicModel,
+    this.sameDayEveryDay = false,
   });
 
   UserConfig copyWith({
@@ -142,6 +147,7 @@ class UserConfig {
     TimeOfDay? energyValleyEnd,
     AIProvider? aiProvider,
     String? aiModel,
+    bool? sameDayEveryDay,
   }) {
     return UserConfig(
       id: id ?? this.id,
@@ -159,6 +165,7 @@ class UserConfig {
       energyValleyEnd: energyValleyEnd ?? this.energyValleyEnd,
       aiProvider: aiProvider ?? this.aiProvider,
       aiModel: aiModel ?? this.aiModel,
+      sameDayEveryDay: sameDayEveryDay ?? this.sameDayEveryDay,
     );
   }
 
@@ -177,6 +184,7 @@ class UserConfig {
         'energy_valley_end': _timeToStr(energyValleyEnd),
         'ai_provider': aiProvider.name,
         'ai_model': aiModel,
+        'same_day_every_day': sameDayEveryDay ? 1 : 0,
       };
 
   factory UserConfig.fromMap(Map<String, dynamic> m) {
@@ -200,6 +208,7 @@ class UserConfig {
       energyValleyEnd: _strToTime(m['energy_valley_end']),
       aiProvider: AIProvider.values.byName(m['ai_provider']),
       aiModel: m['ai_model'],
+      sameDayEveryDay: m['same_day_every_day'] == 1,
     );
   }
 }

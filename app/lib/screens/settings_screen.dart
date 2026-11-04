@@ -594,6 +594,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         onChangeEnd: (_) => _save(),
                       ),
                     ])),
+            SwitchListTile(
+              key: const Key('settingsSameDay'),
+              title: Text('🗓️ ${l.settingsSameDay}',
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text(l.settingsSameDayHint),
+              value: _cfg!.sameDayEveryDay,
+              onChanged: (on) => _update(_cfg!.copyWith(sameDayEveryDay: on)),
+            ),
             ListTile(
                 title: Text('⚡ ${l.settingsEnergy}',
                     style: const TextStyle(fontWeight: FontWeight.bold))),

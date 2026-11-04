@@ -2615,4 +2615,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Kommt vor den anderen Indikatoren dieses Ziels und nutzt zuerst dessen freie Zeit. Andere Ziele ändern sich nicht.';
+
+  @override
+  String get settingsSameDay => 'Jeden Tag gleich';
+
+  @override
+  String get settingsSameDayHint =>
+      'Neue Pläne behalten jeden Indikator zur selben Zeit wie an deinem letzten ähnlichen Tag. Ist einer fertig, tritt ein anderer des Ziels an seine Stelle.';
 }

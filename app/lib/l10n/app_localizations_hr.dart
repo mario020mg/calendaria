@@ -2590,4 +2590,11 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Ide prije ostalih pokazatelja ovog cilja i prvi koristi njegovo slobodno vrijeme. Ostali ciljevi se ne mijenjaju.';
+
+  @override
+  String get settingsSameDay => 'Svaki dan isti';
+
+  @override
+  String get settingsSameDayHint =>
+      'Novi planovi drže svaki pokazatelj u isto vrijeme kao vaš zadnji sličan dan. Kad je jedan gotov, njegovo mjesto preuzima drugi iz istog cilja.';
 }

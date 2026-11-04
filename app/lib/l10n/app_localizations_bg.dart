@@ -2588,4 +2588,11 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Идва преди другите показатели на тази цел и първо използва свободното ѝ време. Другите цели не се променят.';
+
+  @override
+  String get settingsSameDay => 'Един и същ ден всеки ден';
+
+  @override
+  String get settingsSameDayHint =>
+      'Новите планове запазват всеки показател в същия час като последния ви подобен ден. Когато един приключи, друг от целта заема мястото му.';
 }

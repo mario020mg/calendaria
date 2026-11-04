@@ -2597,4 +2597,11 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Jiġi qabel l-indikaturi l-oħra ta’ dan l-għan u juża l-ħin liberu tiegħu l-ewwel. L-għanijiet l-oħra ma jinbidlux.';
+
+  @override
+  String get settingsSameDay => 'L-istess jum kuljum';
+
+  @override
+  String get settingsSameDayHint =>
+      'Il-pjanijiet il-ġodda jżommu kull indikatur fl-istess ħin bħall-aħħar jum simili tiegħek. Meta wieħed jintemm, ieħor mill-għan tiegħu jieħu postu.';
 }

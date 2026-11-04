@@ -2585,4 +2585,11 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Den kommer före målets andra indikatorer och använder målets lediga tid först. Andra mål påverkas inte.';
+
+  @override
+  String get settingsSameDay => 'Samma dag varje dag';
+
+  @override
+  String get settingsSameDayHint =>
+      'Nya planer håller varje indikator på samma tid som din senaste liknande dag. När en är klar tar en annan från målet dess plats.';
 }

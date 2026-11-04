@@ -719,5 +719,7 @@
   "whenCustom": "Vlastné hodiny",
   "indicatorWhenTooShort": "Tieto hodiny sú kratšie ako jedno opakovanie.",
   "indicatorPriority": "Priorita v tomto cieli",
-  "indicatorPriorityHint": "Ide pred ostatné ukazovatele tohto cieľa a ako prvý využíva jeho voľný čas. Ostatné ciele sa nemenia."
+  "indicatorPriorityHint": "Ide pred ostatné ukazovatele tohto cieľa a ako prvý využíva jeho voľný čas. Ostatné ciele sa nemenia.",
+  "settingsSameDay": "Každý deň rovnaký",
+  "settingsSameDayHint": "Nové plány nechávajú každý ukazovateľ v rovnakom čase ako váš posledný podobný deň. Keď je jeden hotový, nahradí ho iný z rovnakého cieľa."
 }

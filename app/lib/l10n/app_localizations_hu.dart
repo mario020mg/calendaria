@@ -2592,4 +2592,11 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'A cél többi mutatója előtt kerül sorra, és először ez használja a cél szabad idejét. A többi cél nem változik.';
+
+  @override
+  String get settingsSameDay => 'Minden nap ugyanaz';
+
+  @override
+  String get settingsSameDayHint =>
+      'Az új tervek minden mutatót ugyanarra az időre teszik, mint a legutóbbi hasonló napodon. Ha egy elkészül, a cél egy másik mutatója veszi át a helyét.';
 }

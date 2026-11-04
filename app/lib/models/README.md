@@ -80,6 +80,11 @@ miscased identifier added to this file later.
   uses the goal's share of the free time first. Other goals are not affected.
   The goal's other indicators keep their reps due today; only their extra
   reps wait.
+- `UserConfig.sameDayEveryDay` (v19 column `same_day_every_day`) — new plans
+  repeat the last similar day (`DayPlanDao.getSameDayReference`): indicators
+  keep the times they had, before the usual placement rules. A finished
+  indicator's time goes to another of its goal. It gives way when keeping those
+  times would leave out reps due today.
 - `ExternalBusyBlock` — a meeting read from a device calendar, clipped to
   one plan date (`start`/`end` as local `DateTime`, `title`, `calendarId`,
   `calendarName`). Not stored in the DB; `CalendarSyncService.busyBlocksFor`

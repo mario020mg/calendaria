@@ -119,6 +119,9 @@ class AiContextBuilder {
     // Meetings from the user's own calendars on [date] (see
     // CalendarSyncService.busyBlocksFor): blocked time the plan never uses.
     List<ExternalBusyBlock> busyBlocks = const [],
+    // The day to repeat when UserConfig.sameDayEveryDay is on (see
+    // DayPlanDao.getSameDayReference): its indicators keep their times.
+    DayPlan? sameDayAs,
   }) {
     final currentMoment = now ?? DateTime.now();
     TimeUtils.useConfig(cfg);
@@ -377,6 +380,26 @@ class AiContextBuilder {
             'urgency': s.urgency.toStringAsFixed(2),
           },
       ],
+      // The day to repeat (see AiService._placeSessions).
+      if (sameDayAs != null) ...{
+        'same_day_blocks': [
+          for (final b in sameDayAs.blocks)
+            if (b.metricId != null)
+              {
+                'metric_id': b.metricId,
+                'objective_id': [
+                  for (final o in objectives)
+                    if (o.metrics.any((m) => m.id == b.metricId)) o.id,
+                ].firstOrNull,
+                'start': TimeUtils.fmt(b.start),
+                'end': TimeUtils.fmt(b.end),
+                'action': b.action.name,
+                'reps': b.reps,
+              },
+        ],
+        'same_day_note': 'Keep each indicator at the time it has in '
+            'same_day_blocks unless the user asks otherwise.',
+      },
       // Blocks already done today, which a replan must keep as they are
       // (their reps are not part of indicator_sessions any more).
       'done_blocks': [

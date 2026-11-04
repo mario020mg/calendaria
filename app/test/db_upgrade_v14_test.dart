@@ -46,7 +46,15 @@ void main() {
           onCreate: (db, _) async {
             // Tables the upgrade doesn't touch, as far as the app reads them.
             for (final t in [
-              'user_config (id INTEGER PRIMARY KEY',
+              'user_config (id INTEGER PRIMARY KEY, wake_time TEXT, '
+                  'bed_time TEXT, usable_start TEXT NOT NULL, '
+                  'usable_end TEXT NOT NULL, max_context_switches INTEGER '
+                  'NOT NULL, default_activation TEXT NOT NULL, '
+                  'transition_buffer_minutes INTEGER NOT NULL, '
+                  'energy_peak_start TEXT NOT NULL, energy_peak_end TEXT '
+                  'NOT NULL, energy_valley_start TEXT NOT NULL, '
+                  'energy_valley_end TEXT NOT NULL, ai_provider TEXT NOT '
+                  'NULL, ai_model TEXT NOT NULL',
               'week_templates (id INTEGER PRIMARY KEY, name TEXT',
               'template_blocks (id INTEGER PRIMARY KEY, template_id INTEGER',
               'annual_events (id INTEGER PRIMARY KEY',
@@ -139,5 +147,21 @@ void main() {
     expect(saved.timeTo, '09:30');
     expect(m.isPriority, isFalse); // v17's default
     expect(saved.isPriority, isTrue);
+
+    // v19: "same day every day" is off by default, saves, and repeats the
+    // latest earlier plan with indicator blocks.
+    final cfg = await repo.userConfig.getConfig();
+    expect(cfg.sameDayEveryDay, isFalse);
+    await repo.userConfig.saveConfig(cfg.copyWith(sameDayEveryDay: true));
+    expect((await repo.userConfig.getConfig()).sameDayEveryDay, isTrue);
+    final now = DateTime.now();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final same = await repo.dayPlan.getSameDayReference(tomorrow, null);
+    expect(same?.id, plan.id);
+    // No plan with that template: any template will do.
+    final other = await repo.dayPlan.getSameDayReference(tomorrow, 99);
+    expect(other?.id, plan.id);
+    // Never the day itself.
+    expect(await repo.dayPlan.getSameDayReference(now, null), isNull);
   });
 }

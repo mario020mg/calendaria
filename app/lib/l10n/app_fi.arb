@@ -719,5 +719,7 @@
   "whenCustom": "Omat kellonajat",
   "indicatorWhenTooShort": "Nämä tunnit ovat lyhyempiä kuin yksi toisto.",
   "indicatorPriority": "Tärkeä tässä tavoitteessa",
-  "indicatorPriorityHint": "Se tulee ennen tavoitteen muita mittareita ja käyttää ensin sen vapaan ajan. Muut tavoitteet eivät muutu."
+  "indicatorPriorityHint": "Se tulee ennen tavoitteen muita mittareita ja käyttää ensin sen vapaan ajan. Muut tavoitteet eivät muutu.",
+  "settingsSameDay": "Sama päivä joka päivä",
+  "settingsSameDayHint": "Uudet suunnitelmat pitävät jokaisen mittarin samaan aikaan kuin viime samankaltaisena päivänä. Kun yksi valmistuu, toinen saman tavoitteen mittari tulee sen tilalle."
 }

@@ -2582,4 +2582,11 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'See tuleb enne selle eesmärgi teisi näitajaid ja kasutab esimesena selle vaba aega. Teised eesmärgid ei muutu.';
+
+  @override
+  String get settingsSameDay => 'Iga päev sama';
+
+  @override
+  String get settingsSameDayHint =>
+      'Uued plaanid hoiavad iga näitaja samal ajal nagu sinu viimasel sarnasel päeval. Kui üks saab valmis, võtab selle koha sama eesmärgi teine näitaja.';
 }

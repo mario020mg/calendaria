@@ -2579,4 +2579,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'It goes before this goal\'s other indicators and uses the goal\'s free time first. Other goals are not affected.';
+
+  @override
+  String get settingsSameDay => 'Same day every day';
+
+  @override
+  String get settingsSameDayHint =>
+      'New plans keep each indicator at the same time as your last similar day. When one is finished, another from its goal takes its place.';
 }

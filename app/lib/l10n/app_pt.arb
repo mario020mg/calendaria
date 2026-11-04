@@ -719,5 +719,7 @@
   "whenCustom": "Horas específicas",
   "indicatorWhenTooShort": "Estas horas são mais curtas do que uma repetição.",
   "indicatorPriority": "Prioridade neste objetivo",
-  "indicatorPriorityHint": "Vem antes dos outros indicadores deste objetivo e usa primeiro o seu tempo livre. Os outros objetivos não mudam."
+  "indicatorPriorityHint": "Vem antes dos outros indicadores deste objetivo e usa primeiro o seu tempo livre. Os outros objetivos não mudam.",
+  "settingsSameDay": "O mesmo dia todos os dias",
+  "settingsSameDayHint": "Os novos planos mantêm cada indicador à mesma hora do seu último dia semelhante. Quando um termina, outro do mesmo objetivo fica no seu lugar."
 }

@@ -719,5 +719,7 @@
   "whenCustom": "Pasirinktos valandos",
   "indicatorWhenTooShort": "Šios valandos trumpesnės už vieną pakartojimą.",
   "indicatorPriority": "Prioritetas šiame tiksle",
-  "indicatorPriorityHint": "Eina prieš kitus šio tikslo rodiklius ir pirmas naudoja jo laisvą laiką. Kiti tikslai nesikeičia."
+  "indicatorPriorityHint": "Eina prieš kitus šio tikslo rodiklius ir pirmas naudoja jo laisvą laiką. Kiti tikslai nesikeičia.",
+  "settingsSameDay": "Kasdien ta pati diena",
+  "settingsSameDayHint": "Nauji planai kiekvieną rodiklį palieka tuo pačiu laiku kaip paskutinę panašią dieną. Kai vienas baigiamas, jo vietą užima kitas to paties tikslo rodiklis."
 }

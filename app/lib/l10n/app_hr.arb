@@ -719,5 +719,7 @@
   "whenCustom": "Odabrani sati",
   "indicatorWhenTooShort": "Ovi su sati kraći od jednog ponavljanja.",
   "indicatorPriority": "Prioritet u ovom cilju",
-  "indicatorPriorityHint": "Ide prije ostalih pokazatelja ovog cilja i prvi koristi njegovo slobodno vrijeme. Ostali ciljevi se ne mijenjaju."
+  "indicatorPriorityHint": "Ide prije ostalih pokazatelja ovog cilja i prvi koristi njegovo slobodno vrijeme. Ostali ciljevi se ne mijenjaju.",
+  "settingsSameDay": "Svaki dan isti",
+  "settingsSameDayHint": "Novi planovi drže svaki pokazatelj u isto vrijeme kao vaš zadnji sličan dan. Kad je jedan gotov, njegovo mjesto preuzima drugi iz istog cilja."
 }

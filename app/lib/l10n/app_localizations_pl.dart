@@ -2610,4 +2610,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Idzie przed innymi wskaźnikami tego celu i jako pierwszy korzysta z jego wolnego czasu. Inne cele się nie zmieniają.';
+
+  @override
+  String get settingsSameDay => 'Codziennie tak samo';
+
+  @override
+  String get settingsSameDayHint =>
+      'Nowe plany zostawiają każdy wskaźnik o tej samej porze co w ostatni podobny dzień. Gdy jeden się skończy, jego miejsce zajmuje inny z tego samego celu.';
 }

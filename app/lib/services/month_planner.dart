@@ -246,6 +246,10 @@ class MonthPlanner {
           now: moment,
           locale: locale,
           busyBlocks: await CalendarSyncService.instance.busyBlocksFor(date),
+          // The days just planned here are saved, so each follows the last.
+          sameDayAs: cfg.sameDayEveryDay
+              ? await _dayPlanDao.getSameDayReference(date, template?.id)
+              : null,
         );
         plan = await _dayPlanDao.savePlan(
           AiService.buildLocalPlan(ctx: ctx, cfg: cfg).copyWith(

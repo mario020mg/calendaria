@@ -2596,4 +2596,11 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Se tulee ennen tavoitteen muita mittareita ja käyttää ensin sen vapaan ajan. Muut tavoitteet eivät muutu.';
+
+  @override
+  String get settingsSameDay => 'Sama päivä joka päivä';
+
+  @override
+  String get settingsSameDayHint =>
+      'Uudet suunnitelmat pitävät jokaisen mittarin samaan aikaan kuin viime samankaltaisena päivänä. Kun yksi valmistuu, toinen saman tavoitteen mittari tulee sen tilalle.';
 }

@@ -2586,4 +2586,11 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Jde před ostatní ukazatele tohoto cíle a jako první využívá jeho volný čas. Ostatní cíle se nemění.';
+
+  @override
+  String get settingsSameDay => 'Každý den stejný';
+
+  @override
+  String get settingsSameDayHint =>
+      'Nové plány nechávají každý ukazatel ve stejný čas jako váš poslední podobný den. Když je jeden hotový, nahradí ho jiný ze stejného cíle.';
 }

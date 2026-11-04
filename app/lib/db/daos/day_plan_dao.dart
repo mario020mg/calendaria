@@ -378,6 +378,30 @@ class DayPlanDao {
     };
   }
 
+  /// The plan "same day every day" repeats for [date]: the latest one before
+  /// it with indicator blocks, made with the same week template ([templateId],
+  /// null = none) if there is one, so a work day follows a work day; otherwise
+  /// the latest of any template.
+  Future<DayPlan?> getSameDayReference(DateTime date, int? templateId) async {
+    final d = await _appDb.db;
+    Future<String?> latest(String extra, List<Object?> args) async {
+      final rows = await d.rawQuery('''
+        SELECT p.target_date AS day FROM day_plans p
+        WHERE p.target_date < ? AND p.deleted = 0 $extra AND EXISTS (
+          SELECT 1 FROM day_blocks b WHERE b.plan_id = p.id AND b.deleted = 0
+            AND b.metric_id IS NOT NULL)
+        ORDER BY p.target_date DESC LIMIT 1
+      ''', [date.toIso8601String().substring(0, 10), ...args]);
+      return rows.isEmpty ? null : rows.first['day'] as String;
+    }
+
+    final day = await (templateId == null
+            ? latest('AND p.template_id IS NULL', const [])
+            : latest('AND p.template_id = ?', [templateId])) ??
+        await latest('', const []);
+    return day == null ? null : getPlanForDate(DateTime.parse(day));
+  }
+
   Future<List<DayPlan>> getRecentPlans({int limit = 7}) async {
     final d = await _appDb.db;
     final today = DateTime.now().toIso8601String().substring(0, 10);

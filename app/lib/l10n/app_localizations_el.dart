@@ -2614,4 +2614,11 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Μπαίνει πριν από τους άλλους δείκτες του στόχου και χρησιμοποιεί πρώτος τον ελεύθερο χρόνο του. Οι άλλοι στόχοι δεν αλλάζουν.';
+
+  @override
+  String get settingsSameDay => 'Η ίδια μέρα κάθε μέρα';
+
+  @override
+  String get settingsSameDayHint =>
+      'Τα νέα πλάνα κρατούν κάθε δείκτη την ίδια ώρα με την τελευταία παρόμοια μέρα σας. Όταν ένας τελειώσει, τη θέση του παίρνει άλλος από τον στόχο.';
 }

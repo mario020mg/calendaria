@@ -2595,4 +2595,11 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get indicatorPriorityHint =>
       'Eina prieš kitus šio tikslo rodiklius ir pirmas naudoja jo laisvą laiką. Kiti tikslai nesikeičia.';
+
+  @override
+  String get settingsSameDay => 'Kasdien ta pati diena';
+
+  @override
+  String get settingsSameDayHint =>
+      'Nauji planai kiekvieną rodiklį palieka tuo pačiu laiku kaip paskutinę panašią dieną. Kai vienas baigiamas, jo vietą užima kitas to paties tikslo rodiklis.';
 }
