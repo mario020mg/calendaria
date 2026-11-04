@@ -13,6 +13,7 @@ import '../db/daos/objective_dao.dart';
 import '../db/daos/user_config_dao.dart';
 import '../db/daos/week_template_dao.dart';
 import '../l10n/l10n.dart';
+import '../models/goal_palette.dart';
 import '../models/models.dart';
 
 import '../services/ai_service.dart';
@@ -38,6 +39,9 @@ import 'upcoming_months_screen.dart';
 // ═══════════════════════════════════════════════════════════════════════════════
 // TODAY SCREEN
 // ═══════════════════════════════════════════════════════════════════════════════
+
+/// The goal and indicator a plan block belongs to (through its `metricId`).
+typedef GoalIndicator = ({Objective objective, Metric metric});
 
 class TodayScreen extends StatefulWidget {
   final DayPlanDao? dayPlanDao;
@@ -71,6 +75,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   bool _reasoningExpanded = false;
   bool _warningsDismissed = false;
   Set<int> _doneBlocks = {}; // indices of completed blocks
+  // Indicator id → its goal and indicator, built in _load() from the loaded
+  // objectives, so each block's owner is a map lookup (no query per block).
+  Map<int, GoalIndicator> _goalByMetric = const {};
   // Meetings from the user's own calendars on _selectedDate, shown read-only
   // in the timeline. Empty while read sync is off.
   List<ExternalBusyBlock> _busy = const [];
@@ -188,6 +195,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     final date = _selectedDate;
     try {
       final plan = await _dayPlanDao.getPlanForDate(_selectedDate);
+      final goalByMetric = await _loadGoalIndex();
       // A newer date change started its own load; drop this stale result.
       if (!DateUtils.isSameDay(date, _selectedDate)) return;
       if (mounted) {
@@ -195,6 +203,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           _plan = plan;
           _loading = false;
           _doneBlocks = _doneIndicesOf(plan);
+          _goalByMetric = goalByMetric;
           _animateNewTiles = false;
         });
         // Today with no plan yet: the past days are answered first.
@@ -209,6 +218,32 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       }
     }
     _loadBusy(date);
+  }
+
+  /// Every indicator of every goal, keyed by the indicator's id. A failed
+  /// read leaves the timeline without goal names, not without its plan.
+  Future<Map<int, GoalIndicator>> _loadGoalIndex() async {
+    try {
+      final index = <int, GoalIndicator>{};
+      for (final o in await _objectiveDao.getObjectives()) {
+        for (final m in o.metrics) {
+          final id = m.id;
+          if (id != null) index[id] = (objective: o, metric: m);
+        }
+      }
+      return index;
+    } catch (e) {
+      debugPrint('TodayScreen._loadGoalIndex failed: $e');
+      return const {};
+    }
+  }
+
+  /// The goal and indicator [block] belongs to, or null for a block with no
+  /// `metricId` and for a free block.
+  GoalIndicator? _goalFor(DayBlock block) {
+    final id = block.metricId;
+    if (block.isFree || id == null) return null;
+    return _goalByMetric[id];
   }
 
   /// Loads [date]'s meetings for the timeline. busyBlocksFor makes no
@@ -1771,6 +1806,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 // every other block is the plan's own.
                 final idx = item.index!;
                 final block = item.block!;
+                final goal = _goalFor(block);
 
                 // The block a widget tap opened is outlined for a moment.
                 Widget outlined(Widget tile) => idx != _highlightIndex
@@ -1790,6 +1826,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                     block: block,
                     isDone: _doneBlocks.contains(idx),
                     height: height,
+                    goalColor: goal == null
+                        ? null
+                        : goalColorOf(goal.objective.color),
+                    goalName: goal?.objective.name,
+                    indicatorName: goal?.metric.name,
                     onToggleDone: () {
                       if (!_isViewingToday) {
                         _showInfo(context.l10n.onlyTodayBlocks);

@@ -42,6 +42,12 @@ class TimelineBlock extends StatelessWidget {
   /// "Move to later": replans the rest of the day with the app's rules.
   final VoidCallback onMoveLater;
 
+  /// The owning goal's color, name and indicator name; all null for a block
+  /// with no goal (and for a free block).
+  final Color? goalColor;
+  final String? goalName;
+  final String? indicatorName;
+
   const TimelineBlock({
     super.key,
     required this.block,
@@ -50,6 +56,9 @@ class TimelineBlock extends StatelessWidget {
     required this.onToggleDone,
     required this.onQuickAdjust,
     required this.onMoveLater,
+    this.goalColor,
+    this.goalName,
+    this.indicatorName,
   });
 
   static double _vPad(bool compact) => compact ? 4 : 8;
