@@ -103,39 +103,52 @@ class ExternalEventBlock extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      children: [
-                        Text(
-                          time,
-                          style: const TextStyle(
-                            fontSize: _kFontSize,
-                            height: _kLineHeight,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF6E7684),
-                            fontFeatures: [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const Icon(Icons.event_busy, size: 14, color: kAccent),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: _kFontSize,
-                              height: _kLineHeight,
-                              fontWeight: FontWeight.w600,
-                              fontStyle: FontStyle.italic,
-                              color: Color(0xFFB4BAC6),
+                    LayoutBuilder(
+                      builder: (context, constraints) => Row(
+                        children: [
+                          // One line, ellipsised: the row is clipped to the height
+                          // heightFor() measured, so a wrapped time would be cut.
+                          // Capped at half the row, with no flex, so the title
+                          // (the only Expanded) keeps all the remaining space.
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                                maxWidth: constraints.maxWidth * 0.5),
+                            child: Text(
+                              time,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: _kFontSize,
+                                height: _kLineHeight,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF6E7684),
+                                fontFeatures: [FontFeature.tabularFigures()],
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                        const Icon(Icons.lock_outline,
-                            size: 12, color: Color(0xFF555C68)),
-                      ],
+                          const SizedBox(width: 8),
+                          const Icon(Icons.event_busy,
+                              size: 14, color: kAccent),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: _kFontSize,
+                                height: _kLineHeight,
+                                fontWeight: FontWeight.w600,
+                                fontStyle: FontStyle.italic,
+                                color: Color(0xFFB4BAC6),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          const Icon(Icons.lock_outline,
+                              size: 12, color: Color(0xFF555C68)),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: _kLineGap),
                     Text(

@@ -216,8 +216,11 @@ class ObjectiveCard extends StatelessWidget {
                 const SizedBox(height: 4),
 
                 // ── Row 2: % of goal + days left ──────────────────────
+                // A Wrap, so at large text scale "days left" moves to its own
+                // line on a narrow card instead of splitting mid-phrase.
                 ExcludeSemantics(
-                  child: Row(
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       // Counts from the old % to the new one with the bar.
                       AnimatedFraction(
@@ -230,25 +233,29 @@ class ObjectiveCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        l.ofGoal,
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(color: cs.onSurfaceVariant),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 4),
+                        child: Text(
+                          l.ofGoal,
+                          style: theme.textTheme.bodySmall
+                              ?.copyWith(color: cs.onSurfaceVariant),
+                        ),
                       ),
-                      if (daysLeft != null) ...[
-                        const SizedBox(width: 8),
-                        Text(
-                          '· ${l.daysCount(daysLeft)}',
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color:
-                                daysLeft <= 7 ? cs.error : cs.onSurfaceVariant,
-                            fontWeight: daysLeft <= 7
-                                ? FontWeight.w600
-                                : FontWeight.normal,
+                      if (daysLeft != null)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: Text(
+                            '· ${l.daysCount(daysLeft)}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: daysLeft <= 7
+                                  ? cs.error
+                                  : cs.onSurfaceVariant,
+                              fontWeight: daysLeft <= 7
+                                  ? FontWeight.w600
+                                  : FontWeight.normal,
+                            ),
                           ),
                         ),
-                      ],
                     ],
                   ),
                 ),
@@ -288,29 +295,35 @@ class ObjectiveCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l.progressSpeed(speedLabel ?? ''),
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: speedColor,
-                            ),
-                          ),
-                          if (accelLabel != null) ...[
-                            const SizedBox(height: 2),
+                      // Flexible, so at large text scale on a narrow card
+                      // the texts wrap instead of overflowing the row.
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
                             Text(
-                              l.progressAcceleration(accelLabel),
+                              l.progressSpeed(speedLabel ?? ''),
+                              textAlign: TextAlign.end,
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
-                                color: accelColor,
+                                color: speedColor,
                               ),
                             ),
+                            if (accelLabel != null) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                l.progressAcceleration(accelLabel),
+                                textAlign: TextAlign.end,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: accelColor,
+                                ),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     ],
                   ),
