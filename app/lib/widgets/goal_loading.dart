@@ -34,13 +34,19 @@ class _GoalLoadingState extends State<GoalLoading>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Reduce motion: the star stands still; the messages still change.
-    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
-      _loop.stop();
+    // Reduce motion: the star rests at a fixed pose (the start of the loop)
+    // and the messages change without a fade; the messages still change.
+    if (_reduceMotion) {
+      _loop
+        ..stop()
+        ..value = 0;
     } else if (!_loop.isAnimating) {
       _loop.repeat();
     }
   }
+
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +96,9 @@ class _GoalLoadingState extends State<GoalLoading>
           if (messages.isEmpty) return const SizedBox.shrink();
           final text = messages[(snap.data ?? 0) % messages.length];
           return AnimatedSwitcher(
-            duration: const Duration(milliseconds: 400),
+            duration: _reduceMotion
+                ? Duration.zero
+                : const Duration(milliseconds: 400),
             child: Text(text,
                 key: ValueKey(text),
                 textAlign: TextAlign.center,
