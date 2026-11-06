@@ -154,137 +154,172 @@ class ObjectiveCard extends StatelessWidget {
         ? null
         : ObjectivePacing.isObjectiveOnTrack(objective, DateTime.now());
 
+    // One screen-reader node for the whole card: the name, the percent, days
+    // left, and the status and indicator chips as text. The chips and the
+    // name/percent/days rows are excluded below so nothing is read twice.
+    final outcomeText = switch (objective.outcome) {
+      ObjectiveOutcome.achieved => l.reviewAchievedChip,
+      ObjectiveOutcome.missed => l.reviewMissedChip,
+      null => l.reviewChip,
+    };
+    final label = [
+      objective.name,
+      '${(pct * 100).toStringAsFixed(0)}% ${l.ofGoal}',
+      if (daysLeft != null) l.daysCount(daysLeft),
+      if (onTrack != null) (onTrack ? l.onTrack : l.behind),
+      if (finished) outcomeText,
+      if (metricCount > 0) '${l.indicators}: $metricCount',
+    ].join(', ');
+
     // Same tint and border as every other goal-name box (goal_dot.dart).
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      color: goalTintOf(context, objective.color),
-      shape: goalBorderShape(objective.color),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ── Row 1: name + chevron ──────────────────────────────
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  GoalDot(color: objective.color),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      objective.name,
-                      style: theme.textTheme.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w600),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  Icon(Icons.chevron_right_rounded,
-                      size: 20, color: cs.onSurfaceVariant),
-                ],
-              ),
-
-              const SizedBox(height: 4),
-
-              // ── Row 2: % of goal + days left ──────────────────────
-              Row(
-                children: [
-                  // Counts from the old % to the new one with the bar.
-                  AnimatedFraction(
-                    value: pct,
-                    builder: (context, v) => Text(
-                      '${(v * 100).toStringAsFixed(0)}%',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: cs.primary,
+    return Semantics(
+      container: true,
+      button: onTap != null,
+      onTap: onTap,
+      label: label,
+      child: Card(
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        color: goalTintOf(context, objective.color),
+        shape: goalBorderShape(objective.color),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ── Row 1: name + chevron ──────────────────────────────
+                ExcludeSemantics(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      GoalDot(color: objective.color),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          objective.name,
+                          style: theme.textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ),
+                      Icon(Icons.chevron_right_rounded,
+                          size: 20, color: cs.onSurfaceVariant),
+                    ],
                   ),
-                  const SizedBox(width: 4),
-                  Text(
-                    l.ofGoal,
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: cs.onSurfaceVariant),
-                  ),
-                  if (daysLeft != null) ...[
-                    const SizedBox(width: 8),
-                    Text(
-                      '· ${l.daysCount(daysLeft)}',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: daysLeft <= 7 ? cs.error : cs.onSurfaceVariant,
-                        fontWeight:
-                            daysLeft <= 7 ? FontWeight.w600 : FontWeight.normal,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-
-              const SizedBox(height: 6),
-
-              // ── Progress bar ────────────────────────────────────────
-              AnimatedProgressBar(
-                value: pct,
-                backgroundColor: cs.surfaceContainerHighest,
-              ),
-
-              const SizedBox(height: 6),
-
-              // ── Row 3: status chips ────────────────────────────────
-              if (onTrack != null || finished || metricCount > 0)
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    if (finished) _OutcomeChip(objective: objective),
-                    if (onTrack != null) _StatusChip(onTrack: onTrack),
-                    if (metricCount > 0) _IndicatorBadge(count: metricCount),
-                  ],
                 ),
 
-              // ── Row 4: speed + acceleration ────────────────────────
-              if (speedLabel != null && (speed ?? 0) != 0 ||
-                  (acceleration ?? 0) != 0) ...[
                 const SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.progressSpeed(speedLabel ?? ''),
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: speedColor,
+
+                // ── Row 2: % of goal + days left ──────────────────────
+                ExcludeSemantics(
+                  child: Row(
+                    children: [
+                      // Counts from the old % to the new one with the bar.
+                      AnimatedFraction(
+                        value: pct,
+                        builder: (context, v) => Text(
+                          '${(v * 100).toStringAsFixed(0)}%',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: cs.primary,
                           ),
                         ),
-                        if (accelLabel != null) ...[
-                          const SizedBox(height: 2),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        l.ofGoal,
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: cs.onSurfaceVariant),
+                      ),
+                      if (daysLeft != null) ...[
+                        const SizedBox(width: 8),
+                        Text(
+                          '· ${l.daysCount(daysLeft)}',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color:
+                                daysLeft <= 7 ? cs.error : cs.onSurfaceVariant,
+                            fontWeight: daysLeft <= 7
+                                ? FontWeight.w600
+                                : FontWeight.normal,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 6),
+
+                // ── Progress bar ────────────────────────────────────────
+                Semantics(
+                  value: '${(pct * 100).toStringAsFixed(0)}%',
+                  child: AnimatedProgressBar(
+                    value: pct,
+                    backgroundColor: cs.surfaceContainerHighest,
+                  ),
+                ),
+
+                const SizedBox(height: 6),
+
+                // ── Row 3: status chips ────────────────────────────────
+                if (onTrack != null || finished || metricCount > 0)
+                  ExcludeSemantics(
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        if (finished) _OutcomeChip(objective: objective),
+                        if (onTrack != null) _StatusChip(onTrack: onTrack),
+                        if (metricCount > 0)
+                          _IndicatorBadge(count: metricCount),
+                      ],
+                    ),
+                  ),
+
+                // ── Row 4: speed + acceleration ────────────────────────
+                if (speedLabel != null && (speed ?? 0) != 0 ||
+                    (acceleration ?? 0) != 0) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            l.progressAcceleration(accelLabel),
+                            l.progressSpeed(speedLabel ?? ''),
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: accelColor,
+                              color: speedColor,
                             ),
                           ),
+                          if (accelLabel != null) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              l.progressAcceleration(accelLabel),
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: accelColor,
+                              ),
+                            ),
+                          ],
                         ],
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
+                RequiredPerDayList(
+                  daysLeft: daysLeft,
+                  // Only the current step of a step-by-step objective.
+                  metrics: objective.metricsToWorkOn,
+                )
               ],
-              RequiredPerDayList(
-                daysLeft: daysLeft,
-                // Only the current step of a step-by-step objective.
-                metrics: objective.metricsToWorkOn,
-              )
-            ],
+            ),
           ),
         ),
       ),
