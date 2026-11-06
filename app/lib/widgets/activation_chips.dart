@@ -56,6 +56,10 @@ class ActivationChips extends StatelessWidget {
           side: BorderSide(color: isSelected ? cs.primary : cs.outline),
           backgroundColor: cs.surfaceContainerHighest,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          // Keep the 48 dp tap target even where the theme or platform density
+          // would shrink it.
+          materialTapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: VisualDensity.standard,
         );
       }).toList(),
     );

@@ -5,7 +5,6 @@ import 'package:intl/intl.dart';
 import '../db/daos/day_plan_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
-import '../theme/app_theme.dart';
 import '../utils/number_input.dart';
 
 /// The goal blocks of [byDay] (`DayPlanDao.getUnconfirmedPastBlocks`) the
@@ -275,6 +274,8 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
           label: Text(text),
           selected: chosen,
           selectedColor: cs.primary.withAlpha(90),
+          materialTapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: VisualDensity.standard,
           onSelected: busy || _answeringAll ? null : (_) => _answer(b, outcome),
         ),
       );
@@ -374,7 +375,10 @@ class _RepsDialogState extends State<_RepsDialog> {
             final n = int.tryParse(v.text);
             return FilledButton(
               style: FilledButton.styleFrom(
-                  minimumSize: compactButtonSize, backgroundColor: cs.primary),
+                  minimumSize: const Size(64, 48),
+                  backgroundColor: cs.primary,
+                  tapTargetSize: MaterialTapTargetSize.padded,
+                  visualDensity: VisualDensity.standard),
               onPressed: n == null || n > widget.max
                   ? null
                   : () => Navigator.pop(context, n.toDouble()),

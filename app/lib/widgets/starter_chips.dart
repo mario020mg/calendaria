@@ -27,7 +27,12 @@ class StarterChips extends StatelessWidget {
           runSpacing: 8,
           children: [
             for (final (label, onTap) in items)
-              ActionChip(label: Text(label), onPressed: onTap),
+              ActionChip(
+                label: Text(label),
+                onPressed: onTap,
+                materialTapTargetSize: MaterialTapTargetSize.padded,
+                visualDensity: VisualDensity.standard,
+              ),
           ],
         ),
       ],

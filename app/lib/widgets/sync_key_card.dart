@@ -120,8 +120,7 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
                       padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
                       child: Wrap(spacing: 8, children: [
                         ElevatedButton(
-                            onPressed: () =>
-                                _openDialog(account, create: true),
+                            onPressed: () => _openDialog(account, create: true),
                             child: Text(l.syncKeyCreate)),
                         TextButton(
                             onPressed: () =>
@@ -212,6 +211,11 @@ class _SyncKeyDialogState extends State<_SyncKeyDialog> {
                 suffixIcon: widget.create
                     ? IconButton(
                         tooltip: l.syncKeyCopy,
+                        constraints:
+                            const BoxConstraints(minWidth: 48, minHeight: 48),
+                        visualDensity: VisualDensity.standard,
+                        style: IconButton.styleFrom(
+                            tapTargetSize: MaterialTapTargetSize.padded),
                         icon: const Icon(Icons.copy),
                         onPressed: () async {
                           final messenger = ScaffoldMessenger.of(context);

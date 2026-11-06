@@ -20,6 +20,8 @@ class TimelineBlock extends StatelessWidget {
   static const double _kTimeGap = 8;
   static const double _kIconGap = 6;
   static const double _kToggleGap = 8;
+  // Minimum tap target for the done toggle (Material's 48 dp).
+  static const double _kToggleHit = 48;
   static const double _kStackedGap = 2;
   // Below this much room beside the time and icon (a narrow screen or a
   // large system font), the title moves to its own line under them.
@@ -198,17 +200,16 @@ class TimelineBlock extends StatelessWidget {
   }) {
     final caption = _goalCaption(goalName, indicatorName);
     double need(bool compact) {
-      final toggle = _toggleSize(compact);
       final contentWidth = width -
           _kOuterLeft -
           _kBorderWidth -
           2 * _kHPad -
-          (block.isFree ? 0 : _kToggleGap + toggle);
+          (block.isFree ? 0 : _kToggleGap + _kToggleHit);
       var content = _textHeight(context, block, contentWidth);
       if (caption != null) {
         content += _captionHeight(context, caption, contentWidth);
       }
-      if (!block.isFree && toggle > content) content = toggle;
+      if (!block.isFree && _kToggleHit > content) content = _kToggleHit;
       return content + 2 * _vPad(compact) + _kOuterBottom;
     }
 
@@ -354,27 +355,35 @@ class TimelineBlock extends StatelessWidget {
                           label: context.l10n.blockMarkDone,
                           onTap: onToggleDone,
                           child: GestureDetector(
+                            // The whole 48 dp square is the target, not just
+                            // the drawn circle.
+                            behavior: HitTestBehavior.opaque,
                             onTap: onToggleDone,
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              width: toggleSize,
-                              height: toggleSize,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: isDone
-                                    ? color.withAlpha(200)
-                                    : Colors.transparent,
-                                border: Border.all(
-                                  color: isDone ? color : cs.outline,
-                                  width: 1.5,
+                            child: SizedBox.square(
+                              dimension: _kToggleHit,
+                              child: Center(
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 200),
+                                  width: toggleSize,
+                                  height: toggleSize,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: isDone
+                                        ? color.withAlpha(200)
+                                        : Colors.transparent,
+                                    border: Border.all(
+                                      color: isDone ? color : cs.outline,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: isDone
+                                      ? ExcludeSemantics(
+                                          child: Icon(Icons.check,
+                                              size: toggleSize * 0.6,
+                                              color: cs.onPrimary))
+                                      : null,
                                 ),
                               ),
-                              child: isDone
-                                  ? ExcludeSemantics(
-                                      child: Icon(Icons.check,
-                                          size: toggleSize * 0.6,
-                                          color: cs.onPrimary))
-                                  : null,
                             ),
                           ),
                         ),
