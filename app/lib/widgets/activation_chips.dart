@@ -27,39 +27,52 @@ class ActivationChips extends StatelessWidget {
         final minPct = (l.min * 100).round();
         final maxPct = (l.max * 100).round();
 
-        return FilterChip(
-          label: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l.localized(context.l10n),
-                  style: TextStyle(
-                    color: isSelected ? cs.onPrimary : cs.onSurfaceVariant,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  )),
-              Text(
-                '$minPct–$maxPct% · ${minH}h–${maxH}h',
-                style: TextStyle(
-                  color: isSelected
-                      ? cs.onPrimary.withAlpha(180)
-                      : cs.onSurfaceVariant.withValues(alpha: 0.6),
-                  fontSize: 10,
-                ),
-              ),
-            ],
-          ),
+        return Semantics(
           selected: isSelected,
-          onSelected: (_) => onChanged(l),
-          selectedColor: cs.primary,
-          checkmarkColor: cs.onPrimary,
-          side: BorderSide(color: isSelected ? cs.primary : cs.outline),
-          backgroundColor: cs.surfaceContainerHighest,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          // Keep the 48 dp tap target even where the theme or platform density
-          // would shrink it.
-          materialTapTargetSize: MaterialTapTargetSize.padded,
-          visualDensity: VisualDensity.standard,
+          child: FilterChip(
+            label: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l.localized(context.l10n),
+                    style: TextStyle(
+                      color: isSelected ? cs.onPrimary : cs.onSurfaceVariant,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    )),
+                Text(
+                  '$minPct–$maxPct% · ${minH}h–${maxH}h',
+                  style: TextStyle(
+                    color: isSelected
+                        ? cs.onPrimary.withAlpha(180)
+                        : cs.onSurfaceVariant.withValues(alpha: 0.6),
+                    fontSize: 10,
+                  ),
+                ),
+              ],
+            ),
+            selected: isSelected,
+            onSelected: (_) => onChanged(l),
+            selectedColor: cs.primary,
+            checkmarkColor: cs.onPrimary,
+            // Selected: 2 dp primary border plus a check icon, so the state
+            // does not rest on colour alone. Keyboard focus: 3 dp primary ring.
+            side: WidgetStateBorderSide.resolveWith((states) {
+              if (states.contains(WidgetState.focused)) {
+                return BorderSide(color: cs.primary, width: 3);
+              }
+              return BorderSide(
+                  color: isSelected ? cs.primary : cs.outline,
+                  width: isSelected ? 2 : 1);
+            }),
+            showCheckmark: true,
+            backgroundColor: cs.surfaceContainerHighest,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            // Keep the 48 dp tap target even where the theme or platform density
+            // would shrink it.
+            materialTapTargetSize: MaterialTapTargetSize.padded,
+            visualDensity: VisualDensity.standard,
+          ),
         );
       }).toList(),
     );
