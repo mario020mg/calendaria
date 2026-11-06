@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../utils/number_input.dart';
 import 'animated_progress.dart';
 import 'goal_dot.dart';
+import '../theme/app_metrics.dart';
 
 /// Compact card shown in the Objectives list.
 ///
@@ -180,14 +181,16 @@ class ObjectiveCard extends StatelessWidget {
       onTap: onTap,
       label: label,
       child: Card(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        margin: const EdgeInsets.symmetric(
+            horizontal: AppSpace.lg, vertical: AppSpace.sm),
         color: goalTintOf(context, objective.color),
-        shape: goalBorderShape(objective.color),
+        shape: goalBorderShape(objective.color, radius: AppRadius.card),
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.card),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+            padding: const EdgeInsets.fromLTRB(
+                AppSpace.lg, AppSpace.md, AppSpace.md, AppSpace.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -197,7 +200,7 @@ class ObjectiveCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       GoalDot(color: objective.color),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppSpace.sm),
                       Expanded(
                         child: Text(
                           objective.name,
@@ -213,7 +216,7 @@ class ObjectiveCard extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpace.xs),
 
                 // ── Row 2: % of goal + days left ──────────────────────
                 // A Wrap, so at large text scale "days left" moves to its own
@@ -234,7 +237,7 @@ class ObjectiveCard extends StatelessWidget {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(left: 4),
+                        padding: const EdgeInsets.only(left: AppSpace.xs),
                         child: Text(
                           l.ofGoal,
                           style: theme.textTheme.bodySmall
@@ -243,7 +246,7 @@ class ObjectiveCard extends StatelessWidget {
                       ),
                       if (daysLeft != null)
                         Padding(
-                          padding: const EdgeInsets.only(left: 8),
+                          padding: const EdgeInsets.only(left: AppSpace.sm),
                           child: Text(
                             '· ${l.daysCount(daysLeft)}',
                             style: theme.textTheme.bodySmall?.copyWith(
@@ -260,7 +263,7 @@ class ObjectiveCard extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSpace.sm),
 
                 // ── Progress bar ────────────────────────────────────────
                 Semantics(
@@ -271,7 +274,7 @@ class ObjectiveCard extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSpace.sm),
 
                 // ── Row 3: status chips ────────────────────────────────
                 if (onTrack != null || finished || metricCount > 0)
@@ -291,7 +294,7 @@ class ObjectiveCard extends StatelessWidget {
                 // ── Row 4: speed + acceleration ────────────────────────
                 if (speedLabel != null && (speed ?? 0) != 0 ||
                     (acceleration ?? 0) != 0) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpace.xs),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -311,7 +314,7 @@ class ObjectiveCard extends StatelessWidget {
                               ),
                             ),
                             if (accelLabel != null) ...[
-                              const SizedBox(height: 2),
+                              const SizedBox(height: AppSpace.xs),
                               Text(
                                 l.progressAcceleration(accelLabel),
                                 textAlign: TextAlign.end,
@@ -375,7 +378,7 @@ class RequiredPerDayList extends StatelessWidget {
     if (items.isEmpty) return const SizedBox.shrink();
 
     return Padding(
-      padding: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.only(top: AppSpace.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -387,7 +390,7 @@ class RequiredPerDayList extends StatelessWidget {
               color: cs.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpace.xs),
           ...items.map(
             (e) => Text(
               e,
@@ -413,10 +416,11 @@ class _StatusChip extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final color = onTrack ? cs.primary : cs.error;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.sm, vertical: AppSpace.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(
         onTrack ? context.l10n.onTrack : context.l10n.behind,
@@ -456,16 +460,17 @@ class _OutcomeChip extends StatelessWidget {
       null => (l.reviewChip, Icons.touch_app_outlined, cs.primary),
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.sm, vertical: AppSpace.xs),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 12, color: color),
-          const SizedBox(width: 3),
+          const SizedBox(width: AppSpace.xs),
           Text(
             text,
             style: TextStyle(
@@ -490,16 +495,17 @@ class _IndicatorBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpace.sm, vertical: AppSpace.xs),
       decoration: BoxDecoration(
         color: cs.secondaryContainer,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.flag_outlined, size: 11, color: cs.onSecondaryContainer),
-          const SizedBox(width: 3),
+          const SizedBox(width: AppSpace.xs),
           Text(
             '$count',
             style: TextStyle(

@@ -5,6 +5,7 @@ import '../l10n/l10n.dart';
 import '../services/auth_service.dart';
 import '../services/sync_crypto.dart';
 import 'sync_status_row.dart';
+import '../theme/app_metrics.dart';
 
 /// Settings' "Sync encryption" card: create the sync key on the first
 /// device (a generated recovery code, or the user's own passphrase), enter
@@ -99,7 +100,8 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
   Widget _errorRow() => _error == null
       ? const SizedBox.shrink()
       : Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          padding: const EdgeInsets.fromLTRB(
+              AppSpace.lg, 0, AppSpace.lg, AppSpace.sm),
           child: SyncStatusRow(
             leading: const Icon(Icons.error_outline),
             text: _error!,
@@ -155,7 +157,8 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
                     ),
                     _errorRow(),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                      padding: const EdgeInsets.fromLTRB(
+                          AppSpace.sm, 0, AppSpace.sm, AppSpace.sm),
                       child: Wrap(spacing: 8, children: [
                         ElevatedButton(
                             onPressed: () => _openDialog(account, create: true),
@@ -181,7 +184,8 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
                   ),
                   if (!info.persisted)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                      padding: const EdgeInsets.fromLTRB(
+                          AppSpace.lg, 0, AppSpace.lg, AppSpace.sm),
                       child: SyncStatusRow(
                         leading: const Icon(Icons.warning_amber_rounded),
                         text: l.syncKeyMemoryOnly,
@@ -190,7 +194,8 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
                     ),
                   _errorRow(),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                    padding: const EdgeInsets.fromLTRB(
+                        AppSpace.sm, 0, AppSpace.sm, AppSpace.sm),
                     child: TextButton(
                       style: TextButton.styleFrom(foregroundColor: cs.error),
                       onPressed: _remove,
@@ -242,7 +247,7 @@ class _SyncKeyDialogState extends State<_SyncKeyDialog> {
             Text(widget.create
                 ? l.syncKeyCreateIntro(SyncCrypto.minPassphrase)
                 : l.syncKeyEnterIntro),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpace.md),
             TextField(
               controller: _ctrl,
               autocorrect: false,

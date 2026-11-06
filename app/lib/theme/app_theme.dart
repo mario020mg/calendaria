@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'app_metrics.dart';
+
 // ── Palette ───────────────────────────────────────────────────────────────────
 
 class AppColors {
@@ -171,7 +173,7 @@ ThemeData aiCalendarTheme() {
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.card),
         side: const BorderSide(color: AppColors.outline, width: 1),
       ),
       margin: EdgeInsets.zero,

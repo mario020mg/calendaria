@@ -6,6 +6,7 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/duration_format.dart';
 import '../utils/number_input.dart';
+import '../theme/app_metrics.dart';
 
 /// "Plan de hoy": the steps a day plan was worked out in (see
 /// [PlanBreakdown]) — time available, reps due, time they take, events,
@@ -35,11 +36,12 @@ class _PlanBreakdownCardState extends State<PlanBreakdownCard> {
     final cs = Theme.of(context).colorScheme;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      padding:
+          const EdgeInsets.fromLTRB(AppSpace.lg, AppSpace.md, AppSpace.lg, 0),
       child: Container(
         decoration: BoxDecoration(
           color: cs.surface,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.card),
           border: Border.all(
             color: over > 0 ? cs.error.withAlpha(80) : cs.outlineVariant,
           ),
@@ -48,20 +50,20 @@ class _PlanBreakdownCardState extends State<PlanBreakdownCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             InkWell(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.card),
               onTap: () => setState(() => _expanded = !_expanded),
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpace.lg, vertical: AppSpace.md),
                 child: Row(children: [
                   const Text('🧮', style: TextStyle(fontSize: 14)),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: AppSpace.sm),
                   Text(l.breakdownTitle,
                       style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: _muted(cs))),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSpace.md),
                   Expanded(
                     child: Text(
                       over > 0
@@ -84,7 +86,8 @@ class _PlanBreakdownCardState extends State<PlanBreakdownCard> {
             ),
             if (_expanded)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                padding: const EdgeInsets.fromLTRB(
+                    AppSpace.lg, 0, AppSpace.lg, AppSpace.lg),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: _steps(context, b),
@@ -145,7 +148,7 @@ class _PlanBreakdownCardState extends State<PlanBreakdownCard> {
               '${f.description.isEmpty ? '' : '${f.description} '}'
               '(${formatMinutes(f.minutes)})',
       ]),
-      const SizedBox(height: 4),
+      const SizedBox(height: AppSpace.xs),
       _result(context, b),
     ];
   }
@@ -162,7 +165,7 @@ class _PlanBreakdownCardState extends State<PlanBreakdownCard> {
       BuildContext context, String n, String title, List<String> lines) {
     final cs = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: AppSpace.md),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -185,7 +188,7 @@ class _PlanBreakdownCardState extends State<PlanBreakdownCard> {
                         color: _muted(cs))),
                 for (final l in lines)
                   Padding(
-                    padding: const EdgeInsets.only(top: 2),
+                    padding: const EdgeInsets.only(top: AppSpace.xs),
                     child: Text(l,
                         style: TextStyle(
                             fontSize: 12,
@@ -220,7 +223,7 @@ class _PlanBreakdownCardState extends State<PlanBreakdownCard> {
             children: [
               Text(free,
                   style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
-              const SizedBox(height: 2),
+              const SizedBox(height: AppSpace.xs),
               Text(
                 over > 0
                     ? '⚠️ ${l.breakdownNotEnough(formatMinutes(over))}'

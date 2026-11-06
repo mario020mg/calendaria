@@ -9,6 +9,10 @@
   (amber) and `severe` (orange). Read it with `AppStatusColors.of(context)`.
   Danger is `colorScheme.error`; secondary text is `onSurfaceVariant`.
   Widgets should not hold status hex values of their own.
+- `app_metrics.dart` — `AppSpace` (spacing scale: 4, 8, 12, 16 dp) and
+  `AppRadius` (`card` 16, `control` 12, `pill` 20). Every card uses
+  `AppRadius.card` through the theme's `CardTheme`, so cards share one shape.
+  Use these instead of literal `EdgeInsets`, `SizedBox` and `BorderRadius` values.
 - `aiCalendarTheme()` — builds the `ThemeData` passed to `MaterialApp` in
   `main.dart`, derived from `AppColors`. It also sets the one
   `pageTransitionsTheme` (zoom transition on every platform) that all

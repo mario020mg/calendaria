@@ -5,6 +5,7 @@ import '../l10n/l10n.dart';
 import '../services/calendar_engine/objective_difficulty.dart';
 import '../theme/app_theme.dart';
 import '../utils/duration_format.dart';
+import '../theme/app_metrics.dart';
 
 /// "Dificultad": how hard it is to reach every objective (see
 /// [ObjectiveDifficulty]), with the three numbers it comes from.
@@ -51,10 +52,10 @@ class DifficultyCard extends StatelessWidget {
         theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant);
 
     Widget row(IconData icon, String text) => Padding(
-          padding: const EdgeInsets.only(top: 6),
+          padding: const EdgeInsets.only(top: AppSpace.sm),
           child: Row(children: [
             Icon(icon, size: 16, color: cs.onSurfaceVariant),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpace.sm),
             Expanded(child: Text(text, style: muted)),
           ]),
         );
@@ -65,13 +66,14 @@ class DifficultyCard extends StatelessWidget {
         : l.difficultyEvents(r.eventCount);
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      margin: const EdgeInsets.symmetric(
+          horizontal: AppSpace.lg, vertical: AppSpace.sm),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.card),
         side: BorderSide(color: color.withValues(alpha: 0.5)),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpace.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -81,11 +83,11 @@ class DifficultyCard extends StatelessWidget {
                       ?.copyWith(fontWeight: FontWeight.w600)),
               const Spacer(),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpace.md, vertical: AppSpace.xs),
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
                 child: Text(
                   r.level.localized(l),
@@ -97,9 +99,9 @@ class DifficultyCard extends StatelessWidget {
                 ),
               ),
             ]),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpace.sm),
             Text(_summary(context), style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpace.xs),
             row(Icons.timer_outlined,
                 l.difficultyNeededPerDay(formatMinutes(r.neededMinutesPerDay))),
             row(Icons.event_available_outlined,

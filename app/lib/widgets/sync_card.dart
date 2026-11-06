@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../l10n/l10n.dart';
 import '../services/sync_service.dart';
 import 'sync_status_row.dart';
+import '../theme/app_metrics.dart';
 
 /// Settings' "Sync" card: the on/off switch for multi-device sync, the last
 /// sync time, "Sync now", changes still waiting to be sent, and why sync
@@ -40,12 +41,14 @@ class SyncCard extends StatelessWidget {
           ),
           if (s.enabled)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(
+                  AppSpace.lg, 0, AppSpace.lg, AppSpace.sm),
               child: _status(s, l, last, pending),
             ),
           if (s.enabled)
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+              padding: const EdgeInsets.fromLTRB(
+                  AppSpace.sm, 0, AppSpace.sm, AppSpace.sm),
               child: TextButton.icon(
                 onPressed: s.syncing || blocked ? null : sync.syncNow,
                 icon: s.syncing

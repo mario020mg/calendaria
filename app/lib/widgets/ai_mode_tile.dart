@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../theme/app_metrics.dart';
 
 /// One of the three AI choices ([AiMode]) as a selectable card: its name
 /// and what it means. Shared by the introduction's AI page and Settings → AI.
@@ -50,23 +51,23 @@ class _AiModeTileState extends State<AiModeTile> {
         selected: selected,
         button: true,
         child: Card(
-          margin: const EdgeInsets.symmetric(vertical: 6),
+          margin: const EdgeInsets.symmetric(vertical: AppSpace.sm),
           color: selected ? cs.primary.withValues(alpha: 0.12) : null,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.card),
             side: BorderSide(color: borderColor, width: borderWidth),
           ),
           child: InkWell(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.card),
             focusColor: cs.primary.withValues(alpha: 0.16),
             onFocusChange: (f) => setState(() => _focused = f),
             onTap: widget.onTap,
             child: Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(AppSpace.lg),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Icon(icon, color: cs.primary),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpace.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,10 +83,12 @@ class _AiModeTileState extends State<AiModeTile> {
                           if (widget.recommended)
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 2),
+                                  horizontal: AppSpace.sm,
+                                  vertical: AppSpace.xs),
                               decoration: BoxDecoration(
                                 color: cs.secondary.withValues(alpha: 0.15),
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.pill),
                               ),
                               child: Text(l.aiRecommended,
                                   style: TextStyle(
@@ -95,12 +98,12 @@ class _AiModeTileState extends State<AiModeTile> {
                             ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSpace.xs),
                       Text(text, style: TextStyle(color: cs.onSurfaceVariant)),
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpace.sm),
                 Icon(
                     selected
                         ? Icons.check_circle
