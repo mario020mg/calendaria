@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../l10n/l10n.dart';
 import '../services/sync_service.dart';
-import '../theme/app_theme.dart';
+import 'sync_status_row.dart';
 
 /// Settings' "Sync" card: the on/off switch for multi-device sync, the last
 /// sync time, "Sync now", changes still waiting to be sent, and why sync
@@ -11,17 +11,6 @@ import '../theme/app_theme.dart';
 class SyncCard extends StatelessWidget {
   const SyncCard({super.key, SyncService? sync}) : _sync = sync;
   final SyncService? _sync;
-
-  String? _problemText(AppLocalizations l, SyncStatus s) =>
-      switch (s.problem) {
-        null => null,
-        SyncProblem.signedOut => l.syncSignedOut,
-        SyncProblem.noKey => l.syncNeedsKey,
-        SyncProblem.offline => l.syncOffline,
-        SyncProblem.wrongKey => l.syncWrongKey(s.undecryptable),
-        SyncProblem.storageFull => l.syncStorageFull,
-        SyncProblem.server => l.syncServerError,
-      };
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +20,6 @@ class SyncCard extends StatelessWidget {
         child: ValueListenableBuilder<SyncStatus>(
       valueListenable: sync.status,
       builder: (context, s, _) {
-        final problem = _problemText(l, s);
         // Without an account or key there is nothing to sync yet.
         final blocked = s.problem == SyncProblem.signedOut ||
             s.problem == SyncProblem.noKey;
@@ -40,6 +28,8 @@ class SyncCard extends StatelessWidget {
             : l.syncLastSync(DateFormat.yMMMd(context.dateLocale)
                 .add_Hm()
                 .format(s.lastSync!));
+        final pending =
+            s.pending > 0 && !blocked ? l.syncPending(s.pending) : null;
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SwitchListTile(
             title: Text('🔄 ${l.syncTitle}',
@@ -51,33 +41,69 @@ class SyncCard extends StatelessWidget {
           if (s.enabled)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(s.syncing ? l.syncSyncing : last),
-                    if (s.pending > 0 && !blocked) Text(l.syncPending(s.pending)),
-                    if (problem != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(problem,
-                            style: TextStyle(
-                                color: s.problem == SyncProblem.offline ||
-                                        blocked
-                                    ? AppColors.onBg
-                                    : AppColors.error)),
-                      ),
-                  ]),
+              child: _status(s, l, last, pending),
             ),
           if (s.enabled)
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-              child: TextButton(
+              child: TextButton.icon(
                 onPressed: s.syncing || blocked ? null : sync.syncNow,
-                child: Text(l.syncNow),
+                icon: s.syncing
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.sync),
+                label: Text(l.syncNow),
               ),
             ),
         ]);
       },
     ));
+  }
+
+  /// One icon, colour and line per state. Syncing wins over an older problem.
+  Widget _status(
+      SyncStatus s, AppLocalizations l, String last, String? pending) {
+    final (IconData icon, SyncTone tone, String text) = switch (s.problem) {
+      _ when s.syncing => (Icons.sync, SyncTone.busy, l.syncSyncing),
+      null => (Icons.check_circle_outline, SyncTone.ok, last),
+      SyncProblem.offline => (
+          Icons.cloud_off_outlined,
+          SyncTone.neutral,
+          l.syncOffline
+        ),
+      SyncProblem.signedOut => (
+          Icons.person_off_outlined,
+          SyncTone.neutral,
+          l.syncSignedOut
+        ),
+      SyncProblem.noKey => (
+          Icons.key_off_outlined,
+          SyncTone.neutral,
+          l.syncNeedsKey
+        ),
+      SyncProblem.wrongKey => (
+          Icons.error_outline,
+          SyncTone.error,
+          l.syncWrongKey(s.undecryptable)
+        ),
+      SyncProblem.storageFull => (
+          Icons.error_outline,
+          SyncTone.error,
+          l.syncStorageFull
+        ),
+      SyncProblem.server => (
+          Icons.error_outline,
+          SyncTone.error,
+          l.syncServerError
+        ),
+    };
+    return SyncStatusRow(
+      leading: Icon(icon),
+      text: text,
+      tone: tone,
+      detail: pending,
+    );
   }
 }

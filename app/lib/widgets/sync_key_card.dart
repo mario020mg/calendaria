@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import '../services/auth_service.dart';
 import '../services/sync_crypto.dart';
-import '../theme/app_theme.dart';
+import 'sync_status_row.dart';
 
 /// Settings' "Sync encryption" card: create the sync key on the first
 /// device (a generated recovery code, or the user's own passphrase), enter
@@ -23,6 +23,10 @@ class SyncKeyCard extends StatefulWidget {
 class _SyncKeyCardState extends State<SyncKeyCard> {
   late final SyncCrypto _crypto = widget._crypto ?? SyncCrypto.instance;
   bool _busy = false;
+
+  /// The last failed attempt to set the key, shown as an error row until
+  /// the next attempt starts.
+  String? _error;
 
   @override
   void initState() {
@@ -48,21 +52,26 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
       builder: (_) => _SyncKeyDialog(create: create),
     );
     if (secret == null || !mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
       await _crypto.setPassphrase(account.id, secret);
     } on SyncKeyException catch (e) {
-      messenger.showSnackBar(SnackBar(
-          content: Text(e.error == SyncKeyError.tooShort
-              ? l.syncKeyTooShort(SyncCrypto.minPassphrase)
-              : l.syncKeyError)));
+      _fail(e.error == SyncKeyError.tooShort
+          ? l.syncKeyTooShort(SyncCrypto.minPassphrase)
+          : l.syncKeyError);
     } catch (e) {
       debugPrint('SyncKeyCard.setPassphrase failed: $e');
-      messenger.showSnackBar(SnackBar(content: Text(l.syncKeyError)));
+      _fail(l.syncKeyError);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  void _fail(String message) {
+    if (mounted) setState(() => _error = message);
   }
 
   Future<void> _remove() async {
@@ -77,7 +86,8 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
               onPressed: () => Navigator.of(dialogContext).pop(false),
               child: Text(l.cancel)),
           TextButton(
-              style: TextButton.styleFrom(foregroundColor: AppColors.error),
+              style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(dialogContext).colorScheme.error),
               onPressed: () => Navigator.of(dialogContext).pop(true),
               child: Text(l.syncKeyRemove)),
         ],
@@ -86,9 +96,21 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
     if (confirmed == true) await _crypto.forget();
   }
 
+  Widget _errorRow() => _error == null
+      ? const SizedBox.shrink()
+      : Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: SyncStatusRow(
+            leading: const Icon(Icons.error_outline),
+            text: _error!,
+            tone: SyncTone.error,
+          ),
+        );
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
     final title = Text('🔐 ${l.syncKeyTitle}',
         style: const TextStyle(fontWeight: FontWeight.bold));
     return Card(
@@ -96,7 +118,13 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
       valueListenable: widget.auth.account,
       builder: (context, account, _) {
         if (account == null) {
-          return ListTile(title: title, subtitle: Text(l.syncKeySignedOut));
+          return ListTile(
+            title: title,
+            subtitle: SyncStatusRow(
+              leading: const Icon(Icons.person_off_outlined),
+              text: l.syncKeySignedOut,
+            ),
+          );
         }
         return ValueListenableBuilder<SyncKeyInfo?>(
           valueListenable: _crypto.key,
@@ -104,18 +132,28 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
             if (_busy) {
               return ListTile(
                 title: title,
-                subtitle: Text(l.syncKeyDeriving),
-                trailing: const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2)),
+                subtitle: SyncStatusRow(
+                  leading: const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2)),
+                  text: l.syncKeyDeriving,
+                  tone: SyncTone.busy,
+                ),
               );
             }
             if (info == null || info.accountId != account.id) {
               return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ListTile(title: title, subtitle: Text(l.syncKeyNone)),
+                    ListTile(
+                      title: title,
+                      subtitle: SyncStatusRow(
+                        leading: const Icon(Icons.key_off_outlined),
+                        text: l.syncKeyNone,
+                      ),
+                    ),
+                    _errorRow(),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
                       child: Wrap(spacing: 8, children: [
@@ -134,19 +172,27 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ListTile(
-                      title: title,
-                      subtitle: Text(l.syncKeyActive(info.fingerprint))),
+                    title: title,
+                    subtitle: SyncStatusRow(
+                      leading: const Icon(Icons.verified_outlined),
+                      text: l.syncKeyActive(info.fingerprint),
+                      tone: SyncTone.ok,
+                    ),
+                  ),
                   if (!info.persisted)
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(l.syncKeyMemoryOnly,
-                          style: const TextStyle(color: AppColors.error)),
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                      child: SyncStatusRow(
+                        leading: const Icon(Icons.warning_amber_rounded),
+                        text: l.syncKeyMemoryOnly,
+                        tone: SyncTone.error,
+                      ),
                     ),
+                  _errorRow(),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
                     child: TextButton(
-                      style: TextButton.styleFrom(
-                          foregroundColor: AppColors.error),
+                      style: TextButton.styleFrom(foregroundColor: cs.error),
                       onPressed: _remove,
                       child: Text(l.syncKeyRemove),
                     ),
