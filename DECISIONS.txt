@@ -1,0 +1,5 @@
+Design decisions for this project, oldest first. Every model working on it reads this file.
+Add new ones at the end, one per line. You can edit this file by hand.
+
+- [2026-11-06, cycle 186] `ObjectiveCard`'s screen-reader label is built from existing l10n keys (`ofGoal`, `daysCount`, status and outcome strings, `indicators`) joined with commas. Do not add a new ARB key for it unless the label needs wording the existing strings cannot give.
+- [2026-11-06, cycle 186] Within the card, the name/percent/days rows and the chips are excluded from the semantics tree, and the progress bar keeps its own `value` node. Other card-like widgets should follow this split rather than excluding the whole card.
