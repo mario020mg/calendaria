@@ -105,6 +105,10 @@ via constructor parameters.
 - `goal_loading.dart` — `GoalLoading`, the wait while the introduction's
   demo builds the first objective: a bobbing, glowing star with three
   orbiting dots, and messages taking turns below it.
+- `sheet_scaffold.dart` — `showAppSheet` (the one way the app opens a modal
+  bottom sheet: scrollable, safe area, drag handle) and `AppSheet` (its title
+  and inset padding for the keyboard). Used by `catch_up_sheet.dart`,
+  `objective_review_sheet.dart` and `guide_insight_sheets.dart`.
 - `guide_insight_sheets.dart` — free time per weekday
   (`freeMinutesByWeekday`: `ObjectiveDifficulty.freeMinutesOn` on a sample
   Mon–Sun, without events) and its bars (`FreeTimeBars`), shown by the

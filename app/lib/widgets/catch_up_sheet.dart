@@ -6,6 +6,7 @@ import '../db/daos/day_plan_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../utils/number_input.dart';
+import 'sheet_scaffold.dart';
 
 /// The goal blocks of [byDay] (`DayPlanDao.getUnconfirmedPastBlocks`) the
 /// morning catch-up asks about: indicator blocks with planned reps and an
@@ -37,12 +38,8 @@ Future<bool> showCatchUpSheet(
   required Map<DateTime, List<DayBlock>> byDay,
   required DayPlanDao dayPlanDao,
 }) async {
-  final done = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Theme.of(context).colorScheme.surface,
-    shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+  final done = await showAppSheet<bool>(
+    context,
     builder: (_) => CatchUpSheet(byDay: byDay, dayPlanDao: dayPlanDao),
   );
   return done == true;
@@ -172,90 +169,49 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
     final l = context.l10n;
     final cs = Theme.of(context).colorScheme;
     final dateFmt = DateFormat.MMMEd(context.dateLocale);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-          20, 16, 20, MediaQuery.of(context).viewInsets.bottom + 24),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(context).size.height * 0.85),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: cs.outline,
-                  borderRadius: BorderRadius.circular(2),
+    return AppSheet(
+      title: l.catchUpTitle,
+      children: [
+        Text(l.catchUpIntro, style: TextStyle(color: cs.onSurfaceVariant)),
+        const SizedBox(height: 12),
+        if (_total > 1) ...[
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('catchUpAllDone'),
+                  onPressed: _answeringAll
+                      ? null
+                      : () => _answerAll(BlockOutcome.done),
+                  icon: const Icon(Icons.done_all, size: 18),
+                  label: Text(l.catchUpAllDone),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            Text(l.catchUpTitle,
-                style:
-                    const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 6),
-            Text(l.catchUpIntro, style: TextStyle(color: cs.onSurfaceVariant)),
-            const SizedBox(height: 12),
-            if (_total > 1) ...[
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      key: const Key('catchUpAllDone'),
-                      onPressed: _answeringAll
-                          ? null
-                          : () => _answerAll(BlockOutcome.done),
-                      icon: const Icon(Icons.done_all, size: 18),
-                      label: Text(l.catchUpAllDone),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      key: const Key('catchUpAllSkipped'),
-                      onPressed: _answeringAll
-                          ? null
-                          : () => _answerAll(BlockOutcome.skipped),
-                      icon: const Icon(Icons.redo, size: 18),
-                      label: Text(l.catchUpAllSkipped),
-                    ),
-                  ),
-                ],
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('catchUpAllSkipped'),
+                  onPressed: _answeringAll
+                      ? null
+                      : () => _answerAll(BlockOutcome.skipped),
+                  icon: const Icon(Icons.redo, size: 18),
+                  label: Text(l.catchUpAllSkipped),
+                ),
               ),
-              const SizedBox(height: 12),
             ],
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                children: [
-                  for (final e in widget.byDay.entries)
-                    for (final b in e.value) _row(dateFmt.format(e.key), b),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: cs.primary,
-                  foregroundColor: cs.onPrimary,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14)),
-                ),
-                onPressed: _allAnswered && !_answeringAll && _saving.isEmpty
-                    ? () => Navigator.pop(context, true)
-                    : null,
-                child: Text(l.catchUpContinue),
-              ),
-            ),
-          ],
+          ),
+          const SizedBox(height: 12),
+        ],
+        for (final e in widget.byDay.entries)
+          for (final b in e.value) _row(dateFmt.format(e.key), b),
+        const SizedBox(height: 12),
+        FilledButton(
+          onPressed: _allAnswered && !_answeringAll && _saving.isEmpty
+              ? () => Navigator.pop(context, true)
+              : null,
+          child: Text(l.catchUpContinue),
         ),
-      ),
+      ],
     );
   }
 

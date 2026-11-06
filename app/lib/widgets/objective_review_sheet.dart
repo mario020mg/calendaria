@@ -4,6 +4,7 @@ import '../db/daos/objective_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import 'celebration.dart';
+import 'sheet_scaffold.dart';
 
 /// What to do after a goal that wasn't reached (see [showObjectiveReview]).
 enum ReviewNext { nothing, newWithAi, retry }
@@ -17,10 +18,8 @@ Future<(Objective, ReviewNext)?> showObjectiveReview(
   required Objective objective,
   required ObjectiveDao dao,
 }) =>
-    showModalBottomSheet<(Objective, ReviewNext)>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
+    showAppSheet<(Objective, ReviewNext)>(
+      context,
       builder: (_) => _ReviewSheet(objective: objective, dao: dao),
     );
 
@@ -115,70 +114,63 @@ class _ReviewSheetState extends State<_ReviewSheet> {
     final l = context.l10n;
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-          20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l.reviewTitle, style: theme.textTheme.titleLarge),
+    return AppSheet(
+      title: l.reviewTitle,
+      children: [
+        Text(l.reviewQuestion(widget.objective.name),
+            style: theme.textTheme.bodyMedium?.copyWith(color: muted)),
+        const SizedBox(height: 20),
+        if (!_missed) ...[
+          FilledButton.icon(
+            onPressed: _saving
+                ? null
+                : () => _save(ObjectiveOutcome.achieved, ReviewNext.nothing),
+            icon: const Icon(Icons.emoji_events_outlined),
+            label: Text(l.reviewYes),
+          ),
           const SizedBox(height: 8),
-          Text(l.reviewQuestion(widget.objective.name),
-              style: theme.textTheme.bodyMedium?.copyWith(color: muted)),
-          const SizedBox(height: 20),
-          if (!_missed) ...[
-            FilledButton.icon(
-              onPressed: _saving
-                  ? null
-                  : () => _save(ObjectiveOutcome.achieved, ReviewNext.nothing),
-              icon: const Icon(Icons.emoji_events_outlined),
-              label: Text(l.reviewYes),
+          OutlinedButton(
+            onPressed: _saving ? null : () => setState(() => _missed = true),
+            child: Text(l.reviewNo),
+          ),
+        ] else ...[
+          TextField(
+            controller: _noteCtrl,
+            autofocus: true,
+            minLines: 2,
+            maxLines: 5,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l.reviewWhatWrong,
+              hintText: l.reviewWhatWrongHint,
+              border: const OutlineInputBorder(),
             ),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: _saving ? null : () => setState(() => _missed = true),
-              child: Text(l.reviewNo),
-            ),
-          ] else ...[
-            TextField(
-              controller: _noteCtrl,
-              autofocus: true,
-              minLines: 2,
-              maxLines: 5,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l.reviewWhatWrong,
-                hintText: l.reviewWhatWrongHint,
-                border: const OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: _saving
-                  ? null
-                  : () => _save(ObjectiveOutcome.missed, ReviewNext.newWithAi),
-              icon: const Icon(Icons.auto_awesome),
-              label: Text(l.reviewNewWithAi),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              onPressed: _saving
-                  ? null
-                  : () => _save(ObjectiveOutcome.missed, ReviewNext.retry),
-              icon: const Icon(Icons.replay),
-              label: Text(l.reviewRetry),
-            ),
-            const SizedBox(height: 4),
-            TextButton(
-              onPressed: _saving
-                  ? null
-                  : () => _save(ObjectiveOutcome.missed, ReviewNext.nothing),
-              child: Text(l.reviewJustSave),
-            ),
-          ],
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: _saving
+                ? null
+                : () => _save(ObjectiveOutcome.missed, ReviewNext.newWithAi),
+            icon: const Icon(Icons.auto_awesome),
+            label: Text(l.reviewNewWithAi),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _saving
+                ? null
+                : () => _save(ObjectiveOutcome.missed, ReviewNext.retry),
+            icon: const Icon(Icons.replay),
+            label: Text(l.reviewRetry),
+          ),
+          const SizedBox(height: 4),
+          TextButton(
+            onPressed: _saving
+                ? null
+                : () => _save(ObjectiveOutcome.missed, ReviewNext.nothing),
+            child: Text(l.reviewJustSave),
+          ),
         ],
-      ),
+      ],
     );
   }
 }

@@ -6,6 +6,7 @@ import '../services/calendar_engine/objective_difficulty.dart';
 import '../theme/app_theme.dart';
 import '../utils/duration_format.dart';
 import 'difficulty_card.dart';
+import 'sheet_scaffold.dart';
 
 /// What the user's setup means for them, in the numbers the day plans use
 /// (see [ObjectiveDifficulty]): free time per weekday ([FreeTimeBars], on
@@ -26,24 +27,6 @@ Future<List<int>> freeMinutesByWeekday() async {
           cfg: cfg, templates: templates, events: const []),
   ];
 }
-
-Future<T?> _sheet<T>(
-        BuildContext context, List<Widget> Function(BuildContext) children) =>
-    showModalBottomSheet<T>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: children(ctx),
-          ),
-        ),
-      ),
-    );
 
 /// One bar per weekday for [free] (from [freeMinutesByWeekday]), the
 /// longest for the freest day, with its free time at the end.
@@ -117,38 +100,38 @@ Future<bool> showFitSheet(BuildContext context) async {
     DifficultyLevel.unreachable => (Icons.error_outline, l.guideFitNoFit),
   };
   final fits = r.level != DifficultyLevel.unreachable;
-  final go = await _sheet<bool>(
+  final go = await showAppSheet<bool>(
     context,
-    (ctx) => [
-      Text(l.guideFitTitle,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 12),
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(icon, color: DifficultyCard.colorFor(ctx, r.level)),
-        const SizedBox(width: 10),
-        Expanded(
-            child: Text(verdict,
-                style: const TextStyle(color: AppColors.onBg, fontSize: 15))),
-      ]),
-      const SizedBox(height: 8),
-      DifficultyCard(report: r),
-      const SizedBox(height: 16),
-      if (fits)
-        FilledButton(
-          onPressed: () => Navigator.pop(ctx, true),
-          child: Text(l.onboardingNext),
-        )
-      else ...[
-        FilledButton(
-          onPressed: () => Navigator.pop(ctx, false),
-          child: Text(l.guideFitReview),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(ctx, true),
-          child: Text(l.guideContinueAnyway),
-        ),
+    builder: (ctx) => AppSheet(
+      title: l.guideFitTitle,
+      children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(icon, color: DifficultyCard.colorFor(ctx, r.level)),
+          const SizedBox(width: 10),
+          Expanded(
+              child: Text(verdict,
+                  style: const TextStyle(color: AppColors.onBg, fontSize: 15))),
+        ]),
+        const SizedBox(height: 8),
+        DifficultyCard(report: r),
+        const SizedBox(height: 16),
+        if (fits)
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.onboardingNext),
+          )
+        else ...[
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.guideFitReview),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.guideContinueAnyway),
+          ),
+        ],
       ],
-    ],
+    ),
   );
   // Closing the sheet by dragging means "not yet" only when it doesn't fit.
   return go ?? fits;
