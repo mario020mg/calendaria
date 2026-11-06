@@ -41,7 +41,7 @@ Future<bool> showCatchUpSheet(
   final done = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF13131A),
+    backgroundColor: Theme.of(context).colorScheme.surface,
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => CatchUpSheet(byDay: byDay, dayPlanDao: dayPlanDao),
@@ -122,8 +122,7 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
       // A first answer returning false means the block was answered elsewhere
       // meanwhile: it is no longer waiting either way.
       if (changing) {
-        if (!await widget.dayPlanDao
-            .changePastBlock(id, outcome, reps: reps)) {
+        if (!await widget.dayPlanDao.changePastBlock(id, outcome, reps: reps)) {
           return true;
         }
       } else {
@@ -172,6 +171,7 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
     final dateFmt = DateFormat.MMMEd(context.dateLocale);
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -188,7 +188,7 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2E2E40),
+                  color: cs.outline,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -198,8 +198,7 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
                 style:
                     const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
-            Text(l.catchUpIntro,
-                style: const TextStyle(color: Color(0xFF9090A8))),
+            Text(l.catchUpIntro, style: TextStyle(color: cs.onSurfaceVariant)),
             const SizedBox(height: 12),
             if (_total > 1) ...[
               Row(
@@ -234,8 +233,7 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
                 shrinkWrap: true,
                 children: [
                   for (final e in widget.byDay.entries)
-                    for (final b in e.value)
-                      _row(dateFmt.format(e.key), b),
+                    for (final b in e.value) _row(dateFmt.format(e.key), b),
                 ],
               ),
             ),
@@ -245,7 +243,8 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
               height: 50,
               child: FilledButton(
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF7C6AF7),
+                  backgroundColor: cs.primary,
+                  foregroundColor: cs.onPrimary,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14)),
                 ),
@@ -263,6 +262,7 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
 
   Widget _row(String date, DayBlock b) {
     final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
     final id = b.id!;
     final answer = _answers[id];
     final busy = _saving.contains(id);
@@ -274,9 +274,8 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
           key: Key('catchUp_${id}_${outcome.name}'),
           label: Text(text),
           selected: chosen,
-          selectedColor: const Color(0xFF7C6AF7).withAlpha(90),
-          onSelected:
-              busy || _answeringAll ? null : (_) => _answer(b, outcome),
+          selectedColor: cs.primary.withAlpha(90),
+          onSelected: busy || _answeringAll ? null : (_) => _answer(b, outcome),
         ),
       );
     }
@@ -285,18 +284,20 @@ class _CatchUpSheetState extends State<CatchUpSheet> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E1E2A),
+        color: cs.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(date,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF8A8AA8))),
+              style: TextStyle(
+                  fontSize: 12,
+                  color: cs.onSurfaceVariant.withValues(alpha: 0.8))),
           const SizedBox(height: 2),
           Text(_label(b), style: const TextStyle(fontWeight: FontWeight.w600)),
           Text(l.catchUpReps(formatDecimal(b.reps!)),
-              style: const TextStyle(fontSize: 13, color: Color(0xFF9090A8))),
+              style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
           const SizedBox(height: 8),
           Wrap(
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -347,8 +348,9 @@ class _RepsDialogState extends State<_RepsDialog> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
     return AlertDialog(
-      backgroundColor: const Color(0xFF1A1A26),
+      backgroundColor: cs.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: Text(widget.title),
       content: TextField(
@@ -372,8 +374,7 @@ class _RepsDialogState extends State<_RepsDialog> {
             final n = int.tryParse(v.text);
             return FilledButton(
               style: FilledButton.styleFrom(
-                  minimumSize: compactButtonSize,
-                  backgroundColor: const Color(0xFF7C6AF7)),
+                  minimumSize: compactButtonSize, backgroundColor: cs.primary),
               onPressed: n == null || n > widget.max
                   ? null
                   : () => Navigator.pop(context, n.toDouble()),

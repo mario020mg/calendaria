@@ -16,6 +16,7 @@ class ActivationChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -33,7 +34,7 @@ class ActivationChips extends StatelessWidget {
             children: [
               Text(l.localized(context.l10n),
                   style: TextStyle(
-                    color: isSelected ? Colors.white : const Color(0xFF9090A8),
+                    color: isSelected ? cs.onPrimary : cs.onSurfaceVariant,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   )),
@@ -41,8 +42,8 @@ class ActivationChips extends StatelessWidget {
                 '$minPct–$maxPct% · ${minH}h–${maxH}h',
                 style: TextStyle(
                   color: isSelected
-                      ? Colors.white.withAlpha(180)
-                      : const Color(0xFF5A5A72),
+                      ? cs.onPrimary.withAlpha(180)
+                      : cs.onSurfaceVariant.withValues(alpha: 0.6),
                   fontSize: 10,
                 ),
               ),
@@ -50,13 +51,10 @@ class ActivationChips extends StatelessWidget {
           ),
           selected: isSelected,
           onSelected: (_) => onChanged(l),
-          selectedColor: const Color(0xFF7C6AF7),
-          checkmarkColor: Colors.white,
-          side: BorderSide(
-              color: isSelected
-                  ? const Color(0xFF7C6AF7)
-                  : const Color(0xFF2E2E3E)),
-          backgroundColor: const Color(0xFF24242F),
+          selectedColor: cs.primary,
+          checkmarkColor: cs.onPrimary,
+          side: BorderSide(color: isSelected ? cs.primary : cs.outline),
+          backgroundColor: cs.surfaceContainerHighest,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         );
       }).toList(),

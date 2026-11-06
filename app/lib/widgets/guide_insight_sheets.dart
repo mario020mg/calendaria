@@ -124,7 +124,7 @@ Future<bool> showFitSheet(BuildContext context) async {
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
       const SizedBox(height: 12),
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(icon, color: DifficultyCard.colorFor(r.level)),
+        Icon(icon, color: DifficultyCard.colorFor(ctx, r.level)),
         const SizedBox(width: 10),
         Expanded(
             child: Text(verdict,

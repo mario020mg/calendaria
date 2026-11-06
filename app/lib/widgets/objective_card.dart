@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/calendar_engine/objective_pacing.dart';
+import '../theme/app_theme.dart';
 import '../utils/number_input.dart';
 import 'animated_progress.dart';
 import 'goal_dot.dart';
@@ -110,6 +111,7 @@ class ObjectiveCard extends StatelessWidget {
 
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
+    final success = AppStatusColors.of(context).success;
 
     final pct = objective.progressPct; // already clamped 0–1
     final (:speed, :acceleration) = _motion;
@@ -123,7 +125,7 @@ class ObjectiveCard extends StatelessWidget {
       final sign = speed >= 0 ? '+' : '−';
       speedLabel = l.perDay('$sign$formatted ${objective.unit}');
       speedColor = speed > 0
-          ? const Color(0xFF22C55E)
+          ? success
           : speed < 0
               ? cs.error
               : cs.onSurfaceVariant;
@@ -137,7 +139,7 @@ class ObjectiveCard extends StatelessWidget {
       final sign = acceleration >= 0 ? '+' : '−';
       accelLabel = l.perDaySquared('$sign$formatted ${objective.unit}');
       accelColor = acceleration > 0
-          ? const Color(0xFF22C55E) // green
+          ? success
           : acceleration < 0
               ? cs.error
               : cs.onSurfaceVariant;
@@ -431,7 +433,7 @@ class _OutcomeChip extends StatelessWidget {
       ObjectiveOutcome.achieved => (
           l.reviewAchievedChip,
           Icons.emoji_events_outlined,
-          const Color(0xFF22C55E)
+          AppStatusColors.of(context).success
         ),
       ObjectiveOutcome.missed => (
           l.reviewMissedChip,

@@ -374,6 +374,7 @@ ThemeData aiCalendarTheme() {
         social: Color(0xFFF472B6),
         admin: AppColors.amber,
       ),
+      AppStatusColors.standard,
     ],
   );
 }
@@ -399,7 +400,61 @@ class _AppPageTransitionsBuilder extends PageTransitionsBuilder {
   }
 }
 
-// ── Theme extension ───────────────────────────────────────────────────────────
+// ── Theme extensions ──────────────────────────────────────────────────────────
+
+/// Status colours the Material [ColorScheme] has no role for. Use
+/// `colorScheme.error` for danger and `colorScheme.onSurfaceVariant` for
+/// secondary text; widgets should not carry their own status hex values.
+@immutable
+class AppStatusColors extends ThemeExtension<AppStatusColors> {
+  const AppStatusColors({
+    required this.success,
+    required this.moderate,
+    required this.warning,
+    required this.severe,
+  });
+
+  /// The standard set, registered on [aiCalendarTheme].
+  static const standard = AppStatusColors(
+    success: AppColors.success, // on track, achieved, easy
+    moderate: Color(0xFF84CC16), // lime: moderate difficulty
+    warning: AppColors.amber, // hard difficulty
+    severe: Color(0xFFF97316), // orange: very hard difficulty
+  );
+
+  final Color success;
+  final Color moderate;
+  final Color warning;
+  final Color severe;
+
+  static AppStatusColors of(BuildContext context) =>
+      Theme.of(context).extension<AppStatusColors>() ?? standard;
+
+  @override
+  AppStatusColors copyWith({
+    Color? success,
+    Color? moderate,
+    Color? warning,
+    Color? severe,
+  }) =>
+      AppStatusColors(
+        success: success ?? this.success,
+        moderate: moderate ?? this.moderate,
+        warning: warning ?? this.warning,
+        severe: severe ?? this.severe,
+      );
+
+  @override
+  AppStatusColors lerp(ThemeExtension<AppStatusColors>? other, double t) {
+    if (other is! AppStatusColors) return this;
+    return AppStatusColors(
+      success: Color.lerp(success, other.success, t)!,
+      moderate: Color.lerp(moderate, other.moderate, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      severe: Color.lerp(severe, other.severe, t)!,
+    );
+  }
+}
 
 @immutable
 class AppEventColors extends ThemeExtension<AppEventColors> {

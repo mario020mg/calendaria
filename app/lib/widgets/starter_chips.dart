@@ -11,6 +11,7 @@ class StarterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -19,7 +20,7 @@ class StarterChips extends StatelessWidget {
             style: const TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 2),
         Text(l.starterHint,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF9090A8))),
+            style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,

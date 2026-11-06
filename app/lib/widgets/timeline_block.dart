@@ -87,24 +87,35 @@ class TimelineBlock extends StatelessWidget {
     ].join(', ');
   }
 
-  static TextStyle _timeStyle(bool isDone) => TextStyle(
+  /// Text on a done block is dimmed to half the secondary text colour.
+  static Color _doneColor(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.5);
+
+  static TextStyle _timeStyle(BuildContext context, bool isDone) => TextStyle(
         fontSize: _kFontSize,
         fontWeight: FontWeight.w500,
-        color: isDone ? const Color(0xFF4A4A60) : const Color(0xFF8A8AA8),
+        color: isDone
+            ? _doneColor(context)
+            : Theme.of(context).colorScheme.onSurfaceVariant,
         fontFeatures: const [FontFeature.tabularFigures()],
       );
 
-  static TextStyle _titleStyle(bool isDone) => TextStyle(
+  static TextStyle _titleStyle(BuildContext context, bool isDone) => TextStyle(
         fontSize: _kFontSize,
         fontWeight: FontWeight.w600,
-        color: isDone ? const Color(0xFF4A4A60) : Colors.white,
+        color: isDone
+            ? _doneColor(context)
+            : Theme.of(context).colorScheme.onSurface,
         decoration: isDone ? TextDecoration.lineThrough : null,
       );
 
-  static TextStyle _captionStyle(bool isDone) => TextStyle(
+  static TextStyle _captionStyle(BuildContext context, bool isDone) =>
+      TextStyle(
         fontSize: _kCaptionFontSize,
         fontWeight: FontWeight.w500,
-        color: isDone ? const Color(0xFF4A4A60) : const Color(0xFFB0B0CC),
+        color: isDone
+            ? _doneColor(context)
+            : Theme.of(context).colorScheme.onSurfaceVariant,
         decoration: isDone ? TextDecoration.lineThrough : null,
       );
 
@@ -121,7 +132,7 @@ class TimelineBlock extends StatelessWidget {
   /// plus the gap above it).
   static double _captionHeight(
       BuildContext context, String caption, double contentWidth) {
-    final text = _measure(context, caption, _captionStyle(false),
+    final text = _measure(context, caption, _captionStyle(context, false),
         contentWidth > 1 ? contentWidth : 1, 1);
     return _kStackedGap + text.height;
   }
@@ -145,7 +156,7 @@ class TimelineBlock extends StatelessWidget {
   /// Width taken by the time range, the icon and the gaps after them when
   /// the title sits beside them.
   static double _prefixWidth(BuildContext context, DayBlock block) =>
-      _measure(context, _timeRange(block), _timeStyle(false)).width +
+      _measure(context, _timeRange(block), _timeStyle(context, false)).width +
       _kTimeGap +
       _measure(
               context, block.action.icon, const TextStyle(fontSize: _kFontSize))
@@ -158,15 +169,19 @@ class TimelineBlock extends StatelessWidget {
       BuildContext context, DayBlock block, double contentWidth) {
     final prefix = _prefixWidth(context, block);
     final lineHeight =
-        _measure(context, _timeRange(block), _timeStyle(false)).height;
+        _measure(context, _timeRange(block), _timeStyle(context, false)).height;
     final inlineWidth = contentWidth - prefix;
     if (inlineWidth >= _kMinInlineTitleWidth) {
       final title = _measure(context, _label(context, block),
-          _titleStyle(false), inlineWidth, _kMaxTitleLines);
+          _titleStyle(context, false), inlineWidth, _kMaxTitleLines);
       return title.height > lineHeight ? title.height : lineHeight;
     }
-    final title = _measure(context, _label(context, block), _titleStyle(false),
-        contentWidth > 1 ? contentWidth : 1, _kMaxTitleLines);
+    final title = _measure(
+        context,
+        _label(context, block),
+        _titleStyle(context, false),
+        contentWidth > 1 ? contentWidth : 1,
+        _kMaxTitleLines);
     return lineHeight + _kStackedGap + title.height;
   }
 
@@ -218,6 +233,7 @@ class TimelineBlock extends StatelessWidget {
     final isCompact = height < _kCompactBelow;
     final opacity = isDone ? 0.38 : 1.0;
     final toggleSize = _toggleSize(isCompact);
+    final cs = Theme.of(context).colorScheme;
 
     return Padding(
       padding: const EdgeInsets.only(left: _kOuterLeft, bottom: _kOuterBottom),
@@ -236,13 +252,13 @@ class TimelineBlock extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: block.isFree
-                    ? const Color(0xFF13131E)
+                    ? cs.surface
                     : color.withAlpha(isDone ? 15 : 25),
                 borderRadius: BorderRadius.circular(10),
                 border: Border(
                   left: BorderSide(
                     color: block.isFree
-                        ? const Color(0xFF2A2A38)
+                        ? cs.outlineVariant
                         : color.withAlpha(isDone ? 80 : 180),
                     width: _kBorderWidth,
                   ),
@@ -266,7 +282,7 @@ class TimelineBlock extends StatelessWidget {
                               Text(
                                 _timeRange(block),
                                 strutStyle: _kStrut,
-                                style: _timeStyle(isDone),
+                                style: _timeStyle(context, isDone),
                               ),
                               const SizedBox(width: _kTimeGap),
                               Text(
@@ -280,7 +296,7 @@ class TimelineBlock extends StatelessWidget {
                           final title = Text(
                             _label(context, block),
                             strutStyle: _kStrut,
-                            style: _titleStyle(isDone),
+                            style: _titleStyle(context, isDone),
                             maxLines: _kMaxTitleLines,
                             overflow: TextOverflow.ellipsis,
                           );
@@ -321,7 +337,7 @@ class TimelineBlock extends StatelessWidget {
                               Text(
                                 caption,
                                 strutStyle: _kStrut,
-                                style: _captionStyle(isDone),
+                                style: _captionStyle(context, isDone),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -349,8 +365,7 @@ class TimelineBlock extends StatelessWidget {
                                     ? color.withAlpha(200)
                                     : Colors.transparent,
                                 border: Border.all(
-                                  color:
-                                      isDone ? color : const Color(0xFF3A3A50),
+                                  color: isDone ? color : cs.outline,
                                   width: 1.5,
                                 ),
                               ),
@@ -358,7 +373,7 @@ class TimelineBlock extends StatelessWidget {
                                   ? ExcludeSemantics(
                                       child: Icon(Icons.check,
                                           size: toggleSize * 0.6,
-                                          color: Colors.white))
+                                          color: cs.onPrimary))
                                   : null,
                             ),
                           ),
@@ -384,10 +399,11 @@ class TimelineBlock extends StatelessWidget {
     // request to the AI, unlike the tile's own visible text, which already
     // fell back to the action label.
     final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
     final label = _label(context, block);
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF13131A),
+      backgroundColor: cs.surface,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => SafeArea(
@@ -399,7 +415,7 @@ class TimelineBlock extends StatelessWidget {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: const Color(0xFF2E2E40),
+                color: cs.outline,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -417,11 +433,13 @@ class TimelineBlock extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 _timeRange(block),
-                style: const TextStyle(fontSize: 12, color: Color(0xFF6060A0)),
+                style: TextStyle(
+                    fontSize: 12,
+                    color: cs.onSurfaceVariant.withValues(alpha: 0.7)),
               ),
             ),
             const SizedBox(height: 16),
-            const Divider(color: Color(0xFF1E1E2A), height: 1),
+            Divider(color: cs.outlineVariant, height: 1),
             // Free blocks have no inline done-toggle either (see build()
             // above) -- offering it only here let a free block's index be
             // marked done in TodayScreen._doneBlocks even though it's never
@@ -443,7 +461,8 @@ class TimelineBlock extends StatelessWidget {
   Widget _menuItem(
       BuildContext ctx, IconData icon, String label, VoidCallback onTap) {
     return ListTile(
-      leading: Icon(icon, size: 20, color: const Color(0xFF7070A0)),
+      leading: Icon(icon,
+          size: 20, color: Theme.of(ctx).colorScheme.onSurfaceVariant),
       title: Text(label, style: const TextStyle(fontSize: 14)),
       onTap: () {
         Navigator.pop(ctx);
@@ -466,21 +485,22 @@ class NowIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Decorative: the timeline already announces each block.
+    final now = Theme.of(context).colorScheme.error;
     return ExcludeSemantics(
         child: Row(
       children: [
         Container(
           width: 10,
           height: 10,
-          decoration: const BoxDecoration(
-            color: Color(0xFFFC8181),
+          decoration: BoxDecoration(
+            color: now,
             shape: BoxShape.circle,
           ),
         ),
         Expanded(
           child: Container(
             height: 2,
-            color: const Color(0xFFFC8181),
+            color: now,
           ),
         ),
       ],

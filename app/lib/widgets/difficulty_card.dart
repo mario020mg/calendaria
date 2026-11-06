@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../l10n/l10n.dart';
 import '../services/calendar_engine/objective_difficulty.dart';
+import '../theme/app_theme.dart';
 import '../utils/duration_format.dart';
 
 /// "Dificultad": how hard it is to reach every objective (see
@@ -12,13 +13,16 @@ class DifficultyCard extends StatelessWidget {
 
   final DifficultyReport report;
 
-  static Color colorFor(DifficultyLevel level) => switch (level) {
-        DifficultyLevel.easy => const Color(0xFF22C55E),
-        DifficultyLevel.moderate => const Color(0xFF84CC16),
-        DifficultyLevel.hard => const Color(0xFFF59E0B),
-        DifficultyLevel.veryHard => const Color(0xFFF97316),
-        DifficultyLevel.unreachable => const Color(0xFFEF4444),
-      };
+  static Color colorFor(BuildContext context, DifficultyLevel level) {
+    final status = AppStatusColors.of(context);
+    return switch (level) {
+      DifficultyLevel.easy => status.success,
+      DifficultyLevel.moderate => status.moderate,
+      DifficultyLevel.hard => status.warning,
+      DifficultyLevel.veryHard => status.severe,
+      DifficultyLevel.unreachable => Theme.of(context).colorScheme.error,
+    };
+  }
 
   String _summary(BuildContext context) {
     final l = context.l10n;
@@ -42,7 +46,7 @@ class DifficultyCard extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final r = report;
-    final color = colorFor(r.level);
+    final color = colorFor(context, r.level);
     final muted =
         theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant);
 

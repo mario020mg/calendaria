@@ -9,6 +9,7 @@ class BlockTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = block.action.color;
+    final cs = Theme.of(context).colorScheme;
     final start =
         '${block.start.hour.toString().padLeft(2, '0')}:${block.start.minute.toString().padLeft(2, '0')}';
     final end =
@@ -27,7 +28,7 @@ class BlockTile extends StatelessWidget {
         child: Container(
           margin: const EdgeInsets.symmetric(vertical: 2),
           decoration: BoxDecoration(
-            color: const Color(0xFF24242F),
+            color: cs.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(10),
             border: Border(left: BorderSide(color: color, width: 4)),
           ),
@@ -39,16 +40,17 @@ class BlockTile extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                     Text('$start – $end',
-                        style: const TextStyle(
-                            fontSize: 12, color: Color(0xFF9090A8))),
+                        style: TextStyle(
+                            fontSize: 12, color: cs.onSurfaceVariant)),
                     const SizedBox(height: 2),
                     Text('${block.action.icon}  $label',
                         style: const TextStyle(
                             fontSize: 14, fontWeight: FontWeight.w500)),
                   ])),
               if (block.isFree)
-                const Icon(Icons.cloud_outlined,
-                    size: 16, color: Color(0xFF5A5A72)),
+                Icon(Icons.cloud_outlined,
+                    size: 16,
+                    color: cs.onSurfaceVariant.withValues(alpha: 0.6)),
             ]),
           ),
         ),
