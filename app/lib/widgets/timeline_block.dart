@@ -74,6 +74,19 @@ class TimelineBlock extends StatelessWidget {
   static String _timeRange(DayBlock block) =>
       '${_fmt(block.start)} – ${_fmt(block.end)}';
 
+  /// What a screen reader says for the whole block: time range, title,
+  /// goal caption and, when done, "Done". The done toggle is its own
+  /// checkable node, so its state is not repeated here otherwise.
+  static String _semanticsLabel(
+      BuildContext context, DayBlock block, bool isDone, String? caption) {
+    return [
+      _timeRange(block),
+      _label(context, block),
+      if (caption != null) caption,
+      if (!block.isFree && isDone) context.l10n.guideDone,
+    ].join(', ');
+  }
+
   static TextStyle _timeStyle(bool isDone) => TextStyle(
         fontSize: _kFontSize,
         fontWeight: FontWeight.w500,
@@ -210,133 +223,149 @@ class TimelineBlock extends StatelessWidget {
       padding: const EdgeInsets.only(left: _kOuterLeft, bottom: _kOuterBottom),
       child: Opacity(
         opacity: opacity,
-        child: GestureDetector(
-          // Tapping anywhere on the block marks it done, like its circle
-          // (free blocks have no done state). Long-press opens the menu.
+        child: Semantics(
+          container: true,
+          label: _semanticsLabel(context, block, isDone, caption),
           onTap: block.isFree ? null : onToggleDone,
           onLongPress: () => _showBlockMenu(context),
-          child: Container(
-            decoration: BoxDecoration(
-              color: block.isFree
-                  ? const Color(0xFF13131E)
-                  : color.withAlpha(isDone ? 15 : 25),
-              borderRadius: BorderRadius.circular(10),
-              border: Border(
-                left: BorderSide(
-                  color: block.isFree
-                      ? const Color(0xFF2A2A38)
-                      : color.withAlpha(isDone ? 80 : 180),
-                  width: _kBorderWidth,
+          child: GestureDetector(
+            // Tapping anywhere on the block marks it done, like its circle
+            // (free blocks have no done state). Long-press opens the menu.
+            onTap: block.isFree ? null : onToggleDone,
+            onLongPress: () => _showBlockMenu(context),
+            child: Container(
+              decoration: BoxDecoration(
+                color: block.isFree
+                    ? const Color(0xFF13131E)
+                    : color.withAlpha(isDone ? 15 : 25),
+                borderRadius: BorderRadius.circular(10),
+                border: Border(
+                  left: BorderSide(
+                    color: block.isFree
+                        ? const Color(0xFF2A2A38)
+                        : color.withAlpha(isDone ? 80 : 180),
+                    width: _kBorderWidth,
+                  ),
                 ),
               ),
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: _kHPad, vertical: _vPad(isCompact)),
-              // TodayScreen sizes the tile with heightFor(), so the full
-              // title fits; the clip only guards against a stray pixel of
-              // rounding.
-              child: ClipRect(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: LayoutBuilder(builder: (context, constraints) {
-                        final prefix = Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _timeRange(block),
-                              strutStyle: _kStrut,
-                              style: _timeStyle(isDone),
-                            ),
-                            const SizedBox(width: _kTimeGap),
-                            Text(
-                              block.action.icon,
-                              strutStyle: _kStrut,
-                              style: const TextStyle(fontSize: _kFontSize),
-                            ),
-                            const SizedBox(width: _kIconGap),
-                          ],
-                        );
-                        final title = Text(
-                          _label(context, block),
-                          strutStyle: _kStrut,
-                          style: _titleStyle(isDone),
-                          maxLines: _kMaxTitleLines,
-                          overflow: TextOverflow.ellipsis,
-                        );
-                        final inlineWidth =
-                            constraints.maxWidth - _prefixWidth(context, block);
-                        final head = inlineWidth >= _kMinInlineTitleWidth
-                            ? Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [prefix, Expanded(child: title)],
-                              )
-                            : Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  // Clipped rather than overflowing if even
-                                  // the time alone is wider than the tile.
-                                  ClipRect(
-                                    child: SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      child: prefix,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                    horizontal: _kHPad, vertical: _vPad(isCompact)),
+                // TodayScreen sizes the tile with heightFor(), so the full
+                // title fits; the clip only guards against a stray pixel of
+                // rounding.
+                child: ClipRect(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: ExcludeSemantics(child:
+                            LayoutBuilder(builder: (context, constraints) {
+                          final prefix = Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                _timeRange(block),
+                                strutStyle: _kStrut,
+                                style: _timeStyle(isDone),
+                              ),
+                              const SizedBox(width: _kTimeGap),
+                              Text(
+                                block.action.icon,
+                                strutStyle: _kStrut,
+                                style: const TextStyle(fontSize: _kFontSize),
+                              ),
+                              const SizedBox(width: _kIconGap),
+                            ],
+                          );
+                          final title = Text(
+                            _label(context, block),
+                            strutStyle: _kStrut,
+                            style: _titleStyle(isDone),
+                            maxLines: _kMaxTitleLines,
+                            overflow: TextOverflow.ellipsis,
+                          );
+                          final inlineWidth = constraints.maxWidth -
+                              _prefixWidth(context, block);
+                          final head = inlineWidth >= _kMinInlineTitleWidth
+                              ? Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [prefix, Expanded(child: title)],
+                                )
+                              : Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    // Clipped rather than overflowing if even
+                                    // the time alone is wider than the tile.
+                                    ClipRect(
+                                      child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        child: prefix,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(height: _kStackedGap),
-                                  title,
-                                ],
-                              );
-                        if (caption == null) return head;
-                        // Goal-linked tiles name their goal and indicator
-                        // on a line under the title.
-                        return Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            head,
-                            const SizedBox(height: _kStackedGap),
-                            Text(
-                              caption,
-                              strutStyle: _kStrut,
-                              style: _captionStyle(isDone),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        );
-                      }),
-                    ),
-                    // Done toggle
-                    if (!block.isFree) ...[
-                      const SizedBox(width: _kToggleGap),
-                      GestureDetector(
-                        onTap: onToggleDone,
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          width: toggleSize,
-                          height: toggleSize,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: isDone
-                                ? color.withAlpha(200)
-                                : Colors.transparent,
-                            border: Border.all(
-                              color: isDone ? color : const Color(0xFF3A3A50),
-                              width: 1.5,
+                                    const SizedBox(height: _kStackedGap),
+                                    title,
+                                  ],
+                                );
+                          if (caption == null) return head;
+                          // Goal-linked tiles name their goal and indicator
+                          // on a line under the title.
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              head,
+                              const SizedBox(height: _kStackedGap),
+                              Text(
+                                caption,
+                                strutStyle: _kStrut,
+                                style: _captionStyle(isDone),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          );
+                        })),
+                      ),
+                      // Done toggle
+                      if (!block.isFree) ...[
+                        const SizedBox(width: _kToggleGap),
+                        Semantics(
+                          container: true,
+                          checked: isDone,
+                          label: context.l10n.blockMarkDone,
+                          onTap: onToggleDone,
+                          child: GestureDetector(
+                            onTap: onToggleDone,
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              width: toggleSize,
+                              height: toggleSize,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: isDone
+                                    ? color.withAlpha(200)
+                                    : Colors.transparent,
+                                border: Border.all(
+                                  color:
+                                      isDone ? color : const Color(0xFF3A3A50),
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: isDone
+                                  ? ExcludeSemantics(
+                                      child: Icon(Icons.check,
+                                          size: toggleSize * 0.6,
+                                          color: Colors.white))
+                                  : null,
                             ),
                           ),
-                          child: isDone
-                              ? Icon(Icons.check,
-                                  size: toggleSize * 0.6, color: Colors.white)
-                              : null,
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -436,7 +465,9 @@ class NowIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    // Decorative: the timeline already announces each block.
+    return ExcludeSemantics(
+        child: Row(
       children: [
         Container(
           width: 10,
@@ -453,6 +484,6 @@ class NowIndicator extends StatelessWidget {
           ),
         ),
       ],
-    );
+    ));
   }
 }

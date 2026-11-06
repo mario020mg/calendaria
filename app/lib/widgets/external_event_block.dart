@@ -84,70 +84,72 @@ class ExternalEventBlock extends StatelessWidget {
       child: Semantics(
         label: '$title, $time, $source',
         readOnly: true,
-        child: Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFF181A20),
-            borderRadius: BorderRadius.circular(10),
-            // Left edge only, like TimelineBlock: a rounded box can't mix
-            // border colours.
-            border: const Border(
-              left: BorderSide(color: kAccent, width: _kBorderWidth),
+        child: ExcludeSemantics(
+          child: Container(
+            decoration: BoxDecoration(
+              color: const Color(0xFF181A20),
+              borderRadius: BorderRadius.circular(10),
+              // Left edge only, like TimelineBlock: a rounded box can't mix
+              // border colours.
+              border: const Border(
+                left: BorderSide(color: kAccent, width: _kBorderWidth),
+              ),
             ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: _kHPad, vertical: _kVPad),
-            child: ClipRect(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        time,
-                        style: const TextStyle(
-                          fontSize: _kFontSize,
-                          height: _kLineHeight,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xFF6E7684),
-                          fontFeatures: [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.event_busy, size: 14, color: kAccent),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: _kHPad, vertical: _kVPad),
+              child: ClipRect(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          time,
                           style: const TextStyle(
                             fontSize: _kFontSize,
                             height: _kLineHeight,
-                            fontWeight: FontWeight.w600,
-                            fontStyle: FontStyle.italic,
-                            color: Color(0xFFB4BAC6),
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF6E7684),
+                            fontFeatures: [FontFeature.tabularFigures()],
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      const Icon(Icons.lock_outline,
-                          size: 12, color: Color(0xFF555C68)),
-                    ],
-                  ),
-                  const SizedBox(height: _kLineGap),
-                  Text(
-                    source,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: _kSmallFontSize,
-                      height: _kLineHeight,
-                      color: kAccent,
+                        const SizedBox(width: 8),
+                        const Icon(Icons.event_busy, size: 14, color: kAccent),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: _kFontSize,
+                              height: _kLineHeight,
+                              fontWeight: FontWeight.w600,
+                              fontStyle: FontStyle.italic,
+                              color: Color(0xFFB4BAC6),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(Icons.lock_outline,
+                            size: 12, color: Color(0xFF555C68)),
+                      ],
                     ),
-                  ),
-                ],
+                    const SizedBox(height: _kLineGap),
+                    Text(
+                      source,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: _kSmallFontSize,
+                        height: _kLineHeight,
+                        color: kAccent,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
