@@ -1492,6 +1492,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ez az eszköz nem tudta biztonságosan menteni a kulcsot. Az alkalmazás újraindítása után add meg újra.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. A kulcs ezen az eszközön marad, és onnan lesz használva, amint újra online vagy.';
+
+  @override
   String get syncKeyRemove => 'Kulcs eltávolítása erről az eszközről';
 
   @override

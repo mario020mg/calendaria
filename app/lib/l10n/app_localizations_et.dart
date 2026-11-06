@@ -1490,6 +1490,10 @@ class AppLocalizationsEt extends AppLocalizations {
       'See seade ei saanud võtit turvaliselt salvestada. Sisesta see pärast rakenduse taaskäivitamist uuesti.';
 
   @override
+  String get syncKeyOffline =>
+      'Võrguühenduseta. Võti jääb sellesse seadmesse ja kasutatakse seda, kui oled taas võrgus.';
+
+  @override
   String get syncKeyRemove => 'Eemalda võti sellest seadmest';
 
   @override

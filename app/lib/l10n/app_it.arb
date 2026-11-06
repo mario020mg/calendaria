@@ -580,6 +580,7 @@
   "syncKeyEnter": "Ho già una chiave",
   "syncKeyActive": "Chiave impostata su questo dispositivo · impronta {fingerprint}. Ogni dispositivo con la stessa chiave mostra la stessa impronta.",
   "syncKeyMemoryOnly": "Questo dispositivo non è riuscito a salvare la chiave in modo sicuro. Inseriscila di nuovo dopo aver riavviato l’app.",
+  "syncKeyOffline": "Offline. La chiave resta su questo dispositivo e viene usata appena torni online.",
   "syncKeyRemove": "Rimuovi la chiave da questo dispositivo",
   "syncKeyRemoveConfirm": "La sincronizzazione si ferma su questo dispositivo finché non inserisci di nuovo la chiave. I tuoi dati qui non vengono eliminati.",
   "syncKeyCreateIntro": "Questo è il tuo codice di recupero. Annotalo o conservalo in un gestore di password: ti servirà sugli altri dispositivi e nessuno, nemmeno noi, può recuperarlo. Puoi sostituirlo con una tua passphrase di almeno {count} caratteri.",

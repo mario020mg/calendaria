@@ -580,6 +580,7 @@
   "syncKeyEnter": "Ik heb al een sleutel",
   "syncKeyActive": "Sleutel ingesteld op dit apparaat · vingerafdruk {fingerprint}. Elk apparaat met dezelfde sleutel toont dezelfde vingerafdruk.",
   "syncKeyMemoryOnly": "Dit apparaat kon de sleutel niet veilig opslaan. Voer hem opnieuw in nadat je de app opnieuw hebt gestart.",
+  "syncKeyOffline": "Offline. De sleutel blijft op dit apparaat en wordt gebruikt zodra je weer online bent.",
   "syncKeyRemove": "Sleutel van dit apparaat verwijderen",
   "syncKeyRemoveConfirm": "Synchronisatie stopt op dit apparaat tot je de sleutel opnieuw invoert. Je gegevens hier worden niet verwijderd.",
   "syncKeyCreateIntro": "Dit is je herstelcode. Schrijf hem op of bewaar hem in een wachtwoordmanager: je hebt hem nodig op je andere apparaten, en niemand, ook wij niet, kan hem herstellen. Je kunt hem vervangen door een eigen wachtzin van minstens {count} tekens.",

@@ -580,6 +580,7 @@
   "syncKeyEnter": "Am deja o cheie",
   "syncKeyActive": "Cheie setată pe acest dispozitiv · amprentă {fingerprint}. Toate dispozitivele cu aceeași cheie arată aceeași amprentă.",
   "syncKeyMemoryOnly": "Acest dispozitiv nu a putut salva cheia în siguranță. Introdu-o din nou după repornirea aplicației.",
+  "syncKeyOffline": "Offline. Cheia rămâne pe acest dispozitiv și este folosită când revii online.",
   "syncKeyRemove": "Elimină cheia de pe acest dispozitiv",
   "syncKeyRemoveConfirm": "Sincronizarea se oprește pe acest dispozitiv până când introduci din nou cheia. Datele tale de aici nu sunt șterse.",
   "syncKeyCreateIntro": "Acesta este codul tău de recuperare. Notează-l sau păstrează-l într-un manager de parole: vei avea nevoie de el pe celelalte dispozitive și nimeni, nici măcar noi, nu îl poate recupera. Îl poți înlocui cu propria frază de acces de cel puțin {count} caractere.",

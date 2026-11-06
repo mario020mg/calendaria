@@ -580,6 +580,7 @@
   "syncKeyEnter": "Ključ že imam",
   "syncKeyActive": "Ključ nastavljen na tej napravi · prstni odtis {fingerprint}. Vsaka naprava z istim ključem pokaže isti prstni odtis.",
   "syncKeyMemoryOnly": "Ta naprava ključa ni mogla varno shraniti. Po ponovnem zagonu aplikacije ga vnesi znova.",
+  "syncKeyOffline": "Brez povezave. Ključ ostane v tej napravi in se uporabi, ko boš spet na spletu.",
   "syncKeyRemove": "Odstrani ključ s te naprave",
   "syncKeyRemoveConfirm": "Sinhronizacija se na tej napravi ustavi, dokler ključa ne vneseš znova. Tvoji podatki tukaj se ne izbrišejo.",
   "syncKeyCreateIntro": "To je tvoja koda za obnovitev. Zapiši si jo ali jo shrani v upravitelja gesel: potreboval jo boš na drugih napravah in nihče, niti mi, je ne more obnoviti. Lahko jo zamenjaš s svojim geslom z vsaj {count} znaki.",

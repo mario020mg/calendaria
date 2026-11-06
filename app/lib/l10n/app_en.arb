@@ -888,6 +888,7 @@
     }
   },
   "syncKeyMemoryOnly": "This device couldn’t store the key securely. Enter it again after restarting the app.",
+  "syncKeyOffline": "Offline. The key stays on this device and is used once you're back online.",
   "syncKeyRemove": "Remove key from this device",
   "syncKeyRemoveConfirm": "Sync stops on this device until you enter the key again. Your data here isn’t deleted.",
   "syncKeyCreateIntro": "This is your recovery code. Write it down or keep it in a password manager: you’ll need it on your other devices, and nobody, not even we, can recover it. You can replace it with your own passphrase of at least {count} characters.",

@@ -1497,6 +1497,10 @@ class AppLocalizationsMt extends AppLocalizations {
       'Dan l-apparat ma setax jaħżen iċ-ċavetta b’mod sigur. Erġa’ daħħalha wara li terġa’ tibda l-app.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. Iċ-ċavetta tibqa’ fuq dan l-apparat u tintuża meta terġa’ tkun online.';
+
+  @override
   String get syncKeyRemove => 'Neħħi ċ-ċavetta minn dan l-apparat';
 
   @override

@@ -580,6 +580,7 @@
   "syncKeyEnter": "Jeg har allerede en nøgle",
   "syncKeyActive": "Nøgle sat op på denne enhed · fingeraftryk {fingerprint}. Alle enheder med samme nøgle viser samme fingeraftryk.",
   "syncKeyMemoryOnly": "Denne enhed kunne ikke gemme nøglen sikkert. Indtast den igen, når du har genstartet appen.",
+  "syncKeyOffline": "Offline. Nøglen gemmes på denne enhed og bruges, når du er online igen.",
   "syncKeyRemove": "Fjern nøglen fra denne enhed",
   "syncKeyRemoveConfirm": "Synkroniseringen stopper på denne enhed, indtil du indtaster nøglen igen. Dine data her slettes ikke.",
   "syncKeyCreateIntro": "Dette er din gendannelseskode. Skriv den ned, eller gem den i en adgangskodeadministrator: du får brug for den på dine andre enheder, og ingen, heller ikke vi, kan gendanne den. Du kan erstatte den med din egen adgangssætning på mindst {count} tegn.",

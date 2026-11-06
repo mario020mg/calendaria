@@ -580,6 +580,7 @@
   "syncKeyEnter": "Už mám kľúč",
   "syncKeyActive": "Kľúč nastavený na tomto zariadení · odtlačok {fingerprint}. Každé zariadenie s rovnakým kľúčom ukazuje rovnaký odtlačok.",
   "syncKeyMemoryOnly": "Toto zariadenie nemohlo kľúč bezpečne uložiť. Po reštarte aplikácie ho zadaj znova.",
+  "syncKeyOffline": "Offline. Kľúč zostáva na tomto zariadení a použije sa, keď budeš znova online.",
   "syncKeyRemove": "Odstrániť kľúč z tohto zariadenia",
   "syncKeyRemoveConfirm": "Synchronizácia sa na tomto zariadení zastaví, kým kľúč znova nezadáš. Tvoje údaje tu sa nevymažú.",
   "syncKeyCreateIntro": "Toto je tvoj kód na obnovenie. Zapíš si ho alebo ho ulož do správcu hesiel: budeš ho potrebovať na ostatných zariadeniach a nikto, ani my, ho nedokáže obnoviť. Môžeš ho nahradiť vlastnou heslovou frázou s aspoň {count} znakmi.",

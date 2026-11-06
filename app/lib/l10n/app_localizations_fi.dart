@@ -1494,6 +1494,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tämä laite ei voinut tallentaa avainta turvallisesti. Syötä se uudelleen, kun olet käynnistänyt sovelluksen uudelleen.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline-tila. Avain pysyy tallennettuna tälle laitteelle ja otetaan käyttöön, kun olet taas verkossa.';
+
+  @override
   String get syncKeyRemove => 'Poista avain tältä laitteelta';
 
   @override

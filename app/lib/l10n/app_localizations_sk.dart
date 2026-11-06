@@ -1500,6 +1500,10 @@ class AppLocalizationsSk extends AppLocalizations {
       'Toto zariadenie nemohlo kľúč bezpečne uložiť. Po reštarte aplikácie ho zadaj znova.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. Kľúč zostáva na tomto zariadení a použije sa, keď budeš znova online.';
+
+  @override
   String get syncKeyRemove => 'Odstrániť kľúč z tohto zariadenia';
 
   @override

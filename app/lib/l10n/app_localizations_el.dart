@@ -1504,6 +1504,10 @@ class AppLocalizationsEl extends AppLocalizations {
       'Αυτή η συσκευή δεν μπόρεσε να αποθηκεύσει το κλειδί με ασφάλεια. Εισάγαγέ το ξανά μετά την επανεκκίνηση της εφαρμογής.';
 
   @override
+  String get syncKeyOffline =>
+      'Χωρίς σύνδεση. Το κλειδί παραμένει σε αυτή τη συσκευή και χρησιμοποιείται όταν ξανασυνδεθείς.';
+
+  @override
   String get syncKeyRemove => 'Αφαίρεση κλειδιού από αυτή τη συσκευή';
 
   @override

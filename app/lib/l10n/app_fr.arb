@@ -580,6 +580,7 @@
   "syncKeyEnter": "J’ai déjà une clé",
   "syncKeyActive": "Clé configurée sur cet appareil · empreinte {fingerprint}. Tous les appareils avec la même clé affichent la même empreinte.",
   "syncKeyMemoryOnly": "Cet appareil n’a pas pu enregistrer la clé de façon sécurisée. Saisis-la à nouveau après avoir redémarré l’app.",
+  "syncKeyOffline": "Hors ligne. La clé reste sur cet appareil et sera utilisée dès que tu seras de nouveau en ligne.",
   "syncKeyRemove": "Retirer la clé de cet appareil",
   "syncKeyRemoveConfirm": "La synchronisation s’arrête sur cet appareil jusqu’à ce que tu saisisses à nouveau la clé. Tes données ici ne sont pas supprimées.",
   "syncKeyCreateIntro": "Voici ton code de récupération. Note-le ou garde-le dans un gestionnaire de mots de passe : tu en auras besoin sur tes autres appareils, et personne, pas même nous, ne peut le récupérer. Tu peux le remplacer par ta propre phrase secrète d’au moins {count} caractères.",

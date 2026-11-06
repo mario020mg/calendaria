@@ -1495,6 +1495,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Dit apparaat kon de sleutel niet veilig opslaan. Voer hem opnieuw in nadat je de app opnieuw hebt gestart.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. De sleutel blijft op dit apparaat en wordt gebruikt zodra je weer online bent.';
+
+  @override
   String get syncKeyRemove => 'Sleutel van dit apparaat verwijderen';
 
   @override

@@ -580,6 +580,7 @@
   "syncKeyEnter": "Mam już klucz",
   "syncKeyActive": "Klucz ustawiony na tym urządzeniu · odcisk {fingerprint}. Każde urządzenie z tym samym kluczem pokazuje ten sam odcisk.",
   "syncKeyMemoryOnly": "To urządzenie nie mogło bezpiecznie zapisać klucza. Wpisz go ponownie po ponownym uruchomieniu aplikacji.",
+  "syncKeyOffline": "Offline. Klucz pozostaje na tym urządzeniu i zostanie użyty, gdy znów będziesz online.",
   "syncKeyRemove": "Usuń klucz z tego urządzenia",
   "syncKeyRemoveConfirm": "Synchronizacja na tym urządzeniu zostanie wstrzymana, dopóki ponownie nie wpiszesz klucza. Twoje dane tutaj nie zostaną usunięte.",
   "syncKeyCreateIntro": "To twój kod odzyskiwania. Zapisz go lub przechowuj w menedżerze haseł: będzie ci potrzebny na innych urządzeniach i nikt, nawet my, nie może go odzyskać. Możesz zastąpić go własnym hasłem o długości co najmniej {count} znaków.",

@@ -1506,6 +1506,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Acest dispozitiv nu a putut salva cheia în siguranță. Introdu-o din nou după repornirea aplicației.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. Cheia rămâne pe acest dispozitiv și este folosită când revii online.';
+
+  @override
   String get syncKeyRemove => 'Elimină cheia de pe acest dispozitiv';
 
   @override

@@ -1488,6 +1488,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This device couldn’t store the key securely. Enter it again after restarting the app.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. The key stays on this device and is used once you\'re back online.';
+
+  @override
   String get syncKeyRemove => 'Remove key from this device';
 
   @override

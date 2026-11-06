@@ -580,6 +580,7 @@
   "syncKeyEnter": "Jag har redan en nyckel",
   "syncKeyActive": "Nyckel inställd på den här enheten · fingeravtryck {fingerprint}. Alla enheter med samma nyckel visar samma fingeravtryck.",
   "syncKeyMemoryOnly": "Den här enheten kunde inte spara nyckeln säkert. Ange den igen när du har startat om appen.",
+  "syncKeyOffline": "Offline. Nyckeln finns kvar på den här enheten och används när du är online igen.",
   "syncKeyRemove": "Ta bort nyckeln från den här enheten",
   "syncKeyRemoveConfirm": "Synkroniseringen stoppas på den här enheten tills du anger nyckeln igen. Dina data här raderas inte.",
   "syncKeyCreateIntro": "Det här är din återställningskod. Skriv ner den eller spara den i en lösenordshanterare: du behöver den på dina andra enheter, och ingen, inte ens vi, kan återställa den. Du kan byta ut den mot en egen lösenfras på minst {count} tecken.",

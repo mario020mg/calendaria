@@ -1499,6 +1499,10 @@ class AppLocalizationsLt extends AppLocalizations {
       'Šis įrenginys negalėjo saugiai išsaugoti rakto. Įvesk jį dar kartą iš naujo paleidęs programėlę.';
 
   @override
+  String get syncKeyOffline =>
+      'Neprisijungta. Raktas lieka šiame įrenginyje ir bus naudojamas, kai vėl būsi prisijungęs.';
+
+  @override
   String get syncKeyRemove => 'Pašalinti raktą iš šio įrenginio';
 
   @override

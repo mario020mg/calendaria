@@ -580,6 +580,7 @@
   "syncKeyEnter": "Man jau ir atslēga",
   "syncKeyActive": "Atslēga iestatīta šajā ierīcē · nospiedums {fingerprint}. Katra ierīce ar to pašu atslēgu rāda to pašu nospiedumu.",
   "syncKeyMemoryOnly": "Šī ierīce nevarēja droši saglabāt atslēgu. Ievadi to vēlreiz pēc lietotnes restartēšanas.",
+  "syncKeyOffline": "Bezsaistē. Atslēga paliek šajā ierīcē un tiks izmantota, kad atkal būsi tiešsaistē.",
   "syncKeyRemove": "Noņemt atslēgu no šīs ierīces",
   "syncKeyRemoveConfirm": "Sinhronizācija šajā ierīcē apstājas, līdz tu atkal ievadi atslēgu. Tavi dati šeit netiek dzēsti.",
   "syncKeyCreateIntro": "Šis ir tavs atkopšanas kods. Pieraksti to vai glabā paroļu pārvaldniekā: tas būs vajadzīgs tavās citās ierīcēs, un neviens, pat ne mēs, to nevar atjaunot. Vari to aizstāt ar savu ieejas frāzi ar vismaz {count} rakstzīmēm.",

@@ -2621,6 +2621,12 @@ abstract class AppLocalizations {
   /// **'This device couldn’t store the key securely. Enter it again after restarting the app.'**
   String get syncKeyMemoryOnly;
 
+  /// No description provided for @syncKeyOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. The key stays on this device and is used once you\'re back online.'**
+  String get syncKeyOffline;
+
   /// No description provided for @syncKeyRemove.
   ///
   /// In en, this message translates to:

@@ -1493,6 +1493,10 @@ class AppLocalizationsBg extends AppLocalizations {
       'Това устройство не успя да запази ключа сигурно. Въведи го отново след рестартиране на приложението.';
 
   @override
+  String get syncKeyOffline =>
+      'Офлайн. Ключът се пази на това устройство и се използва, когато отново си онлайн.';
+
+  @override
   String get syncKeyRemove => 'Премахни ключа от това устройство';
 
   @override

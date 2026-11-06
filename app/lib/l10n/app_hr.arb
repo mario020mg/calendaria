@@ -580,6 +580,7 @@
   "syncKeyEnter": "Već imam ključ",
   "syncKeyActive": "Ključ postavljen na ovom uređaju · otisak {fingerprint}. Svaki uređaj s istim ključem pokazuje isti otisak.",
   "syncKeyMemoryOnly": "Ovaj uređaj nije mogao sigurno spremiti ključ. Unesi ga ponovno nakon ponovnog pokretanja aplikacije.",
+  "syncKeyOffline": "Izvan mreže. Ključ ostaje na ovom uređaju i koristi se kad ponovno budeš na mreži.",
   "syncKeyRemove": "Ukloni ključ s ovog uređaja",
   "syncKeyRemoveConfirm": "Sinkronizacija na ovom uređaju staje dok ponovno ne uneseš ključ. Tvoji podaci ovdje se ne brišu.",
   "syncKeyCreateIntro": "Ovo je tvoj kod za oporavak. Zapiši ga ili ga spremi u upravitelj lozinki: trebat će ti na ostalim uređajima i nitko, pa ni mi, ne može ga vratiti. Možeš ga zamijeniti vlastitom lozinkom od najmanje {count} znakova.",

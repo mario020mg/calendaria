@@ -580,6 +580,7 @@
   "syncKeyEnter": "Ich habe schon einen Schlüssel",
   "syncKeyActive": "Schlüssel auf diesem Gerät eingerichtet · Fingerabdruck {fingerprint}. Jedes Gerät mit demselben Schlüssel zeigt denselben Fingerabdruck.",
   "syncKeyMemoryOnly": "Dieses Gerät konnte den Schlüssel nicht sicher speichern. Gib ihn nach einem Neustart der App erneut ein.",
+  "syncKeyOffline": "Offline. Der Schlüssel bleibt auf diesem Gerät und wird verwendet, sobald du wieder online bist.",
   "syncKeyRemove": "Schlüssel von diesem Gerät entfernen",
   "syncKeyRemoveConfirm": "Die Synchronisierung auf diesem Gerät stoppt, bis du den Schlüssel erneut eingibst. Deine Daten hier werden nicht gelöscht.",
   "syncKeyCreateIntro": "Das ist dein Wiederherstellungscode. Schreib ihn auf oder speichere ihn in einem Passwortmanager: Du brauchst ihn auf deinen anderen Geräten, und niemand, auch wir nicht, kann ihn wiederherstellen. Du kannst ihn durch eine eigene Passphrase mit mindestens {count} Zeichen ersetzen.",

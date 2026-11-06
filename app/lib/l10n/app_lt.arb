@@ -580,6 +580,7 @@
   "syncKeyEnter": "Jau turiu raktą",
   "syncKeyActive": "Raktas nustatytas šiame įrenginyje · kontrolinis kodas {fingerprint}. Visi įrenginiai su tuo pačiu raktu rodo tą patį kontrolinį kodą.",
   "syncKeyMemoryOnly": "Šis įrenginys negalėjo saugiai išsaugoti rakto. Įvesk jį dar kartą iš naujo paleidęs programėlę.",
+  "syncKeyOffline": "Neprisijungta. Raktas lieka šiame įrenginyje ir bus naudojamas, kai vėl būsi prisijungęs.",
   "syncKeyRemove": "Pašalinti raktą iš šio įrenginio",
   "syncKeyRemoveConfirm": "Sinchronizavimas šiame įrenginyje sustoja, kol vėl įvesi raktą. Tavo duomenys čia neištrinami.",
   "syncKeyCreateIntro": "Tai tavo atkūrimo kodas. Užsirašyk jį arba laikyk slaptažodžių tvarkyklėje: jo reikės kituose tavo įrenginiuose, ir niekas, net mes, negali jo atkurti. Gali jį pakeisti savo slaptafraze, turinčia bent {count} simbolių.",

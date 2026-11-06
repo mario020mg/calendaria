@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../services/auth_service.dart';
+import '../services/server_status.dart';
 import '../services/sync_crypto.dart';
 import 'sync_status_row.dart';
 import '../theme/app_metrics.dart';
@@ -155,6 +156,7 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
                         text: l.syncKeyNone,
                       ),
                     ),
+                    const _KeyOfflineRow(),
                     _errorRow(),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
@@ -182,6 +184,7 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
                       tone: SyncTone.ok,
                     ),
                   ),
+                  const _KeyOfflineRow(),
                   if (!info.persisted)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
@@ -207,6 +210,31 @@ class _SyncKeyCardState extends State<SyncKeyCard> {
         );
       },
     ));
+  }
+}
+
+/// Shown while the server can't be reached. Setting up or keeping the key
+/// works offline, so this is a neutral note, not an error: the key stays on
+/// this device and is used once sync resumes.
+class _KeyOfflineRow extends StatelessWidget {
+  const _KeyOfflineRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return ValueListenableBuilder<bool>(
+      valueListenable: ServerStatus.instance.offline,
+      builder: (context, offline, _) => offline
+          ? Padding(
+              padding: const EdgeInsets.fromLTRB(
+                  AppSpace.lg, 0, AppSpace.lg, AppSpace.sm),
+              child: SyncStatusRow(
+                leading: const Icon(Icons.cloud_off_outlined),
+                text: l.syncKeyOffline,
+              ),
+            )
+          : const SizedBox.shrink(),
+    );
   }
 }
 

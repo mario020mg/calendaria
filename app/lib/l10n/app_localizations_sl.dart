@@ -1506,6 +1506,10 @@ class AppLocalizationsSl extends AppLocalizations {
       'Ta naprava ključa ni mogla varno shraniti. Po ponovnem zagonu aplikacije ga vnesi znova.';
 
   @override
+  String get syncKeyOffline =>
+      'Brez povezave. Ključ ostane v tej napravi in se uporabi, ko boš spet na spletu.';
+
+  @override
   String get syncKeyRemove => 'Odstrani ključ s te naprave';
 
   @override

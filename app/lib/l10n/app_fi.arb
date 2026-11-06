@@ -580,6 +580,7 @@
   "syncKeyEnter": "Minulla on jo avain",
   "syncKeyActive": "Avain asetettu tälle laitteelle · sormenjälki {fingerprint}. Jokainen laite, jolla on sama avain, näyttää saman sormenjäljen.",
   "syncKeyMemoryOnly": "Tämä laite ei voinut tallentaa avainta turvallisesti. Syötä se uudelleen, kun olet käynnistänyt sovelluksen uudelleen.",
+  "syncKeyOffline": "Offline-tila. Avain pysyy tallennettuna tälle laitteelle ja otetaan käyttöön, kun olet taas verkossa.",
   "syncKeyRemove": "Poista avain tältä laitteelta",
   "syncKeyRemoveConfirm": "Synkronointi pysähtyy tällä laitteella, kunnes syötät avaimen uudelleen. Tietojasi täällä ei poisteta.",
   "syncKeyCreateIntro": "Tämä on palautuskoodisi. Kirjoita se muistiin tai tallenna se salasanojen hallintaan: tarvitset sitä muilla laitteillasi, eikä kukaan, emme mekään, voi palauttaa sitä. Voit korvata sen omalla vähintään {count} merkin salalauseella.",

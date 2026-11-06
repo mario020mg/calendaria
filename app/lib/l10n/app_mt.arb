@@ -580,6 +580,7 @@
   "syncKeyEnter": "Diġà għandi ċavetta",
   "syncKeyActive": "Ċavetta mwaqqfa fuq dan l-apparat · marka {fingerprint}. Kull apparat bl-istess ċavetta juri l-istess marka.",
   "syncKeyMemoryOnly": "Dan l-apparat ma setax jaħżen iċ-ċavetta b’mod sigur. Erġa’ daħħalha wara li terġa’ tibda l-app.",
+  "syncKeyOffline": "Offline. Iċ-ċavetta tibqa’ fuq dan l-apparat u tintuża meta terġa’ tkun online.",
   "syncKeyRemove": "Neħħi ċ-ċavetta minn dan l-apparat",
   "syncKeyRemoveConfirm": "Is-sinkronizzazzjoni tieqaf fuq dan l-apparat sakemm terġa’ ddaħħal iċ-ċavetta. Id-data tiegħek hawn ma titħassarx.",
   "syncKeyCreateIntro": "Dan hu l-kodiċi ta’ rkupru tiegħek. Iktbu jew żommu f’maniġer tal-passwords: ser ikollok bżonnu fuq l-apparati l-oħra tiegħek, u ħadd, lanqas aħna, ma jista’ jirkupraħ. Tista’ tibdlu b’frażi sigrieta tiegħek ta’ mill-inqas {count} karattru.",

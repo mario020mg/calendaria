@@ -1507,6 +1507,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Gerät konnte den Schlüssel nicht sicher speichern. Gib ihn nach einem Neustart der App erneut ein.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. Der Schlüssel bleibt auf diesem Gerät und wird verwendet, sobald du wieder online bist.';
+
+  @override
   String get syncKeyRemove => 'Schlüssel von diesem Gerät entfernen';
 
   @override

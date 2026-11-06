@@ -1488,6 +1488,10 @@ class AppLocalizationsLv extends AppLocalizations {
       'Šī ierīce nevarēja droši saglabāt atslēgu. Ievadi to vēlreiz pēc lietotnes restartēšanas.';
 
   @override
+  String get syncKeyOffline =>
+      'Bezsaistē. Atslēga paliek šajā ierīcē un tiks izmantota, kad atkal būsi tiešsaistē.';
+
+  @override
   String get syncKeyRemove => 'Noņemt atslēgu no šīs ierīces';
 
   @override

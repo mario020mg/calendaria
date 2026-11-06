@@ -1494,6 +1494,10 @@ class AppLocalizationsCs extends AppLocalizations {
       'Toto zařízení nemohlo klíč bezpečně uložit. Po restartu aplikace ho zadej znovu.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. Klíč zůstává na tomto zařízení a použije se, až budeš znovu online.';
+
+  @override
   String get syncKeyRemove => 'Odebrat klíč z tohoto zařízení';
 
   @override

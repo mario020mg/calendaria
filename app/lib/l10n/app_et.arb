@@ -580,6 +580,7 @@
   "syncKeyEnter": "Mul on juba võti",
   "syncKeyActive": "Võti on selles seadmes seadistatud · sõrmejälg {fingerprint}. Iga sama võtmega seade näitab sama sõrmejälge.",
   "syncKeyMemoryOnly": "See seade ei saanud võtit turvaliselt salvestada. Sisesta see pärast rakenduse taaskäivitamist uuesti.",
+  "syncKeyOffline": "Võrguühenduseta. Võti jääb sellesse seadmesse ja kasutatakse seda, kui oled taas võrgus.",
   "syncKeyRemove": "Eemalda võti sellest seadmest",
   "syncKeyRemoveConfirm": "Sünkroonimine peatub selles seadmes, kuni sisestad võtme uuesti. Sinu andmeid siin ei kustutata.",
   "syncKeyCreateIntro": "See on sinu taastekood. Kirjuta see üles või hoia seda paroolihalduris: vajad seda oma teistes seadmetes ja keegi, isegi mitte meie, ei saa seda taastada. Võid selle asendada oma paroolifraasiga, milles on vähemalt {count} märki.",

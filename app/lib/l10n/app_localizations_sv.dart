@@ -1488,6 +1488,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Den här enheten kunde inte spara nyckeln säkert. Ange den igen när du har startat om appen.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. Nyckeln finns kvar på den här enheten och används när du är online igen.';
+
+  @override
   String get syncKeyRemove => 'Ta bort nyckeln från den här enheten';
 
   @override

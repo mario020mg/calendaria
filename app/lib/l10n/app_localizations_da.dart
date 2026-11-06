@@ -1488,6 +1488,10 @@ class AppLocalizationsDa extends AppLocalizations {
       'Denne enhed kunne ikke gemme nøglen sikkert. Indtast den igen, når du har genstartet appen.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. Nøglen gemmes på denne enhed og bruges, når du er online igen.';
+
+  @override
   String get syncKeyRemove => 'Fjern nøglen fra denne enhed';
 
   @override

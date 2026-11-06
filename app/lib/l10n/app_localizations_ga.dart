@@ -1504,6 +1504,10 @@ class AppLocalizationsGa extends AppLocalizations {
       'Níorbh fhéidir leis an ngléas seo an eochair a stóráil go slán. Cuir isteach arís í tar éis duit an aip a atosú.';
 
   @override
+  String get syncKeyOffline =>
+      'As líne. Fanann an eochair ar an ngléas seo agus úsáidtear í nuair a bheidh tú ar líne arís.';
+
+  @override
   String get syncKeyRemove => 'Bain an eochair den ghléas seo';
 
   @override

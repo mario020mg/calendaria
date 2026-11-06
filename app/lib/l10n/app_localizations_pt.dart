@@ -1496,6 +1496,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Este dispositivo não conseguiu guardar a chave de forma segura. Introduz-a novamente depois de reiniciar a app.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. A chave fica neste dispositivo e é usada assim que voltares a estar online.';
+
+  @override
   String get syncKeyRemove => 'Remover a chave deste dispositivo';
 
   @override

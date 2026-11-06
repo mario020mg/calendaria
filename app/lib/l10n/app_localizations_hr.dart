@@ -1494,6 +1494,10 @@ class AppLocalizationsHr extends AppLocalizations {
       'Ovaj uređaj nije mogao sigurno spremiti ključ. Unesi ga ponovno nakon ponovnog pokretanja aplikacije.';
 
   @override
+  String get syncKeyOffline =>
+      'Izvan mreže. Ključ ostaje na ovom uređaju i koristi se kad ponovno budeš na mreži.';
+
+  @override
   String get syncKeyRemove => 'Ukloni ključ s ovog uređaja';
 
   @override

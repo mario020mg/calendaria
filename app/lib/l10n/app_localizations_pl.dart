@@ -1505,6 +1505,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'To urządzenie nie mogło bezpiecznie zapisać klucza. Wpisz go ponownie po ponownym uruchomieniu aplikacji.';
 
   @override
+  String get syncKeyOffline =>
+      'Offline. Klucz pozostaje na tym urządzeniu i zostanie użyty, gdy znów będziesz online.';
+
+  @override
   String get syncKeyRemove => 'Usuń klucz z tego urządzenia';
 
   @override

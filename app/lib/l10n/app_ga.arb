@@ -580,6 +580,7 @@
   "syncKeyEnter": "Tá eochair agam cheana",
   "syncKeyActive": "Eochair socraithe ar an ngléas seo · méarlorg {fingerprint}. Taispeánann gach gléas leis an eochair chéanna an méarlorg céanna.",
   "syncKeyMemoryOnly": "Níorbh fhéidir leis an ngléas seo an eochair a stóráil go slán. Cuir isteach arís í tar éis duit an aip a atosú.",
+  "syncKeyOffline": "As líne. Fanann an eochair ar an ngléas seo agus úsáidtear í nuair a bheidh tú ar líne arís.",
   "syncKeyRemove": "Bain an eochair den ghléas seo",
   "syncKeyRemoveConfirm": "Stopann an sioncronú ar an ngléas seo go dtí go gcuireann tú an eochair isteach arís. Ní scriostar do shonraí anseo.",
   "syncKeyCreateIntro": "Seo é do chód athshlánaithe. Scríobh síos é nó coinnigh i mbainisteoir pasfhocal é: beidh sé de dhíth ort ar do ghléasanna eile, agus ní féidir le haon duine, fiú muidne, é a aisghabháil. Is féidir leat do phasfhrása féin de {count} carachtar ar a laghad a chur ina áit.",

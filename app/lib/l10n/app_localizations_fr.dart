@@ -1503,6 +1503,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet appareil n’a pas pu enregistrer la clé de façon sécurisée. Saisis-la à nouveau après avoir redémarré l’app.';
 
   @override
+  String get syncKeyOffline =>
+      'Hors ligne. La clé reste sur cet appareil et sera utilisée dès que tu seras de nouveau en ligne.';
+
+  @override
   String get syncKeyRemove => 'Retirer la clé de cet appareil';
 
   @override

@@ -580,6 +580,7 @@
   "syncKeyEnter": "Már van kulcsom",
   "syncKeyActive": "Kulcs beállítva ezen az eszközön · ujjlenyomat: {fingerprint}. Minden azonos kulcsú eszköz ugyanazt az ujjlenyomatot mutatja.",
   "syncKeyMemoryOnly": "Ez az eszköz nem tudta biztonságosan menteni a kulcsot. Az alkalmazás újraindítása után add meg újra.",
+  "syncKeyOffline": "Offline. A kulcs ezen az eszközön marad, és onnan lesz használva, amint újra online vagy.",
   "syncKeyRemove": "Kulcs eltávolítása erről az eszközről",
   "syncKeyRemoveConfirm": "A szinkronizálás leáll ezen az eszközön, amíg újra meg nem adod a kulcsot. Az itteni adataid nem törlődnek.",
   "syncKeyCreateIntro": "Ez a helyreállítási kódod. Írd le, vagy tárold jelszókezelőben: szükséged lesz rá a többi eszközödön, és senki, még mi sem tudjuk visszaállítani. Lecserélheted egy legalább {count} karakteres saját jelmondatra.",
