@@ -2522,9 +2522,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Nt linnamaraton 15. märtsil kell 9:00, ettevalmistuseks kulub kuu. Hambaarst järgmisel reedel kell 17:00.';
 
   @override
-  String get eventAiCreate => 'Täida';
-
-  @override
   String get eventAiFilled => 'Täidetud. Kontrolli ja salvesta.';
 
   @override
@@ -2544,6 +2541,15 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Vali kuupäev';
+
+  @override
+  String get eventAiManual => 'Täida käsitsi';
+
+  @override
+  String get eventAiOneTitle => 'Kas lisada see sündmus?';
+
+  @override
+  String get eventAiEdit => 'Muuda';
 
   @override
   String get catchUpAllDone => 'Kõik tehtud';

@@ -2532,9 +2532,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Pl. Városi maraton március 15-én 9:00-kor, egy hónap kell a felkészüléshez. Fogorvos jövő pénteken 17:00-kor.';
 
   @override
-  String get eventAiCreate => 'Kitöltés';
-
-  @override
   String get eventAiFilled => 'Kitöltve. Ellenőrizd és mentsd.';
 
   @override
@@ -2555,6 +2552,15 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Válassz dátumot';
+
+  @override
+  String get eventAiManual => 'Kitöltés kézzel';
+
+  @override
+  String get eventAiOneTitle => 'Hozzáadod ezt az eseményt?';
+
+  @override
+  String get eventAiEdit => 'Szerkesztés';
 
   @override
   String get catchUpAllDone => 'Mind kész';

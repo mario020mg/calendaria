@@ -1558,7 +1558,6 @@
   "eventAiButton": "Write my event",
   "eventAiTitle": "Describe your event",
   "eventAiHint": "E.g. City marathon on 15 March at 9:00, I need a month to prepare. Dentist next Friday at 17:00.",
-  "eventAiCreate": "Fill in",
   "eventAiFilled": "Filled in. Check it and save.",
   "eventAiNoDate": "Filled in, but there was no date: choose one and save.",
   "eventAiNone": "Couldn't find an event there. Try with a name and a date.",
@@ -1572,6 +1571,9 @@
     }
   },
   "eventAiChooseDate": "Choose a date",
+  "eventAiManual": "Fill it in manually",
+  "eventAiOneTitle": "Add this event?",
+  "eventAiEdit": "Edit",
   "catchUpAllDone": "All done",
   "catchUpAllSkipped": "All skipped",
   "indicatorWhen": "When",

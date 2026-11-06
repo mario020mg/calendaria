@@ -2552,9 +2552,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Π.χ. Μαραθώνιος της πόλης στις 15 Μαρτίου στις 9:00, χρειάζομαι έναν μήνα προετοιμασίας. Οδοντίατρος την επόμενη Παρασκευή στις 17:00.';
 
   @override
-  String get eventAiCreate => 'Συμπλήρωση';
-
-  @override
   String get eventAiFilled => 'Συμπληρώθηκε. Έλεγξέ το και αποθήκευσε.';
 
   @override
@@ -2575,6 +2572,15 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Διάλεξε ημερομηνία';
+
+  @override
+  String get eventAiManual => 'Χειροκίνητη συμπλήρωση';
+
+  @override
+  String get eventAiOneTitle => 'Προσθήκη αυτής της εκδήλωσης;';
+
+  @override
+  String get eventAiEdit => 'Επεξεργασία';
 
   @override
   String get catchUpAllDone => 'Έγιναν όλα';

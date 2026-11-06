@@ -2534,9 +2534,6 @@ class AppLocalizationsLt extends AppLocalizations {
       'Pvz., miesto maratonas kovo 15 d. 9:00, pasiruošti reikia mėnesio. Odontologas kitą penktadienį 17:00.';
 
   @override
-  String get eventAiCreate => 'Užpildyti';
-
-  @override
   String get eventAiFilled => 'Užpildyta. Patikrink ir išsaugok.';
 
   @override
@@ -2557,6 +2554,15 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Pasirink datą';
+
+  @override
+  String get eventAiManual => 'Užpildyti rankiniu būdu';
+
+  @override
+  String get eventAiOneTitle => 'Pridėti šį įvykį?';
+
+  @override
+  String get eventAiEdit => 'Redaguoti';
 
   @override
   String get catchUpAllDone => 'Viskas atlikta';

@@ -2539,9 +2539,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Napr. Mestský maratón 15. marca o 9:00, na prípravu potrebujem mesiac. Zubár budúci piatok o 17:00.';
 
   @override
-  String get eventAiCreate => 'Vyplniť';
-
-  @override
   String get eventAiFilled => 'Vyplnené. Skontroluj a ulož.';
 
   @override
@@ -2560,6 +2557,15 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Vyber dátum';
+
+  @override
+  String get eventAiManual => 'Vyplniť ručne';
+
+  @override
+  String get eventAiOneTitle => 'Pridať túto udalosť?';
+
+  @override
+  String get eventAiEdit => 'Upraviť';
 
   @override
   String get catchUpAllDone => 'Všetko hotovo';

@@ -2534,9 +2534,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Esim. kaupunkimaraton 15. maaliskuuta klo 9:00, tarvitsen kuukauden valmistautumiseen. Hammaslääkäri ensi perjantaina klo 17:00.';
 
   @override
-  String get eventAiCreate => 'Täytä';
-
-  @override
   String get eventAiFilled => 'Täytetty. Tarkista ja tallenna.';
 
   @override
@@ -2557,6 +2554,15 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Valitse päivämäärä';
+
+  @override
+  String get eventAiManual => 'Täytä käsin';
+
+  @override
+  String get eventAiOneTitle => 'Lisätäänkö tämä tapahtuma?';
+
+  @override
+  String get eventAiEdit => 'Muokkaa';
 
   @override
   String get catchUpAllDone => 'Kaikki tehty';

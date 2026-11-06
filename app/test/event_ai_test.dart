@@ -106,8 +106,8 @@ void main() {
     });
 
     test('Feb 29 of an annual event exists', () {
-      final d = _parse('{"name": "X", "month": 2, "day": 29, "year": null}')
-          .single;
+      final d =
+          _parse('{"name": "X", "month": 2, "day": 29, "year": null}').single;
       expect((d.month, d.day, d.year), (2, 29, null));
     });
 
@@ -128,7 +128,8 @@ void main() {
     test('an answer that is not the expected JSON is a parse error', () {
       for (final raw in ['sorry', '[]', '{"name": "X"}']) {
         expect(() => AiService.parseEventDrafts(raw),
-            throwsA(isA<AiParseException>()), reason: raw);
+            throwsA(isA<AiParseException>()),
+            reason: raw);
       }
     });
   });
@@ -157,8 +158,6 @@ void main() {
     }
 
     Future<void> describe(WidgetTester tester, String text) async {
-      await tester.tap(find.byKey(const Key('eventAiButton')));
-      await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('eventAiText')), text);
       await tester.pump();
       await tester.tap(find.byKey(const Key('eventAiFill')));
@@ -186,7 +185,44 @@ void main() {
     const birthday = EventDraft(name: 'Birthday', month: 6, day: 2);
     const dentist = EventDraft(name: 'Dentist', durationMinutes: 45);
 
-    testWidgets('one event fills the form, and Save stores it', (tester) async {
+    testWidgets('a new event starts with only the text box', (tester) async {
+      await pump(tester, form(_FakeEventDao(), []));
+      expect(find.byKey(const Key('eventAiText')), findsOneWidget);
+      expect(find.byKey(const Key('eventManualButton')), findsOneWidget);
+      expect(find.byType(TextFormField), findsNothing);
+      // Nothing to read yet.
+      expect(
+          tester
+              .widget<FilledButton>(find.byKey(const Key('eventAiFill')))
+              .onPressed,
+          isNull);
+    });
+
+    testWidgets(
+        'the manual button opens the form, and back again keeps the text',
+        (tester) async {
+      final dao = _FakeEventDao();
+      await pump(tester, form(dao, []));
+      await tester.enterText(find.byKey(const Key('eventAiText')), 'Dentist');
+      await tester.pump();
+
+      await tester.tap(find.byKey(const Key('eventManualButton')));
+      await tester.pump();
+      expect(find.byKey(const Key('eventAiText')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('eventAiButton')));
+      await tester.pump();
+      expect(find.widgetWithText(TextField, 'Dentist'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('eventManualButton')));
+      await tester.pump();
+      await tester.enterText(find.byType(TextFormField).first, 'Birthday');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(dao.saved.single.name, 'Birthday');
+    });
+
+    testWidgets('one event is added from the text alone', (tester) async {
       final ai = _FakeAi([marathon]);
       final dao = _FakeEventDao();
       await pump(tester, form(dao, [], ai));
@@ -194,15 +230,12 @@ void main() {
       await describe(tester, 'Marathon on 15 March');
 
       expect(ai.text, 'Marathon on 15 March');
-      expect(find.text('Filled in. Check it and save.'), findsOneWidget);
-      expect(find.text('March 15, 2027'), findsOneWidget);
-      // The dropdowns show what the AI chose, not their first value.
-      expect(find.text('All morning'), findsWidgets);
-      expect(find.text('Stretch'), findsOneWidget);
+      expect(find.text('Add this event?'), findsOneWidget);
+      expect(find.textContaining('March 15, 2027'), findsOneWidget);
       // Nothing is saved until the user says so.
       expect(dao.saved, isEmpty);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.tap(find.byKey(const Key('eventDraftsAdd')));
       await tester.pumpAndSettle();
 
       final e = dao.saved.single;
@@ -214,13 +247,49 @@ void main() {
       expect(e.notes, 'Valencia');
       expect(e.minActivation, ActivationLevel.intense);
       expect(e.postActions.single.description, 'Stretch');
+      expect(find.text('Events added: 1'), findsOneWidget);
+      expect(find.text('open form'), findsOneWidget);
     });
 
-    testWidgets('words without a date keep the date and say so',
+    testWidgets('Edit opens the form filled in, and Save stores it',
         (tester) async {
-      await pump(tester, form(_FakeEventDao(), [dentist]));
+      final dao = _FakeEventDao();
+      await pump(tester, form(dao, [marathon]));
+      await describe(tester, 'Marathon on 15 March');
+
+      await tester.tap(find.byKey(const Key('eventDraftEdit')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Filled in. Check it and save.'), findsOneWidget);
+      expect(find.text('March 15, 2027'), findsOneWidget);
+      // The dropdowns show what the AI chose, not their first value.
+      expect(find.text('All morning'), findsWidgets);
+      expect(find.text('Stretch'), findsOneWidget);
+      expect(dao.saved, isEmpty);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(dao.saved.single.name, 'Marathon');
+      expect(dao.saved.single.slot, EventSlot.morning);
+    });
+
+    testWidgets('one event without a date needs one, or can go to the form',
+        (tester) async {
+      final dao = _FakeEventDao();
+      await pump(tester, form(dao, [dentist]));
       await describe(tester, 'Dentist');
-      expect(find.text('Filled in, but there was no date: choose one and save.'),
+
+      expect(find.textContaining('Choose a date'), findsOneWidget);
+      expect(
+          tester
+              .widget<FilledButton>(find.byKey(const Key('eventDraftsAdd')))
+              .onPressed,
+          isNull);
+
+      await tester.tap(find.byKey(const Key('eventDraftEdit')));
+      await tester.pumpAndSettle();
+      expect(
+          find.text('Filled in, but there was no date: choose one and save.'),
           findsOneWidget);
       expect(find.widgetWithText(TextFormField, 'Dentist'), findsOneWidget);
     });
@@ -228,7 +297,9 @@ void main() {
     testWidgets('no event says so and fills nothing', (tester) async {
       await pump(tester, form(_FakeEventDao(), []));
       await describe(tester, 'hello');
-      expect(find.text("Couldn't find an event there. Try with a name and a date."),
+      expect(
+          find.text(
+              "Couldn't find an event there. Try with a name and a date."),
           findsOneWidget);
     });
 
@@ -239,6 +310,8 @@ void main() {
       await describe(tester, 'Marathon on 15 March, birthday on 2 June');
 
       expect(find.text('Add these events?'), findsOneWidget);
+      // Edit is for a single event.
+      expect(find.byKey(const Key('eventDraftEdit')), findsNothing);
       expect(dao.saved, isEmpty);
 
       await tester.tap(find.byKey(const Key('eventDraftsAdd')));
@@ -296,7 +369,7 @@ void main() {
       expect(dao.saved.map((e) => e.name), ['Birthday']);
     });
 
-    testWidgets('cancelling the list saves nothing and keeps the form',
+    testWidgets('cancelling the list saves nothing and keeps the text',
         (tester) async {
       final dao = _FakeEventDao();
       await pump(tester, form(dao, [marathon, birthday]));
@@ -304,10 +377,10 @@ void main() {
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(dao.saved, isEmpty);
-      expect(find.byKey(const Key('eventAiButton')), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'both'), findsOneWidget);
     });
 
-    testWidgets('a failed save says how many were added and keeps the form',
+    testWidgets('a failed save says how many were added and keeps the page',
         (tester) async {
       final dao = _FakeEventDao()..failOn = 1;
       await pump(tester, form(dao, [marathon, birthday]));
@@ -316,16 +389,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(dao.saved.map((e) => e.name), ['Marathon']);
       expect(find.textContaining('Events added: 1'), findsOneWidget);
-      expect(find.byKey(const Key('eventAiButton')), findsOneWidget);
+      expect(find.byKey(const Key('eventAiText')), findsOneWidget);
     });
 
-    testWidgets('editing an event has no AI button', (tester) async {
+    testWidgets('editing an event goes straight to the form', (tester) async {
       await pump(
           tester,
           EventFormScreen(
               annualEventDao: _FakeEventDao(),
               event: const AnnualEvent(name: 'X', month: 1, day: 1)));
       expect(find.byKey(const Key('eventAiButton')), findsNothing);
+      expect(find.byKey(const Key('eventAiText')), findsNothing);
+      expect(find.widgetWithText(TextFormField, 'X'), findsOneWidget);
     });
   });
 }

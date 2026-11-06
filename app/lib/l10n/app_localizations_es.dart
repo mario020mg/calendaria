@@ -2535,9 +2535,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'P. ej. Maratón de la ciudad el 15 de marzo a las 9:00, necesito un mes para prepararme. Dentista el viernes que viene a las 17:00.';
 
   @override
-  String get eventAiCreate => 'Rellenar';
-
-  @override
   String get eventAiFilled => 'Rellenado. Revísalo y guarda.';
 
   @override
@@ -2558,6 +2555,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Elige una fecha';
+
+  @override
+  String get eventAiManual => 'Rellenar a mano';
+
+  @override
+  String get eventAiOneTitle => '¿Añadir este evento?';
+
+  @override
+  String get eventAiEdit => 'Editar';
 
   @override
   String get catchUpAllDone => 'Todo hecho';

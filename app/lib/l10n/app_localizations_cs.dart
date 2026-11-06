@@ -2526,9 +2526,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Např. Městský maraton 15. března v 9:00, na přípravu potřebuji měsíc. Zubař příští pátek v 17:00.';
 
   @override
-  String get eventAiCreate => 'Vyplnit';
-
-  @override
   String get eventAiFilled => 'Vyplněno. Zkontroluj a ulož.';
 
   @override
@@ -2548,6 +2545,15 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Vyber datum';
+
+  @override
+  String get eventAiManual => 'Vyplnit ručně';
+
+  @override
+  String get eventAiOneTitle => 'Přidat tuto událost?';
+
+  @override
+  String get eventAiEdit => 'Upravit';
 
   @override
   String get catchUpAllDone => 'Vše hotovo';

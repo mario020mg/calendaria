@@ -736,14 +736,16 @@ Pushed on top of a tab:
   `annualEventDao` at its single push site (`_openForm`, used by both the
   "+" button and tap-to-edit), so a fake dao given to `EventsScreen` in
   tests is also the one used once a user opens the create/edit form.
-  On a new event, "✨ Escribir mi evento" (`_writeEvent`, optional
-  `aiService`/`userConfigDao`) asks for one or more events in the user's own
-  words (`AiService.generateEventDrafts`). One event fills the form for
-  review; nothing is saved until "Guardar". Words without a date leave the
-  date as it is and the snackbar asks the user to choose one. Several events
-  open `_EventDraftsDialog`, a ticked list where each date can be changed; an
-  event without a date stays unticked until one is picked, which makes it a
-  one-off. "Añadir" saves the ticked events and closes the form.
+  A new event starts on a text box (`_writing`, `_buildWriting`) where the
+  user writes one or more events (`_writeEvent`, optional
+  `aiService`/`userConfigDao`, `AiService.generateEventDrafts`); a small button
+  under it opens the form, and a small button on the form comes back. What the
+  AI read opens `_EventDraftsDialog`, a ticked list where each date can be
+  changed; nothing is saved until "Añadir", which saves the ticked events and
+  closes the page. An event without a date stays unticked until one is picked,
+  which makes it a one-off. A single event also gets "Editar", which opens the
+  form filled in (`_editDraft`). Editing an existing event goes straight to the
+  form.
   The "Duración" dropdown has presets plus a "Personalizada…" entry that
   opens `_CustomDurationDialog` (hours + minutes, 1 min–24 h). Cancelling
   bumps `_durationFieldRev` so the dropdown shows the previous value again.

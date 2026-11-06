@@ -2536,9 +2536,6 @@ class AppLocalizationsMt extends AppLocalizations {
       'Eż. Maratona tal-belt fil-15 ta’ Marzu fid-9:00, għandi bżonn xahar biex nipprepara. Dentist il-Ġimgħa d-dieħla fil-17:00.';
 
   @override
-  String get eventAiCreate => 'Imla';
-
-  @override
   String get eventAiFilled => 'Mimli. Iċċekkjah u ssejvja.';
 
   @override
@@ -2559,6 +2556,15 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Agħżel data';
+
+  @override
+  String get eventAiManual => 'Imla manwalment';
+
+  @override
+  String get eventAiOneTitle => 'Iżżid dan l-avveniment?';
+
+  @override
+  String get eventAiEdit => 'Editja';
 
   @override
   String get catchUpAllDone => 'Kollox lest';

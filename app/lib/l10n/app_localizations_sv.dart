@@ -2524,9 +2524,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'T.ex. Stadsmaraton den 15 mars kl. 9:00, jag behöver en månad för att förbereda mig. Tandläkare nästa fredag kl. 17:00.';
 
   @override
-  String get eventAiCreate => 'Fyll i';
-
-  @override
   String get eventAiFilled => 'Ifyllt. Kontrollera och spara.';
 
   @override
@@ -2547,6 +2544,15 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Välj ett datum';
+
+  @override
+  String get eventAiManual => 'Fyll i manuellt';
+
+  @override
+  String get eventAiOneTitle => 'Lägga till den här händelsen?';
+
+  @override
+  String get eventAiEdit => 'Redigera';
 
   @override
   String get catchUpAllDone => 'Alla klara';

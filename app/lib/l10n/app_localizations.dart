@@ -4349,12 +4349,6 @@ abstract class AppLocalizations {
   /// **'E.g. City marathon on 15 March at 9:00, I need a month to prepare. Dentist next Friday at 17:00.'**
   String get eventAiHint;
 
-  /// No description provided for @eventAiCreate.
-  ///
-  /// In en, this message translates to:
-  /// **'Fill in'**
-  String get eventAiCreate;
-
   /// No description provided for @eventAiFilled.
   ///
   /// In en, this message translates to:
@@ -4390,6 +4384,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a date'**
   String get eventAiChooseDate;
+
+  /// No description provided for @eventAiManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill it in manually'**
+  String get eventAiManual;
+
+  /// No description provided for @eventAiOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this event?'**
+  String get eventAiOneTitle;
+
+  /// No description provided for @eventAiEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get eventAiEdit;
 
   /// No description provided for @catchUpAllDone.
   ///

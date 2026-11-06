@@ -16,7 +16,7 @@ class EventFormScreen extends StatefulWidget {
   final AnnualEvent? event;
   final AnnualEventDao? annualEventDao;
 
-  /// Reads the event from the user's own words ("Escribir mi evento");
+  /// Reads the events from the user's own words, the way a new event starts;
   /// defaults to a fresh [AiService].
   final AiService? aiService;
   final UserConfigDao? userConfigDao;
@@ -37,6 +37,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
   final _nameCtrl = TextEditingController();
   final _notesCtrl = TextEditingController();
   final _prepCtrl = TextEditingController();
+  final _aiTextCtrl = TextEditingController();
 
   int _month = DateTime.now().month;
   int _day = DateTime.now().day;
@@ -69,6 +70,9 @@ class _EventFormScreenState extends State<EventFormScreen> {
   late final AnnualEventDao _dao;
   late final AiService _ai = widget.aiService ?? AiService();
   bool _generating = false;
+
+  /// A new event starts as a text box; the form is one small button away.
+  late bool _writing = widget.event == null;
 
   /// Bumped when the AI fills the form, so the dropdowns show its values.
   int _aiFillRev = 0;
@@ -103,6 +107,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
 
   /// Every value `_save` would write, flattened for [hasUnsavedChanges].
   List<Object?> _snapshot() => [
+        _aiTextCtrl.text,
         _nameCtrl.text,
         _notesCtrl.text,
         _prepCtrl.text,
@@ -137,6 +142,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
     _nameCtrl.dispose();
     _notesCtrl.dispose();
     _prepCtrl.dispose();
+    _aiTextCtrl.dispose();
     super.dispose();
   }
 
@@ -222,53 +228,15 @@ class _EventFormScreenState extends State<EventFormScreen> {
 
   // ── Write the event (AI) ──────────────────────────────────────────────────
 
-  /// "✨ Escribir mi evento": the user describes one or more events in their
-  /// own words (AiService.generateEventDrafts). One event fills the form for
-  /// review; nothing is saved until "Guardar", and words without a date leave
-  /// the date as it is, and say so. Several events open [_EventDraftsDialog],
-  /// which adds the chosen ones and closes the form.
+  /// The user describes one or more events in their own words
+  /// (AiService.generateEventDrafts) and [_reviewDrafts] shows what was read.
+  /// Nothing is saved until the user confirms there; a failed read keeps the
+  /// text, so it can be retried or the form used instead.
   Future<void> _writeEvent() async {
     final l = context.l10n;
-    final ctrl = TextEditingController(text: _nameCtrl.text);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialog) => AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text(l.eventAiTitle),
-          content: TextField(
-            key: const Key('eventAiText'),
-            controller: ctrl,
-            autofocus: true,
-            minLines: 3,
-            maxLines: 6,
-            textCapitalization: TextCapitalization.sentences,
-            onChanged: (_) => setDialog(() {}),
-            decoration: InputDecoration(
-              hintText: l.eventAiHint,
-              hintMaxLines: 3,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
-            FilledButton.icon(
-              key: const Key('eventAiFill'),
-              style: compactFilledButton,
-              onPressed: ctrl.text.trim().isEmpty
-                  ? null
-                  : () => Navigator.pop(ctx, true),
-              icon: const Icon(Icons.auto_awesome),
-              label: Text(l.eventAiCreate),
-            ),
-          ],
-        ),
-      ),
-    );
-    final text = ctrl.text.trim();
-    if (ok != true || !mounted) return;
+    final text = _aiTextCtrl.text.trim();
+    if (text.isEmpty || _generating) return;
+    FocusScope.of(context).unfocus();
 
     // The name and notes come back in the app's language.
     final locale = Localizations.localeOf(context);
@@ -280,19 +248,13 @@ class _EventFormScreenState extends State<EventFormScreen> {
       final drafts =
           await _ai.generateEventDrafts(text: text, cfg: cfg, locale: locale);
       if (!mounted) return;
-      if (drafts.length > 1) {
-        // The AI is done: no spinner behind the list.
-        setState(() => _generating = false);
-        await _addSeveral(drafts);
+      if (drafts.isEmpty) {
+        messenger.showSnackBar(SnackBar(content: Text(l.eventAiNone)));
         return;
       }
-      if (drafts.isNotEmpty) _fillFrom(drafts.single);
-      final message = drafts.isEmpty
-          ? l.eventAiNone
-          : drafts.single.hasDate
-              ? l.eventAiFilled
-              : l.eventAiNoDate;
-      messenger.showSnackBar(SnackBar(content: Text(message)));
+      // The AI is done: no spinner behind the list.
+      setState(() => _generating = false);
+      await _reviewDrafts(drafts);
     } catch (e) {
       debugPrint('EventFormScreen._writeEvent failed: $e');
       if (mounted) {
@@ -304,15 +266,19 @@ class _EventFormScreenState extends State<EventFormScreen> {
     }
   }
 
-  /// Asks which of [drafts] to add and saves them. Cancelling leaves the form
-  /// as it was. If one fails, those before it stay saved, the snackbar says
-  /// how many were, and the form stays open.
-  Future<void> _addSeveral(List<EventDraft> drafts) async {
+  /// Asks which of [drafts] to add and saves them. Cancelling goes back to the
+  /// text. A single event can also go to the form instead. If one fails, those
+  /// before it stay saved, the snackbar says how many were, and the page stays
+  /// open.
+  Future<void> _reviewDrafts(List<EventDraft> drafts) async {
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final chosen = await showDialog<List<EventDraft>>(
       context: context,
-      builder: (_) => _EventDraftsDialog(drafts: drafts),
+      builder: (_) => _EventDraftsDialog(
+        drafts: drafts,
+        onEdit: drafts.length == 1 ? _editDraft : null,
+      ),
     );
     if (chosen == null || chosen.isEmpty || !mounted) return;
     setState(() => _isSaving = true);
@@ -323,7 +289,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
         added++;
       }
     } catch (e) {
-      debugPrint('EventFormScreen._addSeveral failed: $e');
+      debugPrint('EventFormScreen._reviewDrafts failed: $e');
       if (mounted) setState(() => _isSaving = false);
       messenger.showSnackBar(SnackBar(
           content: Text(added == 0
@@ -333,6 +299,16 @@ class _EventFormScreenState extends State<EventFormScreen> {
     }
     messenger.showSnackBar(SnackBar(content: Text(l.eventAiAdded(added))));
     if (mounted) Navigator.pop(context);
+  }
+
+  /// Opens the form filled with [draft]; words without a date leave today's
+  /// date there, and the snackbar says so.
+  void _editDraft(EventDraft draft) {
+    _fillFrom(draft);
+    setState(() => _writing = false);
+    final l = context.l10n;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(draft.hasDate ? l.eventAiFilled : l.eventAiNoDate)));
   }
 
   void _fillFrom(EventDraft draft) {
@@ -483,7 +459,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-                minimumSize: compactButtonSize,
+              minimumSize: compactButtonSize,
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
@@ -565,6 +541,57 @@ class _EventFormScreenState extends State<EventFormScreen> {
     );
   }
 
+  /// How a new event starts: only a text box, with the form behind a small
+  /// button.
+  Widget _buildWriting() {
+    final l = context.l10n;
+    final busy = _generating || _isSaving;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(l.eventAiTitle, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        TextField(
+          key: const Key('eventAiText'),
+          controller: _aiTextCtrl,
+          enabled: !busy,
+          autofocus: true,
+          minLines: 5,
+          maxLines: 12,
+          textCapitalization: TextCapitalization.sentences,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            hintText: l.eventAiHint,
+            hintMaxLines: 4,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          key: const Key('eventAiFill'),
+          onPressed:
+              busy || _aiTextCtrl.text.trim().isEmpty ? null : _writeEvent,
+          icon: busy
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.auto_awesome),
+          label: Text(l.add),
+        ),
+        const SizedBox(height: 8),
+        Center(
+          child: TextButton(
+            key: const Key('eventManualButton'),
+            onPressed: busy ? null : () => setState(() => _writing = false),
+            child: Text(l.eventAiManual),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildScaffold(BuildContext context) {
     final l = context.l10n;
     final isEdit = widget.event != null;
@@ -583,241 +610,249 @@ class _EventFormScreenState extends State<EventFormScreen> {
             ),
         ],
       ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            // ── Describe it in words instead of field by field ────────────
-            if (!isEdit) ...[
-              OutlinedButton.icon(
-                key: const Key('eventAiButton'),
-                onPressed: _generating || _isSaving ? null : _writeEvent,
-                icon: _generating
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.auto_awesome),
-                label: Text(l.eventAiButton),
-              ),
-              const SizedBox(height: 16),
-            ],
+      body: _writing
+          ? _buildWriting()
+          : Form(
+              key: _formKey,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  // ── Back to describing it in words ────────────────────────────
+                  if (!isEdit) ...[
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        key: const Key('eventAiButton'),
+                        onPressed: _isSaving
+                            ? null
+                            : () => setState(() => _writing = true),
+                        icon: const Icon(Icons.auto_awesome, size: 16),
+                        label: Text(l.eventAiButton),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
 
-            // ── Name ──────────────────────────────────────────────────────
-            TextFormField(
-              controller: _nameCtrl,
-              decoration: InputDecoration(
-                labelText: l.name,
-                hintText: l.eventNameHint,
-              ),
-              textCapitalization: TextCapitalization.sentences,
-              validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? l.requiredField : null,
-            ),
-            const SizedBox(height: 16),
+                  // ── Name ──────────────────────────────────────────────────────
+                  TextFormField(
+                    controller: _nameCtrl,
+                    decoration: InputDecoration(
+                      labelText: l.name,
+                      hintText: l.eventNameHint,
+                    ),
+                    textCapitalization: TextCapitalization.sentences,
+                    validator: (v) => (v == null || v.trim().isEmpty)
+                        ? l.requiredField
+                        : null,
+                  ),
+                  const SizedBox(height: 16),
 
-            // ── Annual / one-off ──────────────────────────────────────────
-            SegmentedButton<bool>(
-              key: const Key('eventOneOffField'),
-              segments: [
-                ButtonSegment(
-                  value: false,
-                  icon: const Icon(Icons.repeat),
-                  label: Text(l.eventAnnual),
-                ),
-                ButtonSegment(
-                  value: true,
-                  icon: const Icon(Icons.event),
-                  label: Text(l.eventOneOff),
-                ),
-              ],
-              selected: {_year != null},
-              onSelectionChanged:
-                  _isSaving ? null : (s) => _setOneOff(s.first),
-            ),
-            const SizedBox(height: 8),
+                  // ── Annual / one-off ──────────────────────────────────────────
+                  SegmentedButton<bool>(
+                    key: const Key('eventOneOffField'),
+                    segments: [
+                      ButtonSegment(
+                        value: false,
+                        icon: const Icon(Icons.repeat),
+                        label: Text(l.eventAnnual),
+                      ),
+                      ButtonSegment(
+                        value: true,
+                        icon: const Icon(Icons.event),
+                        label: Text(l.eventOneOff),
+                      ),
+                    ],
+                    selected: {_year != null},
+                    onSelectionChanged:
+                        _isSaving ? null : (s) => _setOneOff(s.first),
+                  ),
+                  const SizedBox(height: 8),
 
-            // ── Date ──────────────────────────────────────────────────────
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l.eventDate),
-              subtitle: Text(
-                _year != null
-                    ? DateFormat.yMMMMd(context.dateLocale)
-                        .format(DateTime(_year!, _month, _day))
-                    : DateFormat.MMMMd(context.dateLocale)
-                        .format(DateTime(2024, _month, _day)),
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              trailing: const Icon(Icons.calendar_today),
-              onTap: _isSaving ? null : _pickDate,
-            ),
-            const Divider(),
-            const SizedBox(height: 8),
+                  // ── Date ──────────────────────────────────────────────────────
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.eventDate),
+                    subtitle: Text(
+                      _year != null
+                          ? DateFormat.yMMMMd(context.dateLocale)
+                              .format(DateTime(_year!, _month, _day))
+                          : DateFormat.MMMMd(context.dateLocale)
+                              .format(DateTime(2024, _month, _day)),
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                    trailing: const Icon(Icons.calendar_today),
+                    onTap: _isSaving ? null : _pickDate,
+                  ),
+                  const Divider(),
+                  const SizedBox(height: 8),
 
-            // ── Slot ──────────────────────────────────────────────────────
-            KeyedSubtree(
-              key: ValueKey('eventSlotRev_$_aiFillRev'),
-              child: DropdownButtonFormField<EventSlot?>(
-                key: const Key('eventSlotField'),
-                initialValue: _slot,
-                decoration: InputDecoration(
-                  labelText: l.eventSlot,
-                  helperText: l.eventSlotHelper,
-                ),
-                items: [
-                  DropdownMenuItem(value: null, child: Text(l.eventNoSlot)),
-                  for (final s in EventSlot.values)
-                    DropdownMenuItem(value: s, child: Text(s.localized(l))),
+                  // ── Slot ──────────────────────────────────────────────────────
+                  KeyedSubtree(
+                    key: ValueKey('eventSlotRev_$_aiFillRev'),
+                    child: DropdownButtonFormField<EventSlot?>(
+                      key: const Key('eventSlotField'),
+                      initialValue: _slot,
+                      decoration: InputDecoration(
+                        labelText: l.eventSlot,
+                        helperText: l.eventSlotHelper,
+                      ),
+                      items: [
+                        DropdownMenuItem(
+                            value: null, child: Text(l.eventNoSlot)),
+                        for (final s in EventSlot.values)
+                          DropdownMenuItem(
+                              value: s, child: Text(s.localized(l))),
+                      ],
+                      onChanged:
+                          _isSaving ? null : (v) => setState(() => _slot = v),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // ── Duration (only without a slot) ────────────────────────────
+                  if (_slot == null) ...[
+                    DropdownButtonFormField<int?>(
+                      key: ValueKey('eventDurationField_$_durationFieldRev'),
+                      initialValue: _durationMinutes,
+                      decoration: InputDecoration(
+                        labelText: l.duration,
+                        helperText: l.eventDurationHelper,
+                        helperMaxLines: 2,
+                      ),
+                      items: [
+                        DropdownMenuItem(
+                            value: null, child: Text(l.noDuration)),
+                        for (final m in {
+                          ..._durationPresets,
+                          if (_durationMinutes != null) _durationMinutes!,
+                        }.toList()
+                          ..sort())
+                          DropdownMenuItem(
+                              value: m, child: Text(formatMinutes(m))),
+                        DropdownMenuItem(
+                          value: _customDuration,
+                          child: Text(l.eventDurationCustom),
+                        ),
+                      ],
+                      onChanged: _isSaving
+                          ? null
+                          : (v) => v == _customDuration
+                              ? _pickCustomDuration()
+                              : setState(() => _durationMinutes = v),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+
+                  // ── Prep days ─────────────────────────────────────────────────
+                  TextFormField(
+                    controller: _prepCtrl,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    decoration: InputDecoration(
+                      labelText: l.eventPrepDaysLabel,
+                      hintText: '0',
+                    ),
+                    validator: (v) {
+                      final n = int.tryParse(v ?? '');
+                      if (n == null || n < 0) return l.enterNumberAtLeastZero;
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  if (!_showAdvanced) ...[
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(
+                        onPressed: _isSaving
+                            ? null
+                            : () => setState(() => _showAdvanced = true),
+                        child: Text(l.moreOptions),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ] else ...[
+                    // ── Min activation ──────────────────────────────────────────
+                    DropdownButtonFormField<ActivationLevel?>(
+                      key: ValueKey('eventMinActivationRev_$_aiFillRev'),
+                      initialValue: _minActivation,
+                      decoration: InputDecoration(
+                        labelText: l.eventMinActivation,
+                      ),
+                      items: [
+                        DropdownMenuItem(
+                          value: null,
+                          child: Text(l.eventNoMinimum),
+                        ),
+                        ...ActivationLevel.values.map(
+                          (level) => DropdownMenuItem(
+                              value: level, child: Text(level.localized(l))),
+                        ),
+                      ],
+                      onChanged: _isSaving
+                          ? null
+                          : (v) => setState(() => _minActivation = v),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // ── Notes ───────────────────────────────────────────────────
+                    TextFormField(
+                      controller: _notesCtrl,
+                      maxLines: 3,
+                      decoration: InputDecoration(
+                        labelText: l.notes,
+                        alignLabelWithHint: true,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+
+                  // ── Post-actions ──────────────────────────────────────────────
+                  Text(l.eventPostActions,
+                      style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  for (var i = 0; i < _postActions.length; i++)
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      child: ListTile(
+                        title: Text(_postActions[i].description),
+                        subtitle: Text(
+                          '${l.eventHoursAfter(formatDecimal(_postActions[i].deadlineHours))}'
+                          ' · ${_postActions[i].actionType.localized(l)}',
+                        ),
+                        trailing: IconButton(
+                          key: Key('postActionDelete_$i'),
+                          icon: const Icon(Icons.delete_outline),
+                          // Cycle #54: labelled and theme-coloured, like the
+                          // other destructive icons.
+                          tooltip: l.eventDeletePostAction,
+                          color: colorScheme.error,
+                          onPressed:
+                              _isSaving ? null : () => _removePostAction(i),
+                        ),
+                      ),
+                    ),
+                  OutlinedButton(
+                    onPressed: _isSaving ? null : _addPostAction,
+                    child: Text('+ ${l.eventAddPostAction}'),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // ── Save ──────────────────────────────────────────────────────
+                  FilledButton(
+                    onPressed: _isSaving ? null : _save,
+                    child: _isSaving
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(l.save),
+                  ),
+                  const SizedBox(height: 16),
                 ],
-                onChanged: _isSaving ? null : (v) => setState(() => _slot = v),
               ),
             ),
-            const SizedBox(height: 16),
-
-            // ── Duration (only without a slot) ────────────────────────────
-            if (_slot == null) ...[
-              DropdownButtonFormField<int?>(
-                key: ValueKey('eventDurationField_$_durationFieldRev'),
-                initialValue: _durationMinutes,
-                decoration: InputDecoration(
-                  labelText: l.duration,
-                  helperText: l.eventDurationHelper,
-                  helperMaxLines: 2,
-                ),
-                items: [
-                  DropdownMenuItem(value: null, child: Text(l.noDuration)),
-                  for (final m in {
-                    ..._durationPresets,
-                    if (_durationMinutes != null) _durationMinutes!,
-                  }.toList()
-                    ..sort())
-                    DropdownMenuItem(value: m, child: Text(formatMinutes(m))),
-                  DropdownMenuItem(
-                    value: _customDuration,
-                    child: Text(l.eventDurationCustom),
-                  ),
-                ],
-                onChanged: _isSaving
-                    ? null
-                    : (v) => v == _customDuration
-                        ? _pickCustomDuration()
-                        : setState(() => _durationMinutes = v),
-              ),
-              const SizedBox(height: 16),
-            ],
-
-            // ── Prep days ─────────────────────────────────────────────────
-            TextFormField(
-              controller: _prepCtrl,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: InputDecoration(
-                labelText: l.eventPrepDaysLabel,
-                hintText: '0',
-              ),
-              validator: (v) {
-                final n = int.tryParse(v ?? '');
-                if (n == null || n < 0) return l.enterNumberAtLeastZero;
-                return null;
-              },
-            ),
-            const SizedBox(height: 16),
-
-            if (!_showAdvanced) ...[
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  onPressed: _isSaving
-                      ? null
-                      : () => setState(() => _showAdvanced = true),
-                  child: Text(l.moreOptions),
-                ),
-              ),
-              const SizedBox(height: 16),
-            ] else ...[
-              // ── Min activation ──────────────────────────────────────────
-              DropdownButtonFormField<ActivationLevel?>(
-                key: ValueKey('eventMinActivationRev_$_aiFillRev'),
-                initialValue: _minActivation,
-                decoration: InputDecoration(
-                  labelText: l.eventMinActivation,
-                ),
-                items: [
-                  DropdownMenuItem(
-                    value: null,
-                    child: Text(l.eventNoMinimum),
-                  ),
-                  ...ActivationLevel.values.map(
-                    (level) => DropdownMenuItem(
-                        value: level, child: Text(level.localized(l))),
-                  ),
-                ],
-                onChanged: _isSaving
-                    ? null
-                    : (v) => setState(() => _minActivation = v),
-              ),
-              const SizedBox(height: 16),
-
-              // ── Notes ───────────────────────────────────────────────────
-              TextFormField(
-                controller: _notesCtrl,
-                maxLines: 3,
-                decoration: InputDecoration(
-                  labelText: l.notes,
-                  alignLabelWithHint: true,
-                ),
-              ),
-              const SizedBox(height: 16),
-            ],
-
-            // ── Post-actions ──────────────────────────────────────────────
-            Text(l.eventPostActions,
-                style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 8),
-            for (var i = 0; i < _postActions.length; i++)
-              Card(
-                margin: const EdgeInsets.only(bottom: 8),
-                child: ListTile(
-                  title: Text(_postActions[i].description),
-                  subtitle: Text(
-                    '${l.eventHoursAfter(formatDecimal(_postActions[i].deadlineHours))}'
-                    ' · ${_postActions[i].actionType.localized(l)}',
-                  ),
-                  trailing: IconButton(
-                    key: Key('postActionDelete_$i'),
-                    icon: const Icon(Icons.delete_outline),
-                    // Cycle #54: labelled and theme-coloured, like the
-                    // other destructive icons.
-                    tooltip: l.eventDeletePostAction,
-                    color: colorScheme.error,
-                    onPressed: _isSaving ? null : () => _removePostAction(i),
-                  ),
-                ),
-              ),
-            OutlinedButton(
-              onPressed: _isSaving ? null : _addPostAction,
-              child: Text('+ ${l.eventAddPostAction}'),
-            ),
-            const SizedBox(height: 24),
-
-            // ── Save ──────────────────────────────────────────────────────
-            FilledButton(
-              onPressed: _isSaving ? null : _save,
-              child: _isSaving
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l.save),
-            ),
-            const SizedBox(height: 16),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -825,10 +860,12 @@ class _EventFormScreenState extends State<EventFormScreen> {
 /// The events the AI read from the user's words, all ticked. One without a
 /// date can't be added until the user picks one, which makes it a one-off
 /// event; tapping its row or the calendar icon asks for the date. Pops the
-/// ticked drafts, or null on cancel.
+/// ticked drafts, or null on cancel. With [onEdit], an "Edit" action closes the
+/// dialog and hands it the first draft, with any date picked here.
 class _EventDraftsDialog extends StatefulWidget {
   final List<EventDraft> drafts;
-  const _EventDraftsDialog({required this.drafts});
+  final ValueChanged<EventDraft>? onEdit;
+  const _EventDraftsDialog({required this.drafts, this.onEdit});
 
   @override
   State<_EventDraftsDialog> createState() => _EventDraftsDialogState();
@@ -842,8 +879,7 @@ class _EventDraftsDialogState extends State<_EventDraftsDialog> {
     final d = _drafts[i];
     final now = DateTime.now();
     // Any leap year can show an annual Feb 29.
-    final year = d.year ??
-        (d.month == 2 && d.day == 29 ? 2024 : now.year);
+    final year = d.year ?? (d.month == 2 && d.day == 29 ? 2024 : now.year);
     final picked = await showDatePicker(
       context: context,
       initialDate: d.hasDate ? DateTime(year, d.month!, d.day!) : now,
@@ -882,7 +918,7 @@ class _EventDraftsDialogState extends State<_EventDraftsDialog> {
     final count = _ticked.where((t) => t).length;
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: Text(l.eventAiManyTitle),
+      title: Text(_drafts.length == 1 ? l.eventAiOneTitle : l.eventAiManyTitle),
       contentPadding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
       content: SizedBox(
         width: double.maxFinite,
@@ -914,6 +950,15 @@ class _EventDraftsDialogState extends State<_EventDraftsDialog> {
       actions: [
         TextButton(
             onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
+        if (widget.onEdit != null)
+          TextButton(
+            key: const Key('eventDraftEdit'),
+            onPressed: () {
+              Navigator.pop(context);
+              widget.onEdit!(_drafts.first);
+            },
+            child: Text(l.eventAiEdit),
+          ),
         FilledButton(
           key: const Key('eventDraftsAdd'),
           style: compactFilledButton,

@@ -2548,9 +2548,6 @@ class AppLocalizationsGa extends AppLocalizations {
       'M.sh. Maratón na cathrach ar an 15 Márta ag 9:00, teastaíonn mí uaim chun ullmhú. Fiaclóir Dé hAoine seo chugainn ag 17:00.';
 
   @override
-  String get eventAiCreate => 'Líon isteach';
-
-  @override
   String get eventAiFilled => 'Líonta isteach. Seiceáil é agus sábháil.';
 
   @override
@@ -2571,6 +2568,15 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Roghnaigh dáta';
+
+  @override
+  String get eventAiManual => 'Líon isteach de láimh';
+
+  @override
+  String get eventAiOneTitle => 'An imeacht seo a chur leis?';
+
+  @override
+  String get eventAiEdit => 'Cuir in eagar';
 
   @override
   String get catchUpAllDone => 'Gach rud déanta';

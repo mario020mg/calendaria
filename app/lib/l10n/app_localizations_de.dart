@@ -2554,9 +2554,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Z. B. Stadtmarathon am 15. März um 9:00, ich brauche einen Monat Vorbereitung. Zahnarzt nächsten Freitag um 17:00.';
 
   @override
-  String get eventAiCreate => 'Ausfüllen';
-
-  @override
   String get eventAiFilled => 'Ausgefüllt. Prüfe es und speichere.';
 
   @override
@@ -2577,6 +2574,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Wähle ein Datum';
+
+  @override
+  String get eventAiManual => 'Manuell ausfüllen';
+
+  @override
+  String get eventAiOneTitle => 'Dieses Ereignis hinzufügen?';
+
+  @override
+  String get eventAiEdit => 'Bearbeiten';
 
   @override
   String get catchUpAllDone => 'Alle erledigt';

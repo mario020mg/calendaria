@@ -2538,9 +2538,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Bijv. Stadsmarathon op 15 maart om 9:00, ik heb een maand nodig om me voor te bereiden. Tandarts volgende vrijdag om 17:00.';
 
   @override
-  String get eventAiCreate => 'Invullen';
-
-  @override
   String get eventAiFilled => 'Ingevuld. Controleer het en sla op.';
 
   @override
@@ -2561,6 +2558,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Kies een datum';
+
+  @override
+  String get eventAiManual => 'Handmatig invullen';
+
+  @override
+  String get eventAiOneTitle => 'Deze gebeurtenis toevoegen?';
+
+  @override
+  String get eventAiEdit => 'Bewerken';
 
   @override
   String get catchUpAllDone => 'Alles gedaan';

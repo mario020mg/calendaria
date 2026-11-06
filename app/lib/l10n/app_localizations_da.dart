@@ -2524,9 +2524,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'F.eks. Bymaraton den 15. marts kl. 9:00, jeg skal bruge en måned til at forberede mig. Tandlæge næste fredag kl. 17:00.';
 
   @override
-  String get eventAiCreate => 'Udfyld';
-
-  @override
   String get eventAiFilled => 'Udfyldt. Tjek det, og gem.';
 
   @override
@@ -2547,6 +2544,15 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Vælg en dato';
+
+  @override
+  String get eventAiManual => 'Udfyld manuelt';
+
+  @override
+  String get eventAiOneTitle => 'Tilføj denne begivenhed?';
+
+  @override
+  String get eventAiEdit => 'Rediger';
 
   @override
   String get catchUpAllDone => 'Alle udført';

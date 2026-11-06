@@ -2549,9 +2549,6 @@ class AppLocalizationsRo extends AppLocalizations {
       'De ex. Maratonul orașului pe 15 martie la 9:00, am nevoie de o lună de pregătire. Dentist vinerea viitoare la 17:00.';
 
   @override
-  String get eventAiCreate => 'Completează';
-
-  @override
   String get eventAiFilled => 'Completat. Verifică și salvează.';
 
   @override
@@ -2572,6 +2569,15 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Alege o dată';
+
+  @override
+  String get eventAiManual => 'Completează manual';
+
+  @override
+  String get eventAiOneTitle => 'Adaugi acest eveniment?';
+
+  @override
+  String get eventAiEdit => 'Editează';
 
   @override
   String get catchUpAllDone => 'Tot făcut';

@@ -2529,9 +2529,6 @@ class AppLocalizationsHr extends AppLocalizations {
       'Npr. Gradski maraton 15. ožujka u 9:00, treba mi mjesec dana za pripremu. Zubar idući petak u 17:00.';
 
   @override
-  String get eventAiCreate => 'Ispuni';
-
-  @override
   String get eventAiFilled => 'Ispunjeno. Provjeri i spremi.';
 
   @override
@@ -2552,6 +2549,15 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get eventAiChooseDate => 'Odaberi datum';
+
+  @override
+  String get eventAiManual => 'Ispuni ručno';
+
+  @override
+  String get eventAiOneTitle => 'Dodati ovaj događaj?';
+
+  @override
+  String get eventAiEdit => 'Uredi';
 
   @override
   String get catchUpAllDone => 'Sve gotovo';
