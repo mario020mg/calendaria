@@ -1,14 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TodayWidgetProvider.kt (layout/today_widget.xml). -->
+<!-- TodayWidgetProvider.kt (layout/today_widget.xml). The colours are shared
+     by all three home-screen widgets (Today, Progress, Month). Before
+     Android 12 they are the brand's dark palette; values-v31 and
+     values-night-v31 swap them for the wallpaper's (Material You) colours. -->
 <resources>
     <string name="today_widget_title">Hoy</string>
     <string name="today_widget_now">AHORA</string>
-    <string name="today_widget_done">✓ Hecho</string>
+    <string name="today_widget_next">SIGUIENTE</string>
+    <!-- Chronometer formats: %s is the live countdown (19:42, 1:05:00). -->
+    <string name="today_widget_left">· quedan %s</string>
+    <string name="today_widget_starts_in">· empieza en %s</string>
+    <string name="today_widget_done">Marcar como hecho</string>
     <string name="today_widget_empty">Nada más por hoy</string>
+    <string name="today_widget_complete">Día completado</string>
+    <string name="today_widget_complete_detail">Has hecho todos los bloques de hoy</string>
     <string name="today_widget_locked">Widget Premium · toca para abrir la app</string>
     <string name="today_widget_description">Tus próximos bloques de hoy</string>
 
+    <color name="today_widget_bg">#0D0F1E</color>
+    <color name="today_widget_card">#1B1E36</color>
     <color name="today_widget_text">#FFFFFF</color>
     <color name="today_widget_muted">#A0A4C0</color>
     <color name="today_widget_accent">#7C8CFF</color>
+    <color name="today_widget_on_accent">#0D0F1E</color>
+    <color name="today_widget_track">#2C3050</color>
+
+    <dimen name="widget_radius">16dp</dimen>
+    <dimen name="widget_inner_radius">12dp</dimen>
 </resources>

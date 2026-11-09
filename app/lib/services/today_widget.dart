@@ -100,6 +100,7 @@ class TodayWidget {
           plan,
           today: today,
           premium: BillingService.instance.premium.value,
+          goalColors: await _goalColors(),
         )),
       );
     } catch (e) {
@@ -107,15 +108,35 @@ class TodayWidget {
     }
   }
 
+  /// Each indicator's goal colour (ARGB, as Objective.color) by indicator
+  /// id, so the widget can colour a block as Hoy does. Empty if the goals
+  /// can't be read: the widget then uses its accent.
+  Future<Map<int, int>> _goalColors() async {
+    try {
+      return {
+        for (final o in await Repository.instance.objective.getObjectives())
+          for (final m in o.metrics)
+            if (m.id != null) m.id!: o.color,
+      };
+    } catch (e) {
+      debugPrint('TodayWidget._goalColors failed: $e');
+      return const {};
+    }
+  }
+
   /// What the widget reads: the day (`yyyy-MM-dd`), whether it is unlocked,
   /// the last clock minute that still belongs to it after midnight
   /// (`nextDayUntil`, -1 when the usable hours end before midnight; see
   /// TimeUtils.planDay), and the plan's blocks other than free time, in time
-  /// order, as `{id, start, end, title, done}` with `start`/`end` in minutes
-  /// from the day's midnight (past 1440 after it). Only a plan for [today]
-  /// counts; no plan gives no blocks.
+  /// order, as `{id, start, end, title, done, color}` with `start`/`end` in
+  /// minutes from the day's midnight (past 1440 after it) and `color` the
+  /// block's goal colour from [goalColors] (by its `metricId`), or null for
+  /// a block with no goal. Only a plan for [today] counts; no plan gives no
+  /// blocks.
   static Map<String, Object?> payload(DayPlan? plan,
-      {required DateTime today, required bool premium}) {
+      {required DateTime today,
+      required bool premium,
+      Map<int, int> goalColors = const {}}) {
     final day = today.toIso8601String().substring(0, 10);
     final blocks = premium &&
             plan != null &&
@@ -136,6 +157,7 @@ class TodayWidget {
               'end': minuteOf(b.end),
               'title': b.description,
               'done': b.isDone,
+              'color': b.metricId == null ? null : goalColors[b.metricId],
             },
       ],
     };
