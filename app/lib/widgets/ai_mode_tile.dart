@@ -78,8 +78,12 @@ class _AiModeTileState extends State<AiModeTile> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(title,
-                              style: const TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.bold)),
+                              // Main text colour: the card's default text is
+                              // the grey secondary one.
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: cs.onSurface)),
                           if (widget.recommended)
                             Container(
                               padding: const EdgeInsets.symmetric(

@@ -60,6 +60,9 @@ Objective retryObjective(Objective o, [DateTime? now]) {
           timeFrom: m.timeFrom,
           timeTo: m.timeTo,
           isPriority: m.isPriority,
+          milestones: m.milestones,
+          groups: m.groups,
+          needs: m.needs,
           // The skill built the first time stays, faded by the time since.
           practice: m.levelOn(today),
           lastPracticed: today,

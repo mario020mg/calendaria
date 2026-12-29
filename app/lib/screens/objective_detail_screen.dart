@@ -7,8 +7,11 @@ import '../db/daos/objective_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
+import '../services/calendar_engine/goal_indicators.dart';
 import '../services/calendar_engine/objective_pacing.dart';
+import '../theme/app_metrics.dart';
 import '../widgets/animated_progress.dart';
+import 'goal_tree_screen.dart';
 import 'objective_form_screen.dart';
 
 class ObjectiveDetailScreen extends StatefulWidget {
@@ -202,6 +205,130 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen>
     }
   }
 
+  /// A one-time task ticked or unticked: its count goes to its target or
+  /// back to 0.
+  Future<void> _setOneTimeDone(int index, bool done) async {
+    final ind = _objective.metrics[index];
+    _indCtrl[index].text = formatDecimal(done ? ind.target : 0);
+    await _saveIndicator(index);
+  }
+
+  /// One task of an indicator: its name (when [showTitle]), how far it is,
+  /// its pace, and its count to edit, or a tick box for a one-time task.
+  Widget _taskRow(int i, {required bool showTitle}) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final ind = _objective.metrics[i];
+    final title = GoalIndicators.taskTitle(ind);
+    // Numbered only when the steps really go one after another.
+    final step = _objective.sequential && !_objective.usesNeeds
+        ? '${l.stepNumber(i + 1)} · '
+        : '';
+    if (GoalIndicators.isOneTime(ind)) {
+      return CheckboxListTile(
+        contentPadding: EdgeInsets.zero,
+        controlAffinity: ListTileControlAffinity.leading,
+        value: ind.isDone,
+        onChanged: _isSaving || _objective.isLocked(ind)
+            ? null
+            : (v) => _setOneTimeDone(i, v ?? false),
+        title: Text('$step$title',
+            style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w500,
+                decoration: ind.isDone ? TextDecoration.lineThrough : null)),
+      );
+    }
+    final pct =
+        ind.target > 0 ? (ind.current / ind.target).clamp(0.0, 1.0) : 0.0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: showTitle
+                  ? Text('$step$title',
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w500))
+                  : const SizedBox.shrink(),
+            ),
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(
+                '${formatDecimal(ind.target)} ${ind.unit}',
+                textAlign: TextAlign.end,
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: cs.onSurfaceVariant),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        AnimatedProgressBar(
+          value: pct,
+          backgroundColor: cs.surfaceContainerHighest,
+        ),
+        const SizedBox(height: 6),
+        _MetricPacingStatus(metric: ind, objective: _objective),
+        const SizedBox(height: 8),
+        // Editable current value
+        Row(
+          children: [
+            // Cycle #56 (objective 5): was "Progreso actual:", which read
+            // like "Registrar progreso" above.
+            Text(l.currentLabel,
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: cs.onSurfaceVariant)),
+            const SizedBox(width: 8),
+            SizedBox(
+              width: 80,
+              child: TextFormField(
+                controller: _indCtrl[i],
+                // FIX (cycle #35): no digit-only formatter -- it silently
+                // stripped non-numeric input before _saveIndicator's own
+                // check could ever see it.
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 13),
+                decoration: InputDecoration(
+                  isDense: true,
+                  suffixText: ind.unit.length <= 3 ? ind.unit : null,
+                ),
+                onFieldSubmitted: (_) => _saveIndicator(i),
+              ),
+            ),
+            const SizedBox(width: 6),
+            // Cycle #49/#50: "Guardar" only shows while the value differs
+            // from the stored one, compared as a number. Only the button
+            // listens, not the field.
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _indCtrl[i],
+              builder: (_, value, __) {
+                final text = value.text.trim();
+                if (text == formatDecimal(ind.current) ||
+                    parseDecimal(text) == ind.current) {
+                  return const SizedBox.shrink();
+                }
+                return FilledButton.tonal(
+                  onPressed: _isSaving ? null : () => _saveIndicator(i),
+                  style: FilledButton.styleFrom(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(l.save, style: const TextStyle(fontSize: 12)),
+                );
+              },
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Future<void> _confirmDelete() async {
     final l = context.l10n;
     final ok = await showDialog<bool>(
@@ -248,6 +375,7 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen>
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final history = _objective.history.reversed.toList();
+    final indicators = GoalIndicators.of(_objective, DateTime.now());
 
     return Scaffold(
       appBar: AppBar(
@@ -271,6 +399,33 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen>
         children: [
           // ── Hero: current value ────────────────────────────────────────
           _HeroValue(objective: _objective),
+          if (_objective.metrics.isNotEmpty) ...[
+            const SizedBox(height: AppSpace.md),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: Icon(Icons.account_tree_outlined,
+                    color: Color(_objective.color)),
+                title: Text(l.goalTreeOpen),
+                subtitle: Text(l.goalTreeOpenHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => GoalTreeScreen(
+                        objective: _objective,
+                        aiService: widget.aiService,
+                        objectiveDao: _dao,
+                      ),
+                    ),
+                  );
+                  // The path may have been generated there.
+                  if (mounted) await _reload(quiet: true);
+                },
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           // ── Log value section ──────────────────────────────────────────
           _CollapsibleSection(
@@ -334,125 +489,37 @@ class _ObjectiveDetailScreenState extends State<ObjectiveDetailScreen>
           const SizedBox(height: 8),
 
           // ── Indicators section ─────────────────────────────────────────
+          // The parts right under the goal, each with its date and whether
+          // it's on track; its tasks (the counters) inside.
           if (_objective.metrics.isNotEmpty)
             _CollapsibleSection(
               icon: Icons.flag_outlined,
               title: l.indicators, // cycle #53: was "Métricas"
-              badge: '${_objective.metrics.length}',
+              badge: '${indicators.length}',
               expanded: _metricsExpanded,
               onToggle: () =>
                   setState(() => _metricsExpanded = !_metricsExpanded),
               child: Column(
-                children: _objective.metrics.asMap().entries.map((entry) {
-                  final i = entry.key;
-                  final ind = entry.value;
-                  final pct = ind.target > 0
-                      ? (ind.current / ind.target).clamp(0.0, 1.0)
-                      : 0.0;
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                  _objective.sequential
-                                      ? '${l.stepNumber(i + 1)} · ${ind.name}'
-                                      : ind.name,
-                                  style: theme.textTheme.bodyMedium
-                                      ?.copyWith(fontWeight: FontWeight.w500)),
-                            ),
-                            Text(
-                              '${formatDecimal(ind.target)} ${ind.unit}',
-                              style: theme.textTheme.bodySmall
-                                  ?.copyWith(color: cs.onSurfaceVariant),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        // Progress bar
-                        AnimatedProgressBar(
-                          value: pct,
-                          backgroundColor: cs.surfaceContainerHighest,
-                        ),
-                        const SizedBox(height: 6),
-                        _MetricPacingStatus(metric: ind, objective: _objective),
-                        const SizedBox(height: 8),
-                        // Editable current value
-                        Row(
-                          children: [
-                            // Cycle #56 (objective 5): was "Progreso actual:",
-                            // which read like "Registrar progreso" above.
-                            Text(l.currentLabel,
-                                style: theme.textTheme.bodySmall
-                                    ?.copyWith(color: cs.onSurfaceVariant)),
-                            const SizedBox(width: 8),
-                            SizedBox(
-                              width: 80,
-                              child: TextFormField(
-                                controller: _indCtrl[i],
-                                // FIX (cycle #35): same digit-only-formatter
-                                // bug as the "Valor" field above -- it
-                                // silently stripped non-numeric input before
-                                // _saveIndicator's own double.tryParse check
-                                // could ever see it.
-                                keyboardType:
-                                    const TextInputType.numberWithOptions(
-                                        decimal: true),
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(fontSize: 13),
-                                decoration: InputDecoration(
-                                  isDense: true,
-                                  suffixText:
-                                      ind.unit.length <= 3 ? ind.unit : null,
-                                ),
-                                onFieldSubmitted: (_) => _saveIndicator(i),
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            // Cycle #49 (objective 5): "Guardar" only shows
-                            // while the value differs from the stored one.
-                            // Only the button listens, not the field.
-                            // Cycle #50: compared as a number, so "25,0" for
-                            // 25 hides it. Unparseable or empty text still
-                            // shows it and reaches _saveIndicator's error.
-                            // The untouched text (formatDecimal rounds to
-                            // one decimal, e.g. 2.55 → "2,6") also counts as
-                            // unchanged.
-                            ValueListenableBuilder<TextEditingValue>(
-                              valueListenable: _indCtrl[i],
-                              builder: (_, value, __) {
-                                final text = value.text.trim();
-                                if (text == formatDecimal(ind.current) ||
-                                    parseDecimal(text) == ind.current) {
-                                  return const SizedBox.shrink();
-                                }
-                                return FilledButton.tonal(
-                                  onPressed: _isSaving
-                                      ? null
-                                      : () => _saveIndicator(i),
-                                  style: FilledButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 0),
-                                    minimumSize: const Size(0, 32),
-                                    tapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  child: Text(l.save,
-                                      style: const TextStyle(fontSize: 12)),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                        if (i < _objective.metrics.length - 1)
-                          const Divider(height: 20),
-                      ],
+                children: [
+                  for (final (k, ind) in indicators.indexed) ...[
+                    _IndicatorHeader(
+                      indicator: ind,
+                      color: Color(_objective.color),
                     ),
-                  );
-                }).toList(),
+                    const SizedBox(height: 8),
+                    for (final m in ind.tasks)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            left: AppSpace.md, bottom: AppSpace.sm),
+                        child: _taskRow(
+                          _objective.metrics.indexOf(m),
+                          showTitle: ind.tasks.length > 1 ||
+                              GoalIndicators.taskTitle(m) != ind.title,
+                        ),
+                      ),
+                    if (k < indicators.length - 1) const Divider(height: 20),
+                  ],
+                ],
               ),
             ),
 
@@ -711,6 +778,80 @@ class _HistoryRow extends StatelessWidget {
   }
 }
 
+// ── Indicator header ───────────────────────────────────────────────────────
+//
+// One part right under the goal: its name, its date, how far its tasks are
+// and whether that's on track (see GoalIndicators).
+class _IndicatorHeader extends StatelessWidget {
+  const _IndicatorHeader({required this.indicator, required this.color});
+  final GoalIndicator indicator;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final i = indicator;
+    final date = DateFormat.yMMMd(context.dateLocale).format(i.deadline);
+    final (icon, text, tone) = i.isDone
+        ? (Icons.check_circle, l.completed, cs.primary)
+        : i.isLocked
+            ? (Icons.lock_outline, l.indicatorBy(date), cs.onSurfaceVariant)
+            : i.isBehind
+                ? (
+                    Icons.warning_amber_rounded,
+                    l.indicatorBehindBy(i.behindPercent),
+                    cs.error
+                  )
+                : (Icons.trending_up, l.onTrack, cs.primary);
+    return Semantics(
+      container: true,
+      label: '${i.title}, ${l.indicatorBy(date)}, '
+          '${(i.progress * 100).round()}%, $text',
+      excludeSemantics: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(i.title,
+                    style: theme.textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w600)),
+              ),
+              const SizedBox(width: 12),
+              Text(l.indicatorBy(date),
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: cs.onSurfaceVariant)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          AnimatedProgressBar(
+            value: i.progress,
+            color: color,
+            backgroundColor: cs.surfaceContainerHighest,
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Icon(icon, size: 14, color: tone),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  '${(i.progress * 100).round()}% · $text',
+                  style: TextStyle(
+                      fontSize: 11, fontWeight: FontWeight.w600, color: tone),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 // ── Metric pacing status ───────────────────────────────────────────────────
 //
 // Reuses ObjectivePacing (the same source of truth used by ObjectiveCard in
@@ -731,12 +872,19 @@ class _MetricPacingStatus extends StatelessWidget {
     // pace to judge.
     if (objective.isLocked(metric)) {
       final i = objective.metrics.indexOf(metric);
+      // What it waits for: the branches not done yet, or the step before.
+      final waits = objective.waitingFor(metric);
+      final after = waits.isNotEmpty
+          ? waits.join(', ')
+          : i > 0
+              ? GoalIndicators.taskTitle(objective.metrics[i - 1])
+              : '';
       return Row(
         children: [
           Icon(Icons.lock_outline, size: 14, color: cs.onSurfaceVariant),
           const SizedBox(width: 4),
           Expanded(
-            child: Text(l.afterStep(objective.metrics[i - 1].name),
+            child: Text(l.afterStep(after),
                 style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
           ),
         ],
@@ -757,44 +905,40 @@ class _MetricPacingStatus extends StatelessWidget {
       );
     }
 
+    // Whether it's on track is said once, by its indicator (see
+    // _IndicatorHeader); a task only says how much a day it needs.
     final today = DateTime.now();
     final start = objective.paceStartOf(metric);
-    final onTrack = ObjectivePacing.isOnTrack(metric, today, start: start);
     final suggestion = ObjectivePacing.improvementSuggestion(metric, today,
         start: start, l: l);
-    final color = onTrack ? cs.primary : cs.error;
     final isCurrentStep = identical(objective.currentStep, metric);
     final next = objective.nextStepAfter(metric);
+    if (!isCurrentStep && suggestion == null) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (isCurrentStep) ...[
-          Text('▶ ${l.currentStep}',
-              style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: cs.primary)),
-          const SizedBox(height: 4),
+          // An icon, not "▶": Android draws that character as an orange
+          // emoji.
+          Row(
+            children: [
+              Icon(Icons.play_arrow_rounded, size: 14, color: cs.primary),
+              const SizedBox(width: 4),
+              Text(l.currentStep,
+                  style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: cs.primary)),
+            ],
+          ),
         ],
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Text(
-            onTrack ? l.onTrack : l.behind,
-            style: TextStyle(
-                fontSize: 11, fontWeight: FontWeight.w600, color: color),
-          ),
-        ),
         if (suggestion != null) ...[
-          const SizedBox(height: 4),
+          if (isCurrentStep) const SizedBox(height: 4),
           Text(
             // A late step also eats into the time of the one after it.
             next != null && isCurrentStep
-                ? '$suggestion ${l.otherwiseDelays(next.name)}'
+                ? '$suggestion ${l.otherwiseDelays(GoalIndicators.taskTitle(next))}'
                 : suggestion,
             style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
           ),

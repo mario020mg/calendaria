@@ -1,5 +1,3 @@
-import 'package:flutter/widgets.dart';
-
 /// Spacing scale for the widgets. Use these instead of literal `EdgeInsets`
 /// or `SizedBox` sizes. Every step is a multiple of 4 dp.
 class AppSpace {

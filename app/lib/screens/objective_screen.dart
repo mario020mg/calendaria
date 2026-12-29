@@ -7,6 +7,7 @@ import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
+import '../theme/app_theme.dart';
 import '../services/calendar_engine/objective_difficulty.dart';
 import '../services/objective_demo.dart';
 import '../services/starters.dart';
@@ -225,12 +226,14 @@ class _ObjectivesScreenState extends State<ObjectivesScreen> {
                       const Text('📈', style: TextStyle(fontSize: 48)),
                       const SizedBox(height: 12),
                       Text(l.objectivesEmpty,
-                          style: const TextStyle(color: Color(0xFF9090A8))),
+                          style: TextStyle(color: AppColors.onSurface)),
                       const SizedBox(height: 8),
                       Text(l.objectivesEmptyHint,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontSize: 13, color: Color(0xFF5A5A72))),
+                          style: TextStyle(
+                              fontSize: 13,
+                              color:
+                                  AppColors.onSurface.withValues(alpha: 0.75))),
                       const SizedBox(height: 24),
                       FilledButton.icon(
                         onPressed: _openCreate,

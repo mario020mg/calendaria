@@ -1459,6 +1459,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get todayExternalEventLabel => 'Agenda-afspraak';
 
   @override
+  String get blockEventLabel => 'Afspraak';
+
+  @override
   String get todayExternalEventBusy => 'Bezet';
 
   @override
@@ -1745,7 +1748,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'nog $time';
+    return 'Nog $time van het plan';
   }
 
   @override
@@ -2616,4 +2619,144 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Nieuwe plannen houden elke indicator op dezelfde tijd als je laatste vergelijkbare dag. Als er een klaar is, neemt een andere van dat doel zijn plaats in.';
+
+  @override
+  String get settingsTheme => 'Weergave';
+
+  @override
+  String get settingsThemeDark => 'Donker';
+
+  @override
+  String get settingsThemeLight => 'Licht';
+
+  @override
+  String get settingsContactHint =>
+      'Werkt er iets niet, of heb je een idee? Ik lees elk bericht.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Liever per e-mail? Schrijf naar $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Verstuur per e-mail';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Geen e-mailapp gevonden. Het adres $email is gekopieerd.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: feedback';
+
+  @override
+  String get goalTreeTitle => 'Doelboom';
+
+  @override
+  String get goalTreeOpen => 'Bekijk de doelboom';
+
+  @override
+  String get goalTreeOpenHint =>
+      'Waar je naartoe gaat en wat je al hebt bereikt';
+
+  @override
+  String get goalTreeStart => 'Start';
+
+  @override
+  String get goalTreeReached => 'Bereikt';
+
+  @override
+  String get goalTreeHere => 'Je bent hier';
+
+  @override
+  String get goalTreeAhead => 'Komt eraan';
+
+  @override
+  String get goalTreeLocked => 'Komt na de huidige stap';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Indicator: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done van $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Nog $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent% van de weg';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Sleep om te bewegen, knijp om te zoomen. Tik op een stap om hem te zien.';
+
+  @override
+  String get goalTreeRecenter => 'Ga naar waar je bent';
+
+  @override
+  String get goalTreeShowAll => 'Toon de hele boom';
+
+  @override
+  String get goalTreeNoPath =>
+      'Sommige indicatoren hebben nog geen pad, dus hun tak toont alleen de indicator.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Je indicatoren komen nog niet samen, dus elke wortel loopt rechtstreeks naar het doel.';
+
+  @override
+  String get goalTreeGenerate => 'Pad maken';
+
+  @override
+  String get goalTreeGenerated => 'Pad gemaakt';
+
+  @override
+  String get goalTreeRegenerate => 'Pad opnieuw maken';
+
+  @override
+  String get goalTreeFixHint => 'Past dit deel bij je?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Al gedaan';
+
+  @override
+  String get goalTreeTooVague => 'Te vaag, splits het';
+
+  @override
+  String get goalTreeNotForMe => 'Niet voor mij, andere manier';
+
+  @override
+  String get goalTreeUpdated => 'Boom bijgewerkt';
+
+  @override
+  String get goalTreeRebuildTitle => 'Doel opnieuw opdelen?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'De AI maakt de boom opnieuw, zo makkelijk als het kan, en de delen vervangen de indicatoren van dit doel. Gelogde voortgang gaat verloren.';
+
+  @override
+  String get planGoalsChanged =>
+      'Je doelen zijn veranderd sinds dit plan is gemaakt, dus sommige blokken zijn voor stappen die niet meer bestaan.';
+
+  @override
+  String get planGoalsChangedRemake => 'Plan van vandaag opnieuw maken';
+
+  @override
+  String indicatorBy(String date) {
+    return 'vóór $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return '$percent% achter';
+  }
 }

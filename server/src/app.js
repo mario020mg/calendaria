@@ -56,10 +56,12 @@ function createApp(config, deps = {}) {
     console.warn('[server] No AI API key set: event suggestions are disabled');
   }
   const events = createEvents({ config, db, auth, fetchImpl: deps.fetch });
-  if (!config.aiKey) {
+  if (config.aiProvider === 'claude-cli') {
+    console.warn(`[server] DuaStella AI runs on the Claude CLI, only for: ${config.aiCliEmails.join(', ') || 'nobody'}`);
+  } else if (!config.aiKey) {
     console.warn('[server] No AI API key set: DuaStella AI (/api/ai) is disabled');
   }
-  const ai = createAi({ config, db, auth, fetchImpl: deps.fetch });
+  const ai = createAi({ config, db, auth, fetchImpl: deps.fetch, spawnImpl: deps.spawn });
   const sync = createSync({ config, db, auth });
   const feedback = createFeedback({ config, db, auth, mailer });
 

@@ -58,7 +58,7 @@ class FreeTimeBars extends StatelessWidget {
               width: 72,
               child: Text(formatMinutes(free[dow]),
                   textAlign: TextAlign.end,
-                  style: const TextStyle(color: AppColors.onSurface)),
+                  style: TextStyle(color: AppColors.onSurface)),
             ),
           ]),
         ),
@@ -110,7 +110,7 @@ Future<bool> showFitSheet(BuildContext context) async {
           const SizedBox(width: 10),
           Expanded(
               child: Text(verdict,
-                  style: const TextStyle(color: AppColors.onBg, fontSize: 15))),
+                  style: TextStyle(color: AppColors.onBg, fontSize: 15))),
         ]),
         const SizedBox(height: 8),
         DifficultyCard(report: r),

@@ -71,7 +71,7 @@ enum AiMode {
 
 // Cycle #54: the one place the per-provider default model ids live. Update
 // these (not literals elsewhere) when a provider retires a model.
-const kDefaultAnthropicModel = 'claude-sonnet-5';
+const kDefaultAnthropicModel = 'claude-sonnet-5-5';
 const kDefaultOpenAiModel = 'gpt-4o';
 
 /// The model id to use for [provider] when the user hasn't picked one.
@@ -350,6 +350,63 @@ class ObjectiveEntry {
 
 // ── Indicator ──────────────────────────────────────────────────────────────
 
+/// A step on an indicator's branch of the goal tree: what the user has
+/// learnt or achieved once the indicator reaches [at] units ("Sabes los 100
+/// verbos irregulares" at 100). Reached by the indicator's own progress,
+/// never ticked by hand.
+class Milestone {
+  final double at;
+  final String title;
+
+  const Milestone({required this.at, required this.title});
+
+  bool reachedBy(double current) => current >= at;
+
+  Milestone scaled(double factor) =>
+      Milestone(at: (at * factor).ceilToDouble(), title: title);
+
+  Map<String, dynamic> toJson() => {'at': at, 'title': title};
+
+  /// Null when [j] isn't a usable milestone (no title, or no positive
+  /// number in `at`).
+  static Milestone? tryParse(Object? j) {
+    if (j is! Map) return null;
+    final at = j['at'];
+    final value = at is num ? at.toDouble() : double.tryParse('$at');
+    final title = j['title']?.toString().trim() ?? '';
+    if (value == null || value <= 0 || title.isEmpty) return null;
+    return Milestone(at: value, title: title);
+  }
+
+  /// Parses a list (or its JSON text), keeping those within [target] when
+  /// given, sorted by [at], without repeated [at] values.
+  static List<Milestone> listFrom(Object? raw, {double? target}) {
+    Object? list = raw;
+    if (raw is String) {
+      if (raw.isEmpty) return const [];
+      try {
+        list = jsonDecode(raw);
+      } on FormatException {
+        return const [];
+      }
+    }
+    if (list is! List) return const [];
+    final out = <Milestone>[];
+    for (final j in list) {
+      final m = tryParse(j);
+      if (m == null || (target != null && m.at > target)) continue;
+      if (out.any((o) => o.at == m.at)) continue;
+      out.add(m);
+    }
+    out.sort((a, b) => a.at.compareTo(b.at));
+    return out;
+  }
+
+  /// The JSON text stored in `metrics.milestones`; null for none.
+  static String? encode(List<Milestone> list) =>
+      list.isEmpty ? null : jsonEncode([for (final m in list) m.toJson()]);
+}
+
 class Metric {
   final int? id;
   final int ObjectiveId;
@@ -395,6 +452,58 @@ class Metric {
   /// still get the reps their pace needs whenever those fit.
   final bool isPriority;
 
+  /// The steps along this indicator's branch of the goal tree, by
+  /// [Milestone.at] ascending. Empty: the branch only has its end ([target]).
+  final List<Milestone> milestones;
+
+  /// The joins of the goal tree this indicator's root runs into, from the
+  /// nearest up ("Semester 1 passed", then "Year 1 passed"); the last one
+  /// joins the goal. Indicators naming the same join meet there. Empty: the
+  /// root goes straight to the goal.
+  final List<String> groups;
+
+  /// [groups] from their JSON text (or a list), dropping empty titles.
+  static List<String> groupsFrom(Object? raw) {
+    Object? list = raw;
+    if (raw is String) {
+      if (raw.isEmpty) return const [];
+      try {
+        list = jsonDecode(raw);
+      } on FormatException {
+        return const [];
+      }
+    }
+    if (list is! List) return const [];
+    return [
+      for (final g in list)
+        if (g is String && g.trim().isNotEmpty) g.trim()
+    ];
+  }
+
+  /// The JSON text stored in `metrics.groups`; null for none.
+  static String? encodeGroups(List<String> list) =>
+      list.isEmpty ? null : jsonEncode(list);
+
+  /// The branches of the goal ([branch] titles of other indicators) that
+  /// must be done before this one can start ("Walls" waits for "Roof
+  /// insulation"). Empty: it waits for nothing. Every task of a branch has
+  /// its branch's list. See [Objective.isLocked].
+  final List<String> needs;
+
+  /// The branch right under the goal this indicator is part of: its top
+  /// join, or, when it hangs straight from the goal, its own part (its
+  /// last milestone at the target, else its name).
+  String get branch {
+    if (groups.isNotEmpty) return groups.last;
+    for (final s in milestones.reversed) {
+      if (s.at >= target && s.title.trim().isNotEmpty) return s.title.trim();
+    }
+    return name;
+  }
+
+  /// [branch] for comparing: lower case, trimmed.
+  static String branchKey(String title) => title.trim().toLowerCase();
+
   const Metric({
     this.id,
     required this.ObjectiveId,
@@ -413,6 +522,9 @@ class Metric {
     this.timeFrom,
     this.timeTo,
     this.isPriority = false,
+    this.milestones = const [],
+    this.groups = const [],
+    this.needs = const [],
   });
 
   /// The fastest a rep gets with endless practice, as a share of the first
@@ -447,11 +559,9 @@ class Metric {
     final last = lastPracticed;
     if (last != null && _day(day).isBefore(_day(last))) {
       final idle = _day(last).difference(_day(day)).inDays - 1;
-      final faded = idle <= 0
-          ? reps
-          : reps * math.pow(1 - kDailyDecay, idle).toDouble();
-      return copyWith(
-          practice: math.max(0.0, (practice ?? current) + faded));
+      final faded =
+          idle <= 0 ? reps : reps * math.pow(1 - kDailyDecay, idle).toDouble();
+      return copyWith(practice: math.max(0.0, (practice ?? current) + faded));
     }
     final level = math.max(0.0, levelOn(day) + reps);
     return copyWith(
@@ -518,6 +628,9 @@ class Metric {
     String? timeFrom,
     String? timeTo,
     bool? isPriority,
+    List<Milestone>? milestones,
+    List<String>? groups,
+    List<String>? needs,
   }) {
     return Metric(
       id: id ?? this.id,
@@ -538,6 +651,9 @@ class Metric {
       timeFrom: timeFrom ?? this.timeFrom,
       timeTo: timeTo ?? this.timeTo,
       isPriority: isPriority ?? this.isPriority,
+      milestones: milestones ?? this.milestones,
+      groups: groups ?? this.groups,
+      needs: needs ?? this.needs,
     );
   }
 
@@ -559,6 +675,9 @@ class Metric {
         'time_from': timeFrom,
         'time_to': timeTo,
         'is_priority': isPriority ? 1 : 0,
+        'milestones': Milestone.encode(milestones),
+        'groups': encodeGroups(groups),
+        'needs': encodeGroups(needs),
       };
 
   factory Metric.fromMap(Map<String, dynamic> m) {
@@ -580,6 +699,9 @@ class Metric {
       timeFrom: m['time_from'] as String?,
       timeTo: m['time_to'] as String?,
       isPriority: m['is_priority'] == 1,
+      milestones: Milestone.listFrom(m['milestones']),
+      groups: groupsFrom(m['groups']),
+      needs: groupsFrom(m['needs']),
     );
   }
 }
@@ -631,11 +753,62 @@ class Objective {
   bool get needsReview =>
       outcome == null && metrics.isNotEmpty && metrics.every((m) => m.isDone);
 
+  /// Whether some branches wait for others ([Metric.needs]): then those
+  /// links, not [sequential]'s one line, say what can start. Links that
+  /// name no branch of this goal, or run in a circle, are ignored (then
+  /// it's as if there were none).
+  bool get usesNeeds {
+    final keys = {for (final m in metrics) Metric.branchKey(m.branch)};
+    final waits = <String, Set<String>>{};
+    for (final m in metrics) {
+      final own = Metric.branchKey(m.branch);
+      for (final n in m.needs) {
+        final k = Metric.branchKey(n);
+        if (k != own && keys.contains(k)) (waits[own] ??= {}).add(k);
+      }
+    }
+    if (waits.isEmpty) return false;
+    // A circle (A waits for B, B for A) would lock both for ever.
+    final state = <String, int>{}; // 1 = being visited, 2 = done
+    bool circle(String k) {
+      if (state[k] == 1) return true;
+      if (state[k] == 2) return false;
+      state[k] = 1;
+      for (final n in waits[k] ?? const <String>{}) {
+        if (circle(n)) return true;
+      }
+      state[k] = 2;
+      return false;
+    }
+
+    return !waits.keys.any(circle);
+  }
+
+  /// The tasks of the branch [title] (compared as [Metric.branchKey]).
+  Iterable<Metric> _branchTasks(String title) {
+    final k = Metric.branchKey(title);
+    return metrics.where((m) => Metric.branchKey(m.branch) == k);
+  }
+
+  /// The branches [m] waits for that aren't done yet (as written in
+  /// [Metric.needs]); empty when it can start. Only with [usesNeeds].
+  List<String> waitingFor(Metric m) {
+    if (!usesNeeds) return const [];
+    final own = Metric.branchKey(m.branch);
+    return [
+      for (final n in m.needs)
+        if (Metric.branchKey(n) != own &&
+            _branchTasks(n).isNotEmpty &&
+            !_branchTasks(n).every((t) => t.isDone))
+          n
+    ];
+  }
+
   /// The step being worked on now, for a [sequential] objective: the first
-  /// metric not done yet. Null when every step is done or the objective
-  /// isn't step by step.
+  /// metric not done yet. Null when every step is done, the objective
+  /// isn't step by step, or its branches say what waits ([usesNeeds]).
   Metric? get currentStep {
-    if (!sequential) return null;
+    if (!sequential || usesNeeds) return null;
     for (final m in metrics) {
       if (!m.isDone) return m;
     }
@@ -645,25 +818,44 @@ class Objective {
   /// The metrics that may be worked on today: all of them, or only the
   /// current step of a [sequential] objective.
   List<Metric> get metricsToWorkOn {
+    if (usesNeeds)
+      return [
+        for (final m in metrics)
+          if (!isLocked(m)) m
+      ];
     if (!sequential) return metrics;
     final step = currentStep;
     return step == null ? const [] : [step];
   }
 
-  /// Whether [m] is a later step that can't start yet.
-  bool isLocked(Metric m) =>
-      sequential && !m.isDone && !identical(m, currentStep);
+  /// Whether [m] can't start yet: it waits for branches not done
+  /// ([waitingFor]), or it is a later step of a [sequential] objective.
+  bool isLocked(Metric m) => usesNeeds
+      ? !m.isDone && waitingFor(m).isNotEmpty
+      : sequential && !m.isDone && !identical(m, currentStep);
 
   /// The step right after [m], if any.
   Metric? nextStepAfter(Metric m) {
-    if (!sequential) return null;
+    if (!sequential || usesNeeds) return null;
     final i = metrics.indexOf(m);
     return i >= 0 && i + 1 < metrics.length ? metrics[i + 1] : null;
   }
 
   /// When [m]'s pace starts counting: its own start date or, for a later
   /// step, the day the step before it was due, whichever is later.
+  /// With [usesNeeds]: the latest deadline of the branches it waits for.
   DateTime paceStartOf(Metric m) {
+    if (usesNeeds) {
+      final own = Metric.branchKey(m.branch);
+      var start = m.startDate;
+      for (final n in m.needs) {
+        if (Metric.branchKey(n) == own) continue;
+        for (final t in _branchTasks(n)) {
+          if (t.deadline.isAfter(start)) start = t.deadline;
+        }
+      }
+      return start;
+    }
     final i = sequential ? metrics.indexOf(m) : -1;
     if (i <= 0) return m.startDate;
     final previousDue = metrics[i - 1].deadline;

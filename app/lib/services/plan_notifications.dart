@@ -11,6 +11,7 @@ import '../db/repository.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../utils/platform_support.dart';
+import 'calendar_engine/goal_indicators.dart';
 import 'calendar_engine/time_utils.dart';
 import 'block_done.dart';
 
@@ -170,7 +171,8 @@ class PlanNotifications {
         final granted = await android.requestNotificationsPermission() ?? false;
         // Reminders right on time need exact alarms; without them Android
         // may deliver a few minutes late, which still works.
-        if (granted && !(await android.canScheduleExactNotifications() ?? false)) {
+        if (granted &&
+            !(await android.canScheduleExactNotifications() ?? false)) {
           await android.requestExactAlarmsPermission();
         }
         return granted;
@@ -297,6 +299,18 @@ class PlanNotifications {
           categoryIdentifier: stillOnItCategory,
         ),
       );
+      // Each block named by its task (GoalIndicators.blockTitle), as Hoy
+      // shows it.
+      final metrics = <int, Metric>{};
+      try {
+        for (final o in await Repository.instance.objective.getObjectives()) {
+          for (final m in o.metrics) {
+            if (m.id != null) metrics[m.id!] = m;
+          }
+        }
+      } catch (e) {
+        debugPrint('PlanNotifications: goals not read: $e');
+      }
       final now = tz.TZDateTime.now(tz.local);
       for (final b in plan.blocks) {
         final id = b.id;
@@ -304,8 +318,9 @@ class PlanNotifications {
         // On the next date when the block is past midnight of a day that
         // runs past it.
         final at = _zoned(TimeUtils.momentOn(plan.targetDate, b.start));
-        final task =
-            b.description.isEmpty ? l.notifDefaultTitle : b.description;
+        final task = b.description.isEmpty
+            ? l.notifDefaultTitle
+            : GoalIndicators.blockTitle(b.description, metrics[b.metricId]);
         if (at.isAfter(now)) {
           await _plugin.zonedSchedule(
             id: id,
@@ -372,8 +387,8 @@ class PlanNotifications {
   static String _dayKey(DateTime d) => d.toIso8601String().substring(0, 10);
 
   /// [local] (wall-clock) in the device's time zone.
-  static tz.TZDateTime _zoned(DateTime local) => tz.TZDateTime(tz.local,
-      local.year, local.month, local.day, local.hour, local.minute);
+  static tz.TZDateTime _zoned(DateTime local) => tz.TZDateTime(
+      tz.local, local.year, local.month, local.day, local.hour, local.minute);
 
   static String _hm(TimeOfDay t) =>
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';

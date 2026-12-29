@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../services/feedback_info.dart';
 import '../services/feedback_service.dart';
+import '../services/support_contact.dart';
 
 /// Sends a report to the server through [FeedbackService].
 typedef SendFeedback = Future<int?> Function({
@@ -86,9 +87,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     if (!on || _settings != null) return;
     final language = Localizations.localeOf(context).languageCode;
     try {
-      final summary =
-          await (widget.settingsSummary ?? FeedbackInfo.settingsSummary)(
-              language);
+      final summary = await (widget.settingsSummary ??
+          FeedbackInfo.settingsSummary)(language);
       if (mounted) setState(() => _settings = summary);
     } catch (e) {
       debugPrint('FeedbackScreen settings summary failed: $e');
@@ -135,6 +135,25 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     });
   }
 
+  /// Opens the mail app with the message and what the form attaches, for
+  /// when the report can't reach the server or the person prefers email.
+  /// Without a mail app the address is copied and a snackbar says so.
+  Future<void> _emailInstead() async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final attached = _attached();
+    final body = [
+      _message.text.trim(),
+      if (attached.isNotEmpty) '\n---\n${jsonEncode(attached)}',
+    ].join('\n');
+    final opened =
+        await SupportContact.email(subject: l.feedbackEmailSubject, body: body);
+    if (!opened) {
+      messenger.showSnackBar(
+          SnackBar(content: Text(l.feedbackNoEmailApp(kSupportEmail))));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -158,9 +177,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               ),
             ],
             selected: {_type},
-            onSelectionChanged: _sending
-                ? null
-                : (s) => setState(() => _type = s.first),
+            onSelectionChanged:
+                _sending ? null : (s) => setState(() => _type = s.first),
           ),
           const SizedBox(height: 16),
           TextFormField(
@@ -248,7 +266,25 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                     : theme.colorScheme.error,
               ),
             ),
+            // The server couldn't take it (offline, server down): the same
+            // message can still go by email, with nothing typed again.
+            if (_sent == false) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: _emailInstead,
+                icon: const Icon(Icons.mail_outline),
+                label: Text(l.feedbackSendByEmail),
+              ),
+            ],
           ],
+          const SizedBox(height: 8),
+          // Always there: a direct address for people who'd rather email.
+          TextButton.icon(
+            onPressed: _sending ? null : _emailInstead,
+            icon: const Icon(Icons.alternate_email, size: 18),
+            label: Text(l.feedbackEmailUs(kSupportEmail),
+                textAlign: TextAlign.center),
+          ),
         ]),
       ),
     );

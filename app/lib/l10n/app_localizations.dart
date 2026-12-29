@@ -2561,6 +2561,12 @@ abstract class AppLocalizations {
   /// **'Calendar event'**
   String get todayExternalEventLabel;
 
+  /// Line under a Today block that is one of the user's events (it has no goal).
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get blockEventLabel;
+
   /// No description provided for @todayExternalEventBusy.
   ///
   /// In en, this message translates to:
@@ -3038,7 +3044,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeRemaining.
   ///
   /// In en, this message translates to:
-  /// **'{time} left'**
+  /// **'{time} of plan left'**
   String timeRemaining(Object time);
 
   /// No description provided for @blocksDone.
@@ -4492,6 +4498,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New plans keep each indicator at the same time as your last similar day. When one is finished, another from its goal takes its place.'**
   String get settingsSameDayHint;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Something not working, or an idea? I read every message.'**
+  String get settingsContactHint;
+
+  /// No description provided for @feedbackEmailUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer email? Write to {email}'**
+  String feedbackEmailUs(Object email);
+
+  /// No description provided for @feedbackSendByEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by email instead'**
+  String get feedbackSendByEmail;
+
+  /// No description provided for @feedbackNoEmailApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app found. The address {email} was copied.'**
+  String feedbackNoEmailApp(Object email);
+
+  /// No description provided for @feedbackEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendaria: feedback'**
+  String get feedbackEmailSubject;
+
+  /// No description provided for @goalTreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal tree'**
+  String get goalTreeTitle;
+
+  /// No description provided for @goalTreeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See the goal tree'**
+  String get goalTreeOpen;
+
+  /// No description provided for @goalTreeOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you\'re heading and what you\'ve already got'**
+  String get goalTreeOpenHint;
+
+  /// No description provided for @goalTreeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get goalTreeStart;
+
+  /// No description provided for @goalTreeReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get goalTreeReached;
+
+  /// No description provided for @goalTreeHere.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re here'**
+  String get goalTreeHere;
+
+  /// No description provided for @goalTreeAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get goalTreeAhead;
+
+  /// No description provided for @goalTreeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Comes after the current step'**
+  String get goalTreeLocked;
+
+  /// No description provided for @goalTreeIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicator: {name}'**
+  String goalTreeIndicator(String name);
+
+  /// No description provided for @goalTreeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} {unit}'**
+  String goalTreeProgress(String done, String total, String unit);
+
+  /// No description provided for @goalTreeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} {unit} to go'**
+  String goalTreeLeft(String left, String unit);
+
+  /// No description provided for @goalTreeGoalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the way'**
+  String goalTreeGoalProgress(int percent);
+
+  /// No description provided for @goalTreeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move around, pinch to zoom. Tap a step to see it.'**
+  String get goalTreeHint;
+
+  /// No description provided for @goalTreeRecenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to where you are'**
+  String get goalTreeRecenter;
+
+  /// No description provided for @goalTreeShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See the whole tree'**
+  String get goalTreeShowAll;
+
+  /// No description provided for @goalTreeNoPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Some indicators don\'t have a path yet, so their branch only shows the indicator.'**
+  String get goalTreeNoPath;
+
+  /// No description provided for @goalTreeNoJoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Your indicators don\'t join up yet, so every root runs straight to the goal.'**
+  String get goalTreeNoJoins;
+
+  /// No description provided for @goalTreeGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate path'**
+  String get goalTreeGenerate;
+
+  /// No description provided for @goalTreeGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Path created'**
+  String get goalTreeGenerated;
+
+  /// No description provided for @goalTreeRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate path'**
+  String get goalTreeRegenerate;
+
+  /// No description provided for @goalTreeFixHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Does this part fit you?'**
+  String get goalTreeFixHint;
+
+  /// No description provided for @goalTreeAlreadyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Already done'**
+  String get goalTreeAlreadyDone;
+
+  /// No description provided for @goalTreeTooVague.
+  ///
+  /// In en, this message translates to:
+  /// **'Too vague, split it'**
+  String get goalTreeTooVague;
+
+  /// No description provided for @goalTreeNotForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for me, another way'**
+  String get goalTreeNotForMe;
+
+  /// No description provided for @goalTreeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree updated'**
+  String get goalTreeUpdated;
+
+  /// No description provided for @goalTreeRebuildTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Break the goal down again?'**
+  String get goalTreeRebuildTitle;
+
+  /// No description provided for @goalTreeRebuildBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI makes the tree again, the easiest way it can, and its parts replace this goal\'s indicators. Progress logged on them is lost.'**
+  String get goalTreeRebuildBody;
+
+  /// No description provided for @planGoalsChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goals changed since this plan was made, so some blocks are for steps that no longer exist.'**
+  String get planGoalsChanged;
+
+  /// No description provided for @planGoalsChangedRemake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make today\'s plan again'**
+  String get planGoalsChangedRemake;
+
+  /// Date an indicator (a part right under the goal) must be done by.
+  ///
+  /// In en, this message translates to:
+  /// **'by {date}'**
+  String indicatorBy(String date);
+
+  /// An indicator behind its pace, by this share of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind by {percent}%'**
+  String indicatorBehindBy(int percent);
 }
 
 class _AppLocalizationsDelegate

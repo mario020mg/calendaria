@@ -4,6 +4,7 @@ import '../db/daos/week_template_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/starters.dart';
+import '../theme/app_theme.dart';
 import '../widgets/starter_chips.dart';
 import 'template_form_screen.dart';
 
@@ -69,7 +70,7 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
                 style:
                     const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
             Text(l.templatesSubtitle,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF9090A8))),
+                style: TextStyle(fontSize: 13, color: AppColors.onSurface)),
           ],
         ),
         actions: [
@@ -93,12 +94,14 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
                       const Text('📋', style: TextStyle(fontSize: 48)),
                       const SizedBox(height: 12),
                       Text(l.templatesEmpty,
-                          style: const TextStyle(color: Color(0xFF9090A8))),
+                          style: TextStyle(color: AppColors.onSurface)),
                       const SizedBox(height: 8),
                       Text(l.templatesEmptyHint,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontSize: 13, color: Color(0xFF5A5A72))),
+                          style: TextStyle(
+                              fontSize: 13,
+                              color:
+                                  AppColors.onSurface.withValues(alpha: 0.75))),
                       const SizedBox(height: 24),
                       FilledButton.icon(
                         onPressed: _openForm,
@@ -144,8 +147,8 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
                                   style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold)),
-                              const Icon(Icons.chevron_right,
-                                  size: 18, color: Color(0xFF9090A8)),
+                              Icon(Icons.chevron_right,
+                                  size: 18, color: AppColors.onSurface),
                             ],
                           ),
                           const SizedBox(height: 10),
@@ -164,9 +167,10 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
                                     width: 35,
                                     child: Text(
                                       weekdayShort(context, dow),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF5A5A72),
+                                        color: AppColors.onSurface
+                                            .withValues(alpha: 0.75),
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../theme/app_metrics.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // EXTERNAL EVENT BLOCK WIDGET
@@ -70,6 +71,7 @@ class ExternalEventBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final cs = Theme.of(context).colorScheme;
     final title = event.title.trim().isNotEmpty
         ? event.title.trim()
         : l10n.todayExternalEventBusy;
@@ -87,7 +89,7 @@ class ExternalEventBlock extends StatelessWidget {
         child: ExcludeSemantics(
           child: Container(
             decoration: BoxDecoration(
-              color: const Color(0xFF181A20),
+              color: cs.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(10),
               // Left edge only, like TimelineBlock: a rounded box can't mix
               // border colours.
@@ -99,34 +101,41 @@ class ExternalEventBlock extends StatelessWidget {
               padding: const EdgeInsets.symmetric(
                   horizontal: _kHPad, vertical: _kVPad),
               child: ClipRect(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    LayoutBuilder(
-                      builder: (context, constraints) => Row(
+                child: LayoutBuilder(builder: (context, constraints) {
+                  final timeStyle = TextStyle(
+                    fontSize: _kFontSize,
+                    height: _kLineHeight,
+                    fontWeight: FontWeight.w500,
+                    color: cs.onSurfaceVariant.withValues(alpha: 0.75),
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  );
+                  // The time sits beside the title when it fits in half the
+                  // row. When it doesn't (large text, narrow screen) it
+                  // starts the second line instead, so it is never cut and
+                  // the tile keeps the two-line height heightFor() measured.
+                  final painter = TextPainter(
+                    text: TextSpan(
+                        text: time,
+                        style: DefaultTextStyle.of(context)
+                            .style
+                            .merge(timeStyle)),
+                    textDirection: TextDirection.ltr,
+                    textScaler: MediaQuery.textScalerOf(context),
+                    maxLines: 1,
+                  )..layout();
+                  final timeInline =
+                      painter.width <= constraints.maxWidth * 0.5;
+                  painter.dispose();
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
                         children: [
-                          // One line, ellipsised: the row is clipped to the height
-                          // heightFor() measured, so a wrapped time would be cut.
-                          // Capped at half the row, with no flex, so the title
-                          // (the only Expanded) keeps all the remaining space.
-                          ConstrainedBox(
-                            constraints: BoxConstraints(
-                                maxWidth: constraints.maxWidth * 0.5),
-                            child: Text(
-                              time,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: _kFontSize,
-                                height: _kLineHeight,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF6E7684),
-                                fontFeatures: [FontFeature.tabularFigures()],
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
+                          if (timeInline) ...[
+                            Text(time, maxLines: 1, style: timeStyle),
+                            const SizedBox(width: AppSpace.sm),
+                          ],
                           const Icon(Icons.event_busy,
                               size: 14, color: kAccent),
                           const SizedBox(width: 6),
@@ -135,34 +144,36 @@ class ExternalEventBlock extends StatelessWidget {
                               title,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: _kFontSize,
                                 height: _kLineHeight,
                                 fontWeight: FontWeight.w600,
                                 fontStyle: FontStyle.italic,
-                                color: Color(0xFFB4BAC6),
+                                color: cs.onSurfaceVariant,
                               ),
                             ),
                           ),
                           const SizedBox(width: 6),
-                          const Icon(Icons.lock_outline,
-                              size: 12, color: Color(0xFF555C68)),
+                          Icon(Icons.lock_outline,
+                              size: 12,
+                              color:
+                                  cs.onSurfaceVariant.withValues(alpha: 0.55)),
                         ],
                       ),
-                    ),
-                    const SizedBox(height: _kLineGap),
-                    Text(
-                      source,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: _kSmallFontSize,
-                        height: _kLineHeight,
-                        color: kAccent,
+                      const SizedBox(height: _kLineGap),
+                      Text(
+                        timeInline ? source : '$time · $source',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: _kSmallFontSize,
+                          height: _kLineHeight,
+                          color: kAccent,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  );
+                }),
               ),
             ),
           ),

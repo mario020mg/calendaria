@@ -23,7 +23,7 @@ miscased identifier added to this file later.
 - `AIProvider` (enum) — `anthropic` / `openai`.
 - `UserConfig` — per-user settings: usable-day window, max context
   switches, default activation level, energy peak/valley windows, and
-  which AI provider/model to use. `aiModel`'s default is `'claude-sonnet-5'`
+  which AI provider/model to use. `aiModel`'s default is `'claude-sonnet-5-5'`
   (cycle #37 fix) — it used to be `'claude-opus-4-5'`, a retired model id,
   so every fresh install (which starts from this default before the user
   ever visits `AiSettingsScreen`) silently configured AI generation to fail

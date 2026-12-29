@@ -8,3 +8,10 @@
 
 # Claude's SSH key for the server (never commit or upload it).
 .claude-ssh/
+
+# Local scratch files, browser profiles and screenshots (private).
+.claude_tmp/
+.phone/
+
+# The user's own goals, used only for local tree checks.
+app/tool/tree_check/inputs/goals_1.txt

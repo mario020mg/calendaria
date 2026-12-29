@@ -177,8 +177,7 @@ class _SignInScreenState extends State<SignInScreen> {
           if (!_codeSent) ...[
             Text(l.signInAccountIntro,
                 textAlign: TextAlign.center,
-                style:
-                    const TextStyle(color: AppColors.onSurface, fontSize: 15)),
+                style: TextStyle(color: AppColors.onSurface, fontSize: 15)),
             const SizedBox(height: 24),
             if (AuthService.googleServerClientId.isNotEmpty) ...[
               OutlinedButton.icon(
@@ -186,9 +185,9 @@ class _SignInScreenState extends State<SignInScreen> {
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(52),
                   foregroundColor: AppColors.onBg,
-                  side: const BorderSide(color: AppColors.outline),
+                  side: BorderSide(color: AppColors.outline),
                 ),
-                icon: const Text('G',
+                icon: Text('G',
                     style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -201,7 +200,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(l.signInOr,
-                      style: const TextStyle(color: AppColors.onSurface)),
+                      style: TextStyle(color: AppColors.onSurface)),
                 ),
                 const Expanded(child: Divider()),
               ]),
@@ -211,17 +210,15 @@ class _SignInScreenState extends State<SignInScreen> {
                 style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
             Text(l.signInIntro,
-                style:
-                    const TextStyle(color: AppColors.onSurface, fontSize: 13)),
+                style: TextStyle(color: AppColors.onSurface, fontSize: 13)),
             const SizedBox(height: 12),
           ] else ...[
-            const Icon(Icons.mark_email_read_outlined,
+            Icon(Icons.mark_email_read_outlined,
                 size: 48, color: AppColors.violet),
             const SizedBox(height: 16),
             Text(l.signInCodeSent(_emailCtrl.text.trim()),
                 textAlign: TextAlign.center,
-                style:
-                    const TextStyle(color: AppColors.onSurface, fontSize: 15)),
+                style: TextStyle(color: AppColors.onSurface, fontSize: 15)),
             const SizedBox(height: 24),
           ],
           if (!_codeSent) ...[
@@ -265,7 +262,7 @@ class _SignInScreenState extends State<SignInScreen> {
               onPressed: _busy ? null : () => _password(create: true),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.onBg,
-                side: const BorderSide(color: AppColors.outline),
+                side: BorderSide(color: AppColors.outline),
               ),
               child: Text(l.signInCreateAccount),
             ),
@@ -312,7 +309,7 @@ class _SignInScreenState extends State<SignInScreen> {
             const SizedBox(height: 12),
             Text(_error!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.error)),
+                style: TextStyle(color: AppColors.error)),
           ],
         ]),
       ),

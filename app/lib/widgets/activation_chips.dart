@@ -45,7 +45,9 @@ class ActivationChips extends StatelessWidget {
                   style: TextStyle(
                     color: isSelected
                         ? cs.onPrimary.withAlpha(180)
-                        : cs.onSurfaceVariant.withValues(alpha: 0.6),
+                        // Full secondary colour: at 10 sp a faded one
+                        // was too pale on the light theme's chips.
+                        : cs.onSurfaceVariant,
                     fontSize: 10,
                   ),
                 ),

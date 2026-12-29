@@ -29,8 +29,9 @@ class TimelineBlock extends StatelessWidget {
   // Titles are read at a glance: longer ones end in "…"; the long-press
   // menu shows the whole text.
   static const int _kMaxTitleLines = 2;
-  // A goal-linked tile's "Goal · Indicator" line under the title.
-  static const double _kCaptionFontSize = 11;
+  // A goal-linked tile's "Indicator · Goal" line under the title (12, the
+  // smallest Material text size).
+  static const double _kCaptionFontSize = 12;
   static const StrutStyle _kStrut = StrutStyle(
     fontSize: _kFontSize,
     height: _kLineHeight,
@@ -52,6 +53,10 @@ class TimelineBlock extends StatelessWidget {
   final String? goalName;
   final String? indicatorName;
 
+  /// The title to show instead of [DayBlock.description]: the task the
+  /// block works on, worked out when drawn (see GoalIndicators.taskTitle).
+  final String? title;
+
   const TimelineBlock({
     super.key,
     required this.block,
@@ -63,15 +68,18 @@ class TimelineBlock extends StatelessWidget {
     this.goalColor,
     this.goalName,
     this.indicatorName,
+    this.title,
   });
 
   static double _vPad(bool compact) => compact ? 4 : 8;
   static double _toggleSize(bool compact) => compact ? 18 : 22;
 
-  static String _label(BuildContext context, DayBlock block) =>
-      block.description.isNotEmpty
-          ? block.description
-          : block.action.localized(context.l10n);
+  static String _label(BuildContext context, DayBlock block, [String? title]) =>
+      title != null && title.isNotEmpty
+          ? title
+          : block.description.isNotEmpty
+              ? block.description
+              : block.action.localized(context.l10n);
 
   static String _timeRange(DayBlock block) =>
       '${_fmt(block.start)} – ${_fmt(block.end)}';
@@ -79,19 +87,24 @@ class TimelineBlock extends StatelessWidget {
   /// What a screen reader says for the whole block: time range, title,
   /// goal caption and, when done, "Done". The done toggle is its own
   /// checkable node, so its state is not repeated here otherwise.
-  static String _semanticsLabel(
-      BuildContext context, DayBlock block, bool isDone, String? caption) {
+  static String _semanticsLabel(BuildContext context, DayBlock block,
+      bool isDone, String? caption, String? title) {
     return [
       _timeRange(block),
-      _label(context, block),
+      _label(context, block, title),
       if (caption != null) caption,
       if (!block.isFree && isDone) context.l10n.guideDone,
     ].join(', ');
   }
 
-  /// Text on a done block is dimmed to half the secondary text colour.
+  /// Text on a done block takes the secondary text colour; the tile's
+  /// opacity ([_kDoneOpacity]) and the strike-through do the rest. Dimming
+  /// both made done blocks unreadable.
   static Color _doneColor(BuildContext context) =>
-      Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.5);
+      Theme.of(context).colorScheme.onSurfaceVariant;
+
+  /// Opacity of a done tile.
+  static const double _kDoneOpacity = 0.6;
 
   static TextStyle _timeStyle(BuildContext context, bool isDone) => TextStyle(
         fontSize: _kFontSize,
@@ -121,14 +134,36 @@ class TimelineBlock extends StatelessWidget {
         decoration: isDone ? TextDecoration.lineThrough : null,
       );
 
-  /// "Goal · Indicator" for a goal-linked block (just the goal when it has
-  /// no indicator); null for a block with no goal.
+  /// "Indicator · Goal" for a goal-linked block (just the goal when it has
+  /// no indicator); null for a block with no goal. The indicator comes
+  /// first: it tells blocks of one goal apart (which subject), while the
+  /// goal is the same on all of them, so it is the part "…" may cut.
   static String? _goalCaption(String? goalName, String? indicatorName) {
     if (goalName == null || goalName.isEmpty) return null;
     return indicatorName == null || indicatorName.isEmpty
         ? goalName
-        : '$goalName · $indicatorName';
+        : '$indicatorName · $goalName';
   }
+
+  /// One of the user's events (from the Events screen), not goal work.
+  static bool _isEvent(DayBlock block) =>
+      !block.isFree && block.origin == 'event';
+
+  /// The block's icon: a calendar for an event, as calendar events have,
+  /// else its kind's.
+  static String _icon(DayBlock block) =>
+      _isEvent(block) ? '📅' : block.action.icon;
+
+  /// The line under the title: [_goalCaption], or "Event" for an event
+  /// (it has no goal); null for any other block.
+  static String? _caption(BuildContext context, DayBlock block,
+          String? goalName, String? indicatorName) =>
+      _goalCaption(goalName, indicatorName) ??
+      (_isEvent(block) ? context.l10n.blockEventLabel : null);
+
+  /// The bold start of [_goalCaption]: the indicator, or the goal.
+  static String _captionLead(String goalName, String? indicatorName) =>
+      indicatorName == null || indicatorName.isEmpty ? goalName : indicatorName;
 
   /// Height of the caption line when it is [contentWidth] wide (one line,
   /// plus the gap above it).
@@ -160,27 +195,51 @@ class TimelineBlock extends StatelessWidget {
   static double _prefixWidth(BuildContext context, DayBlock block) =>
       _measure(context, _timeRange(block), _timeStyle(context, false)).width +
       _kTimeGap +
-      _measure(
-              context, block.action.icon, const TextStyle(fontSize: _kFontSize))
+      _measure(context, _icon(block), const TextStyle(fontSize: _kFontSize))
           .width +
       _kIconGap;
 
+  /// Whether the title goes on its own line under the time and icon: when
+  /// beside them it would have less than [_kMinInlineTitleWidth], or would
+  /// need more than [_kMaxTitleLines] lines and end in "…" (a long subject
+  /// name cut while the full width under them had room for it).
+  static bool _titleBelow(BuildContext context, DayBlock block,
+      double contentWidth, String? label) {
+    final inlineWidth = contentWidth - _prefixWidth(context, block);
+    if (inlineWidth < _kMinInlineTitleWidth) return true;
+    final painter = TextPainter(
+      text: TextSpan(
+          text: _label(context, block, label),
+          style: DefaultTextStyle.of(context)
+              .style
+              .merge(_titleStyle(context, false))),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      strutStyle: _kStrut,
+      maxLines: _kMaxTitleLines,
+      ellipsis: '…',
+    )..layout(maxWidth: inlineWidth);
+    final cut = painter.didExceedMaxLines;
+    painter.dispose();
+    return cut;
+  }
+
   /// Height of the text area when it is [contentWidth] wide (the tile minus
   /// its padding, border and done toggle).
-  static double _textHeight(
-      BuildContext context, DayBlock block, double contentWidth) {
+  static double _textHeight(BuildContext context, DayBlock block,
+      double contentWidth, String? label) {
     final prefix = _prefixWidth(context, block);
     final lineHeight =
         _measure(context, _timeRange(block), _timeStyle(context, false)).height;
     final inlineWidth = contentWidth - prefix;
-    if (inlineWidth >= _kMinInlineTitleWidth) {
-      final title = _measure(context, _label(context, block),
+    if (!_titleBelow(context, block, contentWidth, label)) {
+      final title = _measure(context, _label(context, block, label),
           _titleStyle(context, false), inlineWidth, _kMaxTitleLines);
       return title.height > lineHeight ? title.height : lineHeight;
     }
     final title = _measure(
         context,
-        _label(context, block),
+        _label(context, block, label),
         _titleStyle(context, false),
         contentWidth > 1 ? contentWidth : 1,
         _kMaxTitleLines);
@@ -197,17 +256,19 @@ class TimelineBlock extends StatelessWidget {
     required double durationHeight,
     String? goalName,
     String? indicatorName,
+    String? title,
   }) {
-    final caption = _goalCaption(goalName, indicatorName);
+    final caption = _caption(context, block, goalName, indicatorName);
     double need(bool compact) {
       final contentWidth = width -
           _kOuterLeft -
           _kBorderWidth -
           2 * _kHPad -
           (block.isFree ? 0 : _kToggleGap + _kToggleHit);
-      var content = _textHeight(context, block, contentWidth);
+      var content = _textHeight(context, block, contentWidth, title);
       if (caption != null) {
-        content += _captionHeight(context, caption, contentWidth);
+        // As drawn: after the goal's coloured dot.
+        content += _captionHeight(context, '● $caption', contentWidth);
       }
       if (!block.isFree && _kToggleHit > content) content = _kToggleHit;
       return content + 2 * _vPad(compact) + _kOuterBottom;
@@ -230,9 +291,9 @@ class TimelineBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     // A goal-linked block takes its goal's color; others keep the action's.
     final color = goalColor ?? block.action.color;
-    final caption = _goalCaption(goalName, indicatorName);
+    final caption = _caption(context, block, goalName, indicatorName);
     final isCompact = height < _kCompactBelow;
-    final opacity = isDone ? 0.38 : 1.0;
+    final opacity = isDone ? _kDoneOpacity : 1.0;
     final toggleSize = _toggleSize(isCompact);
     final cs = Theme.of(context).colorScheme;
 
@@ -242,7 +303,7 @@ class TimelineBlock extends StatelessWidget {
         opacity: opacity,
         child: Semantics(
           container: true,
-          label: _semanticsLabel(context, block, isDone, caption),
+          label: _semanticsLabel(context, block, isDone, caption, title),
           onTap: block.isFree ? null : onToggleDone,
           onLongPress: () => _showBlockMenu(context),
           child: GestureDetector(
@@ -287,7 +348,7 @@ class TimelineBlock extends StatelessWidget {
                               ),
                               const SizedBox(width: _kTimeGap),
                               Text(
-                                block.action.icon,
+                                _icon(block),
                                 strutStyle: _kStrut,
                                 style: const TextStyle(fontSize: _kFontSize),
                               ),
@@ -295,15 +356,14 @@ class TimelineBlock extends StatelessWidget {
                             ],
                           );
                           final title = Text(
-                            _label(context, block),
+                            _label(context, block, this.title),
                             strutStyle: _kStrut,
                             style: _titleStyle(context, isDone),
                             maxLines: _kMaxTitleLines,
                             overflow: TextOverflow.ellipsis,
                           );
-                          final inlineWidth = constraints.maxWidth -
-                              _prefixWidth(context, block);
-                          final head = inlineWidth >= _kMinInlineTitleWidth
+                          final head = !_titleBelow(context, block,
+                                  constraints.maxWidth, this.title)
                               ? Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [prefix, Expanded(child: title)],
@@ -328,15 +388,40 @@ class TimelineBlock extends StatelessWidget {
                                 );
                           if (caption == null) return head;
                           // Goal-linked tiles name their goal and indicator
-                          // on a line under the title.
+                          // on a line under the title; events say "Event".
+                          final lead = goalName == null || goalName!.isEmpty
+                              ? caption
+                              : _captionLead(goalName!, indicatorName);
                           return Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               head,
                               const SizedBox(height: _kStackedGap),
-                              Text(
-                                caption,
+                              // The indicator first (the goal's name when
+                              // there is none), after a dot in the goal's
+                              // colour, so which part of which goal a block
+                              // works on reads at a glance (coloured text
+                              // would be too faint for light goal colours);
+                              // the goal after it, in the caption's grey.
+                              Text.rich(
+                                TextSpan(children: [
+                                  TextSpan(
+                                    text: '● ',
+                                    style:
+                                        TextStyle(color: isDone ? null : color),
+                                  ),
+                                  TextSpan(
+                                    text: lead,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      color: isDone ? null : cs.onSurface,
+                                    ),
+                                  ),
+                                  if (caption.length > lead.length)
+                                    TextSpan(
+                                        text: caption.substring(lead.length)),
+                                ]),
                                 strutStyle: _kStrut,
                                 style: _captionStyle(context, isDone),
                                 maxLines: 1,
@@ -371,9 +456,13 @@ class TimelineBlock extends StatelessWidget {
                                     color: isDone
                                         ? color.withAlpha(200)
                                         : Colors.transparent,
+                                    // onSurfaceVariant, not outline: the
+                                    // empty circle needs 3:1 contrast to
+                                    // read as a control on every tint.
                                     border: Border.all(
-                                      color: isDone ? color : cs.outline,
-                                      width: 1.5,
+                                      color:
+                                          isDone ? color : cs.onSurfaceVariant,
+                                      width: 2,
                                     ),
                                   ),
                                   child: isDone
@@ -409,7 +498,7 @@ class TimelineBlock extends StatelessWidget {
     // fell back to the action label.
     final l = context.l10n;
     final cs = Theme.of(context).colorScheme;
-    final label = _label(context, block);
+    final label = _label(context, block, title);
     showModalBottomSheet(
       context: context,
       backgroundColor: cs.surface,

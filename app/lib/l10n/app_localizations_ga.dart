@@ -1468,6 +1468,9 @@ class AppLocalizationsGa extends AppLocalizations {
   String get todayExternalEventLabel => 'Imeacht féilire';
 
   @override
+  String get blockEventLabel => 'Imeacht';
+
+  @override
   String get todayExternalEventBusy => 'Gafa';
 
   @override
@@ -1753,7 +1756,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return '$time fágtha';
+    return '$time den phlean fágtha';
   }
 
   @override
@@ -2627,4 +2630,145 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Coinníonn pleananna nua gach táscaire ag an am céanna agus a bhí ar do lá comhchosúil deireanach. Nuair a chríochnaítear ceann, tógann ceann eile den sprioc a áit.';
+
+  @override
+  String get settingsTheme => 'Cuma';
+
+  @override
+  String get settingsThemeDark => 'Dorcha';
+
+  @override
+  String get settingsThemeLight => 'Geal';
+
+  @override
+  String get settingsContactHint =>
+      'An bhfuil rud éigin briste, nó an bhfuil smaoineamh agat? Léim gach teachtaireacht.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Is fearr leat ríomhphost? Scríobh chuig $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Seol trí ríomhphost ina ionad';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Níor aimsíodh aip ríomhphoist. Cóipeáladh an seoladh $email.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: aiseolas';
+
+  @override
+  String get goalTreeTitle => 'Crann an sprice';
+
+  @override
+  String get goalTreeOpen => 'Féach ar chrann an sprice';
+
+  @override
+  String get goalTreeOpenHint =>
+      'Cá bhfuil tú ag dul agus cad atá bainte amach agat cheana';
+
+  @override
+  String get goalTreeStart => 'Tús';
+
+  @override
+  String get goalTreeReached => 'Bainte amach';
+
+  @override
+  String get goalTreeHere => 'Tá tú anseo';
+
+  @override
+  String get goalTreeAhead => 'Le teacht';
+
+  @override
+  String get goalTreeLocked => 'Tagann sé i ndiaidh na céime reatha';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Táscaire: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done as $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return '$left $unit fágtha';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent% den bhealach';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Tarraing chun bogadh, fáisc chun zúmáil. Tapáil céim chun í a fheiceáil.';
+
+  @override
+  String get goalTreeRecenter => 'Téigh go dtí an áit a bhfuil tú';
+
+  @override
+  String get goalTreeShowAll => 'Féach ar an gcrann ar fad';
+
+  @override
+  String get goalTreeNoPath =>
+      'Níl cosán fós ag roinnt táscairí, mar sin ní thaispeánann a ngéag ach an táscaire.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Níl do tháscairí ag teacht le chéile fós, mar sin téann gach fréamh díreach chuig an sprioc.';
+
+  @override
+  String get goalTreeGenerate => 'Cruthaigh cosán';
+
+  @override
+  String get goalTreeGenerated => 'Cosán cruthaithe';
+
+  @override
+  String get goalTreeRegenerate => 'Cruthaigh an cosán arís';
+
+  @override
+  String get goalTreeFixHint => 'An oireann an chuid seo duit?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Déanta cheana';
+
+  @override
+  String get goalTreeTooVague => 'Ró-dhoiléir, roinn é';
+
+  @override
+  String get goalTreeNotForMe => 'Ní domsa é, bealach eile';
+
+  @override
+  String get goalTreeUpdated => 'Crann nuashonraithe';
+
+  @override
+  String get goalTreeRebuildTitle =>
+      'An bhfuil tú ag iarraidh an sprioc a bhriseadh síos arís?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'Déanann an IS an crann arís, chomh héasca agus is féidir, agus cuirtear a chodanna in áit tháscairí na sprice seo. Cailltear an dul chun cinn a taifeadadh orthu.';
+
+  @override
+  String get planGoalsChanged =>
+      'Tá do spriocanna athraithe ó rinneadh an plean seo, mar sin baineann roinnt bloc le céimeanna nach ann dóibh níos mó.';
+
+  @override
+  String get planGoalsChangedRemake => 'Déan plean an lae inniu arís';
+
+  @override
+  String indicatorBy(String date) {
+    return 'faoi $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return '$percent% chun deiridh';
+  }
 }

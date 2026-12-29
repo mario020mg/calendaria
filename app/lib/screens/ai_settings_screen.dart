@@ -7,6 +7,7 @@ import '../db/daos/user_config_dao.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../services/ai_service.dart';
+import '../theme/app_theme.dart';
 import '../utils/unsaved_changes.dart';
 import '../widgets/ai_mode_tile.dart';
 
@@ -298,8 +299,7 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
           TextButton(
             // Cycle #51: also disabled until something changed -- see
             // settings_screen.dart's matching button.
-            style:
-                TextButton.styleFrom(foregroundColor: const Color(0xFF7C6AF7)),
+            style: TextButton.styleFrom(foregroundColor: AppColors.violet),
             onPressed: _saving ||
                     _reloadingKey ||
                     !hasUnsavedChanges(_initialSnapshot, _snapshot())

@@ -11,6 +11,7 @@ import '../db/repository.dart';
 import '../models/models.dart';
 import 'billing_service.dart';
 import 'block_done.dart';
+import 'calendar_engine/goal_indicators.dart';
 import 'calendar_engine/time_utils.dart';
 import 'month_widget.dart';
 import 'plan_notifications.dart';
@@ -101,6 +102,7 @@ class TodayWidget {
           today: today,
           premium: BillingService.instance.premium.value,
           goalColors: await _goalColors(),
+          metrics: await _metrics(),
         )),
       );
     } catch (e) {
@@ -124,6 +126,22 @@ class TodayWidget {
     }
   }
 
+  /// Every indicator by id, so a block can be named by its task as Hoy
+  /// does (GoalIndicators.blockTitle). Empty if the goals can't be read:
+  /// the blocks then keep their saved text.
+  Future<Map<int, Metric>> _metrics() async {
+    try {
+      return {
+        for (final o in await Repository.instance.objective.getObjectives())
+          for (final m in o.metrics)
+            if (m.id != null) m.id!: m,
+      };
+    } catch (e) {
+      debugPrint('TodayWidget._metrics failed: $e');
+      return const {};
+    }
+  }
+
   /// What the widget reads: the day (`yyyy-MM-dd`), whether it is unlocked,
   /// the last clock minute that still belongs to it after midnight
   /// (`nextDayUntil`, -1 when the usable hours end before midnight; see
@@ -136,7 +154,8 @@ class TodayWidget {
   static Map<String, Object?> payload(DayPlan? plan,
       {required DateTime today,
       required bool premium,
-      Map<int, int> goalColors = const {}}) {
+      Map<int, int> goalColors = const {},
+      Map<int, Metric> metrics = const {}}) {
     final day = today.toIso8601String().substring(0, 10);
     final blocks = premium &&
             plan != null &&
@@ -155,7 +174,8 @@ class TodayWidget {
               'id': b.id,
               'start': minuteOf(b.start),
               'end': minuteOf(b.end),
-              'title': b.description,
+              'title':
+                  GoalIndicators.blockTitle(b.description, metrics[b.metricId]),
               'done': b.isDone,
               'color': b.metricId == null ? null : goalColors[b.metricId],
             },

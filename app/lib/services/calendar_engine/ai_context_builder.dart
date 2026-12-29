@@ -4,6 +4,7 @@ import 'package:ai_calendar/models/models.dart';
 import 'package:ai_calendar/utils/ai_language.dart';
 
 import 'annual_event_scheduler.dart';
+import 'goal_indicators.dart';
 import 'objective_pacing.dart';
 import 'plan_summary.dart';
 import 'time_utils.dart';
@@ -78,7 +79,7 @@ class AiContextBuilder {
                   : dailyPace.toStringAsFixed(2),
           'allocated_minutes_today': byMetric[ind.engineId]?.minutes ?? 0,
           'allocated_reps_today': byMetric[ind.engineId]?.reps ?? 0,
-          if (m.sequential)
+          if (m.sequential && !m.usesNeeds)
             'step': '${m.metrics.indexOf(ind) + 1} of ${m.metrics.length}',
         };
       }).toList();
@@ -92,7 +93,10 @@ class AiContextBuilder {
         'deadline': TimeUtils.dateOnly(m.deadline),
         'days_until_deadline': daysLeft,
         'progress_pct': (m.progressPct * 100).round(),
-        if (m.sequential)
+        if (m.usesNeeds)
+          'steps_note': 'Some parts wait for others: only the parts that '
+              'can start now are listed; never suggest work on the others.'
+        else if (m.sequential)
           'steps_note': 'Step by step: only the current step is listed; '
               'never suggest work on later steps.',
         'metrics': metrics,
@@ -360,6 +364,15 @@ class AiContextBuilder {
             'objective_id': s.metric.ObjectiveId,
             'name': s.metric.name,
             'unit': s.metric.unit,
+            // Its tree part and goal: the app guesses a block's kind
+            // (study, exercise…) from these when no AI chose one.
+            'task': GoalIndicators.taskTitle(s.metric),
+            if (s.metric.groups.isNotEmpty) 'indicator': s.metric.groups.last,
+            'goal': objectives
+                    .where((o) => o.id == s.metric.ObjectiveId)
+                    .firstOrNull
+                    ?.name ??
+                '',
             'reps_today': s.reps,
             'whole_reps': s.wholeReps,
             // Today's reps' average on the practice curve, from how

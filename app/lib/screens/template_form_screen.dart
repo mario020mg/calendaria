@@ -696,7 +696,7 @@ class _TemplateFormScreenState extends State<TemplateFormScreen> {
             controller: _nameCtrl,
             // Rebuild so PopScope.canPop reflects the edited name.
             onChanged: (_) => setState(() {}),
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             decoration: InputDecoration(
                 hintText: l.templateNameHint, border: InputBorder.none),
           ),

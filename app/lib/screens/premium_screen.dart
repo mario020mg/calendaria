@@ -289,10 +289,10 @@ class _PremiumScreenState extends State<PremiumScreen>
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.teal, width: 2),
+        side: BorderSide(color: AppColors.teal, width: 2),
       ),
       child: ListTile(
-        leading: const Icon(Icons.verified, color: AppColors.teal),
+        leading: Icon(Icons.verified, color: AppColors.teal),
         title: Text(l.premiumActive,
             style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text(plan == null
@@ -340,7 +340,7 @@ class _PremiumScreenState extends State<PremiumScreen>
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(badge,
-                  style: const TextStyle(color: AppColors.teal, fontSize: 12)),
+                  style: TextStyle(color: AppColors.teal, fontSize: 12)),
             ),
           ],
         ]),
@@ -377,7 +377,7 @@ class _PremiumScreenState extends State<PremiumScreen>
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Row(children: [
-                  const Icon(Icons.check, color: AppColors.success, size: 18),
+                  Icon(Icons.check, color: AppColors.success, size: 18),
                   const SizedBox(width: 8),
                   Expanded(child: Text(b)),
                 ]),
@@ -391,8 +391,7 @@ class _PremiumScreenState extends State<PremiumScreen>
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(children: [
-                const Icon(Icons.favorite_outline,
-                    color: AppColors.teal, size: 18),
+                Icon(Icons.favorite_outline, color: AppColors.teal, size: 18),
                 const SizedBox(width: 8),
                 Expanded(child: Text(l.premiumFreePromise)),
               ]),
@@ -414,13 +413,13 @@ class _PremiumScreenState extends State<PremiumScreen>
                     : Padding(
                         padding: const EdgeInsets.only(bottom: 12),
                         child: Row(children: [
-                          const Icon(Icons.person_outline,
+                          Icon(Icons.person_outline,
                               color: AppColors.onSurface, size: 18),
                           const SizedBox(width: 8),
                           Expanded(
                               child: Text(l.premiumSignInNeeded,
-                                  style: const TextStyle(
-                                      color: AppColors.onSurface))),
+                                  style:
+                                      TextStyle(color: AppColors.onSurface))),
                         ]),
                       ),
               ),

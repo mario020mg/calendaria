@@ -1467,6 +1467,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get todayExternalEventLabel => 'Événement du calendrier';
 
   @override
+  String get blockEventLabel => 'Événement';
+
+  @override
   String get todayExternalEventBusy => 'Occupé';
 
   @override
@@ -1752,7 +1755,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return '$time restantes';
+    return 'Encore $time au programme';
   }
 
   @override
@@ -2630,4 +2633,143 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Les nouveaux plans gardent chaque indicateur à la même heure que votre dernier jour similaire. Quand l’un est terminé, un autre de son objectif prend sa place.';
+
+  @override
+  String get settingsTheme => 'Apparence';
+
+  @override
+  String get settingsThemeDark => 'Sombre';
+
+  @override
+  String get settingsThemeLight => 'Clair';
+
+  @override
+  String get settingsContactHint =>
+      'Quelque chose ne marche pas, ou une idée ? Je lis chaque message.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Vous préférez l\'e-mail ? Écrivez à $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Envoyer par e-mail';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Aucune app de messagerie trouvée. L\'adresse $email a été copiée.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria : commentaires';
+
+  @override
+  String get goalTreeTitle => 'Arbre de l\'objectif';
+
+  @override
+  String get goalTreeOpen => 'Voir l\'arbre de l\'objectif';
+
+  @override
+  String get goalTreeOpenHint => 'Où tu vas et ce que tu as déjà obtenu';
+
+  @override
+  String get goalTreeStart => 'Départ';
+
+  @override
+  String get goalTreeReached => 'Atteint';
+
+  @override
+  String get goalTreeHere => 'Tu es ici';
+
+  @override
+  String get goalTreeAhead => 'À venir';
+
+  @override
+  String get goalTreeLocked => 'Vient après l\'étape en cours';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Indicateur : $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done sur $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Encore $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent % du chemin';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Fais glisser pour te déplacer, pince pour zoomer. Touche une étape pour la voir.';
+
+  @override
+  String get goalTreeRecenter => 'Aller où tu es';
+
+  @override
+  String get goalTreeShowAll => 'Voir tout l\'arbre';
+
+  @override
+  String get goalTreeNoPath =>
+      'Certains indicateurs n\'ont pas encore de chemin : leur branche ne montre que l\'indicateur.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Vos indicateurs ne se rejoignent pas encore : chaque racine va droit à l\'objectif.';
+
+  @override
+  String get goalTreeGenerate => 'Créer le chemin';
+
+  @override
+  String get goalTreeGenerated => 'Chemin créé';
+
+  @override
+  String get goalTreeRegenerate => 'Recréer le chemin';
+
+  @override
+  String get goalTreeFixHint => 'Cette partie te convient ?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Déjà fait';
+
+  @override
+  String get goalTreeTooVague => 'Trop vague, divise-la';
+
+  @override
+  String get goalTreeNotForMe => 'Pas pour moi, autre façon';
+
+  @override
+  String get goalTreeUpdated => 'Arbre mis à jour';
+
+  @override
+  String get goalTreeRebuildTitle => 'Redécomposer l\'objectif ?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'L\'IA refait l\'arbre, de la façon la plus simple possible, et ses parties remplacent les indicateurs de cet objectif. La progression enregistrée est perdue.';
+
+  @override
+  String get planGoalsChanged =>
+      'Tes objectifs ont changé depuis ce plan : certains blocs sont pour des étapes qui n\'existent plus.';
+
+  @override
+  String get planGoalsChangedRemake => 'Refaire le plan du jour';
+
+  @override
+  String indicatorBy(String date) {
+    return 'pour le $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return '$percent % de retard';
+  }
 }

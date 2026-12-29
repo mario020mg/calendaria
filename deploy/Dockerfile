@@ -16,6 +16,9 @@ COPY --from=deps /app/server/node_modules ./node_modules
 COPY server/package.json ./
 COPY server/src ./src
 COPY website /app/website
+# The Claude Code CLI, for AI_PROVIDER=claude-cli (testing on a personal
+# subscription by the accounts in AI_CLI_EMAILS; see server/src/ai.js).
+RUN npm install -g @anthropic-ai/claude-code@2.1.325 && npm cache clean --force
 # The SQLite database lives here, on a volume (see docker-compose.yml).
 RUN mkdir -p /app/server/data && chown -R node:node /app/server/data
 USER node

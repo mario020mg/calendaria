@@ -1458,6 +1458,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get todayExternalEventLabel => 'Událost z kalendáře';
 
   @override
+  String get blockEventLabel => 'Událost';
+
+  @override
   String get todayExternalEventBusy => 'Obsazeno';
 
   @override
@@ -1737,7 +1740,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'Zbývá $time';
+    return 'Z plánu zbývá $time';
   }
 
   @override
@@ -2603,4 +2606,143 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Nové plány nechávají každý ukazatel ve stejný čas jako váš poslední podobný den. Když je jeden hotový, nahradí ho jiný ze stejného cíle.';
+
+  @override
+  String get settingsTheme => 'Vzhled';
+
+  @override
+  String get settingsThemeDark => 'Tmavý';
+
+  @override
+  String get settingsThemeLight => 'Světlý';
+
+  @override
+  String get settingsContactHint =>
+      'Něco nefunguje, nebo máte nápad? Čtu každou zprávu.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Raději e-mailem? Napište na $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Poslat e-mailem';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Nebyla nalezena e-mailová aplikace. Adresa $email byla zkopírována.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: zpětná vazba';
+
+  @override
+  String get goalTreeTitle => 'Strom cíle';
+
+  @override
+  String get goalTreeOpen => 'Zobrazit strom cíle';
+
+  @override
+  String get goalTreeOpenHint => 'Kam směřuješ a čeho už jsi dosáhl';
+
+  @override
+  String get goalTreeStart => 'Start';
+
+  @override
+  String get goalTreeReached => 'Splněno';
+
+  @override
+  String get goalTreeHere => 'Tady jsi';
+
+  @override
+  String get goalTreeAhead => 'Čeká tě';
+
+  @override
+  String get goalTreeLocked => 'Přijde po aktuálním kroku';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Ukazatel: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done z $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Zbývá $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent % cesty';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Táhni pro pohyb, roztáhni prsty pro přiblížení. Klepni na krok pro detail.';
+
+  @override
+  String get goalTreeRecenter => 'Přejít tam, kde jsi';
+
+  @override
+  String get goalTreeShowAll => 'Zobrazit celý strom';
+
+  @override
+  String get goalTreeNoPath =>
+      'Některé ukazatele ještě nemají cestu, takže jejich větev ukazuje jen ukazatel.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Vaše ukazatele se zatím nespojují, takže každý kořen vede rovnou k cíli.';
+
+  @override
+  String get goalTreeGenerate => 'Vytvořit cestu';
+
+  @override
+  String get goalTreeGenerated => 'Cesta vytvořena';
+
+  @override
+  String get goalTreeRegenerate => 'Vytvořit cestu znovu';
+
+  @override
+  String get goalTreeFixHint => 'Hodí se ti tato část?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Už hotovo';
+
+  @override
+  String get goalTreeTooVague => 'Příliš vágní, rozděl to';
+
+  @override
+  String get goalTreeNotForMe => 'Není pro mě, jiný způsob';
+
+  @override
+  String get goalTreeUpdated => 'Strom aktualizován';
+
+  @override
+  String get goalTreeRebuildTitle => 'Rozložit cíl znovu?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'AI vytvoří strom znovu, co nejjednodušeji, a jeho části nahradí ukazatele tohoto cíle. Zaznamenaný pokrok se ztratí.';
+
+  @override
+  String get planGoalsChanged =>
+      'Tvé cíle se od vytvoření tohoto plánu změnily, takže některé bloky patří ke krokům, které už neexistují.';
+
+  @override
+  String get planGoalsChangedRemake => 'Vytvořit dnešní plán znovu';
+
+  @override
+  String indicatorBy(String date) {
+    return 'do $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'Zpoždění $percent %';
+  }
 }

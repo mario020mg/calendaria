@@ -26,7 +26,7 @@ class AppDatabase {
     // Es buena práctica activar las Foreign Keys en SQLite
     return openDatabase(
       path,
-      version: 19,
+      version: 22,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async => await db.execute('PRAGMA foreign_keys = ON;'),
@@ -150,6 +150,21 @@ class AppDatabase {
       // UserConfig.sameDayEveryDay).
       await db.execute('ALTER TABLE user_config '
           'ADD COLUMN same_day_every_day INTEGER NOT NULL DEFAULT 0');
+    }
+    if (oldVersion < 20) {
+      // v20: the steps along each indicator's branch of the goal tree (see
+      // Metric.milestones), as JSON; null = none.
+      await db.execute('ALTER TABLE metrics ADD COLUMN milestones TEXT');
+    }
+    if (oldVersion < 21) {
+      // v21: the joins of the goal tree each indicator's root runs into
+      // (see Metric.groups), as JSON; null = straight to the goal.
+      await db.execute('ALTER TABLE metrics ADD COLUMN groups TEXT');
+    }
+    if (oldVersion < 22) {
+      // v22: the branches each indicator waits for (see Metric.needs), as
+      // JSON; null = none.
+      await db.execute('ALTER TABLE metrics ADD COLUMN needs TEXT');
     }
   }
 
@@ -381,6 +396,9 @@ class AppDatabase {
         time_from TEXT,
         time_to TEXT,
         is_priority INTEGER NOT NULL DEFAULT 0,
+        milestones TEXT,
+        groups TEXT,
+        needs TEXT,
         FOREIGN KEY (Objective_id) REFERENCES Objectives(id) ON DELETE CASCADE
       )
     ''');

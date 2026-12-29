@@ -233,6 +233,39 @@ class ObjectiveDao {
     ProgressWidget.instance.refresh();
   }
 
+  /// Saves the milestones of several indicators (by metric id) in one
+  /// transaction. Only `milestones` changes: progress, practice and plan
+  /// links stay as they are.
+  Future<void> setMilestones(Map<int, List<Milestone>> byMetric) async {
+    if (byMetric.isEmpty) return;
+    final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
+    await d.transaction((txn) async {
+      final s = t.next();
+      for (final e in byMetric.entries) {
+        await txn.update(
+            'metrics', s.update({'milestones': Milestone.encode(e.value)}),
+            where: 'id = ? AND deleted = 0', whereArgs: [e.key]);
+      }
+    });
+  }
+
+  /// Saves the goal-tree joins of several indicators (by metric id; see
+  /// `Metric.groups`) in one transaction. Only `groups` changes.
+  Future<void> setGroups(Map<int, List<String>> byMetric) async {
+    if (byMetric.isEmpty) return;
+    final d = await _appDb.db;
+    final t = await ChangeTracker.instance.ready(d);
+    await d.transaction((txn) async {
+      final s = t.next();
+      for (final e in byMetric.entries) {
+        await txn.update(
+            'metrics', s.update({'groups': Metric.encodeGroups(e.value)}),
+            where: 'id = ? AND deleted = 0', whereArgs: [e.key]);
+      }
+    });
+  }
+
   /// Turns every saved rep over 2 hours into more, shorter reps with the
   /// same total work and progress (see `splitLongRep`), in one transaction.
   /// Metrics keep their ids, so plan blocks stay linked. Returns whether
@@ -370,6 +403,9 @@ class ObjectiveDao {
           'time_from': m.timeFrom,
           'time_to': m.timeTo,
           'is_priority': m.isPriority ? 1 : 0,
+          'milestones': Milestone.encode(m.milestones),
+          'groups': Metric.encodeGroups(m.groups),
+          'needs': Metric.encodeGroups(m.needs),
         };
         if (e.setCurrent) {
           row['current_base'] = m.current - await _loggedSum(txn, old.id!);

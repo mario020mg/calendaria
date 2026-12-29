@@ -368,6 +368,11 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
         d.deadline = _deadline;
         d.maxRepsPerDay = (m['max_reps_per_day'] as num?)?.toDouble();
         d.learningRate = (m['learning_rate'] as num?)?.toDouble() ?? 0;
+        d.milestones = m['milestones'] as List<Milestone>? ?? const [];
+        d.milestonesFor = (m['target'] as num?)?.toDouble() ?? 0;
+        // The parts of the goal's breakdown above this one.
+        d.groups = (m['groups'] as List?)?.cast<String>() ?? const [];
+        d.needs = (m['needs'] as List?)?.cast<String>() ?? const [];
         return d;
       }).toList();
 
@@ -659,8 +664,7 @@ class _ObjectiveFormScreenState extends State<ObjectiveFormScreen> {
             const SizedBox(height: 8),
             _GoalColorPicker(
               selected: _color,
-              onChanged:
-                  busy ? null : (c) => setState(() => _color = c),
+              onChanged: busy ? null : (c) => setState(() => _color = c),
             ),
             const SizedBox(height: 24),
 
@@ -874,6 +878,29 @@ class _IndicatorDraft {
   /// See [Metric.isPriority]; set by the "Priority" switch.
   bool isPriority = false;
 
+  /// See [Metric.milestones]: the AI's or the loaded ones, set for a target
+  /// of [milestonesFor]. When the target is edited (or the rep split), they
+  /// move with it, so each stays at the same share of the branch.
+  List<Milestone> milestones = const [];
+  double milestonesFor = 0;
+
+  /// See [Metric.groups]: kept as loaded, the form doesn't edit them.
+  List<String> groups = const [];
+
+  /// See [Metric.needs]: kept as loaded, the form doesn't edit them.
+  List<String> needs = const [];
+
+  List<Milestone> _milestonesFor(double target) {
+    if (milestones.isEmpty || milestonesFor <= 0 || target <= 0) {
+      return milestones;
+    }
+    final factor = target / milestonesFor;
+    if (factor == 1) return milestones;
+    return Milestone.listFrom(
+        [for (final s in milestones) s.scaled(factor).toJson()],
+        target: target);
+  }
+
   /// The "When" option these hours are.
   _WhenChoice get when {
     final afternoon = TimeUtils.slotAfternoonStart.format();
@@ -951,6 +978,10 @@ class _IndicatorDraft {
     timeFrom = ind.timeFrom;
     timeTo = ind.timeTo;
     isPriority = ind.isPriority;
+    milestones = ind.milestones;
+    milestonesFor = ind.target;
+    groups = ind.groups;
+    needs = ind.needs;
     id = ind.id;
     startDate = ind.startDate;
     loadedCurrent = currentCtrl.text;
@@ -1004,7 +1035,7 @@ class _IndicatorDraft {
     final level = practice;
     if (level != null) practice = level * parts;
     timePerAction.text = num(minutes / parts);
-    unitCtrl.text = '1/$parts ${unitCtrl.text.trim()}'.trim();
+    unitCtrl.text = splitUnit(unitCtrl.text, parts);
     final maxPerDay = maxRepsPerDay;
     if (maxPerDay != null) maxRepsPerDay = maxPerDay * parts;
   }
@@ -1028,6 +1059,9 @@ class _IndicatorDraft {
         timeFrom: timeFrom,
         timeTo: timeTo,
         isPriority: isPriority,
+        milestones: _milestonesFor(parseDecimal(targetCtrl.text) ?? 0),
+        groups: groups,
+        needs: needs,
       );
 }
 

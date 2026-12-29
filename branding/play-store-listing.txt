@@ -1,0 +1,772 @@
+Google Play store listing — Calendaria Duastella
+Each block: language code, app name (max 30), short description (max 80), full description (max 4000).
+
+=== Language: es-ES (Spanish, Spain) ===
+App name: Calendaria Duastella
+Short description: Convierte tus objetivos, rutina y eventos en un plan realista para cada día.
+Full description:
+Calendaria Duastella es tu asesor personal de planificación. Escribe tus objetivos, tu semana fija y las fechas importantes del año, y la app crea un plan realista para cada día: qué hacer, cuándo y cuánto, sin pasarse de tus horas útiles.
+
+METAS CON PLAZOS REALES
+Sigue objetivos como «correr una media maratón» o «leer 40 libros este año» con indicadores medibles. La app calcula cuánto hacer cada día para que llegues a tiempo y te avisa si una meta se retrasa.
+
+TU RUTINA SEMANAL
+Describe una vez tu semana normal (trabajo, gimnasio, familia) y cada plan la respeta.
+
+EVENTOS DEL AÑO, PREPARADOS
+Cumpleaños, exámenes o renovaciones: la preparación aumenta a medida que se acercan, con tareas de seguimiento después. También puede leer tus calendarios para no planificar encima de tus citas.
+
+DÍAS SEGÚN TU ENERGÍA
+Elige el nivel del día, desde recuperación hasta sprint, y el plan se ajusta.
+
+RECORDATORIOS Y WIDGETS
+Recibe avisos para cada bloque y consulta tu día desde la pantalla de inicio sin abrir la app.
+
+FUNCIONA SIN CONEXIÓN
+Toda la app funciona en tu dispositivo. Planifica, edita tus metas y recibe recordatorios sin internet. No necesitas cuenta para empezar.
+
+SINCRONIZACIÓN PRIVADA
+Si quieres, tu móvil, tu ordenador y tu navegador comparten los mismos planes con cifrado de extremo a extremo. Nuestro servidor guarda datos que no puede leer.
+
+IA OPCIONAL
+La app planifica sin IA, con reglas claras. Si quieres más ayuda, pide cambios con tus propias palabras, crea metas a partir de una frase o encuentra eventos reales (torneos, quedadas, carreras) relacionados con tus objetivos. Usa la IA de Duastella con Premium o tu propia clave de IA, que se queda en tu dispositivo.
+
+EN TU IDIOMA
+Disponible en los 24 idiomas oficiales de la Unión Europea, con tema claro y oscuro.
+
+¿Algo no funciona o tienes una idea? Escríbenos desde Ajustes → Enviar comentarios o a support@duastella.com. Leemos todos los mensajes.
+
+=== Language: en-US (English, United States) ===
+App name: Calendaria Duastella
+Short description: Turn your goals, routine and events into a realistic plan for every day.
+Full description:
+Calendaria Duastella is your personal planning advisor. Write down your goals, your fixed week and the important dates of the year, and the app builds a realistic plan for every day: what to do, when and how much, without going past your usable hours.
+
+GOALS WITH REAL DEADLINES
+Track goals like "run a half marathon" or "read 40 books this year" with measurable indicators. The app works out how much to do each day so you get there on time, and warns you when a goal falls behind.
+
+YOUR WEEKLY ROUTINE
+Describe your normal week once (work, gym, family) and every plan respects it.
+
+THE YEAR'S EVENTS, PREPARED
+Birthdays, exams or renewals: preparation grows as they get closer, with follow-up tasks afterwards. It can also read your calendars so plans never land on your appointments.
+
+DAYS THAT MATCH YOUR ENERGY
+Pick the day's level, from recovery to sprint, and the plan adapts.
+
+REMINDERS AND WIDGETS
+Get a reminder for each block and check your day from the home screen without opening the app.
+
+WORKS OFFLINE
+The whole app runs on your device. Plan, edit your goals and get reminders with no internet. No account needed to start.
+
+PRIVATE SYNC
+If you want, your phone, computer and browser share the same plans with end-to-end encryption. Our server stores data it cannot read.
+
+OPTIONAL AI
+The app plans without AI, with clear rules. For more help, ask for changes in your own words, create goals from a sentence or find real events (tournaments, meetups, races) related to your goals. Use Duastella AI with Premium, or your own AI key, which stays on your device.
+
+IN YOUR LANGUAGE
+Available in the 24 official languages of the European Union, with light and dark themes.
+
+Something not working, or an idea? Write to us from Settings → Send feedback or at support@duastella.com. We read every message.
+
+=== Language: bg (Bulgarian) ===
+App name: Calendaria Duastella
+Short description: Превърнете целите, рутината и събитията си в реалистичен план за всеки ден.
+Full description:
+Calendaria Duastella е вашият личен съветник за планиране. Запишете целите си, фиксираната си седмица и важните дати в годината и приложението създава реалистичен план за всеки ден: какво да правите, кога и колко, без да излизате от полезните си часове.
+
+ЦЕЛИ С РЕАЛНИ СРОКОВЕ
+Следете цели като „да избягам полумаратон“ или „да прочета 40 книги тази година“ с измерими показатели. Приложението изчислява колко да правите всеки ден, за да стигнете навреме, и ви предупреждава, ако някоя цел изостава.
+
+ВАШАТА СЕДМИЧНА РУТИНА
+Опишете веднъж обичайната си седмица (работа, фитнес, семейство) и всеки план я спазва.
+
+ГОДИШНИТЕ СЪБИТИЯ, ПОДГОТВЕНИ
+Рождени дни, изпити или подновявания: подготовката нараства с наближаването им, а след тях има задачи за проследяване. Приложението може да чете и календарите ви, за да не планира върху срещите ви.
+
+ДНИ СПОРЕД ЕНЕРГИЯТА ВИ
+Изберете нивото на деня – от възстановяване до спринт – и планът се приспособява.
+
+НАПОМНЯНИЯ И ДЖАДЖИ
+Получавайте напомняне за всеки блок и вижте деня си от началния екран, без да отваряте приложението.
+
+РАБОТИ БЕЗ ИНТЕРНЕТ
+Цялото приложение работи на устройството ви. Планирайте, редактирайте целите си и получавайте напомняния без интернет. Не е нужен акаунт, за да започнете.
+
+ЛИЧНА СИНХРОНИЗАЦИЯ
+Ако искате, телефонът, компютърът и браузърът ви споделят едни и същи планове с криптиране от край до край. Нашият сървър пази данни, които не може да прочете.
+
+ИЗКУСТВЕН ИНТЕЛЕКТ ПО ЖЕЛАНИЕ
+Приложението планира без ИИ, с ясни правила. Ако искате още помощ, поискайте промени със свои думи, създайте цели от едно изречение или намерете реални събития (турнири, срещи, бягания), свързани с целите ви. Използвайте ИИ на Duastella с Premium или собствен ключ за ИИ, който остава на устройството ви.
+
+НА ВАШИЯ ЕЗИК
+Достъпно на 24-те официални езика на Европейския съюз, със светла и тъмна тема.
+
+Нещо не работи или имате идея? Пишете ни от Настройки → Изпратете отзив или на support@duastella.com. Четем всяко съобщение.
+
+=== Language: cs-CZ (Czech) ===
+App name: Calendaria Duastella
+Short description: Proměňte své cíle, rutinu a události v realistický plán na každý den.
+Full description:
+Calendaria Duastella je váš osobní poradce pro plánování. Zapište si své cíle, pevný týdenní rozvrh a důležitá data roku a aplikace vytvoří realistický plán na každý den: co dělat, kdy a kolik, aniž byste překročili své využitelné hodiny.
+
+CÍLE SE SKUTEČNÝMI TERMÍNY
+Sledujte cíle jako „uběhnout půlmaraton“ nebo „přečíst letos 40 knih“ pomocí měřitelných ukazatelů. Aplikace spočítá, kolik dělat každý den, abyste to stihli včas, a upozorní vás, když nějaký cíl zaostává.
+
+VÁŠ TÝDENNÍ REŽIM
+Jednou popište svůj běžný týden (práce, posilovna, rodina) a každý plán ho bude respektovat.
+
+UDÁLOSTI ROKU, PŘIPRAVENÉ
+Narozeniny, zkoušky nebo obnovy smluv: příprava roste, jak se blíží, a potom následují navazující úkoly. Aplikace umí číst i vaše kalendáře, aby neplánovala přes vaše schůzky.
+
+DNY PODLE VAŠÍ ENERGIE
+Zvolte úroveň dne, od regenerace po sprint, a plán se přizpůsobí.
+
+PŘIPOMENUTÍ A WIDGETY
+Dostávejte připomenutí ke každému bloku a podívejte se na svůj den z domovské obrazovky bez otevření aplikace.
+
+FUNGUJE OFFLINE
+Celá aplikace běží ve vašem zařízení. Plánujte, upravujte cíle a dostávejte připomenutí bez internetu. Pro začátek nepotřebujete účet.
+
+SOUKROMÁ SYNCHRONIZACE
+Pokud chcete, váš telefon, počítač a prohlížeč sdílejí stejné plány s koncovým šifrováním. Náš server ukládá data, která nedokáže přečíst.
+
+VOLITELNÁ AI
+Aplikace plánuje bez AI, podle jasných pravidel. Pokud chcete víc pomoci, požádejte o změny vlastními slovy, vytvořte cíle z jedné věty nebo najděte skutečné akce (turnaje, setkání, závody) spojené s vašimi cíli. Použijte AI Duastella s Premium nebo vlastní klíč AI, který zůstává ve vašem zařízení.
+
+VE VAŠEM JAZYCE
+K dispozici ve 24 úředních jazycích Evropské unie, se světlým i tmavým motivem.
+
+Něco nefunguje, nebo máte nápad? Napište nám z Nastavení → Poslat zpětnou vazbu nebo na support@duastella.com. Čteme každou zprávu.
+
+=== Language: da-DK (Danish) ===
+App name: Calendaria Duastella
+Short description: Gør dine mål, din rutine og dine begivenheder til en realistisk plan hver dag.
+Full description:
+Calendaria Duastella er din personlige planlægningsrådgiver. Skriv dine mål, din faste uge og årets vigtige datoer ned, og appen laver en realistisk plan for hver dag: hvad du skal gøre, hvornår og hvor meget, uden at gå ud over dine brugbare timer.
+
+MÅL MED RIGTIGE DEADLINES
+Følg mål som "løbe et halvmaraton" eller "læse 40 bøger i år" med målbare indikatorer. Appen regner ud, hvor meget du skal gøre hver dag for at nå det til tiden, og advarer dig, når et mål halter bagefter.
+
+DIN UGENTLIGE RUTINE
+Beskriv din normale uge én gang (arbejde, fitness, familie), og hver plan respekterer den.
+
+ÅRETS BEGIVENHEDER, FORBEREDT
+Fødselsdage, eksamener eller fornyelser: forberedelsen vokser, efterhånden som de nærmer sig, med opfølgende opgaver bagefter. Appen kan også læse dine kalendere, så planerne aldrig lander oven i dine aftaler.
+
+DAGE EFTER DIN ENERGI
+Vælg dagens niveau, fra restitution til sprint, og planen tilpasser sig.
+
+PÅMINDELSER OG WIDGETS
+Få en påmindelse for hver blok, og se din dag fra startskærmen uden at åbne appen.
+
+VIRKER OFFLINE
+Hele appen kører på din enhed. Planlæg, redigér dine mål og få påmindelser uden internet. Du behøver ingen konto for at komme i gang.
+
+PRIVAT SYNKRONISERING
+Hvis du vil, deler din telefon, computer og browser de samme planer med end-to-end-kryptering. Vores server gemmer data, den ikke kan læse.
+
+VALGFRI AI
+Appen planlægger uden AI, med klare regler. Vil du have mere hjælp, så bed om ændringer med dine egne ord, opret mål ud fra én sætning, eller find rigtige begivenheder (turneringer, træf, løb), der passer til dine mål. Brug Duastella AI med Premium eller din egen AI-nøgle, som bliver på din enhed.
+
+PÅ DIT SPROG
+Fås på EU's 24 officielle sprog, med lyst og mørkt tema.
+
+Virker noget ikke, eller har du en idé? Skriv til os fra Indstillinger → Send feedback eller på support@duastella.com. Vi læser hver besked.
+
+=== Language: de-DE (German) ===
+App name: Calendaria Duastella
+Short description: Mach aus Zielen, Routine und Terminen einen realistischen Plan für jeden Tag.
+Full description:
+Calendaria Duastella ist dein persönlicher Planungsberater. Schreib deine Ziele, deine feste Woche und die wichtigen Termine des Jahres auf, und die App erstellt für jeden Tag einen realistischen Plan: was du tun sollst, wann und wie viel, ohne deine nutzbaren Stunden zu überschreiten.
+
+ZIELE MIT ECHTEN FRISTEN
+Verfolge Ziele wie „einen Halbmarathon laufen“ oder „dieses Jahr 40 Bücher lesen“ mit messbaren Indikatoren. Die App berechnet, wie viel du jeden Tag tun musst, um rechtzeitig anzukommen, und warnt dich, wenn ein Ziel in Verzug gerät.
+
+DEINE WOCHENROUTINE
+Beschreib einmal deine normale Woche (Arbeit, Fitnessstudio, Familie), und jeder Plan hält sich daran.
+
+TERMINE DES JAHRES, VORBEREITET
+Geburtstage, Prüfungen oder Verlängerungen: Die Vorbereitung wächst, je näher sie rücken, mit Folgeaufgaben danach. Die App kann auch deine Kalender lesen, damit nichts auf deine Termine gelegt wird.
+
+TAGE NACH DEINER ENERGIE
+Wähl das Niveau des Tages, von Erholung bis Sprint, und der Plan passt sich an.
+
+ERINNERUNGEN UND WIDGETS
+Erhalte eine Erinnerung für jeden Block und sieh deinen Tag auf dem Startbildschirm, ohne die App zu öffnen.
+
+FUNKTIONIERT OFFLINE
+Die ganze App läuft auf deinem Gerät. Plane, bearbeite deine Ziele und erhalte Erinnerungen ohne Internet. Zum Start brauchst du kein Konto.
+
+PRIVATE SYNCHRONISIERUNG
+Wenn du willst, teilen dein Handy, dein Computer und dein Browser dieselben Pläne mit Ende-zu-Ende-Verschlüsselung. Unser Server speichert Daten, die er nicht lesen kann.
+
+OPTIONALE KI
+Die App plant ohne KI, mit klaren Regeln. Wenn du mehr Hilfe willst, bitte in deinen eigenen Worten um Änderungen, erstelle Ziele aus einem Satz oder finde echte Veranstaltungen (Turniere, Treffen, Läufe) passend zu deinen Zielen. Nutze die Duastella-KI mit Premium oder deinen eigenen KI-Schlüssel, der auf deinem Gerät bleibt.
+
+IN DEINER SPRACHE
+Verfügbar in den 24 Amtssprachen der Europäischen Union, mit hellem und dunklem Design.
+
+Funktioniert etwas nicht, oder hast du eine Idee? Schreib uns über Einstellungen → Feedback senden oder an support@duastella.com. Wir lesen jede Nachricht.
+
+=== Language: el-GR (Greek) ===
+App name: Calendaria Duastella
+Short description: Κάντε τους στόχους, τη ρουτίνα και τα γεγονότα σας ρεαλιστικό πλάνο κάθε μέρας.
+Full description:
+Το Calendaria Duastella είναι ο προσωπικός σας σύμβουλος προγραμματισμού. Γράψτε τους στόχους σας, τη σταθερή σας εβδομάδα και τις σημαντικές ημερομηνίες της χρονιάς, και η εφαρμογή φτιάχνει ένα ρεαλιστικό πλάνο για κάθε μέρα: τι να κάνετε, πότε και πόσο, χωρίς να ξεπερνάτε τις ωφέλιμες ώρες σας.
+
+ΣΤΟΧΟΙ ΜΕ ΠΡΑΓΜΑΤΙΚΕΣ ΠΡΟΘΕΣΜΙΕΣ
+Παρακολουθήστε στόχους όπως «να τρέξω έναν ημιμαραθώνιο» ή «να διαβάσω 40 βιβλία φέτος» με μετρήσιμους δείκτες. Η εφαρμογή υπολογίζει πόσο να κάνετε κάθε μέρα για να φτάσετε εγκαίρως και σας ειδοποιεί όταν ένας στόχος καθυστερεί.
+
+Η ΕΒΔΟΜΑΔΙΑΙΑ ΡΟΥΤΙΝΑ ΣΑΣ
+Περιγράψτε μία φορά την κανονική σας εβδομάδα (δουλειά, γυμναστήριο, οικογένεια) και κάθε πλάνο τη σέβεται.
+
+ΤΑ ΓΕΓΟΝΟΤΑ ΤΗΣ ΧΡΟΝΙΑΣ, ΠΡΟΕΤΟΙΜΑΣΜΕΝΑ
+Γενέθλια, εξετάσεις ή ανανεώσεις: η προετοιμασία αυξάνεται όσο πλησιάζουν, με εργασίες παρακολούθησης μετά. Η εφαρμογή μπορεί επίσης να διαβάζει τα ημερολόγιά σας, ώστε να μην προγραμματίζει πάνω στα ραντεβού σας.
+
+ΜΕΡΕΣ ΣΤΑ ΜΕΤΡΑ ΤΗΣ ΕΝΕΡΓΕΙΑΣ ΣΑΣ
+Διαλέξτε το επίπεδο της μέρας, από αποκατάσταση έως σπριντ, και το πλάνο προσαρμόζεται.
+
+ΥΠΕΝΘΥΜΙΣΕΙΣ ΚΑΙ WIDGETS
+Λάβετε υπενθύμιση για κάθε μπλοκ και δείτε τη μέρα σας από την αρχική οθόνη χωρίς να ανοίξετε την εφαρμογή.
+
+ΛΕΙΤΟΥΡΓΕΙ ΧΩΡΙΣ ΣΥΝΔΕΣΗ
+Όλη η εφαρμογή λειτουργεί στη συσκευή σας. Προγραμματίστε, επεξεργαστείτε τους στόχους σας και λάβετε υπενθυμίσεις χωρίς ίντερνετ. Δεν χρειάζεστε λογαριασμό για να ξεκινήσετε.
+
+ΙΔΙΩΤΙΚΟΣ ΣΥΓΧΡΟΝΙΣΜΟΣ
+Αν θέλετε, το κινητό, ο υπολογιστής και ο περιηγητής σας μοιράζονται τα ίδια πλάνα με κρυπτογράφηση από άκρο σε άκρο. Ο διακομιστής μας αποθηκεύει δεδομένα που δεν μπορεί να διαβάσει.
+
+ΠΡΟΑΙΡΕΤΙΚΗ ΤΝ
+Η εφαρμογή προγραμματίζει χωρίς ΤΝ, με σαφείς κανόνες. Αν θέλετε περισσότερη βοήθεια, ζητήστε αλλαγές με δικά σας λόγια, δημιουργήστε στόχους από μία πρόταση ή βρείτε πραγματικές εκδηλώσεις (τουρνουά, συναντήσεις, αγώνες δρόμου) σχετικές με τους στόχους σας. Χρησιμοποιήστε την ΤΝ της Duastella με Premium ή το δικό σας κλειδί ΤΝ, που μένει στη συσκευή σας.
+
+ΣΤΗ ΓΛΩΣΣΑ ΣΑΣ
+Διαθέσιμο στις 24 επίσημες γλώσσες της Ευρωπαϊκής Ένωσης, με ανοιχτό και σκούρο θέμα.
+
+Κάτι δεν λειτουργεί ή έχετε μια ιδέα; Γράψτε μας από Ρυθμίσεις → Αποστολή σχολίων ή στο support@duastella.com. Διαβάζουμε κάθε μήνυμα.
+
+=== Language: et (Estonian) ===
+App name: Calendaria Duastella
+Short description: Muuda oma eesmärgid, rutiin ja sündmused iga päeva realistlikuks plaaniks.
+Full description:
+Calendaria Duastella on sinu isiklik planeerimisnõustaja. Kirjuta üles oma eesmärgid, kindel nädalakava ja aasta olulised kuupäevad ning äpp koostab iga päeva jaoks realistliku plaani: mida teha, millal ja kui palju, ilma et läheksid üle oma kasutatavatest tundidest.
+
+PÄRIS TÄHTAJAGA EESMÄRGID
+Jälgi eesmärke nagu „joosta poolmaraton“ või „lugeda sel aastal 40 raamatut“ mõõdetavate näitajatega. Äpp arvutab, kui palju igal päeval teha, et jõuaksid õigeks ajaks, ja hoiatab, kui mõni eesmärk jääb maha.
+
+SINU NÄDALARUTIIN
+Kirjelda üks kord oma tavalist nädalat (töö, jõusaal, pere) ja iga plaan arvestab sellega.
+
+AASTA SÜNDMUSED, ETTEVALMISTATUD
+Sünnipäevad, eksamid või pikendamised: ettevalmistus kasvab nende lähenedes ja pärast tulevad järelülesanded. Äpp oskab lugeda ka sinu kalendreid, et plaanid ei kattuks su kohtumistega.
+
+PÄEVAD SINU ENERGIA JÄRGI
+Vali päeva tase, taastumisest sprindini, ja plaan kohandub.
+
+MEELDETULETUSED JA VIDINAD
+Saa meeldetuletus iga ploki kohta ja vaata oma päeva avakuvalt ilma äppi avamata.
+
+TÖÖTAB VÕRGUÜHENDUSETA
+Kogu äpp töötab sinu seadmes. Planeeri, muuda eesmärke ja saa meeldetuletusi ilma internetita. Alustamiseks pole kontot vaja.
+
+PRIVAATNE SÜNKROONIMINE
+Soovi korral jagavad su telefon, arvuti ja brauser samu plaane otspunktkrüpteeringuga. Meie server hoiab andmeid, mida ta lugeda ei saa.
+
+VALIKULINE TEHISINTELLEKT
+Äpp planeerib ilma tehisintellektita, selgete reeglite järgi. Kui soovid rohkem abi, palu muudatusi oma sõnadega, loo eesmärke ühest lausest või leia oma eesmärkidega seotud päris sündmusi (turniirid, kokkusaamised, jooksud). Kasuta Duastella tehisintellekti Premiumiga või oma tehisintellekti võtit, mis jääb sinu seadmesse.
+
+SINU KEELES
+Saadaval Euroopa Liidu 24 ametlikus keeles, heleda ja tumeda teemaga.
+
+Midagi ei tööta või on sul idee? Kirjuta meile menüüst Seaded → Saada tagasisidet või aadressil support@duastella.com. Loeme iga sõnumit.
+
+=== Language: fi-FI (Finnish) ===
+App name: Calendaria Duastella
+Short description: Muuta tavoitteesi, rutiinisi ja tapahtumasi realistiseksi suunnitelmaksi.
+Full description:
+Calendaria Duastella on henkilökohtainen suunnitteluneuvojasi. Kirjoita tavoitteesi, kiinteä viikkosi ja vuoden tärkeät päivämäärät, niin sovellus tekee jokaiselle päivälle realistisen suunnitelman: mitä tehdä, milloin ja kuinka paljon, ylittämättä käytettävissä olevia tuntejasi.
+
+TAVOITTEET OIKEILLA MÄÄRÄAJOILLA
+Seuraa tavoitteita kuten ”juokse puolimaraton” tai ”lue tänä vuonna 40 kirjaa” mitattavilla mittareilla. Sovellus laskee, kuinka paljon tehdä joka päivä, jotta ehdit ajoissa, ja varoittaa, kun tavoite jää jälkeen.
+
+VIIKKORUTIINISI
+Kuvaile tavallinen viikkosi kerran (työ, kuntosali, perhe), niin jokainen suunnitelma noudattaa sitä.
+
+VUODEN TAPAHTUMAT, VALMISTELTUINA
+Syntymäpäivät, kokeet tai uusimiset: valmistautuminen kasvaa niiden lähestyessä, ja niiden jälkeen tulee jatkotehtäviä. Sovellus voi myös lukea kalenterisi, jotta suunnitelmat eivät osu tapaamistesi päälle.
+
+PÄIVÄT ENERGIASI MUKAAN
+Valitse päivän taso palautumisesta sprinttiin, niin suunnitelma mukautuu.
+
+MUISTUTUKSET JA WIDGETIT
+Saat muistutuksen jokaisesta lohkosta ja näet päiväsi aloitusnäytöltä avaamatta sovellusta.
+
+TOIMII ILMAN YHTEYTTÄ
+Koko sovellus toimii laitteellasi. Suunnittele, muokkaa tavoitteitasi ja saa muistutuksia ilman internetiä. Aloittamiseen ei tarvita tiliä.
+
+YKSITYINEN SYNKRONOINTI
+Halutessasi puhelimesi, tietokoneesi ja selaimesi jakavat samat suunnitelmat päästä päähän -salauksella. Palvelimemme tallentaa tietoja, joita se ei pysty lukemaan.
+
+VALINNAINEN TEKOÄLY
+Sovellus suunnittelee ilman tekoälyä, selkeillä säännöillä. Jos haluat enemmän apua, pyydä muutoksia omin sanoin, luo tavoitteita yhdestä lauseesta tai löydä tavoitteisiisi liittyviä oikeita tapahtumia (turnauksia, tapaamisia, juoksutapahtumia). Käytä Duastellan tekoälyä Premiumilla tai omaa tekoälyavaintasi, joka pysyy laitteellasi.
+
+OMALLA KIELELLÄSI
+Saatavilla Euroopan unionin 24 virallisella kielellä, vaalealla ja tummalla teemalla.
+
+Eikö jokin toimi, tai onko sinulla idea? Kirjoita meille kohdasta Asetukset → Lähetä palautetta tai osoitteeseen support@duastella.com. Luemme jokaisen viestin.
+
+=== Language: fr-FR (French) ===
+App name: Calendaria Duastella
+Short description: Transformez objectifs, routine et événements en un plan réaliste chaque jour.
+Full description:
+Calendaria Duastella est votre conseiller personnel de planification. Notez vos objectifs, votre semaine type et les dates importantes de l'année, et l'application crée un plan réaliste pour chaque jour : quoi faire, quand et combien, sans dépasser vos heures utiles.
+
+DES OBJECTIFS AVEC DE VRAIES ÉCHÉANCES
+Suivez des objectifs comme « courir un semi-marathon » ou « lire 40 livres cette année » avec des indicateurs mesurables. L'application calcule combien faire chaque jour pour arriver à temps et vous prévient quand un objectif prend du retard.
+
+VOTRE ROUTINE HEBDOMADAIRE
+Décrivez une fois votre semaine habituelle (travail, sport, famille) et chaque plan la respecte.
+
+LES ÉVÉNEMENTS DE L'ANNÉE, PRÉPARÉS
+Anniversaires, examens ou renouvellements : la préparation augmente à mesure qu'ils approchent, avec des tâches de suivi ensuite. L'application peut aussi lire vos calendriers pour ne jamais planifier sur vos rendez-vous.
+
+DES JOURNÉES À LA MESURE DE VOTRE ÉNERGIE
+Choisissez le niveau du jour, de la récupération au sprint, et le plan s'adapte.
+
+RAPPELS ET WIDGETS
+Recevez un rappel pour chaque bloc et consultez votre journée depuis l'écran d'accueil sans ouvrir l'application.
+
+FONCTIONNE HORS LIGNE
+Toute l'application fonctionne sur votre appareil. Planifiez, modifiez vos objectifs et recevez des rappels sans internet. Aucun compte n'est nécessaire pour commencer.
+
+SYNCHRONISATION PRIVÉE
+Si vous le souhaitez, votre téléphone, votre ordinateur et votre navigateur partagent les mêmes plans avec un chiffrement de bout en bout. Notre serveur stocke des données qu'il ne peut pas lire.
+
+IA FACULTATIVE
+L'application planifie sans IA, avec des règles claires. Pour plus d'aide, demandez des changements avec vos propres mots, créez des objectifs à partir d'une phrase ou trouvez de vrais événements (tournois, rencontres, courses) liés à vos objectifs. Utilisez l'IA Duastella avec Premium ou votre propre clé d'IA, qui reste sur votre appareil.
+
+DANS VOTRE LANGUE
+Disponible dans les 24 langues officielles de l'Union européenne, avec thème clair et sombre.
+
+Quelque chose ne marche pas, ou une idée ? Écrivez-nous depuis Paramètres → Envoyer un commentaire ou à support@duastella.com. Nous lisons chaque message.
+
+=== Language: hr (Croatian) ===
+App name: Calendaria Duastella
+Short description: Pretvorite ciljeve, rutinu i događaje u realističan plan za svaki dan.
+Full description:
+Calendaria Duastella vaš je osobni savjetnik za planiranje. Zapišite svoje ciljeve, svoj stalni tjedan i važne datume u godini, a aplikacija izrađuje realističan plan za svaki dan: što raditi, kada i koliko, bez prekoračenja vaših korisnih sati.
+
+CILJEVI SA STVARNIM ROKOVIMA
+Pratite ciljeve poput „istrčati polumaraton“ ili „pročitati 40 knjiga ove godine“ s mjerljivim pokazateljima. Aplikacija izračunava koliko raditi svaki dan da stignete na vrijeme i upozorava vas kad neki cilj kasni.
+
+VAŠA TJEDNA RUTINA
+Jednom opišite svoj uobičajeni tjedan (posao, teretana, obitelj) i svaki plan će ga poštovati.
+
+GODIŠNJI DOGAĐAJI, PRIPREMLJENI
+Rođendani, ispiti ili obnove: priprema raste kako se približavaju, a nakon njih slijede zadaci praćenja. Aplikacija može čitati i vaše kalendare kako ne bi planirala preko vaših sastanaka.
+
+DANI PREMA VAŠOJ ENERGIJI
+Odaberite razinu dana, od oporavka do sprinta, i plan se prilagođava.
+
+PODSJETNICI I WIDGETI
+Primite podsjetnik za svaki blok i pogledajte svoj dan s početnog zaslona bez otvaranja aplikacije.
+
+RADI BEZ VEZE
+Cijela aplikacija radi na vašem uređaju. Planirajte, uređujte ciljeve i primajte podsjetnike bez interneta. Za početak vam ne treba račun.
+
+PRIVATNA SINKRONIZACIJA
+Ako želite, vaš mobitel, računalo i preglednik dijele iste planove uz šifriranje s kraja na kraj. Naš poslužitelj čuva podatke koje ne može pročitati.
+
+NEOBAVEZNA UMJETNA INTELIGENCIJA
+Aplikacija planira bez umjetne inteligencije, prema jasnim pravilima. Ako želite više pomoći, zatražite promjene vlastitim riječima, izradite ciljeve iz jedne rečenice ili pronađite stvarne događaje (turnire, susrete, utrke) povezane s vašim ciljevima. Koristite Duastella AI uz Premium ili vlastiti AI ključ, koji ostaje na vašem uređaju.
+
+NA VAŠEM JEZIKU
+Dostupno na 24 službena jezika Europske unije, sa svijetlom i tamnom temom.
+
+Nešto ne radi ili imate ideju? Pišite nam iz Postavke → Pošalji povratne informacije ili na support@duastella.com. Čitamo svaku poruku.
+
+=== Language: hu-HU (Hungarian) ===
+App name: Calendaria Duastella
+Short description: Céljaidból, rutinodból és eseményeidből reális napi terv készül.
+Full description:
+A Calendaria Duastella a személyes tervezési tanácsadód. Írd le a céljaidat, a fix heti beosztásodat és az év fontos dátumait, és az alkalmazás minden napra reális tervet készít: mit, mikor és mennyit csinálj, anélkül hogy túllépnéd a hasznos óráidat.
+
+CÉLOK VALÓDI HATÁRIDŐKKEL
+Kövess olyan célokat, mint „lefutni egy félmaratont” vagy „idén elolvasni 40 könyvet”, mérhető mutatókkal. Az alkalmazás kiszámolja, mennyit kell naponta tenned, hogy időben odaérj, és szól, ha egy cél lemarad.
+
+A HETI RUTINOD
+Írd le egyszer a szokásos hetedet (munka, edzőterem, család), és minden terv igazodik hozzá.
+
+AZ ÉV ESEMÉNYEI, ELŐKÉSZÍTVE
+Születésnapok, vizsgák vagy megújítások: a felkészülés a közeledtükkel nő, utána pedig követő feladatok jönnek. Az alkalmazás a naptáraidat is el tudja olvasni, hogy ne tervezzen a találkozóidra.
+
+NAPOK AZ ENERGIÁD SZERINT
+Válaszd ki a nap szintjét a regenerálódástól a sprintig, és a terv alkalmazkodik.
+
+EMLÉKEZTETŐK ÉS MODULOK
+Kapj emlékeztetőt minden blokkhoz, és nézd meg a napodat a kezdőképernyőn az alkalmazás megnyitása nélkül.
+
+INTERNET NÉLKÜL IS MŰKÖDIK
+Az egész alkalmazás az eszközödön fut. Tervezz, szerkeszd a céljaidat és kapj emlékeztetőket internet nélkül. Az induláshoz nem kell fiók.
+
+PRIVÁT SZINKRONIZÁLÁS
+Ha szeretnéd, a telefonod, a számítógéped és a böngésződ ugyanazokat a terveket használja végponttól végpontig tartó titkosítással. A szerverünk olyan adatokat tárol, amelyeket nem tud elolvasni.
+
+OPCIONÁLIS MI
+Az alkalmazás mesterséges intelligencia nélkül, világos szabályok szerint tervez. Ha több segítséget szeretnél, kérj változtatásokat a saját szavaiddal, hozz létre célokat egyetlen mondatból, vagy találj a céljaidhoz kapcsolódó valódi eseményeket (versenyeket, találkozókat, futásokat). Használd a Duastella MI-t Premiummal, vagy a saját MI-kulcsodat, amely az eszközödön marad.
+
+A NYELVEDEN
+Elérhető az Európai Unió 24 hivatalos nyelvén, világos és sötét témával.
+
+Valami nem működik, vagy van egy ötleted? Írj nekünk a Beállítások → Visszajelzés küldése menüből vagy a support@duastella.com címre. Minden üzenetet elolvasunk.
+
+=== Language: it-IT (Italian) ===
+App name: Calendaria Duastella
+Short description: Trasforma obiettivi, routine ed eventi in un piano realistico per ogni giorno.
+Full description:
+Calendaria Duastella è il tuo consulente personale di pianificazione. Scrivi i tuoi obiettivi, la tua settimana fissa e le date importanti dell'anno, e l'app crea un piano realistico per ogni giorno: cosa fare, quando e quanto, senza superare le tue ore utili.
+
+OBIETTIVI CON SCADENZE REALI
+Segui obiettivi come «correre una mezza maratona» o «leggere 40 libri quest'anno» con indicatori misurabili. L'app calcola quanto fare ogni giorno per arrivare in tempo e ti avvisa quando un obiettivo resta indietro.
+
+LA TUA ROUTINE SETTIMANALE
+Descrivi una volta la tua settimana normale (lavoro, palestra, famiglia) e ogni piano la rispetta.
+
+GLI EVENTI DELL'ANNO, PREPARATI
+Compleanni, esami o rinnovi: la preparazione cresce man mano che si avvicinano, con attività di follow-up dopo. L'app può anche leggere i tuoi calendari per non pianificare sopra i tuoi appuntamenti.
+
+GIORNATE SECONDO LA TUA ENERGIA
+Scegli il livello della giornata, dal recupero allo sprint, e il piano si adatta.
+
+PROMEMORIA E WIDGET
+Ricevi un promemoria per ogni blocco e guarda la tua giornata dalla schermata Home senza aprire l'app.
+
+FUNZIONA OFFLINE
+Tutta l'app funziona sul tuo dispositivo. Pianifica, modifica i tuoi obiettivi e ricevi promemoria senza internet. Non serve un account per iniziare.
+
+SINCRONIZZAZIONE PRIVATA
+Se vuoi, il tuo telefono, il tuo computer e il tuo browser condividono gli stessi piani con crittografia end-to-end. Il nostro server conserva dati che non può leggere.
+
+IA FACOLTATIVA
+L'app pianifica senza IA, con regole chiare. Se vuoi più aiuto, chiedi modifiche con parole tue, crea obiettivi da una frase o trova eventi reali (tornei, incontri, gare) legati ai tuoi obiettivi. Usa l'IA di Duastella con Premium o la tua chiave IA, che resta sul tuo dispositivo.
+
+NELLA TUA LINGUA
+Disponibile nelle 24 lingue ufficiali dell'Unione europea, con tema chiaro e scuro.
+
+Qualcosa non funziona o hai un'idea? Scrivici da Impostazioni → Invia feedback o a support@duastella.com. Leggiamo ogni messaggio.
+
+=== Language: lt (Lithuanian) ===
+App name: Calendaria Duastella
+Short description: Paverskite tikslus, rutiną ir įvykius realistišku kiekvienos dienos planu.
+Full description:
+Calendaria Duastella – jūsų asmeninis planavimo patarėjas. Užrašykite savo tikslus, pastovią savaitę ir svarbias metų datas, o programėlė sudarys realistišką planą kiekvienai dienai: ką daryti, kada ir kiek, neviršijant jūsų naudingų valandų.
+
+TIKSLAI SU TIKRAIS TERMINAIS
+Sekite tikslus, tokius kaip „nubėgti pusmaratonį“ ar „šiais metais perskaityti 40 knygų“, su išmatuojamais rodikliais. Programėlė apskaičiuoja, kiek daryti kiekvieną dieną, kad suspėtumėte laiku, ir įspėja, kai tikslas atsilieka.
+
+JŪSŲ SAVAITĖS RUTINA
+Vieną kartą aprašykite įprastą savaitę (darbas, sporto salė, šeima), ir kiekvienas planas jos laikysis.
+
+METŲ ĮVYKIAI, PARUOŠTI
+Gimtadieniai, egzaminai ar atnaujinimai: pasiruošimas didėja jiems artėjant, o po jų laukia tolesnės užduotys. Programėlė taip pat gali skaityti jūsų kalendorius, kad neplanuotų ant jūsų susitikimų.
+
+DIENOS PAGAL JŪSŲ ENERGIJĄ
+Pasirinkite dienos lygį – nuo atsigavimo iki sprinto – ir planas prisitaiko.
+
+PRIMINIMAI IR VALDIKLIAI
+Gaukite priminimą apie kiekvieną bloką ir matykite savo dieną pradiniame ekrane neatidarę programėlės.
+
+VEIKIA BE RYŠIO
+Visa programėlė veikia jūsų įrenginyje. Planuokite, redaguokite tikslus ir gaukite priminimus be interneto. Norint pradėti, paskyros nereikia.
+
+PRIVATUS SINCHRONIZAVIMAS
+Jei norite, jūsų telefonas, kompiuteris ir naršyklė dalijasi tais pačiais planais su visapusiu šifravimu. Mūsų serveris saugo duomenis, kurių negali perskaityti.
+
+DIRBTINIS INTELEKTAS PASIRINKTINAI
+Programėlė planuoja be dirbtinio intelekto, pagal aiškias taisykles. Jei norite daugiau pagalbos, paprašykite pakeitimų savais žodžiais, sukurkite tikslus iš vieno sakinio arba raskite su savo tikslais susijusių tikrų renginių (turnyrų, susitikimų, bėgimų). Naudokite Duastella DI su Premium arba savo DI raktą, kuris lieka jūsų įrenginyje.
+
+JŪSŲ KALBA
+Prieinama 24 oficialiosiomis Europos Sąjungos kalbomis, su šviesia ir tamsia tema.
+
+Kažkas neveikia ar turite idėją? Rašykite mums per Nustatymai → Siųsti atsiliepimą arba adresu support@duastella.com. Perskaitome kiekvieną žinutę.
+
+=== Language: lv (Latvian) ===
+App name: Calendaria Duastella
+Short description: Pārvērtiet mērķus, rutīnu un notikumus reālistiskā plānā katrai dienai.
+Full description:
+Calendaria Duastella ir jūsu personīgais plānošanas padomdevējs. Pierakstiet savus mērķus, pastāvīgo nedēļu un svarīgos gada datumus, un lietotne izveido reālistisku plānu katrai dienai: ko darīt, kad un cik daudz, nepārsniedzot jūsu lietderīgās stundas.
+
+MĒRĶI AR ĪSTIEM TERMIŅIEM
+Sekojiet mērķiem, piemēram, “noskriet pusmaratonu” vai “šogad izlasīt 40 grāmatas”, ar izmērāmiem rādītājiem. Lietotne aprēķina, cik daudz darīt katru dienu, lai jūs paspētu laikā, un brīdina, ja kāds mērķis atpaliek.
+
+JŪSU NEDĒĻAS RUTĪNA
+Vienreiz aprakstiet savu parasto nedēļu (darbs, sporta zāle, ģimene), un katrs plāns to ievēros.
+
+GADA NOTIKUMI, SAGATAVOTI
+Dzimšanas dienas, eksāmeni vai atjaunošana: gatavošanās pieaug, tiem tuvojoties, un pēc tam seko turpmākie uzdevumi. Lietotne var arī lasīt jūsu kalendārus, lai neplānotu pāri jūsu tikšanās reizēm.
+
+DIENAS PĒC JŪSU ENERĢIJAS
+Izvēlieties dienas līmeni – no atjaunošanās līdz sprintam –, un plāns pielāgojas.
+
+ATGĀDINĀJUMI UN LOGRĪKI
+Saņemiet atgādinājumu par katru bloku un skatiet savu dienu sākuma ekrānā, neatverot lietotni.
+
+DARBOJAS BEZ SAVIENOJUMA
+Visa lietotne darbojas jūsu ierīcē. Plānojiet, rediģējiet mērķus un saņemiet atgādinājumus bez interneta. Lai sāktu, konts nav vajadzīgs.
+
+PRIVĀTA SINHRONIZĀCIJA
+Ja vēlaties, jūsu tālrunis, dators un pārlūks koplieto tos pašus plānus ar pilnīgu šifrēšanu. Mūsu serveris glabā datus, kurus tas nevar izlasīt.
+
+MĀKSLĪGAIS INTELEKTS PĒC IZVĒLES
+Lietotne plāno bez mākslīgā intelekta, pēc skaidriem noteikumiem. Ja vēlaties vairāk palīdzības, lūdziet izmaiņas saviem vārdiem, izveidojiet mērķus no viena teikuma vai atrodiet īstus pasākumus (turnīrus, tikšanās, skrējienus), kas saistīti ar jūsu mērķiem. Izmantojiet Duastella MI ar Premium vai savu MI atslēgu, kas paliek jūsu ierīcē.
+
+JŪSU VALODĀ
+Pieejama 24 Eiropas Savienības oficiālajās valodās, ar gaišo un tumšo motīvu.
+
+Kaut kas nedarbojas vai jums ir ideja? Rakstiet mums no Iestatījumi → Sūtīt atsauksmes vai uz support@duastella.com. Mēs izlasām katru ziņu.
+
+=== Language: nl-NL (Dutch) ===
+App name: Calendaria Duastella
+Short description: Maak van je doelen, routine en afspraken een realistisch plan voor elke dag.
+Full description:
+Calendaria Duastella is je persoonlijke planningsadviseur. Schrijf je doelen, je vaste week en de belangrijke data van het jaar op, en de app maakt voor elke dag een realistisch plan: wat je doet, wanneer en hoeveel, zonder je bruikbare uren te overschrijden.
+
+DOELEN MET ECHTE DEADLINES
+Volg doelen zoals "een halve marathon lopen" of "dit jaar 40 boeken lezen" met meetbare indicatoren. De app berekent hoeveel je elke dag moet doen om op tijd te zijn, en waarschuwt je als een doel achterloopt.
+
+JE WEEKROUTINE
+Beschrijf één keer je normale week (werk, sportschool, familie) en elk plan houdt er rekening mee.
+
+DE GEBEURTENISSEN VAN HET JAAR, VOORBEREID
+Verjaardagen, examens of verlengingen: de voorbereiding groeit naarmate ze dichterbij komen, met vervolgtaken erna. De app kan ook je agenda's lezen, zodat plannen nooit op je afspraken vallen.
+
+DAGEN NAAR JE ENERGIE
+Kies het niveau van de dag, van herstel tot sprint, en het plan past zich aan.
+
+HERINNERINGEN EN WIDGETS
+Krijg een herinnering voor elk blok en bekijk je dag op het startscherm zonder de app te openen.
+
+WERKT OFFLINE
+De hele app draait op je apparaat. Plan, bewerk je doelen en krijg herinneringen zonder internet. Je hebt geen account nodig om te beginnen.
+
+PRIVÉ SYNCHRONISATIE
+Als je wilt, delen je telefoon, computer en browser dezelfde plannen met end-to-end-versleuteling. Onze server bewaart gegevens die hij niet kan lezen.
+
+OPTIONELE AI
+De app plant zonder AI, met duidelijke regels. Wil je meer hulp, vraag dan in je eigen woorden om wijzigingen, maak doelen van één zin of vind echte evenementen (toernooien, meetups, hardloopwedstrijden) die bij je doelen passen. Gebruik Duastella AI met Premium of je eigen AI-sleutel, die op je apparaat blijft.
+
+IN JE EIGEN TAAL
+Beschikbaar in de 24 officiële talen van de Europese Unie, met licht en donker thema.
+
+Werkt er iets niet, of heb je een idee? Schrijf ons via Instellingen → Feedback sturen of op support@duastella.com. We lezen elk bericht.
+
+=== Language: pl-PL (Polish) ===
+App name: Calendaria Duastella
+Short description: Zamień cele, rutynę i wydarzenia w realistyczny plan na każdy dzień.
+Full description:
+Calendaria Duastella to Twój osobisty doradca planowania. Zapisz swoje cele, stały tydzień i ważne daty w roku, a aplikacja ułoży realistyczny plan na każdy dzień: co robić, kiedy i ile, bez przekraczania Twoich użytecznych godzin.
+
+CELE Z PRAWDZIWYMI TERMINAMI
+Śledź cele takie jak „przebiec półmaraton” czy „przeczytać w tym roku 40 książek” za pomocą mierzalnych wskaźników. Aplikacja oblicza, ile robić każdego dnia, żeby zdążyć na czas, i ostrzega, gdy któryś cel się opóźnia.
+
+TWOJA TYGODNIOWA RUTYNA
+Opisz raz swój zwykły tydzień (praca, siłownia, rodzina), a każdy plan będzie go uwzględniał.
+
+WYDARZENIA ROKU, PRZYGOTOWANE
+Urodziny, egzaminy czy odnowienia: przygotowania rosną w miarę ich zbliżania się, a potem pojawiają się zadania uzupełniające. Aplikacja może też czytać Twoje kalendarze, żeby nie planować na Twoich spotkaniach.
+
+DNI DOPASOWANE DO TWOJEJ ENERGII
+Wybierz poziom dnia, od regeneracji po sprint, a plan się dostosuje.
+
+PRZYPOMNIENIA I WIDŻETY
+Otrzymuj przypomnienie o każdym bloku i sprawdzaj swój dzień na ekranie głównym bez otwierania aplikacji.
+
+DZIAŁA OFFLINE
+Cała aplikacja działa na Twoim urządzeniu. Planuj, edytuj cele i otrzymuj przypomnienia bez internetu. Na start nie potrzebujesz konta.
+
+PRYWATNA SYNCHRONIZACJA
+Jeśli chcesz, Twój telefon, komputer i przeglądarka dzielą te same plany dzięki szyfrowaniu end-to-end. Nasz serwer przechowuje dane, których nie może odczytać.
+
+OPCJONALNA SI
+Aplikacja planuje bez SI, według jasnych zasad. Jeśli chcesz więcej pomocy, poproś o zmiany własnymi słowami, utwórz cele z jednego zdania lub znajdź prawdziwe wydarzenia (turnieje, spotkania, biegi) związane z Twoimi celami. Korzystaj z SI Duastella w Premium lub z własnego klucza SI, który zostaje na Twoim urządzeniu.
+
+W TWOIM JĘZYKU
+Dostępna w 24 oficjalnych językach Unii Europejskiej, z jasnym i ciemnym motywem.
+
+Coś nie działa albo masz pomysł? Napisz do nas z Ustawienia → Wyślij opinię lub na support@duastella.com. Czytamy każdą wiadomość.
+
+=== Language: pt-PT (Portuguese, Portugal) ===
+App name: Calendaria Duastella
+Short description: Transforme objetivos, rotina e eventos num plano realista para cada dia.
+Full description:
+A Calendaria Duastella é o seu consultor pessoal de planeamento. Escreva os seus objetivos, a sua semana fixa e as datas importantes do ano, e a app cria um plano realista para cada dia: o que fazer, quando e quanto, sem ultrapassar as suas horas úteis.
+
+OBJETIVOS COM PRAZOS REAIS
+Acompanhe objetivos como «correr uma meia maratona» ou «ler 40 livros este ano» com indicadores mensuráveis. A app calcula quanto fazer em cada dia para chegar a tempo e avisa-o quando um objetivo se atrasa.
+
+A SUA ROTINA SEMANAL
+Descreva uma vez a sua semana normal (trabalho, ginásio, família) e cada plano respeita-a.
+
+OS EVENTOS DO ANO, PREPARADOS
+Aniversários, exames ou renovações: a preparação aumenta à medida que se aproximam, com tarefas de acompanhamento depois. A app também pode ler os seus calendários para nunca planear em cima das suas marcações.
+
+DIAS À MEDIDA DA SUA ENERGIA
+Escolha o nível do dia, da recuperação ao sprint, e o plano adapta-se.
+
+LEMBRETES E WIDGETS
+Receba um lembrete para cada bloco e veja o seu dia no ecrã principal sem abrir a app.
+
+FUNCIONA SEM LIGAÇÃO
+Toda a app funciona no seu dispositivo. Planeie, edite os seus objetivos e receba lembretes sem internet. Não precisa de conta para começar.
+
+SINCRONIZAÇÃO PRIVADA
+Se quiser, o seu telemóvel, o seu computador e o seu navegador partilham os mesmos planos com encriptação ponto a ponto. O nosso servidor guarda dados que não consegue ler.
+
+IA OPCIONAL
+A app planeia sem IA, com regras claras. Se quiser mais ajuda, peça alterações por palavras suas, crie objetivos a partir de uma frase ou encontre eventos reais (torneios, encontros, corridas) relacionados com os seus objetivos. Use a IA da Duastella com Premium ou a sua própria chave de IA, que fica no seu dispositivo.
+
+NO SEU IDIOMA
+Disponível nas 24 línguas oficiais da União Europeia, com tema claro e escuro.
+
+Algo não funciona ou tem uma ideia? Escreva-nos em Definições → Enviar comentários ou para support@duastella.com. Lemos todas as mensagens.
+
+=== Language: ro (Romanian) ===
+App name: Calendaria Duastella
+Short description: Transformă obiectivele, rutina și evenimentele într-un plan realist zilnic.
+Full description:
+Calendaria Duastella este consultantul tău personal de planificare. Scrie-ți obiectivele, săptămâna fixă și datele importante ale anului, iar aplicația creează un plan realist pentru fiecare zi: ce să faci, când și cât, fără să-ți depășești orele utile.
+
+OBIECTIVE CU TERMENE REALE
+Urmărește obiective precum „să alerg un semimaraton” sau „să citesc 40 de cărți anul acesta” cu indicatori măsurabili. Aplicația calculează cât să faci în fiecare zi ca să ajungi la timp și te avertizează când un obiectiv rămâne în urmă.
+
+RUTINA TA SĂPTĂMÂNALĂ
+Descrie o singură dată săptămâna ta obișnuită (muncă, sală, familie) și fiecare plan o respectă.
+
+EVENIMENTELE ANULUI, PREGĂTITE
+Zile de naștere, examene sau reînnoiri: pregătirea crește pe măsură ce se apropie, cu sarcini de urmărire după. Aplicația îți poate citi și calendarele, ca să nu planifice peste întâlnirile tale.
+
+ZILE PE MĂSURA ENERGIEI TALE
+Alege nivelul zilei, de la recuperare la sprint, iar planul se adaptează.
+
+MEMENTOURI ȘI WIDGETURI
+Primește un memento pentru fiecare bloc și vezi-ți ziua pe ecranul de pornire fără să deschizi aplicația.
+
+FUNCȚIONEAZĂ OFFLINE
+Toată aplicația rulează pe dispozitivul tău. Planifică, editează-ți obiectivele și primește mementouri fără internet. Nu ai nevoie de cont ca să începi.
+
+SINCRONIZARE PRIVATĂ
+Dacă vrei, telefonul, computerul și browserul tău împart aceleași planuri cu criptare integrală. Serverul nostru păstrează date pe care nu le poate citi.
+
+IA OPȚIONALĂ
+Aplicația planifică fără IA, după reguli clare. Dacă vrei mai mult ajutor, cere modificări cu propriile cuvinte, creează obiective dintr-o propoziție sau găsește evenimente reale (turnee, întâlniri, curse) legate de obiectivele tale. Folosește IA Duastella cu Premium sau propria cheie IA, care rămâne pe dispozitivul tău.
+
+ÎN LIMBA TA
+Disponibilă în cele 24 de limbi oficiale ale Uniunii Europene, cu temă luminoasă și întunecată.
+
+Ceva nu merge sau ai o idee? Scrie-ne din Setări → Trimite feedback sau la support@duastella.com. Citim fiecare mesaj.
+
+=== Language: sk (Slovak) ===
+App name: Calendaria Duastella
+Short description: Premeňte svoje ciele, rutinu a udalosti na realistický plán na každý deň.
+Full description:
+Calendaria Duastella je váš osobný poradca pre plánovanie. Zapíšte si svoje ciele, pevný týždeň a dôležité dátumy roka a aplikácia vytvorí realistický plán na každý deň: čo robiť, kedy a koľko, bez prekročenia vašich využiteľných hodín.
+
+CIELE SO SKUTOČNÝMI TERMÍNMI
+Sledujte ciele ako „odbehnúť polmaratón“ alebo „prečítať tento rok 40 kníh“ pomocou merateľných ukazovateľov. Aplikácia vypočíta, koľko robiť každý deň, aby ste to stihli včas, a upozorní vás, keď nejaký cieľ zaostáva.
+
+VÁŠ TÝŽDENNÝ REŽIM
+Raz opíšte svoj bežný týždeň (práca, posilňovňa, rodina) a každý plán ho bude rešpektovať.
+
+UDALOSTI ROKA, PRIPRAVENÉ
+Narodeniny, skúšky alebo obnovy: príprava rastie, ako sa blížia, a potom nasledujú nadväzujúce úlohy. Aplikácia dokáže čítať aj vaše kalendáre, aby neplánovala cez vaše stretnutia.
+
+DNI PODĽA VAŠEJ ENERGIE
+Vyberte úroveň dňa, od regenerácie po šprint, a plán sa prispôsobí.
+
+PRIPOMIENKY A MINIAPLIKÁCIE
+Dostávajte pripomienku ku každému bloku a pozrite si svoj deň na domovskej obrazovke bez otvorenia aplikácie.
+
+FUNGUJE OFFLINE
+Celá aplikácia beží vo vašom zariadení. Plánujte, upravujte ciele a dostávajte pripomienky bez internetu. Na začiatok nepotrebujete účet.
+
+SÚKROMNÁ SYNCHRONIZÁCIA
+Ak chcete, váš telefón, počítač a prehliadač zdieľajú rovnaké plány s end-to-end šifrovaním. Náš server ukladá údaje, ktoré nedokáže prečítať.
+
+VOLITEĽNÁ AI
+Aplikácia plánuje bez AI, podľa jasných pravidiel. Ak chcete viac pomoci, požiadajte o zmeny vlastnými slovami, vytvorte ciele z jednej vety alebo nájdite skutočné podujatia (turnaje, stretnutia, behy) súvisiace s vašimi cieľmi. Použite AI Duastella s Premium alebo vlastný kľúč AI, ktorý zostáva vo vašom zariadení.
+
+VO VAŠOM JAZYKU
+K dispozícii v 24 úradných jazykoch Európskej únie, so svetlou aj tmavou témou.
+
+Niečo nefunguje alebo máte nápad? Napíšte nám z Nastavenia → Poslať spätnú väzbu alebo na support@duastella.com. Čítame každú správu.
+
+=== Language: sl (Slovenian) ===
+App name: Calendaria Duastella
+Short description: Spremenite cilje, rutino in dogodke v realističen načrt za vsak dan.
+Full description:
+Calendaria Duastella je vaš osebni svetovalec za načrtovanje. Zapišite svoje cilje, stalni teden in pomembne datume v letu, aplikacija pa pripravi realističen načrt za vsak dan: kaj narediti, kdaj in koliko, ne da bi presegli svoje uporabne ure.
+
+CILJI S PRAVIMI ROKI
+Spremljajte cilje, kot sta »preteči polmaraton« ali »letos prebrati 40 knjig«, z merljivimi kazalniki. Aplikacija izračuna, koliko narediti vsak dan, da pridete pravočasno, in vas opozori, ko kak cilj zaostaja.
+
+VAŠA TEDENSKA RUTINA
+Enkrat opišite svoj običajni teden (služba, telovadnica, družina) in vsak načrt ga bo upošteval.
+
+DOGODKI V LETU, PRIPRAVLJENI
+Rojstni dnevi, izpiti ali podaljšanja: priprave se večajo, ko se bližajo, potem pa sledijo nadaljnja opravila. Aplikacija lahko bere tudi vaše koledarje, da ne načrtuje čez vaše sestanke.
+
+DNEVI PO VAŠI ENERGIJI
+Izberite raven dneva, od okrevanja do šprinta, in načrt se prilagodi.
+
+OPOMNIKI IN PRIPOMOČKI
+Prejmite opomnik za vsak blok in si oglejte svoj dan na začetnem zaslonu, ne da bi odprli aplikacijo.
+
+DELUJE BREZ POVEZAVE
+Celotna aplikacija deluje v vaši napravi. Načrtujte, urejajte cilje in prejemajte opomnike brez interneta. Za začetek ne potrebujete računa.
+
+ZASEBNA SINHRONIZACIJA
+Če želite, si vaš telefon, računalnik in brskalnik delijo iste načrte s šifriranjem od konca do konca. Naš strežnik hrani podatke, ki jih ne more prebrati.
+
+NEOBVEZNA UI
+Aplikacija načrtuje brez umetne inteligence, po jasnih pravilih. Če želite več pomoči, zahtevajte spremembe s svojimi besedami, ustvarite cilje iz enega stavka ali poiščite resnične dogodke (turnirje, srečanja, teke), povezane z vašimi cilji. Uporabite UI Duastella s Premium ali svoj ključ UI, ki ostane v vaši napravi.
+
+V VAŠEM JEZIKU
+Na voljo v 24 uradnih jezikih Evropske unije, s svetlo in temno temo.
+
+Nekaj ne deluje ali imate idejo? Pišite nam iz Nastavitve → Pošlji povratne informacije ali na support@duastella.com. Preberemo vsako sporočilo.
+
+=== Language: sv-SE (Swedish) ===
+App name: Calendaria Duastella
+Short description: Gör dina mål, din rutin och dina händelser till en realistisk plan varje dag.
+Full description:
+Calendaria Duastella är din personliga planeringsrådgivare. Skriv ner dina mål, din fasta vecka och årets viktiga datum, så gör appen en realistisk plan för varje dag: vad du ska göra, när och hur mycket, utan att gå utöver dina användbara timmar.
+
+MÅL MED RIKTIGA DEADLINES
+Följ mål som ”springa ett halvmaraton” eller ”läsa 40 böcker i år” med mätbara indikatorer. Appen räknar ut hur mycket du ska göra varje dag för att hinna i tid, och varnar dig när ett mål halkar efter.
+
+DIN VECKORUTIN
+Beskriv din vanliga vecka en gång (jobb, gym, familj) så respekterar varje plan den.
+
+ÅRETS HÄNDELSER, FÖRBEREDDA
+Födelsedagar, prov eller förnyelser: förberedelserna ökar när de närmar sig, med uppföljande uppgifter efteråt. Appen kan också läsa dina kalendrar så att planer aldrig hamnar på dina möten.
+
+DAGAR EFTER DIN ENERGI
+Välj dagens nivå, från återhämtning till sprint, så anpassar sig planen.
+
+PÅMINNELSER OCH WIDGETAR
+Få en påminnelse för varje block och se din dag från hemskärmen utan att öppna appen.
+
+FUNGERAR OFFLINE
+Hela appen körs på din enhet. Planera, redigera dina mål och få påminnelser utan internet. Du behöver inget konto för att komma igång.
+
+PRIVAT SYNKRONISERING
+Om du vill delar din telefon, din dator och din webbläsare samma planer med end-to-end-kryptering. Vår server lagrar data som den inte kan läsa.
+
+VALFRI AI
+Appen planerar utan AI, med tydliga regler. Vill du ha mer hjälp kan du be om ändringar med egna ord, skapa mål från en mening eller hitta riktiga evenemang (turneringar, träffar, lopp) kopplade till dina mål. Använd Duastella AI med Premium eller din egen AI-nyckel, som stannar på din enhet.
+
+PÅ DITT SPRÅK
+Finns på EU:s 24 officiella språk, med ljust och mörkt tema.
+
+Fungerar något inte, eller har du en idé? Skriv till oss från Inställningar → Skicka feedback eller till support@duastella.com. Vi läser varje meddelande.

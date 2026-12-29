@@ -1,0 +1,1 @@
+Finish my master's thesis by June 2027. Chapters: 1 Introduction, 2 State of the art, 3 Method, 4 Experiments, 5 Results, 6 Conclusions. Chapter 3 must be approved by my supervisor before I can run the experiments.

@@ -1456,6 +1456,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get todayExternalEventLabel => 'Naptáresemény';
 
   @override
+  String get blockEventLabel => 'Esemény';
+
+  @override
   String get todayExternalEventBusy => 'Foglalt';
 
   @override
@@ -1740,7 +1743,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return '$time van hátra';
+    return 'A tervből $time van hátra';
   }
 
   @override
@@ -2609,4 +2612,143 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Az új tervek minden mutatót ugyanarra az időre teszik, mint a legutóbbi hasonló napodon. Ha egy elkészül, a cél egy másik mutatója veszi át a helyét.';
+
+  @override
+  String get settingsTheme => 'Megjelenés';
+
+  @override
+  String get settingsThemeDark => 'Sötét';
+
+  @override
+  String get settingsThemeLight => 'Világos';
+
+  @override
+  String get settingsContactHint =>
+      'Valami nem működik, vagy van egy ötleted? Minden üzenetet elolvasok.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Inkább e-mailben? Írj ide: $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Küldés e-mailben';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Nem található levelezőalkalmazás. A(z) $email cím ki lett másolva.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: visszajelzés';
+
+  @override
+  String get goalTreeTitle => 'Célfa';
+
+  @override
+  String get goalTreeOpen => 'Célfa megtekintése';
+
+  @override
+  String get goalTreeOpenHint => 'Merre tartasz, és mit értél már el';
+
+  @override
+  String get goalTreeStart => 'Kezdet';
+
+  @override
+  String get goalTreeReached => 'Elérve';
+
+  @override
+  String get goalTreeHere => 'Itt tartasz';
+
+  @override
+  String get goalTreeAhead => 'Következik';
+
+  @override
+  String get goalTreeLocked => 'A jelenlegi lépés után jön';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Mutató: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done / $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Még $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return 'Az út $percent%-a';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Húzd a mozgáshoz, csippentsd a nagyításhoz. Koppints egy lépésre a részletekért.';
+
+  @override
+  String get goalTreeRecenter => 'Ugrás oda, ahol tartasz';
+
+  @override
+  String get goalTreeShowAll => 'Az egész fa mutatása';
+
+  @override
+  String get goalTreeNoPath =>
+      'Néhány mutatónak még nincs útja, ezért az ága csak a mutatót mutatja.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'A mutatóid még nem kapcsolódnak össze, ezért minden gyökér egyenesen a célhoz fut.';
+
+  @override
+  String get goalTreeGenerate => 'Út létrehozása';
+
+  @override
+  String get goalTreeGenerated => 'Az út elkészült';
+
+  @override
+  String get goalTreeRegenerate => 'Út újbóli létrehozása';
+
+  @override
+  String get goalTreeFixHint => 'Megfelel neked ez a rész?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Már kész';
+
+  @override
+  String get goalTreeTooVague => 'Túl homályos, bontsd fel';
+
+  @override
+  String get goalTreeNotForMe => 'Nem nekem való, más mód';
+
+  @override
+  String get goalTreeUpdated => 'Fa frissítve';
+
+  @override
+  String get goalTreeRebuildTitle => 'Újra lebontod a célt?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'Az MI újra elkészíti a fát, a lehető legegyszerűbben, és részei lecserélik a cél mutatóit. A rajtuk rögzített haladás elvész.';
+
+  @override
+  String get planGoalsChanged =>
+      'A céljaid megváltoztak a terv elkészítése óta, ezért néhány blokk már nem létező lépésekhez tartozik.';
+
+  @override
+  String get planGoalsChangedRemake => 'A mai terv újrakészítése';
+
+  @override
+  String indicatorBy(String date) {
+    return '$date-ig';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return '$percent% lemaradás';
+  }
 }

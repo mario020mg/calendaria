@@ -533,8 +533,8 @@ List<(DateTime, AnnualEvent)> upcomingEvents(
       final byDate = a.$1.compareTo(b.$1);
       if (byDate != 0) return byDate;
       // Same day: annual events first, then by name.
-      final byKind = (a.$2.year == null ? 0 : 1)
-          .compareTo(b.$2.year == null ? 0 : 1);
+      final byKind =
+          (a.$2.year == null ? 0 : 1).compareTo(b.$2.year == null ? 0 : 1);
       return byKind != 0 ? byKind : a.$2.name.compareTo(b.$2.name);
     });
 }
@@ -841,18 +841,18 @@ class _ActivationChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: const Color(0xFFFBBF24).withAlpha(30),
+        color: AppColors.amber.withAlpha(30),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFFFBBF24).withAlpha(80),
+          color: AppColors.amber.withAlpha(80),
           width: 0.5,
         ),
       ),
       child: Text(
         level.localized(context.l10n),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
-          color: Color(0xFFF59E0B),
+          color: AppColors.amber,
           fontWeight: FontWeight.w600,
         ),
       ),

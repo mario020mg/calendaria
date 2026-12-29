@@ -86,6 +86,53 @@ async function askOpenAI({ config, fetchImpl, system, prompt, images, maxTokens 
   return typeof text === 'string' ? text : '';
 }
 
+// The signed-in Claude Code CLI (`claude -p`), the same way the app's tree
+// check runs it: no tools, no settings, no session kept. A few calls at a
+// time (config.aiCliConcurrency); the rest wait their turn.
+let cliRunning = 0;
+const cliWaiting = [];
+
+async function askClaudeCli({ config, spawnImpl, system, prompt }) {
+  if (cliRunning >= config.aiCliConcurrency) {
+    await new Promise((resolve) => cliWaiting.push(resolve));
+  }
+  cliRunning++;
+  try {
+    return await new Promise((resolve, reject) => {
+      const child = spawnImpl('claude', [
+        '-p',
+        '--model', config.aiModel,
+        '--system-prompt', system || 'You are a helpful assistant.',
+        '--tools', '',
+        '--no-session-persistence',
+        '--setting-sources', '',
+        '--strict-mcp-config',
+        '--disable-slash-commands',
+        '--effort', 'low',
+      ], { cwd: require('os').tmpdir(), env: process.env });
+      let out = '';
+      let err = '';
+      const timer = setTimeout(() => child.kill('SIGKILL'), config.aiTimeoutMs);
+      child.stdout.on('data', (d) => { out += d; });
+      child.stderr.on('data', (d) => { err += d; });
+      child.on('error', (e) => { clearTimeout(timer); reject(e); });
+      child.on('close', (code) => {
+        clearTimeout(timer);
+        if (code === 0) return resolve(out.trim());
+        const e = new Error(`claude exited ${code}: ${err.trim().slice(0, 300)}`);
+        // Its usage limit reached: passed on as busy, so the app retries.
+        if (/limit|rate|429/i.test(err + out)) e.providerStatus = 429;
+        reject(e);
+      });
+      child.stdin.end(prompt);
+    });
+  } finally {
+    cliRunning--;
+    const next = cliWaiting.shift();
+    if (next) next();
+  }
+}
+
 function parseImages(raw) {
   if (!Array.isArray(raw)) return [];
   return raw
@@ -105,7 +152,9 @@ const MAX_OBJECTIVE = 300;
 const DAY_MS = 86400000;
 
 // How metrics are made: the same method as the app's own metric prompts
-// (`app/lib/services/ai_service.dart`, `_metricMethod`). Metrics decide
+// (`app/lib/services/ai_service.dart`, `_pathMethod` and `_indicatorMethod`,
+// which the app runs in two phases: the path first, then its indicators).
+// Metrics decide
 // whether the user reaches the goal or loses their time.
 const METRIC_METHOD = `Build the metrics in two steps:
 1. Picture someone who has ALREADY reached this goal. List their attributes: the skills, habits, capacity and results that make them different from the user today.
@@ -113,6 +162,7 @@ const METRIC_METHOD = `Build the metrics in two steps:
    - one concrete action that the user can start without thinking ("Easy 5 km run", not "Improve endurance"; "20 flashcards", not "Study vocabulary");
    - simple to follow through: one repetition is the same small action every time, done in one sitting, with nothing to plan or decide on the day;
    - countable: one repetition is one unit, and the target says how many until the deadline;
+   - measured in what gets done, never in time spent: the unit is a piece of content learnt or a result produced (a topic, a chapter, 20 words, a solved problem, a km), never hours, minutes, sessions or days of an activity. "Study 1 hour" is not a metric; "Learn the 20 irregular verbs" or "Solve 10 integrals" are. A repetition is finished when that content is learnt or that result exists, however long it took; minutesPerRep is only an estimate for a typical person;
    - realistic in time per repetition and in total for the deadline;
    - directly causal: doing every repetition makes the goal very likely. No vague, decorative or "track your progress" metrics.`;
 
@@ -184,9 +234,23 @@ function parseDemo(text, now) {
   return usable ? demo : null;
 }
 
-function createAi({ config, db, auth, fetchImpl }) {
+function createAi({ config, db, auth, fetchImpl, spawnImpl }) {
   const doFetch = fetchImpl || fetch;
+  const doSpawn = spawnImpl || require('child_process').spawn;
   const router = express.Router();
+  const cli = config.aiProvider === 'claude-cli';
+
+  // Whether AI calls can run for [account]: with the CLI only for the listed
+  // emails (a personal subscription), otherwise when there is a key.
+  const configuredFor = (account) => (cli
+    ? config.aiCliEmails.includes(String(account.email || '').toLowerCase())
+    : Boolean(config.aiKey));
+
+  function ask(opts) {
+    if (cli) return askClaudeCli({ config, spawnImpl: doSpawn, ...opts });
+    const provider = config.aiProvider === 'openai' ? askOpenAI : askAnthropic;
+    return provider({ config, fetchImpl: doFetch, ...opts });
+  }
 
   // Its own JSON parser with a larger limit: a timetable photo can be a few
   // MB in base64. Mounted before the API's default parser.
@@ -195,7 +259,7 @@ function createAi({ config, db, auth, fetchImpl }) {
     if (!db.getSubscriptionStatus(req.account.id).premium) {
       return res.status(403).json({ error: 'DuaStella AI requires Calendaria Duastella Premium' });
     }
-    if (!config.aiKey) {
+    if (!configuredFor(req.account)) {
       return res.status(503).json({ error: 'DuaStella AI is not configured on this server' });
     }
 
@@ -206,11 +270,13 @@ function createAi({ config, db, auth, fetchImpl }) {
     const requested = Number.parseInt(body.maxTokens, 10);
     const maxTokens = requested > 0 ? Math.min(requested, MAX_TOKENS) : 2048;
     const images = parseImages(body.images);
+    if (cli && images.length > 0) {
+      return res.status(400).json({ error: 'Images are not supported by this AI' });
+    }
 
     let text;
     try {
-      const ask = config.aiProvider === 'openai' ? askOpenAI : askAnthropic;
-      text = await ask({ config, fetchImpl: doFetch, system, prompt, images, maxTokens });
+      text = await ask({ system, prompt, images, maxTokens });
     } catch (err) {
       console.error('[ai] AI call failed:', err.message);
       // The provider's rate limit is passed on, so the app retries later.
@@ -227,7 +293,7 @@ function createAi({ config, db, auth, fetchImpl }) {
     const objective = str(body.objective, MAX_OBJECTIVE);
     if (!objective) return res.status(400).json({ error: 'objective is required' });
     const language = /^[a-z]{2}$/.test(body.language) ? body.language : 'en';
-    if (!config.aiKey) {
+    if (!configuredFor(req.account)) {
       return res.status(503).json({ error: 'DuaStella AI is not configured on this server' });
     }
     const email = req.account.email;
@@ -239,10 +305,7 @@ function createAi({ config, db, auth, fetchImpl }) {
     let demo = null;
     let status = 502;
     try {
-      const ask = config.aiProvider === 'openai' ? askOpenAI : askAnthropic;
       const text = await ask({
-        config,
-        fetchImpl: doFetch,
         system: demoSystemPrompt(language, now.toISOString().slice(0, 10)),
         prompt: objective,
         images: [],

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
-import '../theme/app_theme.dart';
 import '../theme/app_metrics.dart';
 
 /// The app's three privacy promises, the same ones the website's
@@ -16,6 +15,7 @@ class PrivacyClaims extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
     final claims = [
       (Icons.cloud_off_outlined, l.privacyOfflineTitle, l.privacyOfflineText),
       (Icons.lock_outline, l.privacySyncTitle, l.privacySyncText),
@@ -29,27 +29,30 @@ class PrivacyClaims extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l.privacyHeadline,
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: cs.onSurface)),
             for (final (icon, title, text) in claims)
               Padding(
                 padding: const EdgeInsets.only(top: AppSpace.md),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(icon, color: AppColors.teal, size: 22),
+                    Icon(icon, color: cs.secondary, size: 22),
                     const SizedBox(width: AppSpace.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(title,
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w600)),
+                              style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: cs.onSurface)),
                           const SizedBox(height: AppSpace.xs),
                           Text(text,
-                              style: const TextStyle(
-                                  fontSize: 13, color: AppColors.onSurface)),
+                              style: TextStyle(
+                                  fontSize: 13, color: cs.onSurfaceVariant)),
                         ],
                       ),
                     ),

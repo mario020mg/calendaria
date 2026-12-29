@@ -115,7 +115,7 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const SizedBox(height: 24),
-        const Icon(Icons.flag_outlined, size: 48, color: AppColors.violet),
+        Icon(Icons.flag_outlined, size: 48, color: AppColors.violet),
         const SizedBox(height: 20),
         Text(l.demoTitle,
             textAlign: TextAlign.center,
@@ -123,12 +123,12 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
         const SizedBox(height: 12),
         Text(l.demoText,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 16, color: AppColors.onSurface)),
+            style: TextStyle(fontSize: 16, color: AppColors.onSurface)),
         const SizedBox(height: 24),
         if (_used)
           Text(l.demoUsed,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.onSurface))
+              style: TextStyle(color: AppColors.onSurface))
         else ...[
           TextField(
             controller: _ctrl,
@@ -152,7 +152,7 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
               padding: const EdgeInsets.only(top: 12),
               child: Text(_error!,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.error)),
+                  style: TextStyle(color: AppColors.error)),
             ),
         ],
         const SizedBox(height: 16),
@@ -172,7 +172,7 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
         const SizedBox(height: 4),
         Text(l.demoBy(date.format(demo.deadline)),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.teal)),
+            style: TextStyle(color: AppColors.teal)),
         _section('📏', l.demoMetricsTitle, [
           for (final m in demo.metrics)
             _item(m.name, [
@@ -189,7 +189,7 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
         const SizedBox(height: 16),
         Text(l.demoSavedForLater,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.teal)),
+            style: TextStyle(color: AppColors.teal)),
         const SizedBox(height: 16),
       ]),
     );
@@ -223,8 +223,7 @@ class _ObjectiveDemoPageState extends State<ObjectiveDemoPage> {
             for (final line in lines)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text(line,
-                    style: const TextStyle(color: AppColors.onSurface)),
+                child: Text(line, style: TextStyle(color: AppColors.onSurface)),
               ),
           ],
         ),

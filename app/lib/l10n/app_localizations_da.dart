@@ -1452,6 +1452,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get todayExternalEventLabel => 'Kalenderbegivenhed';
 
   @override
+  String get blockEventLabel => 'Begivenhed';
+
+  @override
   String get todayExternalEventBusy => 'Optaget';
 
   @override
@@ -1734,7 +1737,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return '$time tilbage';
+    return '$time af planen tilbage';
   }
 
   @override
@@ -2602,4 +2605,144 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Nye planer holder hver indikator på samme tid som din seneste lignende dag. Når en er færdig, tager en anden fra målet dens plads.';
+
+  @override
+  String get settingsTheme => 'Udseende';
+
+  @override
+  String get settingsThemeDark => 'Mørk';
+
+  @override
+  String get settingsThemeLight => 'Lys';
+
+  @override
+  String get settingsContactHint =>
+      'Virker noget ikke, eller har du en idé? Jeg læser hver besked.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Foretrækker du e-mail? Skriv til $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Send med e-mail i stedet';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Ingen e-mailapp fundet. Adressen $email er kopieret.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: feedback';
+
+  @override
+  String get goalTreeTitle => 'Måltræ';
+
+  @override
+  String get goalTreeOpen => 'Se måltræet';
+
+  @override
+  String get goalTreeOpenHint =>
+      'Hvor du er på vej hen, og hvad du allerede har nået';
+
+  @override
+  String get goalTreeStart => 'Start';
+
+  @override
+  String get goalTreeReached => 'Nået';
+
+  @override
+  String get goalTreeHere => 'Du er her';
+
+  @override
+  String get goalTreeAhead => 'Kommer snart';
+
+  @override
+  String get goalTreeLocked => 'Kommer efter det nuværende trin';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Indikator: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done af $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return '$left $unit tilbage';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent % af vejen';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Træk for at flytte, knib for at zoome. Tryk på et trin for at se det.';
+
+  @override
+  String get goalTreeRecenter => 'Gå til hvor du er';
+
+  @override
+  String get goalTreeShowAll => 'Se hele træet';
+
+  @override
+  String get goalTreeNoPath =>
+      'Nogle indikatorer har endnu ingen vej, så deres gren viser kun indikatoren.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Dine indikatorer samles ikke endnu, så hver rod går direkte til målet.';
+
+  @override
+  String get goalTreeGenerate => 'Lav vej';
+
+  @override
+  String get goalTreeGenerated => 'Vejen er lavet';
+
+  @override
+  String get goalTreeRegenerate => 'Lav vejen igen';
+
+  @override
+  String get goalTreeFixHint => 'Passer denne del til dig?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Allerede gjort';
+
+  @override
+  String get goalTreeTooVague => 'For vagt, del det op';
+
+  @override
+  String get goalTreeNotForMe => 'Ikke noget for mig, en anden måde';
+
+  @override
+  String get goalTreeUpdated => 'Træet er opdateret';
+
+  @override
+  String get goalTreeRebuildTitle => 'Del målet op igen?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'AI\'en laver træet igen, så let som muligt, og delene erstatter målets indikatorer. Registrerede fremskridt på dem går tabt.';
+
+  @override
+  String get planGoalsChanged =>
+      'Dine mål er ændret, siden planen blev lavet, så nogle blokke hører til trin, der ikke findes længere.';
+
+  @override
+  String get planGoalsChangedRemake => 'Lav dagens plan igen';
+
+  @override
+  String indicatorBy(String date) {
+    return 'senest $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return '$percent % bagud';
+  }
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -96,6 +97,7 @@ abstract interface class AiProvider {
 final class AnthropicProvider implements AiProvider {
   static const _endpoint = 'https://api.anthropic.com/v1/messages';
   static const _apiVersion = '2023-06-01';
+  static const _thinkingHeadroom = 8000;
 
   final http.Client _client;
   const AnthropicProvider(this._client);
@@ -118,7 +120,9 @@ final class AnthropicProvider implements AiProvider {
       },
       body: jsonEncode({
         'model': model,
-        'max_tokens': maxTokens,
+        // Current models think by default, and thinking counts in this
+        // budget: room on top so the answer itself isn't cut off.
+        'max_tokens': maxTokens + _thinkingHeadroom,
         'system': systemPrompt,
         'messages': [
           {
@@ -148,20 +152,45 @@ final class AnthropicProvider implements AiProvider {
           AIProvider.anthropic, response.statusCode, response.body);
     }
 
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final decoded = decodeJsonObject(AIProvider.anthropic, response.body);
+    // A refused or cut-off answer is not a usable one: say so instead of
+    // failing later on half a JSON.
+    final stop = decoded['stop_reason'];
+    if (stop == 'refusal' || stop == 'max_tokens') {
+      throw AiApiException(
+          AIProvider.anthropic, 0, 'Unusable response: stop_reason $stop');
+    }
     final content = decoded['content'];
     if (content is! List || content.isEmpty) {
       throw const AiApiException(AIProvider.anthropic, 0,
           'Malformed response: empty or missing "content" array');
     }
-    final first = content.first;
-    final text = first is Map ? first['text'] : null;
-    if (text is! String) {
+    // Current models think first, so the answer can follow `thinking`
+    // blocks: join every `text` block, like the server (server/src/ai.js).
+    final text = content
+        .whereType<Map>()
+        .where((b) => b['type'] == 'text' && b['text'] is String)
+        .map((b) => b['text'] as String)
+        .join();
+    if (text.isEmpty) {
       throw const AiApiException(AIProvider.anthropic, 0,
-          'Malformed response: content block missing a "text" field');
+          'Malformed response: no "text" content block');
     }
     return text;
   }
+}
+
+/// [body] decoded as a JSON object, or an [AiApiException] with status 0
+/// ("unexpected format") when it isn't one -- e.g. a captive-portal or proxy
+/// HTML page answered with 200.
+Map<String, dynamic> decodeJsonObject(AIProvider provider, String body) {
+  try {
+    final decoded = jsonDecode(body);
+    if (decoded is Map<String, dynamic>) return decoded;
+  } on FormatException {
+    // Falls through to the exception below.
+  }
+  throw AiApiException(provider, 0, 'Malformed response: not a JSON object');
 }
 
 final class OpenAIProvider implements AiProvider {
@@ -224,13 +253,18 @@ final class OpenAIProvider implements AiProvider {
           AIProvider.openai, response.statusCode, response.body);
     }
 
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final decoded = decodeJsonObject(AIProvider.openai, response.body);
     final choices = decoded['choices'];
     if (choices is! List || choices.isEmpty) {
       throw const AiApiException(AIProvider.openai, 0,
           'Malformed response: empty or missing "choices" array');
     }
     final first = choices.first;
+    final finish = first is Map ? first['finish_reason'] : null;
+    if (finish == 'length' || finish == 'content_filter') {
+      throw AiApiException(
+          AIProvider.openai, 0, 'Unusable response: finish_reason $finish');
+    }
     final message = first is Map ? first['message'] : null;
     final content = message is Map ? message['content'] : null;
     if (content is! String) {
@@ -291,8 +325,8 @@ final class DuaStellaProvider implements AiProvider {
       throw AiApiException(
           AIProvider.anthropic, response.statusCode, response.body);
     }
-    final decoded = jsonDecode(response.body);
-    final text = decoded is Map ? decoded['text'] : null;
+    final decoded = decodeJsonObject(AIProvider.anthropic, response.body);
+    final text = decoded['text'];
     if (text is! String) {
       throw const AiApiException(
           AIProvider.anthropic, 0, 'Malformed response: missing "text" field');
@@ -383,6 +417,12 @@ Future<T> withRetry<T>(
       await Future<void>.delayed(delay);
       delay *= 2;
     } on SocketException {
+      if (giveUp()) rethrow;
+      await Future<void>.delayed(delay);
+      delay *= 2;
+    } on http.ClientException {
+      // A connection dropped mid-request or a failed TLS handshake: as
+      // retryable as a SocketException.
       if (giveUp()) rethrow;
       await Future<void>.delayed(delay);
       delay *= 2;
@@ -801,9 +841,8 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
           start: start,
           end: start + minutes,
           reps: fitReps,
-          description: fitReps == reps
-              ? null
-              : _repTitle(fitReps!, _repLabel(b)),
+          description:
+              fitReps == reps ? null : _repTitle(fitReps!, _repLabel(b)),
         ));
         cursor = start + minutes;
       }
@@ -864,61 +903,115 @@ Return ONLY valid JSON — no markdown, no explanation outside the JSON:
 
   // ── Indicator generation ───────────────────────────────────────────────────
 
-  /// How metrics are made, shared by [_metricSystemPrompt] and
-  /// [_objectivesSystemPrompt] (the free demo's prompt in `server/src/ai.js`
-  /// keeps a shorter version, without start, dose or checkpoint): where the
-  /// user starts, who has already reached the goal, how much practice that
-  /// takes, then the repeatable actions that deliver it. Metrics decide
-  /// whether the user reaches the goal or loses their time.
-  static const _metricMethod = '''
-The metrics are the whole plan: if the user does every repetition, they must
-reach the goal. Do everything in your hand to make that true; never settle
-for a token effort. Build them in four steps:
-1. Starting point: where the user is today, from what they said (a current
-   value, their level, their experience). If they didn't say, assume a
-   beginner. Write it in "start".
-2. Profile: picture someone who has ALREADY reached this goal. List their
-   attributes: the skills, habits, capacity and results that make them
-   different from the user today. Write them in "profile".
-3. Dose: how much deliberate practice closing that gap typically takes,
-   from well-known benchmarks (e.g. hours of study per language level,
-   weekly mileage of a race training plan, study hours per exam). Say it in
-   one sentence with its numbers in "dose", and the total hours in
-   "dose_hours". The metrics' targets × minutes must add up to that dose.
-   If it doesn't fit in the time the user has before the deadline, keep the
-   dose anyway and say so in "warning" (e.g. which deadline would work);
-   never shrink the work to make it look easy. Otherwise "warning" is "".
-4. Metrics: every profile attribute is built by at least one metric, and
-   each metric must be:
-   - one concrete action that the user can start without thinking ("Easy 5
-     km run", not "Improve endurance"; "20 flashcards", not "Study
-     vocabulary"), using the methods that work best for this kind of goal
-     (spaced repetition, past exam papers, deliberate practice on weak
-     points, real use of the skill...);
-   - simple to follow through: one repetition is the same small action
-     every time, done in one sitting, with nothing to plan or decide on the
-     day. When the work must get harder, make the harder stage its own
-     metric ("Easy 5 km run", then "Easy 10 km run");
-   - countable: one repetition is one unit, and the target says how many
-     until the deadline;
-   - directly causal: doing every repetition makes the goal very likely. No
-     vague, decorative, "track your progress", "think about" or "review
-     your goals" metrics; the checkpoint below is the only test allowed.
-   Include exactly one checkpoint metric ("checkpoint": true) that tests
-   the goal itself at regular intervals (a mock exam, a timed run, a real
-   conversation, a weigh-in), so a plan that isn't working shows up early.
-   Each metric's "name" is that action, the only text the user sees, read at
-   a glance like a to-do: 2 to 4 words, at most 30 characters ("Easy 5 km
-   run", "20 flashcards", "Install one window").
-learning_rate: how much quicker a repetition gets with practice, as the
-exponent b of the power law of practice (repetition n takes
-minutes_per_unit × n^-b; minutes_per_unit is the FIRST repetition's time).
-0 when the time is fixed by nature (timed sessions such as "run 30 min",
-habits, sleep) or the action gets harder on purpose as it progresses; 0.1–0.2
-for varied tasks of one kind (new lessons, new texts); 0.2–0.4 for the same
-task repeated (the same kind of problem, drill or form). Count the faster
-repetitions when you size the targets for the dose.
+  /// Goals get their indicators in short phases (multi-phase prompting),
+  /// with code checking each answer:
+  /// 1. Breakdown ([_breakDown]): the goal is split into smaller parts, and
+  ///    each part that can't be started right now is split again, one short
+  ///    call per part, until every part at the bottom can.
+  /// 2. Indicators ([_indicatorsSystemPrompt]): one per bottom part, done
+  ///    once or repeated. The hours come from here. If an answer counts
+  ///    time, has reps over 2 hours or repeats names ([_metricProblems]),
+  ///    phase 2 is asked once more.
+  /// With several goals, each goal runs on its own, in parallel. The free
+  /// demo's prompt in `server/src/ai.js` keeps a one-phase version.
+  static const _achievementRule = '''
+An achievement is a result someone could check, with a number or a clear
+test: "You solve 1800-rated puzzles", "You know the 100 irregular verbs",
+"You run 10 km in under 60 min", "You pass a mock exam with 70%". Never a
+feeling or a vague skill ("you understand X deeply", "you play with
+confidence"), never an action to do, never a time spent, never a period
+passed ("Week 3 done", "Semester 1 passed") unless the goal itself demands
+that period (a 30-day streak, a course that must be passed by term).''';
+
+  static const _indicatorsSystemPrompt = '''
+You are a coach. You get a goal and its path tree: branches, each with its
+achievements. For EACH branch, in order, give the one repeatable action
+that reaches its achievements. Return ONLY this JSON:
+{"dose": "", "warning": "", "metrics": [{"branch": 0, "name": "", "unit": "", "per_week": 0, "each": 0, "target": 0, "minutes_per_unit": 0, "once_per_day": false, "learning_rate": 0, "milestones": [{"at": 0, "title": ""}]}]}
+- name: the action, 2 to 4 words, at most 30 characters, startable without
+  thinking ("Solve 10 puzzles", "Easy 5 km run"). Every name different,
+  saying what its branch covers ("Study year-1 subjects").
+- unit: what one repetition produces: content learnt or a result (a
+  puzzle, a chapter, an analysed game, a km, 10 words). Never hours,
+  minutes, sessions or days. As small and easy as it can be: one takes a
+  typical person minutes, never over 2 hours; a subject, a course or a
+  book counts by its topics or chapters, never whole.
+- target and minutes_per_unit: what a typical person really needs to reach
+  the branch's last achievement, and what one unit takes them at the start.
+- per_week and each: only for practice with no fixed amount, kept up
+  until the deadline (km run, puzzles, games played, posts, messages):
+  how many times a week a typical person does it, and how many units
+  each time, on average over the whole way (a weekly long run growing
+  from 10 to 30 km: per_week 1, each 20; two analysed games a week:
+  per_week 2, each 1). The app works out the target from them. 0 and 0
+  when the amount is fixed by what there is to do (chapters in the book,
+  grammar points of the level, m² of wall, tasks to hand in): then the
+  target is that amount. 0 and 0 too for something done one time or a
+  daily habit.
+- milestones: one per achievement, the title exactly as given, "at"
+  ascending, the last one equal to target.
+- once_per_day: true only for daily habits (then target = days).
+- a branch with "once": true is done one time: target 1, the unit is what
+  it leaves done ("problem bank found"). If it takes over 2 hours, count
+  its pieces instead (m² tiled, walls built, circuits wired, units
+  written): target = how many pieces.
+- a branch's "minutes" is a guess of the whole job: target ×
+  minutes_per_unit comes close to it.
+- learning_rate: 0 for fixed-time actions or habits, 0.1–0.2 for varied
+  tasks, 0.2–0.4 for the same task repeated.
+- dose: one sentence with the total hours all this takes a typical person.
+- warning: if that doesn't fit in the user's time before the deadline, say
+  so and which deadline would; never shrink the work. Otherwise "".
+Use plain, everyday words anyone understands; no jargon or rare words
+("syllabus", "curriculum", "modules"): say "topics", "subjects", "lessons".
+Write the texts in the language the LANGUAGE line names.
 ''';
+
+  /// Units that count time rather than what gets done, in the app's
+  /// languages: hours, minutes, sessions, days.
+  static final _timeUnit = RegExp(
+    r'(^|[^\p{L}])('
+    r'h|hrs?|hours?|mins?|minutes?|sessions?|days?|weeks?|months?|'
+    r'horas?|minutos?|sesi[oó]n|sesiones|d[ií]as?|semanas?|meses|'
+    r'semaines?|mois|wochen?|monate?|settiman[ae]|mesi|'
+    r'heures?|s[ée]ances?|jours?|stunden?|minuten?|sitzungen?|tage?|'
+    r'ore|minuti|sessioni|giorni|uur|uren|sessies?|dagen|'
+    r'timmar|timme|minuter|dagar|timer|minutter|dage|'
+    r'tuntia?|minuuttia?|godzin[ay]?|minut[ya]?|sesj[ae]|dni|'
+    r'hodin[ay]?|óra|perc|nap'
+    r')($|[^\p{L}])',
+    caseSensitive: false,
+    unicode: true,
+  );
+
+  /// Words naming a period of time passed (semester, year, month, week,
+  /// day) in the app's languages: a join or milestone titled by one is
+  /// asked again (see [namesPeriod]).
+  static final _timePeriod = RegExp(
+    r'(^|[^\p{L}])('
+    r'semesters?|terms?|quarters?|years?|months?|weeks?|days?|'
+    r'semestres?|trimestres?|cuatrimestres?|a[ñn]os?|mes(es)?|semanas?|d[ií]as?|'
+    r'ann[ée]es?|mois|semaines?|jours?|'
+    r'semestern?|quartale?|jahre?s?|monate?s?|wochen?|tage?s?|'
+    r'anni|anno|mesi|mese|settiman[ae]|giorni|giorno|'
+    r'm[êe]s|meses|'
+    r'jaar|jaren|maanden?|weken|kwartaal|dagen|'
+    r'terminer?|[åa]r|m[åa]nad(er)?|veckor?|dagar|'
+    r'semestr[ay]?|rok|lat|miesi[ąa]c[ey]?|tygodni[ea]?|dni'
+    r')($|[^\p{L}])',
+    caseSensitive: false,
+    unicode: true,
+  );
+
+  /// Whether [title] names a period of time rather than what is achieved.
+  @visibleForTesting
+  static bool namesPeriod(String title) => _timePeriod.hasMatch(title);
+
+  /// Whether metric map [m] counts time (see [_timeUnit]). A daily habit
+  /// counting days is fine.
+  static bool _countsTime(Map<String, dynamic> m) =>
+      m['once_per_day'] != true &&
+      _timeUnit.hasMatch(m['unit']?.toString() ?? '');
 
   /// What the AI knows about the user for metrics: where they start, the
   /// time they have and the goals already planned.
@@ -939,10 +1032,11 @@ repetitions when you size the targets for the dose.
     ].join('\n');
   }
 
-  /// Holds the AI to its own dose (see [_metricMethod]): a daily habit's
-  /// target becomes the days until the deadline, and when the other
-  /// metrics add up to less than 80% of `dose_hours`, their targets
-  /// (not the checkpoint's) grow until they reach it. Work is counted on
+  /// A daily habit's target becomes the days until the deadline. When a
+  /// dose in hours is given and the other metrics add up to less than 80%
+  /// of it, their targets (not the checkpoint's) grow until they reach it.
+  /// The breakdown generation passes no dose: its work is what the parts
+  /// take (see [_breakDown]). Work is counted on
   /// the practice curve (`learning_rate`, see [Metric.learningRate]), which
   /// is also clamped here to 0–0.5.
   @visibleForTesting
@@ -964,8 +1058,24 @@ repetitions when you size the targets for the dose.
           timePerAction: ((m['minutes_per_unit'] as num?) ?? 30).toDouble(),
           learningRate: m['learning_rate'] as double,
         ).minutesForReps(0, targetOf(m));
+    // Milestones keep their place along the branch when a target changes.
+    final asked = [for (final m in metrics) targetOf(m)];
+    void moveMilestones() {
+      for (final (i, m) in metrics.indexed) {
+        final list = m['milestones'];
+        if (list is! List<Milestone> || asked[i] <= 0) continue;
+        final factor = targetOf(m) / asked[i];
+        if (factor == 1) continue;
+        m['milestones'] = Milestone.listFrom(
+            [for (final s in list) s.scaled(factor).toJson()],
+            target: targetOf(m));
+      }
+    }
+
     for (final m in metrics) {
-      if (m['once_per_day'] == true && daysLeft > 0) m['target'] = daysLeft;
+      // A part with its own, earlier date (see _metricsFor) runs until then.
+      final days = m['days'] is int ? m['days'] as int : daysLeft;
+      if (m['once_per_day'] == true && days > 0) m['target'] = days;
     }
     final dose = doseHours is num ? doseHours * 60.0 : 0.0;
     final scalable = [
@@ -980,55 +1090,17 @@ repetitions when you size the targets for the dose.
             .where((m) => !scalable.contains(m))
             .fold(0.0, (s, m) => s + workOf(m));
     double have() => scalable.fold(0.0, (s, m) => s + workOf(m));
-    if (scalable.isEmpty || need <= 0 || have() >= 0.8 * need) return;
-    // Faster reps make the work grow slower than the targets: a few rounds.
-    for (var round = 0; round < 8 && have() < need - 1; round++) {
-      final factor = need / have();
-      for (final m in scalable) {
-        m['target'] = (targetOf(m) * factor).ceil();
+    if (scalable.isNotEmpty && need > 0 && have() < 0.8 * need) {
+      // Faster reps make the work grow slower than the targets: a few rounds.
+      for (var round = 0; round < 8 && have() < need - 1; round++) {
+        final factor = need / have();
+        for (final m in scalable) {
+          m['target'] = (targetOf(m) * factor).ceil();
+        }
       }
     }
+    moveMilestones();
   }
-
-  static const _metricSystemPrompt = '''
-You are a life-coach assistant. Given a life goal, suggest 2–5 metrics that
-make achieving that goal inevitable if completed.
-
-$_metricMethod
-If the metrics can only be done in order (each one needs the previous one
-finished first, e.g. learn to float → kick → swim laps), set "sequential" to
-true and list them in that order. Otherwise set it to false.
-
-Return ONLY valid JSON, no markdown:
-{
-  "start": "Where the user starts",
-  "profile": ["Attribute of someone who already reached it", "..."],
-  "dose": "Going from A to B usually takes about N hours of ...",
-  "dose_hours": 120,
-  "warning": "",
-  "sequential": false,
-  "metrics": [
-    {
-      "builds": "Which profile attribute it builds",
-      "name": "Short name for the metric",
-      "unit": "problems|books|sessions|hours|km…",
-      "target": 10000,
-      "minutes_per_unit": 3,
-      "once_per_day": false,
-      "checkpoint": false,
-      "learning_rate": 0.3
-    }
-  ]
-}
-
-minutes_per_unit is how many minutes of focused work yield one unit of progress.
-once_per_day: true when doing it more than once on the same day makes no
-sense (a daily habit such as "drink 2 l of water", "take the vitamins",
-"sleep 8 hours"); its target is then the number of days.
-Write start, profile, dose, warning, name and unit in
-the language the user prompt's LANGUAGE line names; keep JSON keys in
-English.
-''';
 
   /// Returns raw metric maps with keys:
   /// name, unit, target, minutes_per_unit.
@@ -1290,16 +1362,18 @@ Rules:
       minActivation: activation,
       postActions: [
         for (final a in actions is List ? actions : const [])
-          if (a is Map && (a['description']?.toString().trim() ?? '').isNotEmpty)
+          if (a is Map &&
+              (a['description']?.toString().trim() ?? '').isNotEmpty)
             PostEventAction(
               eventId: 0,
               description: a['description'].toString().trim(),
               deadlineHours: switch (a['deadline_hours']) {
-                final num h when h > 0 && h <= _maxDeadlineHours => h.toDouble(),
+                final num h when h > 0 && h <= _maxDeadlineHours =>
+                  h.toDouble(),
                 _ => 24,
               },
-              actionType:
-                  ActionType.fromString(a['action_type']?.toString() ?? 'admin'),
+              actionType: ActionType.fromString(
+                  a['action_type']?.toString() ?? 'admin'),
             ),
       ],
     );
@@ -1320,46 +1394,1309 @@ Rules:
     List<String> otherGoals = const [],
   }) async {
     final daysUntil = objectiveDeadline.difference(DateTime.now()).inDays;
-    final prompt = '''
+    final language = aiLanguageInstruction(aiLanguage(locale));
+    final goal = '''
 Goal: $objectiveName
 Description: ${objectiveDescription.isEmpty ? 'None provided' : objectiveDescription}
 Target: $objectiveGoal $objectiveUnit
 Deadline: ${objectiveDeadline.toIso8601String().substring(0, 10)} ($daysUntil days from now)
-${_metricContext(startingPoint: startingPoint, spareMinutesPerDay: spareMinutesPerDay, otherGoals: otherGoals)}
+${_metricContext(startingPoint: startingPoint, spareMinutesPerDay: spareMinutesPerDay, otherGoals: otherGoals)}''';
 
-Suggest metrics that make this goal inevitable.
+    // Phase 1: the goal broken down until each part can be started now.
+    final leaves = await _breakDown(cfg, goal, objectiveName, language);
+    // Phase 2: one indicator per part, sized by what it takes.
+    final r = await _metricsFor(cfg, goal, _leafBranches(leaves), language,
+        daysLeft: daysUntil);
+    _withGroups(r.metrics, leaves);
+    // No dose to scale to: the work is what the tree takes (a daily habit
+    // still runs every day until the deadline).
+    applyDose(r.metrics, null, daysUntil);
+    return [
+      for (final m in r.metrics)
+        _splitLongRepMap(m
+          // The breakdown has no order: every part can be worked on.
+          ..['sequential'] = false
+          ..['max_reps_per_day'] = m['once_per_day'] == true ? 1.0 : null
+          // How long it takes, and whether it fits, shown with them.
+          ..['dose'] = r.dose
+          ..['warning'] = r.warning),
+    ];
+  }
+
+  /// One call to the AI, retried (see [_callWithRetry]). Tests override it
+  /// to answer each phase in turn.
+  @protected
+  @visibleForTesting
+  Future<String> callModel(UserConfig cfg, String prompt,
+          {required String systemPrompt, required int maxTokens}) =>
+      _callWithRetry(cfg, prompt,
+          systemPrompt: systemPrompt, maxTokens: maxTokens);
+
+  /// Asks [callModel] and reads its answer as a JSON object, returned with
+  /// the raw text (for [AiParseException]s further on).
+  Future<(Map<String, dynamic>, String)> _askJson(
+    UserConfig cfg,
+    String prompt, {
+    required String systemPrompt,
+    required int maxTokens,
+    required String what,
+  }) async {
+    final raw = await callModel(cfg, prompt,
+        systemPrompt: systemPrompt, maxTokens: maxTokens);
+    final Object? data;
+    try {
+      data = jsonDecode(_stripMarkdownFences(raw));
+    } catch (e) {
+      throw AiParseException('Invalid JSON in $what response', raw);
+    }
+    if (data is! Map<String, dynamic>) {
+      throw AiParseException('The $what response is not a JSON object', raw);
+    }
+    return (data, raw);
+  }
+
+  /// One step of [_breakDown]: whether a part can be started right now, and
+  /// if not, the smaller parts it splits into.
+  static const _splitSystemPrompt = '''
+You are a coach. You get a goal and one part of the way to it. Answer one
+question: HOW is this part achieved? Give the 2 to 4 things that, once
+done, achieve it, the simplest way you know. Each names what it is about
+("Solve past exams of Logic", not "Solve past exams").
+Stop when no "how" is needed: someone could start it today knowing what
+to do. A practice done again and again (solve problems, learn words,
+run) or a job of many alike pieces (chapters, walls) stops there: its
+count takes care of the rest; never split it into topics, pieces or
+steps of progress. A one-time task of under an hour stops there too.
+Rules:
+- If the user listed the parts (subjects, phases, steps), use theirs,
+  one each, in their order.
+- One way only: never two methods for the same thing.
+- For a skill, a level or an exam, the learning and practice itself,
+  never only signing up, choosing or testing.
+- Never planning, reminders or keeping track (the app does that), small
+  paperwork (booking, paying, handing in) or things that come by
+  themselves on the day.
+- Never a period of time ("Week 1"), never a repeat of another part.
+Return ONLY one of these JSON:
+{"minutes": 0, "once": false, "actionable": true}
+{"minutes": 0, "once": false, "actionable": false, "parts": ["", ""], "from_list": false, "by": {}, "needs": {}}
+- minutes: how long the whole part takes a typical person, start to end.
+- once: true for something done one time (find a book of solved problems,
+  sign up for the exam), false for something done again and again (solve
+  problems, learn words).
+- actionable: true when no "how" is needed.
+- parts: the answer to "how", 2 to 4 (up to 8 when they are the user's
+  own list), each 2 to 6 words saying what to get or do.
+- from_list: true when the parts are the user's own list.
+- by: only for a part that must be done before the goal's deadline,
+  because the user's words say so or put it in an earlier period
+  (first-semester subjects, whose exams come before the second
+  semester's): {"part": "YYYY-MM-DD"}, that part's date. {} otherwise.
+- needs: only when splitting the goal itself, for a part that can't start
+  until other parts are done: {"part": ["part it waits for"]} (walls wait
+  for the roof insulation; the kitchen for the walls and the wiring).
+  Only what it really needs: parts that can be done side by side wait for
+  nothing, even when the user listed an order. {} otherwise.
+Use plain, everyday words anyone understands; no jargon or rare words
+("syllabus", "curriculum", "modules"): say "topics", "subjects", "lessons".
+Write the parts in the language the LANGUAGE line names.
+''';
+
+  /// How deep the breakdown goes, and how many parts it ends in at most:
+  /// guards so a runaway answer can't flood the tree, not design limits.
+  static const _maxBreakdownDepth = 5;
+  // 32: a list of eight items (eight subjects) split in four each still
+  // fits; at 24, six subjects of four filled it, and one part more left
+  // the last subject whole.
+  static const _maxLeaves = 32;
+
+  /// Parts one split may give: 2–4 normally, up to 8 when they are the
+  /// user's own list (six subjects, six phases of works).
+  static const _maxParts = 8;
+
+  /// A one-time job the AI says takes this long or less is never split.
+  static const _maxOneTimeMinutes = 60;
+
+  /// A part's title for spotting the same part twice in a tree.
+  static String _partKey(String title) => title
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), ' ')
+      .trim();
+
+  /// The goal broken down, as the user asked: a part that can't be started
+  /// right now is split into smaller parts, and those again, until every
+  /// part at the bottom can (or a guard stops it). One short call per part,
+  /// the parts of a level in parallel. Returns the bottom parts, each with
+  /// whether it is done once and the parts above it, from the goal down
+  /// (the goal itself left out). A part whose call fails stays as it is;
+  /// only a failure on the first one throws.
+  ///
+  /// With [start], only that part is broken down (the tree's "Too vague"
+  /// and "Not for me"); with [forceSplit] it is split even if the AI would
+  /// call it doable.
+  Future<List<BreakdownLeaf>> _breakDown(
+      UserConfig cfg, String goal, String goalName, String language,
+      {BreakdownLeaf? start, bool forceSplit = false}) async {
+    final leaves = <BreakdownLeaf>[];
+    final isGoal = start == null;
+    var level = <BreakdownLeaf>[
+      start ??
+          (
+            title: goalName,
+            once: false,
+            minutes: null,
+            above: const <String>[],
+            by: null,
+            needs: const <String>[]
+          )
+    ];
+    // Every part in the tree so far: a part the AI names again elsewhere
+    // ("Find the six subject names" under two parents) is left out.
+    final used = <String>{
+      _partKey(goalName),
+      for (final n in level) ...[
+        _partKey(n.title),
+        for (final a in n.above) _partKey(a),
+      ],
+    };
+    // The same parts as written, shown to each split call so branches
+    // split side by side don't repeat each other.
+    final named = <String>[];
+    // Each part's place among its parent's parts, to give the bottom parts
+    // back in the tree's order (first branch to the bottom, then the next):
+    // the levels are asked in turn, so they come out level by level.
+    final rank = <String, int>{};
+    // Parents whose parts are the user's own list (their subjects, jobs).
+    final lists = <String>{};
+    // Parts given to items of such a list: alike items split alike ("Study
+    // the topics" under every subject), so these are no repeats there.
+    final mateParts = <String>{};
+    String pathKey(BreakdownLeaf n) => [...n.above, n.title].join('\u0001');
+    String parentKey(BreakdownLeaf n) => n.above.join('\u0001');
+    bool isListItem(BreakdownLeaf n) => lists.contains(parentKey(n));
+    // Whether [p], a part of [n], is already in the tree. Dropping a list
+    // item's parts because a mate has the same ones left the last subject
+    // with fewer than two, so it stayed whole: "Pass the subject" as one
+    // 2-hour task.
+    bool repeats(BreakdownLeaf n, String p) {
+      final k = _partKey(p);
+      return used.contains(k) && !(isListItem(n) && mateParts.contains(k));
+    }
+
+    List<String> othersFor(BreakdownLeaf n) => [
+          for (final t in named)
+            if (t != n.title && !n.above.contains(t)) t
+        ];
+    for (var depth = 0; level.isNotEmpty; depth++) {
+      final answers = depth == _maxBreakdownDepth
+          ? List<_Split?>.filled(level.length, null)
+          : await Future.wait([
+              for (final n in level)
+                _split(cfg, goal, n, language,
+                    isGoal: isGoal && depth == 0,
+                    first: depth == 0,
+                    forceSplit: forceSplit && depth == 0,
+                    others: othersFor(n)),
+            ]);
+      // The goal's parts must be the user's own list when they wrote one
+      // (their subjects, their jobs); the AI sometimes says so and still
+      // gives its own ("Study the topics", "Pass the exams"). Asked once
+      // more with the list spelled out; kept if it then uses more of it.
+      final list = userList(goal);
+      if (isGoal && depth == 0 && list.length >= 2) {
+        final before = listItemsUsed(list, answers.first?.parts ?? const []);
+        if (before * 2 < list.length) {
+          try {
+            final again = await _split(cfg, goal, level.first, language,
+                isGoal: true,
+                first: false,
+                forceSplit: true,
+                splitNote: 'The user listed the parts themselves: '
+                    '${jsonEncode(list.take(_maxParts).toList())}. Use '
+                    'theirs, one part each, in their order, with '
+                    '"from_list": true.',
+                others: const []);
+            if (again != null &&
+                listItemsUsed(list, again.parts) > before &&
+                again.parts.length >= 2) {
+              answers[0] = again;
+            }
+          } catch (e) {
+            debugPrint('AiService: asking for the user\'s list failed: $e');
+          }
+        }
+      }
+      bool splits(BreakdownLeaf n, _Split? a) =>
+          a != null && a.parts.where((p) => !repeats(n, p)).length >= 2;
+      // Parts of one list of the user's are broken down alike: when some
+      // split and others came back whole, those are asked again, told to
+      // split like the others (a subject left as "363 problems" next to
+      // subjects with lessons and past exams).
+      if (depth > 0 && depth < _maxBreakdownDepth) {
+        final redo = <int>[];
+        for (final (i, n) in level.indexed) {
+          if (!isListItem(n) || splits(n, answers[i])) continue;
+          final a = answers[i];
+          final short = a != null &&
+              a.once &&
+              a.minutes != null &&
+              a.minutes! <= _maxOneTimeMinutes;
+          final siblingSplits = [
+            for (final (k, m) in level.indexed)
+              if (k != i &&
+                  parentKey(m) == parentKey(n) &&
+                  splits(m, answers[k]))
+                k
+          ];
+          if (!short && siblingSplits.isNotEmpty) redo.add(i);
+        }
+        if (redo.isNotEmpty) {
+          final again = await Future.wait([
+            for (final i in redo)
+              () {
+                final sibling = level.indexed.firstWhere((e) =>
+                    e.$1 != i &&
+                    parentKey(e.$2) == parentKey(level[i]) &&
+                    splits(e.$2, answers[e.$1]));
+                return _split(cfg, goal, level[i], language,
+                    isGoal: false,
+                    first: false,
+                    forceSplit: true,
+                    splitNote: 'It is one of a list of alike parts, and '
+                        '"${sibling.$2.title}" was split into '
+                        '${jsonEncode(answers[sibling.$1]!.parts)}: split '
+                        'this one the same way.',
+                    others: othersFor(level[i]));
+              }(),
+          ]);
+          for (final (k, i) in redo.indexed) {
+            if (splits(level[i], again[k])) answers[i] = again[k];
+          }
+        }
+      }
+      final next = <BreakdownLeaf>[];
+      for (final (i, n) in level.indexed) {
+        final a = answers[i];
+        final parts = [
+          for (final p in a?.parts ?? const <String>[])
+            if (!repeats(n, p)) p
+        ];
+        final laterAtLeast = level.length - i - 1;
+        final fits =
+            leaves.length + next.length + parts.length + laterAtLeast <=
+                _maxLeaves;
+        if (parts.length < 2 || !fits) {
+          leaves.add((
+            title: n.title,
+            once: a?.once ?? false,
+            minutes: a?.minutes,
+            above: n.above,
+            by: n.by,
+            needs: n.needs
+          ));
+          continue;
+        }
+        final above =
+            isGoal && depth == 0 ? const <String>[] : [...n.above, n.title];
+        // The user's list, whether or not the AI said so: the goal's parts
+        // naming most of the items the user wrote.
+        final ownList = isGoal &&
+            depth == 0 &&
+            list.length >= 2 &&
+            listItemsUsed(list, parts) * 2 >= list.length;
+        if (a!.fromUser || ownList) lists.add(above.join('\u0001'));
+        for (final (k, p) in parts.indexed) {
+          used.add(_partKey(p));
+          if (isListItem(n)) mateParts.add(_partKey(p));
+          named.add(p);
+          final child = (
+            title: p,
+            once: false,
+            minutes: null,
+            above: above,
+            // A date of its own, or its parent's.
+            by: a.by[p] ?? n.by,
+            // Right under the goal: the branches it waits for; deeper, its
+            // branch's.
+            needs: isGoal && depth == 0 ? a.needs[p] ?? const [] : n.needs
+          );
+          rank[pathKey(child)] = k;
+          next.add(child);
+        }
+      }
+      level = next;
+    }
+    final ordered = treeOrder(leaves, (path) => rank[path.join('\u0001')]);
+    return isGoal ? await _withoutRepeats(cfg, goal, ordered) : ordered;
+  }
+
+  static final _listLine =
+      RegExp(r'^\s*(?:[-*•·]|\d{1,2}[.)º])\s+(.+)$', multiLine: true);
+  static final _headingLine =
+      RegExp(r'^\s*([^\n:-][^\n:]{1,40}):\s*$', multiLine: true);
+
+  /// The items of a list the user wrote in [text] ("- Lógica (6 ECTS)",
+  /// "1. Make the hole"), without "Field: value" lines ("- Goal: 2000
+  /// Elo", "- Deadline: [date]"), which describe the goal rather than
+  /// part it. Empty when there is no such list.
+  @visibleForTesting
+  static List<String> userList(String text) => [
+        for (final m in _listLine.allMatches(text))
+          if (!RegExp(r'^[^:]{1,25}:').hasMatch(m.group(1)!.trim()))
+            m.group(1)!.trim()
+      ];
+
+  /// The headings over the user's list in [text] ("1er cuatrimestre:"):
+  /// often periods, whose parts are due one after another.
+  @visibleForTesting
+  static List<String> listHeadings(String text) => [
+        for (final m in _headingLine.allMatches(text))
+          // The app's own line before the user's words.
+          if (m.group(1)!.trim() != 'The user wrote') m.group(1)!.trim()
+      ];
+
+  /// Deadlines for [metrics] whose branches wait for others
+  /// ([Metric.needs]): each branch is due as late as it can be while what
+  /// waits for it still has its share of the time before [deadline]. The
+  /// work (minutes) along the longest chain of waiting branches fills the
+  /// whole time from [today]; a branch nothing waits for is due at
+  /// [deadline]. A task's own, earlier date stays. Waits in a circle are
+  /// ignored.
+  @visibleForTesting
+  static List<Metric> needsDeadlines(
+      DateTime today, DateTime deadline, List<Metric> metrics) {
+    String key(String t) => Metric.branchKey(t);
+    final work = <String, double>{};
+    final needs = <String, Set<String>>{};
+    for (final m in metrics) {
+      final b = key(m.branch);
+      final w = m.minutesForReps(0, m.target);
+      work[b] = (work[b] ?? 0) + (w.isFinite && w > 0 ? w : 0);
+      for (final n in m.needs) {
+        if (key(n) != b) (needs[b] ??= {}).add(key(n));
+      }
+    }
+    for (final e in needs.entries) {
+      e.value.removeWhere((n) => !work.containsKey(n));
+    }
+    // Earliest finish along the chain: own work after what it waits for.
+    final finish = <String, double>{};
+    double finishOf(String b, Set<String> seen) {
+      if (finish[b] case final f?) return f;
+      if (!seen.add(b)) return 0; // a circle: stop
+      var start = 0.0;
+      for (final n in needs[b] ?? const <String>{}) {
+        final f = finishOf(n, seen);
+        if (f > start) start = f;
+      }
+      seen.remove(b);
+      return finish[b] = start + (work[b] ?? 0);
+    }
+
+    final total =
+        work.keys.fold(0.0, (a, b) => math.max(a, finishOf(b, <String>{})));
+    // Latest finish: the goal's end, or before what waits for it starts.
+    final latest = <String, double>{};
+    double latestOf(String b, Set<String> seen) {
+      if (latest[b] case final l?) return l;
+      if (!seen.add(b)) return total;
+      var end = total;
+      for (final e in needs.entries) {
+        if (!e.value.contains(b)) continue;
+        final l = latestOf(e.key, seen) - (work[e.key] ?? 0);
+        if (l < end) end = l;
+      }
+      seen.remove(b);
+      return latest[b] = end;
+    }
+
+    final from = DateTime(today.year, today.month, today.day);
+    final days = deadline.difference(from).inDays;
+    return [
+      for (final m in metrics)
+        () {
+          final share = total <= 0
+              ? 1.0
+              : (latestOf(key(m.branch), <String>{}) / total).clamp(0.0, 1.0);
+          var due = from.add(Duration(days: (days * share).round()));
+          if (due.isAfter(deadline)) due = deadline;
+          // Its own date (the user's "course in January") stays.
+          if (m.deadline.isBefore(deadline) && m.deadline.isBefore(due)) {
+            due = m.deadline;
+          }
+          return m.copyWith(deadline: due);
+        }(),
+    ];
+  }
+
+  /// The split's `needs` ({"part": ["part it waits for"]}) cleaned: only
+  /// names among [parts] (matched as [_partKey], kept as written in
+  /// [parts]), never a part waiting for itself. Links that run in a circle
+  /// (A waits for B, B for A) would lock both for ever: then none is kept,
+  /// and the goal works as if nothing waited.
+  @visibleForTesting
+  static Map<String, List<String>> needsFrom(Object? raw, List<String> parts) {
+    if (raw is! Map || parts.length < 2) return const {};
+    final byKey = {for (final p in parts) _partKey(p): p};
+    final out = <String, List<String>>{};
+    for (final e in raw.entries) {
+      final part = byKey[_partKey(e.key.toString())];
+      final list = e.value is List ? e.value as List : [e.value];
+      if (part == null) continue;
+      final firsts = <String>[
+        for (final n in list)
+          if (byKey[_partKey(n.toString())] case final f?)
+            if (f != part) f
+      ].toSet().toList();
+      if (firsts.isNotEmpty) out[part] = firsts;
+    }
+    final state = <String, int>{};
+    bool circle(String k) {
+      if (state[k] == 1) return true;
+      if (state[k] == 2) return false;
+      state[k] = 1;
+      for (final n in out[k] ?? const <String>[]) {
+        if (circle(n)) return true;
+      }
+      state[k] = 2;
+      return false;
+    }
+
+    return out.keys.any(circle) ? const {} : out;
+  }
+
+  /// How many of the user's [list] items some of [parts] names: they share
+  /// a word of 4 letters or more ("Lógica y Estructuras Discretas" and
+  /// "Aprobar Lógica").
+  @visibleForTesting
+  static int listItemsUsed(List<String> list, List<String> parts) {
+    Set<String> words(String s) => {
+          for (final w in _partKey(s).split(' '))
+            if (w.length >= 4 && !RegExp(r'^\d+$').hasMatch(w)) w
+        };
+    final partWords = parts.map(words).toList();
+    return list
+        .where((item) =>
+            partWords.any((p) => p.intersection(words(item)).isNotEmpty))
+        .length;
+  }
+
+  /// [leaves] in the tree's order: by the place of each part on their way
+  /// down ([rankOf] a path from the top, null when unknown: kept last),
+  /// first branch to the bottom, then the next.
+  @visibleForTesting
+  static List<BreakdownLeaf> treeOrder(
+      List<BreakdownLeaf> leaves, int? Function(List<String> path) rankOf) {
+    List<int> key(BreakdownLeaf l) {
+      final path = [...l.above, l.title];
+      return [
+        for (var k = 1; k <= path.length; k++)
+          rankOf(path.sublist(0, k)) ?? 1 << 20
+      ];
+    }
+
+    final keys = {for (final l in leaves) l: key(l)};
+    final indexed = leaves.indexed.toList()
+      ..sort((x, y) {
+        final a = keys[x.$2]!, b = keys[y.$2]!;
+        for (var k = 0; k < a.length && k < b.length; k++) {
+          if (a[k] != b[k]) return a[k].compareTo(b[k]);
+        }
+        if (a.length != b.length) return a.length.compareTo(b.length);
+        return x.$1.compareTo(y.$1);
+      });
+    return [for (final e in indexed) e.$2];
+  }
+
+  /// The last check of a whole breakdown: the AI sees all bottom parts at
+  /// once, which no split call does, and names repeats and busywork.
+  static const _reviewSystemPrompt = '''
+You are a coach. You get a goal and the numbered parts at the bottom of
+its plan, each with the parts above it. Find the parts to remove: a part
+that says the same as another one in other words (keep the clearest),
+and a part that doesn't move the user towards the goal (planning the
+days, timetables, keeping track, reminders, getting somewhere, checking a
+time or a room), or is small paperwork done in minutes when its time
+comes (booking or paying for an exam, comparing fees or dates, choosing a
+test centre, reading instructions, handing in or submitting something).
+The same part under different parts above (one for each subject of a
+list) is not a repeat. Keep everything else. Return ONLY this JSON:
+{"remove": [0]}
+- remove: the numbers of the parts to remove, [] for none.
+''';
+
+  /// [leaves] without the parts the review call ([_reviewSystemPrompt])
+  /// names as repeats or busywork. A failed call, or one that would remove
+  /// half the parts or more, keeps them all.
+  Future<List<BreakdownLeaf>> _withoutRepeats(
+      UserConfig cfg, String goal, List<BreakdownLeaf> leaves) async {
+    if (leaves.length < 4) return leaves;
+    final list = [
+      for (final (i, l) in leaves.indexed)
+        '${i + 1}. ${[...l.above, l.title].join(' > ')}'
+    ].join('\n');
+    try {
+      final (j, _) = await _askJson(cfg, '$goal\nParts:\n$list',
+          systemPrompt: _reviewSystemPrompt, maxTokens: 256, what: 'review');
+      final raw = j['remove'];
+      final remove = {
+        for (final n in raw is List ? raw : const [])
+          if (n is num) n.toInt() - 1
+      };
+      final kept = [
+        for (final (i, l) in leaves.indexed)
+          if (!remove.contains(i)) l
+      ];
+      if (kept.length * 2 <= leaves.length) return leaves;
+      return withoutLoneJoins(kept);
+    } catch (e) {
+      debugPrint('AiService: the breakdown review failed: $e');
+      return leaves;
+    }
+  }
+
+  /// [leaves] with every join left holding a single part taken out of
+  /// their way down, so the part hangs straight from the join above.
+  @visibleForTesting
+  static List<BreakdownLeaf> withoutLoneJoins(List<BreakdownLeaf> leaves) {
+    var ls = leaves;
+    String keyOf(List<String> path, int k) => path.take(k + 1).join('\u0001');
+    while (true) {
+      final parts = <String, Set<String>>{};
+      for (final l in ls) {
+        final path = [...l.above, l.title];
+        for (var k = 0; k < l.above.length; k++) {
+          parts.putIfAbsent(keyOf(path, k), () => {}).add(path[k + 1]);
+        }
+      }
+      final lone = parts.entries
+          .where((e) => e.value.length < 2)
+          .map((e) => e.key)
+          .firstOrNull;
+      if (lone == null) return ls;
+      // A branch right under the goal that goes takes its one part's name:
+      // what waits for it (Metric.needs) waits for that part now.
+      final renamed = <String, String>{
+        for (final l in ls)
+          if (l.above.isNotEmpty && keyOf(l.above, 0) == lone)
+            l.above.first: l.above.length > 1 ? l.above[1] : l.title
+      };
+      ls = [
+        for (final l in ls)
+          switch ([
+            for (var k = 0; k < l.above.length; k++)
+              if (keyOf(l.above, k) == lone) k
+          ]) {
+            [final k, ...] => (
+                title: l.title,
+                once: l.once,
+                minutes: l.minutes,
+                above: [...l.above]..removeAt(k),
+                by: l.by,
+                needs: l.needs
+              ),
+            _ => l,
+          }
+      ];
+      if (renamed.isNotEmpty) {
+        ls = [
+          for (final l in ls)
+            (
+              title: l.title,
+              once: l.once,
+              minutes: l.minutes,
+              above: l.above,
+              by: l.by,
+              needs: [for (final n in l.needs) renamed[n] ?? n]
+            )
+        ];
+      }
+    }
+  }
+
+  /// Asks whether [part] can be started now (see [_splitSystemPrompt]).
+  /// Null when the answer is unusable, except for the [first] part, which
+  /// throws. With [forceSplit] the user found the part too vague: its parts
+  /// are kept even if the AI calls it doable.
+  Future<_Split?> _split(
+      UserConfig cfg, String goal, BreakdownLeaf part, String language,
+      {required bool isGoal,
+      required bool first,
+      bool forceSplit = false,
+      String? splitNote,
+      List<String> others = const []}) async {
+    final way = [...part.above, if (!isGoal) part.title].join(' > ');
+    final prompt = '$goal\n'
+        '${others.isEmpty ? '' : 'Other parts already in the plan (never repeat them): ${others.join('; ')}\n'}'
+        '${way.isEmpty ? '' : 'Way down from the goal: $way\n'}'
+        'Part: ${isGoal ? 'the goal itself' : part.title}\n'
+        '${part.by == null ? '' : 'This part is due by ${part.by}.\n'}'
+        '${isGoal && listHeadings(goal).length >= 2 ? 'The user put their list under the headings ${jsonEncode(listHeadings(goal))}. If these are periods one after another, give each part under an earlier one its "by" date: when that period ends.\n' : ''}'
+        '${forceSplit ? '${splitNote ?? 'The user finds this part too vague: split it.'}\n' : ''}'
+        '\n$language';
+    try {
+      final (j, _) = await _askJson(cfg, prompt,
+          systemPrompt: _splitSystemPrompt, maxTokens: 512, what: 'split');
+      final raw = j['parts'];
+      final seen = <String>{};
+      final parts = [
+        for (final p in raw is List ? raw : const [])
+          if (p != null &&
+              p.toString().trim().isNotEmpty &&
+              seen.add(p.toString().trim().toLowerCase()))
+            p.toString().trim()
+      ].take(_maxParts).toList();
+      final minutes = j['minutes'] is num ? j['minutes'] as num : null;
+      // A short one-time job is done as it is, whatever the AI says: split,
+      // it only becomes clicks ("open the page", "copy the names").
+      final short =
+          j['once'] == true && minutes != null && minutes <= _maxOneTimeMinutes;
+      final whole =
+          !forceSplit && (j['actionable'] == true || (short && !isGoal));
+      final byRaw = j['by'];
+      final keep = whole ? const <String>[] : parts;
+      return (
+        once: j['once'] == true,
+        minutes: minutes,
+        parts: keep,
+        // Only real dates, and only for parts it gave.
+        by: <String, String>{
+          if (byRaw is Map)
+            for (final e in byRaw.entries)
+              if (keep.contains(e.key.toString().trim()) &&
+                  DateTime.tryParse(e.value.toString().trim()) != null)
+                e.key.toString().trim(): e.value.toString().trim(),
+        },
+        fromUser: j['from_list'] == true,
+        needs: needsFrom(j['needs'], keep),
+      );
+    } catch (e) {
+      if (first) rethrow;
+      debugPrint('AiService: could not split "${part.title}": $e');
+      return null;
+    }
+  }
+
+  /// The bottom parts of a breakdown as phase-2 branches: each its own
+  /// branch, with itself as the one achievement, so its indicator's root
+  /// ends in it.
+  static List<Map<String, dynamic>> _leafBranches(List<BreakdownLeaf> leaves) =>
+      [
+        for (final l in leaves)
+          {
+            'area': l.title,
+            'checkpoint': false,
+            'achievements': [l.title],
+            if (l.once) 'once': true,
+            if (l.minutes != null && l.minutes! > 0) 'minutes': l.minutes,
+            if (l.by != null) 'due': l.by,
+          }
+      ];
+
+  /// Days from today until [branch]'s own date (`due`), when it has one
+  /// that is after today and before [daysLeft]; [daysLeft] otherwise.
+  static int _branchDays(Map<String, dynamic>? branch, int daysLeft,
+      [DateTime? today]) {
+    final due = DateTime.tryParse('${branch?['due'] ?? ''}');
+    if (due == null) return daysLeft;
+    final now = today ?? DateTime.now();
+    final days = DateTime(due.year, due.month, due.day)
+        .difference(DateTime(now.year, now.month, now.day))
+        .inDays;
+    return days > 0 && days < daysLeft ? days : daysLeft;
+  }
+
+  /// Gives each metric the parts above its breakdown leaf as its joins
+  /// (`groups`, nearest first), so the tree draws the breakdown.
+  static void _withGroups(
+      List<Map<String, dynamic>> metrics, List<BreakdownLeaf> leaves) {
+    for (final (i, m) in metrics.indexed) {
+      final b = m['branch'] is num ? (m['branch'] as num).toInt() : i;
+      m['groups'] = b >= 0 && b < leaves.length
+          ? leaves[b].above.reversed.toList()
+          : const <String>[];
+      m['needs'] =
+          b >= 0 && b < leaves.length ? leaves[b].needs : const <String>[];
+    }
+  }
+
+  /// "Not for me" on a part: one other, easier way to get the same done.
+  static const _otherWaySystemPrompt = '''
+You are a coach. You get a goal and one part of the way to it that the
+user doesn't want to do. Give one other way to get the same done, as easy
+as it can be, in 2 to 6 words saying what to get or do; never a period of
+time. Return ONLY this JSON: {"part": ""}
+Use plain, everyday words anyone understands; no jargon or rare words.
+Write it in the language the LANGUAGE line names.
+''';
+
+  /// The indicators that replace [metric] of [objective] when the user taps
+  /// one of its parts in the tree: with [otherWay] ("Not for me") the part
+  /// [title] becomes another way to get the same done, broken down as
+  /// usual; otherwise ("Too vague") it is split into smaller parts. Each
+  /// new indicator hangs where the part was (its joins, then the part
+  /// itself when it was split). Throws when the AI gives nothing usable.
+  Future<List<Metric>> redoPart({
+    required Objective objective,
+    required Metric metric,
+    required String title,
+    required bool otherWay,
+    required UserConfig cfg,
+    Locale? locale,
+  }) async {
+    final language = aiLanguageInstruction(aiLanguage(locale));
+    final goal = _goalLines(objective);
+    final above = metric.groups.reversed.toList();
+    BreakdownLeaf part = (
+      title: title,
+      once: false,
+      minutes: null,
+      above: above,
+      by: null,
+      needs: metric.needs
+    );
+    if (otherWay) {
+      final way = [...above, title].join(' > ');
+      final (j, raw) = await _askJson(
+          cfg, '$goal\nWay down from the goal: $way\n\n$language',
+          systemPrompt: _otherWaySystemPrompt, maxTokens: 256, what: 'part');
+      final other = j['part']?.toString().trim() ?? '';
+      if (other.isEmpty || other.toLowerCase() == title.toLowerCase()) {
+        throw AiParseException('No other way given', raw);
+      }
+      part = (
+        title: other,
+        once: false,
+        minutes: null,
+        above: above,
+        by: null,
+        needs: metric.needs
+      );
+    }
+    final leaves = await _breakDown(cfg, goal, objective.name, language,
+        start: part, forceSplit: !otherWay);
+    if (!otherWay && leaves.length < 2) {
+      throw AiParseException('The part was not split', title);
+    }
+    return _leafMetrics(cfg, goal, leaves, language, objective,
+        deadline: metric.deadline);
+  }
+
+  /// A saved goal's whole tree made again as a breakdown (the tree's
+  /// "Regenerate path"): the indicators that replace all of [objective]'s.
+  /// Throws when the AI gives nothing usable.
+  Future<List<Metric>> rebuildGoal({
+    required Objective objective,
+    required UserConfig cfg,
+    Locale? locale,
+  }) async {
+    final language = aiLanguageInstruction(aiLanguage(locale));
+    final goal = _goalLines(objective);
+    final leaves = await _breakDown(cfg, goal, objective.name, language);
+    final made = await _leafMetrics(cfg, goal, leaves, language, objective,
+        deadline: objective.deadline);
+    if (made.isEmpty) throw AiParseException('No usable indicators', goal);
+    // Branches that wait for others are due before what waits for them.
+    return made.any((m) => m.needs.isNotEmpty)
+        ? needsDeadlines(DateTime.now(), objective.deadline, made)
+        : made;
+  }
+
+  /// What the AI is told about a saved goal.
+  static String _goalLines(Objective o) => '''
+Goal: ${o.name}
+Description: ${o.description.isEmpty ? 'None provided' : o.description}
+Target: ${o.goal % 1 == 0 ? o.goal.toInt() : o.goal} ${o.unit}
+Deadline: ${o.deadline.toIso8601String().substring(0, 10)}''';
+
+  /// Phase 2 for the bottom parts [leaves] of a saved goal's breakdown:
+  /// ready-to-save indicators (no id yet) of [objective], due by
+  /// [deadline], hanging where their parts are.
+  Future<List<Metric>> _leafMetrics(UserConfig cfg, String goal,
+      List<BreakdownLeaf> leaves, String language, Objective objective,
+      {required DateTime deadline}) async {
+    final today = DateTime.now();
+    final r = await _metricsFor(cfg, goal, _leafBranches(leaves), language,
+        daysLeft: deadline.difference(today).inDays);
+    _withGroups(r.metrics, leaves);
+    applyDose(r.metrics, null, objective.deadline.difference(today).inDays);
+    return [
+      for (final map in r.metrics)
+        if ((map['name']?.toString().trim() ?? '').isNotEmpty &&
+            ((map['target'] as num?) ?? 0) > 0)
+          splitLongRep(Metric(
+            ObjectiveId: objective.id ?? 0,
+            name: map['name'].toString().trim(),
+            unit: map['unit']?.toString() ?? '',
+            actionDescription: '',
+            target: (map['target'] as num).toDouble(),
+            startDate: today,
+            // A part with its own, earlier date is due then.
+            deadline: map['days'] is int
+                ? DateTime(
+                    today.year, today.month, today.day + (map['days'] as int))
+                : deadline,
+            timePerAction: switch (map['minutes_per_unit']) {
+              final num m when m > 0 => m.toDouble(),
+              _ => 30,
+            },
+            maxRepsPerDay: map['once_per_day'] == true ? 1 : null,
+            learningRate: (map['learning_rate'] as num?)?.toDouble() ?? 0,
+            milestones: map['milestones'] as List<Milestone>? ?? const [],
+            groups: (map['groups'] as List?)?.cast<String>() ?? const [],
+            needs: (map['needs'] as List?)?.cast<String>() ?? const [],
+          )),
+    ];
+  }
+
+  /// Phase 2 for one goal: one metric per branch of its path tree. [goal]
+  /// describes it (name, target, deadline, the user's time). If the answer
+  /// counts time ([_countsTime]), phase 2 is asked once more, told which
+  /// ones; the retry is kept only when it no longer does. The metric maps
+  /// come back parsed ([_parseMetric]), with their branch's checkpoint flag
+  /// and milestones, together with the AI's dose and warning.
+  Future<({List<Map<String, dynamic>> metrics, String dose, String warning})>
+      _metricsFor(UserConfig cfg, String goal,
+          List<Map<String, dynamic>> branches, String language,
+          {int? daysLeft, DateTime? today}) async {
+    final prompt = '$goal\nPath tree: ${jsonEncode(branches)}';
+    Future<(Map<String, dynamic>, List<Map<String, dynamic>>)> ask(
+        String note) async {
+      final (m, raw) = await _askJson(cfg, '$prompt$note\n\n$language',
+          systemPrompt: _indicatorsSystemPrompt,
+          maxTokens: 4096,
+          what: 'metric');
+      if (m['metrics'] is! List) {
+        throw AiParseException('"metrics" missing or not a list', raw);
+      }
+      final metrics = [
+        for (final (i, x) in (m['metrics'] as List).indexed)
+          _parseMetric(x, index: i, raw: raw),
+      ];
+      if (daysLeft != null) {
+        for (final (i, x) in metrics.indexed) {
+          final b = x['branch'] is num ? (x['branch'] as num).toInt() : i;
+          final branch = b >= 0 && b < branches.length ? branches[b] : null;
+          // A part with its own, earlier date is counted up to it.
+          final days = _branchDays(branch, daysLeft, today);
+          if (days < daysLeft) x['days'] = days;
+          if (branch?['once'] != true) targetFromWeeks(x, days);
+        }
+      }
+      return (m, metrics);
+    }
+
+    var (answer, metrics) = await ask('');
+    final problems = _metricProblems(metrics, branches);
+    if (problems.isNotEmpty) {
+      try {
+        final again = await ask('\n${problems.join('\n')}');
+        if (again.$2.isNotEmpty &&
+            !again.$2.any(_countsTime) &&
+            _metricProblems(again.$2, branches).length < problems.length) {
+          (answer, metrics) = again;
+        }
+      } catch (e) {
+        debugPrint('AiService: asking for the indicators again failed: $e');
+      }
+    }
+    _uniqueNames(metrics, branches);
+
+    for (final (i, x) in metrics.indexed) {
+      final bi = x['branch'] is num ? (x['branch'] as num).toInt() : i;
+      x['checkpoint'] =
+          bi >= 0 && bi < branches.length && branches[bi]['checkpoint'] == true;
+      // A breakdown part is its indicator's one milestone, at the target:
+      // the AI sometimes repeats it along the way.
+      final achieved = bi >= 0 && bi < branches.length
+          ? branches[bi]['achievements'] as List?
+          : null;
+      final target = (x['target'] as num?)?.toDouble() ?? 0;
+      if (achieved != null && achieved.length == 1 && target > 0) {
+        x['milestones'] = [
+          Milestone(at: target, title: achieved.single.toString())
+        ];
+      }
+    }
+    _milestonesFromBranches(metrics, branches);
+    return (
+      metrics: metrics,
+      dose: answer['dose']?.toString().trim() ?? '',
+      warning: answer['warning']?.toString().trim() ?? '',
+    );
+  }
+
+  /// What phase 2 got wrong in [metrics], one line per kind, to send back
+  /// to the AI: units counting time ([_countsTime]), reps over
+  /// [maxRepMinutes] (a whole subject or book instead of its topics or
+  /// chapters), names used twice, and a job of over [maxRepMinutes]
+  /// counted at less than half of what its branch's `minutes` says the
+  /// whole of it takes ("Build walls": 1 × 120 min). Empty when there's
+  /// nothing wrong.
+  static List<String> _metricProblems(List<Map<String, dynamic>> metrics,
+      [List<Map<String, dynamic>> branches = const []]) {
+    String names(Iterable<Map<String, dynamic>> ms) =>
+        jsonEncode([for (final m in ms) m['name']]);
+    final timed = metrics.where(_countsTime);
+    final short = [
+      for (final (i, m) in metrics.indexed)
+        if (m['once_per_day'] != true)
+          if (switch (m['branch']) { final num b => b.toInt(), _ => i }
+              case final b when b >= 0 && b < branches.length)
+            if (branches[b]['minutes'] case final num whole
+                when whole > maxRepMinutes &&
+                    ((m['target'] as num?) ?? 0) *
+                            ((m['minutes_per_unit'] as num?) ?? 0) *
+                            2 <
+                        whole)
+              m
+    ];
+    // Done again and again (not "once" in the breakdown), yet counted once.
+    final single = [
+      for (final (i, m) in metrics.indexed)
+        if (m['once_per_day'] != true && ((m['target'] as num?) ?? 0) <= 1)
+          if (switch (m['branch']) { final num b => b.toInt(), _ => i }
+              case final b when b >= 0 && b < branches.length)
+            if (branches[b]['once'] != true) m
+    ];
+    final long = metrics.where((m) =>
+        m['once_per_day'] != true &&
+        isRepTooLong((m['minutes_per_unit'] as num?)?.toDouble() ?? 0));
+    final seen = <String>{};
+    final twice = metrics.where((m) => !seen.add(_nameKey(m)));
+    return [
+      if (timed.isNotEmpty)
+        'Your last answer counted time spent in ${names(timed)}. Count what '
+            'gets done instead.',
+      if (long.isNotEmpty)
+        'In ${names(long)} one unit takes over $maxRepMinutes minutes. Count '
+            'smaller parts (topics, chapters) so one takes at most '
+            '$maxRepMinutes minutes.',
+      if (twice.isNotEmpty)
+        'The names ${names(twice)} are used more than once. Give every '
+            'indicator its own name, saying what its branch covers.',
+      if (short.isNotEmpty)
+        'In ${names(short)} target × minutes_per_unit is far below the '
+            'branch\'s "minutes" for the whole job. Count all of it, in '
+            'pieces of at most $maxRepMinutes minutes.',
+      if (single.isNotEmpty)
+        'In ${names(single)} the target is 1, but the branch is done again '
+            'and again: count how many times until the deadline.',
+    ];
+  }
+
+  /// A repeated metric's target worked out in code, as the user asked (the
+  /// AI miscounts when it multiplies): times a week (`per_week`) × weeks
+  /// until the deadline × units each time (`each`), rounded up. Left as the
+  /// AI gave it for a daily habit (its target becomes the days, see
+  /// [applyDose]) or when either number is missing.
+  @visibleForTesting
+  static void targetFromWeeks(Map<String, dynamic> m, int daysLeft) {
+    final perWeek = m['per_week'];
+    final each = m['each'];
+    if (m['once_per_day'] == true ||
+        daysLeft <= 0 ||
+        perWeek is! num ||
+        each is! num ||
+        perWeek <= 0 ||
+        each <= 0) {
+      return;
+    }
+    final target = (perWeek.clamp(0, 21) * daysLeft / 7 * each).ceilToDouble();
+    if (target > 0) m['target'] = target;
+  }
+
+  static String _nameKey(Map<String, dynamic> m) =>
+      (m['name']?.toString() ?? '').trim().toLowerCase();
+
+  /// Names still used twice after phase 2 get their branch's area after
+  /// them ("Study one subject · Year 1"), so the steps of a goal can be
+  /// told apart.
+  static void _uniqueNames(
+      List<Map<String, dynamic>> metrics, List<Map<String, dynamic>> branches) {
+    final count = <String, int>{};
+    for (final m in metrics) {
+      count.update(_nameKey(m), (n) => n + 1, ifAbsent: () => 1);
+    }
+    for (final (i, m) in metrics.indexed) {
+      if ((count[_nameKey(m)] ?? 0) < 2) continue;
+      final b = m['branch'] is num ? (m['branch'] as num).toInt() : i;
+      final area = b >= 0 && b < branches.length
+          ? branches[b]['area']?.toString() ?? ''
+          : '';
+      final name = m['name']?.toString().trim() ?? '';
+      m['name'] = area.isEmpty ? '$name ${i + 1}' : '$name · $area';
+    }
+  }
+
+  /// A metric the AI left without milestones gets its branch's achievements
+  /// (by `branch`, else by position), spread evenly up to its target.
+  static void _milestonesFromBranches(
+      List<Map<String, dynamic>> metrics, List<Map<String, dynamic>> branches) {
+    for (final (i, m) in metrics.indexed) {
+      final have = m['milestones'];
+      if (have is List && have.isNotEmpty) continue;
+      final b = m['branch'] is num ? (m['branch'] as num).toInt() : i;
+      final target = (m['target'] as num?)?.toDouble() ?? 0;
+      if (b < 0 || b >= branches.length || target <= 0) continue;
+      final titles = branches[b]['achievements'] as List<String>;
+      m['milestones'] = Milestone.listFrom([
+        for (final (k, t) in titles.indexed)
+          {'at': (target * (k + 1) / titles.length).ceil(), 'title': t}
+      ], target: target);
+    }
+  }
+
+  static const _milestonesSystemPrompt = '''
+You are a coach. The user has a goal and its indicators (repeatable actions
+with a target count). For each indicator, give its milestones, as many as
+its way really has: what the user has got after doing that many units.
+Return ONLY this JSON:
+{"indicators": [{"id": 0, "milestones": [{"at": 0, "title": ""}]}]}
+- id: the indicator's id, as given.
+- at: units done when it is reached; ascending, the last one equal to the
+  target.
+- title: the achievement, in a few words.
+$_achievementRule
+Milestones already passed are fine. Write the titles in the language the
+LANGUAGE line names.
+''';
+
+  /// Milestones for an existing goal's indicators (see [Metric.milestones]),
+  /// by metric id, each list within its indicator's target. Indicators the
+  /// AI skips or gets wrong are left out; an answer with none usable fails.
+  Future<Map<int, List<Milestone>>> generateMilestones({
+    required Objective objective,
+    required UserConfig cfg,
+    Locale? locale,
+  }) async {
+    final metrics = [
+      for (final m in objective.metrics)
+        if (m.id != null) m
+    ];
+    // Plain numbers: the prompt is not shown, so no locale decimal mark.
+    String formatDecimal(double v) =>
+        v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
+    final prompt = '''
+Goal: ${objective.name}
+Description: ${objective.description.isEmpty ? 'None provided' : objective.description}
+Deadline: ${objective.deadline.toIso8601String().substring(0, 10)}
+Indicators:
+${[
+      for (final m in metrics)
+        '- id ${m.id}: "${m.name}", target ${formatDecimal(m.target)} '
+            '${m.unit}, done so far ${formatDecimal(m.current)}'
+    ].join('\n')}
 
 ${aiLanguageInstruction(aiLanguage(locale))}
 ''';
+    final byId = {for (final m in metrics) m.id!: m};
+    Future<Map<int, List<Milestone>>> ask(String prompt) async {
+      final raw = await callModel(cfg, prompt,
+          systemPrompt: _milestonesSystemPrompt, maxTokens: 4096);
+      final Object? data;
+      try {
+        data = jsonDecode(_stripMarkdownFences(raw));
+      } catch (e) {
+        throw AiParseException('Invalid JSON in milestones response', raw);
+      }
+      final items = data is Map ? data['indicators'] : null;
+      if (items is! List) {
+        throw AiParseException('"indicators" missing or not a list', raw);
+      }
+      final out = <int, List<Milestone>>{};
+      for (final item in items) {
+        if (item is! Map) continue;
+        final id = item['id'];
+        final m = byId[id is num ? id.toInt() : int.tryParse('$id')];
+        if (m == null) continue;
+        final list = Milestone.listFrom(item['milestones'], target: m.target);
+        if (list.isNotEmpty) out[m.id!] = list;
+      }
+      if (out.isEmpty) {
+        throw AiParseException('No usable milestones in the answer', raw);
+      }
+      return out;
+    }
 
-    // Room for the start, profile and dose written before the metrics.
-    final raw = await _callWithRetry(cfg, prompt,
-        systemPrompt: _metricSystemPrompt, maxTokens: 4096);
-    final clean = _stripMarkdownFences(raw);
-    final Map<String, dynamic> data;
+    final out = await ask(prompt);
+    List<String> periods(Map<int, List<Milestone>> found) => [
+          for (final list in found.values)
+            for (final s in list)
+              if (namesPeriod(s.title)) s.title
+        ];
+    return _withoutPeriods(out, periods(out), periods,
+        (titles) => ask('$prompt\n${_periodRetry(titles)}'));
+  }
+
+  /// The line added to a prompt asked again because of [titles].
+  static String _periodRetry(List<String> titles) =>
+      'Your last answer named periods of time, not what is achieved: '
+      '${titles.map((t) => '"$t"').join(', ')}. Name what the user knows, '
+      'can do or has instead, unless the goal itself demands that period.';
+
+  /// [first] when none of its titles names a period ([found] empty);
+  /// otherwise the answer to [askAgain], when it names fewer. Periods the AI
+  /// keeps are taken as required by the goal. A failed retry keeps [first].
+  static Future<T> _withoutPeriods<T>(
+      T first,
+      List<String> found,
+      List<String> Function(T) periods,
+      Future<T> Function(List<String>) askAgain) async {
+    if (found.isEmpty) return first;
     try {
-      data = jsonDecode(clean) as Map<String, dynamic>;
-    } catch (e) {
-      throw AiParseException('Invalid JSON in metric response', raw);
+      final again = await askAgain(found);
+      return periods(again).length < found.length ? again : first;
+    } catch (_) {
+      return first;
     }
-    if (data['metrics'] is! List) {
-      throw AiParseException('"metrics" missing or not a list', raw);
-    }
-    final sequential = data['sequential'] == true;
+  }
+
+  static const _groupsSystemPrompt = '''
+You are a coach. A goal is reached through its indicators. Draw it as roots
+that keep joining until they make the goal: indicators that build the same
+part of the goal join into one join, the thing the user knows, can do or
+has once all of them are done ("Maths foundations", "Ready for the exams").
+Joins can join into bigger joins; the biggest ones join the goal.
+Return ONLY this JSON:
+{"joins": [{"title": "", "indicators": [0], "into": ""}]}
+- title: what the user has or can do then, in a few words.
+- indicators: ids of the indicators that join here, as given. Each
+  indicator in one join at most.
+- into: the title of the bigger join this one joins, or "" for the goal.
+- Every join gathers at least 2 indicators or joins. Never one join with
+  everything: that is the goal itself.
+- Group by what is learnt or achieved (subject areas, skills), never by
+  a period of time (semester, year, month, week) unless the goal itself
+  demands that period.
+Write the titles in the language the LANGUAGE line names.
+''';
+
+  /// The joins of the goal tree (see [Metric.groups]) for every indicator
+  /// of [objective] with an id, nearest join first; an empty list means
+  /// straight to the goal. Code keeps the answer sound: unknown ids and
+  /// "into" titles are ignored, loops are cut, and a join with fewer than
+  /// two parts (or the only one under the goal) is dissolved into the one
+  /// above it. An answer with no join left fails.
+  Future<Map<int, List<String>>> generateGroups({
+    required Objective objective,
+    required UserConfig cfg,
+    Locale? locale,
+  }) async {
     final metrics = [
-      for (final (i, m) in (data['metrics'] as List).indexed)
-        _parseMetric(m, index: i, raw: raw),
+      for (final m in objective.metrics)
+        if (m.id != null) m
     ];
-    applyDose(metrics, data['dose_hours'], daysUntil);
-    return [
-      for (final m in metrics)
-        _splitLongRepMap(m
-          ..['sequential'] = sequential
-          ..['max_reps_per_day'] = m['once_per_day'] == true ? 1.0 : null
-          // Why these metrics are enough, shown with them.
-          ..['dose'] = data['dose']?.toString().trim() ?? ''
-          ..['warning'] = data['warning']?.toString().trim() ?? ''),
-    ];
+    final prompt = '''
+Goal: ${objective.name}
+Description: ${objective.description.isEmpty ? 'None provided' : objective.description}
+Indicators:
+${[for (final m in metrics) '- id ${m.id}: "${m.name}" (${m.unit})'].join('\n')}
+
+${aiLanguageInstruction(aiLanguage(locale))}
+''';
+    Future<Map<int, List<String>>> ask(String prompt) async {
+      final raw = await callModel(cfg, prompt,
+          systemPrompt: _groupsSystemPrompt, maxTokens: 2048);
+      final Object? data;
+      try {
+        data = jsonDecode(_stripMarkdownFences(raw));
+      } catch (e) {
+        throw AiParseException('Invalid JSON in joins response', raw);
+      }
+      final items = data is Map ? data['joins'] : null;
+      if (items is! List) {
+        throw AiParseException('"joins" missing or not a list', raw);
+      }
+      final out = groupsFromJoins(metrics.map((m) => m.id!).toList(), items);
+      if (out.values.every((g) => g.isEmpty)) {
+        throw AiParseException('No usable joins in the answer', raw);
+      }
+      return out;
+    }
+
+    final out = await ask(prompt);
+    List<String> periods(Map<int, List<String>> found) => {
+          for (final list in found.values)
+            for (final t in list)
+              if (namesPeriod(t)) t
+        }.toList();
+    return _withoutPeriods(out, periods(out), periods,
+        (titles) => ask('$prompt\n${_periodRetry(titles)}'));
+  }
+
+  /// [generateGroups]' checks, apart from the call: each id in [ids] with
+  /// its chain of joins from the AI's [items], nearest first.
+  @visibleForTesting
+  static Map<int, List<String>> groupsFromJoins(
+      List<int> ids, List<Object?> items) {
+    String key(String t) => t.trim().toLowerCase();
+    final title = <String, String>{}; // key → title as written
+    final into = <String, String?>{}; // key → parent key (null: the goal)
+    final joinOf = <int, String>{}; // indicator id → join key
+    for (final item in items) {
+      if (item is! Map) continue;
+      final t = item['title']?.toString().trim() ?? '';
+      if (t.isEmpty || title.containsKey(key(t))) continue;
+      title[key(t)] = t;
+      final up = item['into']?.toString().trim() ?? '';
+      into[key(t)] = up.isEmpty ? null : key(up);
+      final list = item['indicators'];
+      for (final i in list is List ? list : const []) {
+        final id = i is num ? i.toInt() : int.tryParse('$i');
+        if (id != null && ids.contains(id)) {
+          joinOf.putIfAbsent(id, () => key(t));
+        }
+      }
+    }
+    // Unknown parents join the goal; a loop is cut where it closes.
+    for (final k in into.keys.toList()) {
+      if (!title.containsKey(into[k])) into[k] = null;
+    }
+    for (final k in into.keys) {
+      final seen = {k};
+      for (var p = into[k]; p != null; p = into[p]) {
+        if (!seen.add(p)) {
+          into[k] = null;
+          break;
+        }
+      }
+    }
+    // Dissolve joins with fewer than two parts, and a lone join under the
+    // goal, until none is left: their parts move up a level.
+    while (true) {
+      // Indicators in no join are parts of the goal (key null).
+      final parts = <String?, int>{null: ids.length - joinOf.length};
+      for (final j in joinOf.values) {
+        parts[j] = (parts[j] ?? 0) + 1;
+      }
+      for (final e in into.entries) {
+        parts[e.value] = (parts[e.value] ?? 0) + 1;
+      }
+      final weak = into.keys.firstWhere(
+          (k) => (parts[k] ?? 0) < 2 || (into[k] == null && parts[null] == 1),
+          orElse: () => '');
+      if (weak.isEmpty) break;
+      final up = into.remove(weak);
+      title.remove(weak);
+      for (final k in into.keys) {
+        if (into[k] == weak) into[k] = up;
+      }
+      for (final id in joinOf.keys.toList()) {
+        if (joinOf[id] != weak) continue;
+        if (up == null) {
+          joinOf.remove(id);
+        } else {
+          joinOf[id] = up;
+        }
+      }
+    }
+    return {
+      for (final id in ids)
+        id: [
+          for (String? k = joinOf[id]; k != null; k = into[k]) title[k]!,
+        ],
+    };
   }
 
   /// A suggested metric whose rep is over 2 hours, split into more, shorter
@@ -1374,7 +2711,11 @@ ${aiLanguageInstruction(aiLanguage(locale))}
       ..['minutes_per_unit'] = minutes / parts
       ..['target'] = target == null ? null : target * parts
       ..['max_reps_per_day'] = maxPerDay == null ? null : maxPerDay * parts
-      ..['unit'] = '1/$parts ${m['unit'] ?? ''}'.trim();
+      ..['milestones'] = [
+        for (final s in (m['milestones'] as List<Milestone>? ?? const []))
+          s.scaled(parts.toDouble())
+      ]
+      ..['unit'] = splitUnit('${m['unit'] ?? ''}', parts);
   }
 
   /// FIX (cycle #19): this used to be a bare `Map<String, dynamic>.from(e as
@@ -1399,6 +2740,9 @@ ${aiLanguageInstruction(aiLanguage(locale))}
       if (map['minutes_per_unit'] != null && map['minutes_per_unit'] is! num) {
         throw const FormatException('"minutes_per_unit" must be a number');
       }
+      // Unusable milestones are dropped; they never fail the metric.
+      map['milestones'] = Milestone.listFrom(map['milestones'],
+          target: (map['target'] as num?)?.toDouble());
       return map;
     } catch (e) {
       throw AiParseException('Metric $index is malformed: $e', raw);
@@ -1407,64 +2751,61 @@ ${aiLanguageInstruction(aiLanguage(locale))}
 
   // ── Objective builder ──────────────────────────────────────────────────────
 
+  /// Phase 1 of [generateObjectives]: each goal the user wrote, without its
+  /// breakdown (each goal is broken down on its own, see [_breakDown]).
   static const _objectivesSystemPrompt = '''
-You are a life-coach assistant. The user writes, in their own words, one or
-more goals they want to reach. Turn EACH goal they wrote into a measurable
-objective. Never invent goals they didn't write, and never merge two
-different goals into one.
-
-For each objective:
-- name: short.
-- unit and goal: what is measured and the number to reach (e.g. "kg", 10).
-- deadline: "YYYY-MM-DD". Use the user's date if they gave one; otherwise
-  pick a realistic one after today.
-- 2–5 metrics that make the goal inevitable, made with the method below.
-  When there are several goals, the time the user has is shared by all of
-  them.
-- sequential: true only if the metrics can only be done in order (each needs
-  the previous one finished first); then list them in that order.
-
-$_metricMethod
-Return ONLY valid JSON, no markdown:
-{
-  "objectives": [
-    {
-      "start": "Where the user starts",
-      "profile": ["Attribute of someone who already reached it", "..."],
-      "name": "...",
-      "description": "Why it matters, one sentence",
-      "unit": "kg",
-      "goal": 10,
-      "deadline": "YYYY-MM-DD",
-      "dose": "Going from A to B usually takes about N hours of ...",
-      "dose_hours": 120,
-      "warning": "",
-      "sequential": false,
-      "metrics": [
-        {
-          "builds": "Which profile attribute it builds",
-          "name": "Short name for the metric",
-          "unit": "sessions|pages|km…",
-          "target": 60,
-          "minutes_per_unit": 45,
-          "once_per_day": false,
-          "checkpoint": false,
-          "learning_rate": 0
-        }
-      ]
-    }
-  ]
-}
-
-minutes_per_unit is how many minutes of focused work yield one unit of
-progress.
-once_per_day: true when doing the metric more than once on the same day makes
-no sense (a daily habit such as "drink 2 l of water", "take the vitamins",
-"sleep 8 hours"); its target is then the number of days.
-Write every text (start, profile, name, description, unit, dose, warning,
-metric names) in the language the user prompt's LANGUAGE line names;
-keep JSON keys in English.
+You are a coach. The user writes one or more goals. Turn EACH goal they
+wrote into one objective; never invent goals or merge two into one. A goal
+written as one sentence stays one goal, even with "and" in it ("Move to
+Germany and find a job there" is ONE goal, its parts come later). Return
+ONLY this JSON:
+{"objectives": [{"name": "", "description": "", "text": "", "unit": "", "goal": 0, "deadline": "YYYY-MM-DD", "in_order": false}]}
+- name: short; description: why it matters, one sentence.
+- text: everything the user wrote about this goal, copied word for word
+  (their lists, order, numbers, where they start, resources), even when
+  it is only one line.
+- unit and goal: what reaching the goal is measured in and the number to
+  reach ("kg" 72, "Elo" 2000, "subjects passed" 6, "exam passed" 1);
+  never hours, sessions or days of work.
+- deadline: the user's date, or a realistic one after today.
+- in_order: true only when the parts must be done one after another:
+  the user says so ("in this order", "first ... then") or each step
+  needs the one before (walls before painting them). False for things
+  done side by side (subjects, skills, habits).
+Text in brackets like [date] or [your level] is a blank the user left
+empty: never use it as a value; pick a realistic one instead.
+Write the texts, the unit too, in the language the LANGUAGE line names.
 ''';
+
+  /// The lines of the user's [text] that phase 1 made into more than one
+  /// goal, as notes for asking again: goals are matched to the one line
+  /// that holds their copied `text`. Goals spread over several lines (a
+  /// heading with its list) match none and are left alone.
+  @visibleForTesting
+  static List<String> splitLines(
+      String text, List<Map<String, dynamic>> goals) {
+    final lines = [
+      for (final l in text.split('\n'))
+        if (_partKey(l).isNotEmpty) l.trim()
+    ];
+    final keys = [for (final l in lines) _partKey(l)];
+    final byLine = <int, List<String>>{};
+    for (final g in goals) {
+      final own = _partKey(g['text']?.toString() ?? '');
+      if (own.isEmpty) continue;
+      final i = keys.indexWhere((k) => k.contains(own));
+      if (i >= 0) {
+        byLine.putIfAbsent(i, () => []).add(g['name'].toString().trim());
+      }
+    }
+    return [
+      for (final MapEntry(key: i, value: names) in byLine.entries)
+        if (names.length > 1)
+          'Your last answer made ${jsonEncode(names)} out of the one line '
+              '"${lines[i]}". If that line is one goal, make it one '
+              'objective.'
+    ];
+  }
 
   /// Turns free text with one or more goals into ready-to-save objectives,
   /// each with its metrics (`ObjectiveId` 0 until saved). A deadline that's
@@ -1485,28 +2826,97 @@ keep JSON keys in English.
     final today = now ?? DateTime.now();
     final context = _metricContext(
         spareMinutesPerDay: spareMinutesPerDay, otherGoals: otherGoals);
-    final prompt = 'Today is ${today.toIso8601String().substring(0, 10)}.\n\n'
-        'My goals:\n$text\n\n'
-        '${context.isEmpty ? '' : '$context\n\n'}'
-        '${aiLanguageInstruction(aiLanguage(locale))}';
-    final raw = await _callWithRetry(cfg, prompt,
-        systemPrompt: _objectivesSystemPrompt, maxTokens: 8192);
+    final todayLine = 'Today is ${today.toIso8601String().substring(0, 10)}.';
+    final contextLines = context.isEmpty ? '' : '$context\n\n';
+    final language = aiLanguageInstruction(aiLanguage(locale));
 
-    final Map<String, dynamic> data;
-    try {
-      data = jsonDecode(_stripMarkdownFences(raw)) as Map<String, dynamic>;
-    } catch (e) {
-      throw AiParseException('Invalid JSON in objectives response', raw);
+    // Phase 1: each goal the user wrote.
+    Future<(List<Map<String, dynamic>>, String)> askGoals(String note) async {
+      final (paths, raw) = await _askJson(
+          cfg, '$todayLine\n\nMy goals:\n$text\n\n$note$contextLines$language',
+          systemPrompt: _objectivesSystemPrompt,
+          maxTokens: 2048,
+          what: 'objectives');
+      if (paths['objectives'] is! List) {
+        throw AiParseException('"objectives" missing or not a list', raw);
+      }
+      final named = <Map<String, dynamic>>[];
+      for (final (i, o) in (paths['objectives'] as List).indexed) {
+        if (o is! Map || (o['name']?.toString().trim() ?? '').isEmpty) {
+          debugPrint('AiService: skipping objective $i without a name');
+          continue;
+        }
+        named.add(Map<String, dynamic>.from(o));
+      }
+      if (named.isEmpty) {
+        throw AiParseException('No objective with a name', raw);
+      }
+      return (named, raw);
     }
-    if (data['objectives'] is! List) {
-      throw AiParseException('"objectives" missing or not a list', raw);
+
+    var (named, raw) = await askGoals('');
+    // Two goals copied from one line ("Move to Germany and find a job")
+    // are asked once more, to be one goal if that line is one.
+    final split = splitLines(text, named);
+    if (split.isNotEmpty) {
+      try {
+        (named, raw) = await askGoals('${split.join('\n')}\n\n');
+      } catch (e) {
+        debugPrint('AiService: asking for the goals again failed: $e');
+      }
     }
+
+    // Then each goal on its own, in parallel: its breakdown and its
+    // indicators, in small prompts. A goal that fails is left out; if all
+    // fail, the first error is the answer.
+    final errors = <Object>[];
+    Future<Map<String, dynamic>?> pathOf(Map<String, dynamic> g) async {
+      try {
+        final own = g['text']?.toString().trim() ?? '';
+        final goal = '$todayLine\nGoal: ${g['name']}\n'
+            'Description: ${g['description'] ?? ''}\n'
+            '${own.isEmpty ? '' : 'The user wrote:\n$own\n'}'
+            'Target: ${g['goal'] ?? ''} ${g['unit'] ?? ''}\n'
+            'Deadline: ${g['deadline'] ?? ''}\n$context';
+        final leaves =
+            await _breakDown(cfg, goal, g['name'].toString().trim(), language);
+        // Same deadline rule as below: missing or past is 90 days.
+        final day = DateTime(today.year, today.month, today.day);
+        final due = DateTime.tryParse(g['deadline']?.toString() ?? '');
+        final daysLeft = due == null || !due.isAfter(day)
+            ? 90
+            : DateTime(due.year, due.month, due.day).difference(day).inDays;
+        final r = await _metricsFor(cfg, goal, _leafBranches(leaves), language,
+            daysLeft: daysLeft, today: today);
+        _withGroups(r.metrics, leaves);
+        return {
+          ...g,
+          'metrics': r.metrics,
+          'dose': r.dose,
+          'warning': r.warning,
+        };
+      } catch (e) {
+        debugPrint('AiService: no path for "${g['name']}": $e');
+        errors.add(e);
+        return null;
+      }
+    }
+
+    final goals = [
+      for (final g in await Future.wait(named.map(pathOf)))
+        if (g != null) g
+    ];
+    if (goals.isEmpty && errors.isNotEmpty) throw errors.first;
+    final data = {'objectives': goals};
 
     final day = DateTime(today.year, today.month, today.day);
     final result = <Objective>[];
     for (final (i, o) in (data['objectives'] as List).indexed) {
+      // One botched goal doesn't throw away the others (like malformed
+      // metrics and events); only an answer with none left fails, below.
       if (o is! Map || (o['name']?.toString().trim() ?? '').isEmpty) {
-        throw AiParseException('Objective $i is malformed', raw);
+        debugPrint('AiService: skipping malformed objective $i');
+        continue;
       }
       var deadline = DateTime.tryParse(o['deadline']?.toString() ?? '');
       deadline = deadline == null
@@ -1516,12 +2926,24 @@ keep JSON keys in English.
         deadline = DateTime(day.year, day.month, day.day + 90);
       }
 
-      final rawMetrics = o['metrics'] is List ? o['metrics'] as List : const [];
-      final maps = [
-        for (final (j, m) in rawMetrics.indexed)
-          _parseMetric(m, index: j, raw: raw),
-      ];
-      applyDose(maps, o['dose_hours'], deadline.difference(day).inDays);
+      // Already parsed, with milestones, by _metricsFor. No dose to scale
+      // to: the work is what the path tree takes.
+      final maps = (o['metrics'] as List).cast<Map<String, dynamic>>();
+      applyDose(maps, null, deadline.difference(day).inDays);
+      // Done in order when the user's words say so (phase 1's in_order):
+      // the steps follow the tree, first branch to the bottom, then the
+      // next. Otherwise every part can be worked on at once.
+      final inOrder = o['in_order'] == true;
+      if (inOrder) {
+        int branchOf(Map<String, dynamic> m) =>
+            m['branch'] is num ? (m['branch'] as num).toInt() : 1 << 20;
+        final sorted = maps.indexed.toList()
+          ..sort((a, b) {
+            final c = branchOf(a.$2) - branchOf(b.$2);
+            return c != 0 ? c : a.$1 - b.$1;
+          });
+        maps.setAll(0, [for (final e in sorted) e.$2]);
+      }
       final metrics = <Metric>[];
       for (final map in maps) {
         final name = map['name']?.toString().trim() ?? '';
@@ -1536,32 +2958,63 @@ keep JSON keys in English.
           actionDescription: '',
           target: target,
           startDate: today,
-          deadline: deadline,
+          // A part with its own, earlier date is due then.
+          deadline: map['days'] is int
+              ? DateTime(day.year, day.month, day.day + (map['days'] as int))
+              : deadline,
           timePerAction: minutes > 0 ? minutes : 30,
           maxRepsPerDay: map['once_per_day'] == true ? 1 : null,
           learningRate: (map['learning_rate'] as num?)?.toDouble() ?? 0,
+          milestones: map['milestones'] as List<Milestone>? ?? const [],
+          groups: (map['groups'] as List?)?.cast<String>() ?? const [],
+          needs: (map['needs'] as List?)?.cast<String>() ?? const [],
         )));
       }
       if (metrics.isEmpty) continue;
 
-      final sequential = o['sequential'] == true && metrics.length > 1;
-      final stepped = sequential
-          ? () {
-              final deadlines = splitStepDeadlines(today, deadline!, [
-                for (final m in metrics) m.minutesForReps(0, m.target),
-              ]);
-              return [
-                for (var k = 0; k < metrics.length; k++)
-                  metrics[k].copyWith(deadline: deadlines[k]),
-              ];
-            }()
-          : metrics;
+      final sequential = inOrder && metrics.length > 1;
+      final waits = metrics.any((m) => m.needs.isNotEmpty);
+      final stepped = waits
+          ? needsDeadlines(today, deadline, metrics)
+          : sequential
+              ? () {
+                  final deadlines = splitStepDeadlines(today, deadline!, [
+                    for (final m in metrics) m.minutesForReps(0, m.target),
+                  ]);
+                  // A step with its own date (the user's "course in January")
+                  // keeps it; the others get their share of the time, never
+                  // before the step ahead of them.
+                  final out = <Metric>[];
+                  for (var k = 0; k < metrics.length; k++) {
+                    final own = metrics[k].deadline.isBefore(deadline)
+                        ? metrics[k].deadline
+                        : null;
+                    var due = own ?? deadlines[k];
+                    if (out.isNotEmpty && due.isBefore(out.last.deadline)) {
+                      due = out.last.deadline;
+                    }
+                    out.add(metrics[k].copyWith(deadline: due));
+                  }
+                  return out;
+                }()
+              : metrics;
 
       final goal = (o['goal'] as num?)?.toDouble();
       // Why these metrics are enough (and whether the deadline is too
       // tight) stays with the objective, for the user to read.
+      // The user's own words too, so "Regenerate path" still sees their
+      // lists and numbers (it reads the description).
+      final own = o['text']?.toString().trim() ?? '';
       final description = [
-        for (final key in ['description', 'dose'])
+        for (final key in ['description'])
+          if ((o[key]?.toString().trim() ?? '').isNotEmpty)
+            o[key].toString().trim(),
+        if (own.isNotEmpty &&
+            _partKey(own) != _partKey(o['name'].toString()) &&
+            !_partKey(o['description']?.toString() ?? '')
+                .contains(_partKey(own)))
+          own,
+        for (final key in ['dose'])
           if ((o[key]?.toString().trim() ?? '').isNotEmpty)
             o[key].toString().trim(),
         if ((o['warning']?.toString().trim() ?? '').isNotEmpty)
@@ -1576,6 +3029,9 @@ keep JSON keys in English.
         sequential: sequential,
         metrics: stepped,
       ));
+    }
+    if (result.isEmpty && (data['objectives'] as List).isNotEmpty) {
+      throw AiParseException('Every objective is malformed', raw);
     }
     return result;
   }
@@ -1639,24 +3095,57 @@ keep JSON keys in English.
         '$replanNote'
         '\nCURRENT PLAN:\n${jsonEncode(existingBlocks.toList())}'
         '\nCONTEXT:\n${jsonEncode(ctx)}'
-        '\nApply the change respecting all rules. Return the COMPLETE updated plan.'
+        '\nApply the change respecting all rules. The USER REQUEST overrides '
+        'the rules against new or filler blocks: it may add, move or remove '
+        'blocks (a new commitment it names gets "kind": "fixed"). '
+        'Return the COMPLETE updated plan.'
         '\n${_languageLine(ctx)}';
   }
 
   // ── AI dispatch with retry + timeout ──────────────────────────────────────
 
+  /// At most this many AI calls go out at once; the rest wait here, in the
+  /// app, before their timeout starts. Several goals broken down in
+  /// parallel make dozens of calls, and the server runs only a few at a
+  /// time (AI_CLI_CONCURRENCY, 6): calls waiting in the server's line ran
+  /// out of time and their goals were dropped, so of six goals one came
+  /// back.
+  static const maxCallsAtOnce = 4;
+  static int _callsRunning = 0;
+  static final _callsWaiting = Queue<Completer<void>>();
+
   Future<String> _callWithRetry(UserConfig cfg, String prompt,
-      {String? systemPrompt, int? maxTokens, List<AiImage> images = const []}) {
-    return withRetry(
-      () => _callAi(cfg, prompt,
-              systemPrompt: systemPrompt, maxTokens: maxTokens, images: images)
-          .timeout(
-        _timeout,
-        onTimeout: () => throw TimeoutException(
-          'AI request timed out after ${_timeout.inSeconds}s',
+      {String? systemPrompt,
+      int? maxTokens,
+      List<AiImage> images = const []}) async {
+    if (_callsRunning >= maxCallsAtOnce) {
+      final turn = Completer<void>();
+      _callsWaiting.add(turn);
+      await turn.future;
+    } else {
+      _callsRunning++;
+    }
+    try {
+      return await withRetry(
+        () => _callAi(cfg, prompt,
+                systemPrompt: systemPrompt,
+                maxTokens: maxTokens,
+                images: images)
+            .timeout(
+          _timeout,
+          onTimeout: () => throw TimeoutException(
+            'AI request timed out after ${_timeout.inSeconds}s',
+          ),
         ),
-      ),
-    );
+      );
+    } finally {
+      // The slot passes straight to the next call waiting, if any.
+      if (_callsWaiting.isNotEmpty) {
+        _callsWaiting.removeFirst().complete();
+      } else {
+        _callsRunning--;
+      }
+    }
   }
 
   Future<String> _callAi(UserConfig cfg, String prompt,
@@ -1883,7 +3372,7 @@ keep JSON keys in English.
     if (error is TimeoutException) {
       return texts.errorAiTimeout;
     }
-    if (error is SocketException) {
+    if (error is SocketException || error is http.ClientException) {
       return texts.errorAiConnection;
     }
     debugPrint('AiService.describeError: unrecognized error: $error');
@@ -2105,7 +3594,8 @@ keep JSON keys in English.
     Map<String, dynamic> ctx,
   ) {
     final priority = {
-      for (final r in (ctx['indicator_sessions'] as List? ?? const []).cast<Map>())
+      for (final r
+          in (ctx['indicator_sessions'] as List? ?? const []).cast<Map>())
         if (r['priority'] == true) r['metric_id'],
     };
     double missed(List<UnplacedReps> u) => u
@@ -2115,8 +3605,7 @@ keep JSON keys in English.
         u.fold(0.0, (sum, r) => sum + r.reps * r.minutesPerRep);
     var usual = _placeSessions(blocks, ctx);
     if (ctx['same_day_blocks'] != null && missedAny(usual.$3) > 1e-6) {
-      final loose =
-          _placeSessions(blocks, {...ctx}..remove('same_day_blocks'));
+      final loose = _placeSessions(blocks, {...ctx}..remove('same_day_blocks'));
       if (missedAny(loose.$3) < missedAny(usual.$3) - 1e-6) usual = loose;
     }
     if (missed(usual.$3) < 1e-6) return usual;
@@ -2200,15 +3689,14 @@ keep JSON keys in English.
     for (final goal in byGoal.values) {
       final first = goal.where((r) => r['priority'] == true).toList();
       if (first.isEmpty) continue;
-      final pool = goal.fold(
-          0.0, (sum, r) => sum + fullShare[r['metric_id'] as int]!);
+      final pool =
+          goal.fold(0.0, (sum, r) => sum + fullShare[r['metric_id'] as int]!);
       final left = shareOut(
           first,
           pool,
-          (r) => math.min(
-              roomOf(r), extraOf(r) * (r['minutes_per_rep'] as num).toDouble()));
-      shareOut(
-          goal.where((r) => r['priority'] != true).toList(), left, roomOf);
+          (r) => math.min(roomOf(r),
+              extraOf(r) * (r['minutes_per_rep'] as num).toDouble()));
+      shareOut(goal.where((r) => r['priority'] != true).toList(), left, roomOf);
     }
 
     // Fine steps: halving could give up half the day just because all of it
@@ -2611,8 +4099,7 @@ keep JSON keys in English.
           ].iterator,
       };
       return [
-        for (final s in sorted)
-          (queues[keyOf(s)]!..moveNext()).current,
+        for (final s in sorted) (queues[keyOf(s)]!..moveNext()).current,
       ];
     }
 
@@ -2877,15 +4364,13 @@ keep JSON keys in English.
     return out;
   }
 
+  // Word starts (see _guessFrom); entries with a space or "-" match as
+  // they are.
   static const _exerciseWords = [
     'correr',
-    'corre',
-    'carrera',
     'gimnasio',
     'gym',
     'pesas',
-    'entren',
-    'ejercicio',
     'deporte',
     'nadar',
     'nataci',
@@ -2900,19 +4385,30 @@ keep JSON keys in English.
     'padel',
     'caminar',
     'andar',
-    'flexion',
+    'flexiones',
     'sentadilla',
     'abdominal',
     'cardio',
     'estirami',
     'run',
+    'jog',
     'swim',
     'workout',
-    'train',
-    'exercise',
     'walk',
     'push-up',
+    'squat',
   ];
+
+  // Exercise, unless something in the text says study: "ejercicios" and
+  // "exercises" of a subject, "carrera" (a degree), "train" a model.
+  static const _maybeExerciseWords = [
+    'ejercicio',
+    'exercise',
+    'entren',
+    'train',
+    'carrera',
+  ];
+
   static const _learningWords = [
     'leer',
     'lectura',
@@ -2921,8 +4417,17 @@ keep JSON keys in English.
     'pagina',
     'capítulo',
     'capitulo',
+    'tema',
+    'asignatura',
+    'examen',
+    'exámenes',
+    'apuntes',
+    'lecci',
+    'teor',
+    'resolver',
     'estudi',
     'aprend',
+    'aprobar',
     'idioma',
     'alemán',
     'aleman',
@@ -2935,18 +4440,47 @@ keep JSON keys in English.
     'japonés',
     'japones',
     'vocabulario',
+    'gramática',
+    'gramatica',
     'curso',
     'clase',
+    'grado',
+    'universi',
+    'uned',
     'ajedrez',
-    'problema',
-    'ejercicios de',
-    'repasar',
+    'problem',
+    'repas',
     'practicar',
+    'lógica',
+    'logica',
+    'matemát',
+    'matemat',
+    'estadíst',
+    'estadist',
     'read',
+    'chapter',
+    'topic',
+    'subject',
+    'exam',
+    'notes',
+    'lesson',
+    'theory',
+    'solve',
     'study',
+    'studi',
     'learn',
+    'review',
+    'revise',
+    'degree',
+    'vocabulary',
+    'grammar',
     'chess',
     'course',
+    'class',
+    'logic',
+    'math',
+    'statistic',
+    'quiz',
   ];
   static const _creativeWords = [
     'escribir',
@@ -2970,15 +4504,30 @@ keep JSON keys in English.
   ];
 
   /// The block action for an indicator when no AI chose one, guessed from
-  /// its name and action description: exercise, learning, creative, or
-  /// work by default.
-  static ActionType _guessAction(_SessionSpec s) {
-    final text = '${s.name} ${s.label}'.toLowerCase();
-    bool any(List<String> words) => words.any(text.contains);
+  /// its name, unit and tree part, or else its goal's name: exercise,
+  /// creative, learning, or work by default. Words match only at the start
+  /// of a word ("corregir" is not "corre", "estándar" is not "andar"), and
+  /// words that are also study ("ejercicios" of a subject, "train" a
+  /// model) count as exercise only when nothing says study.
+  static ActionType _guessAction(_SessionSpec s) =>
+      _guessFrom('${s.name} ${s.label} ${s.unit} ${s.task}') ??
+      _guessFrom(s.goal) ??
+      ActionType.work;
+
+  static final _wordSplit = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+
+  static ActionType? _guessFrom(String raw) {
+    final text = raw.toLowerCase();
+    final words = text.split(_wordSplit).where((w) => w.isNotEmpty).toList();
+    bool any(List<String> list) =>
+        list.any((k) => k.contains(' ') || k.contains('-')
+            ? text.contains(k)
+            : words.any((w) => w.startsWith(k)));
     if (any(_exerciseWords)) return ActionType.exercise;
     if (any(_creativeWords)) return ActionType.creative;
     if (any(_learningWords)) return ActionType.learning;
-    return ActionType.work;
+    if (any(_maybeExerciseWords)) return ActionType.exercise;
+    return null;
   }
 
   /// Kind of work a block is, for the thematic regrouping at the end of
@@ -3094,7 +4643,17 @@ keep JSON keys in English.
     if (s.endsWith('```')) {
       s = s.substring(0, s.length - '```'.length);
     }
-    return s.trim();
+    s = s.trim();
+    if (s.startsWith('{') || s.startsWith('[')) return s;
+    // A sentence before (or after) the JSON, fenced or not: keep the part
+    // from the first `{`/`[` to the last matching `}`/`]`.
+    final obj = s.indexOf('{');
+    final arr = s.indexOf('[');
+    final useArr = arr != -1 && (obj == -1 || arr < obj);
+    final start = useArr ? arr : obj;
+    final end = s.lastIndexOf(useArr ? ']' : '}');
+    if (start == -1 || end <= start) return s;
+    return s.substring(start, end + 1);
   }
 
   static int _compareByStart(DayBlock a, DayBlock b) {
@@ -3114,6 +4673,11 @@ class _SessionSpec {
   /// Block title: the indicator's action description, or its name.
   final String label;
   final String unit;
+
+  /// Its tree part and the part above it ("Solve past exam exercises
+  /// Logic"), and its goal's name: what [AiService._guessAction] reads.
+  final String task;
+  final String goal;
   final double reps;
 
   /// The part of [reps] due today; the rest are extra reps filling free
@@ -3135,6 +4699,11 @@ class _SessionSpec {
         name = r['name']?.toString() ?? '',
         label = r['name']?.toString() ?? '',
         unit = r['unit']?.toString() ?? '',
+        task = [r['task'], r['indicator']]
+            .whereType<Object>()
+            .map((e) => e.toString())
+            .join(' '),
+        goal = r['goal']?.toString() ?? '',
         reps = (r['reps_today'] as num).toDouble(),
         requiredReps =
             ((r['required_reps'] ?? r['reps_today']) as num).toDouble(),
@@ -3164,3 +4733,34 @@ class _SessionSpec {
     return math.max<int>(0, room);
   }
 }
+
+/// A bottom part of a goal's breakdown: what to do, whether it is done
+/// once, and the parts above it from the goal down (the goal left out).
+/// [minutes] is the AI's guess of the whole part's time, when it gave one.
+typedef BreakdownLeaf = ({
+  String title,
+  bool once,
+  num? minutes,
+  List<String> above,
+  // The part's own date (YYYY-MM-DD), earlier than the goal's deadline
+  // (a first-semester subject); null for the goal's.
+  String? by,
+  // The goal's branches (parts right under it) that must be done before
+  // this part's branch can start; see Metric.needs.
+  List<String> needs
+});
+
+/// One split answer: whether a part that can be started is done once, and
+/// the smaller parts it splits into (empty when it can be started).
+typedef _Split = ({
+  bool once,
+  num? minutes,
+  List<String> parts,
+  // Dates the answer gave some of [parts] (part → YYYY-MM-DD).
+  Map<String, String> by,
+  // The parts are the user's own list (their subjects, their jobs).
+  bool fromUser,
+  // Which of [parts] wait for which others (part → parts first); only
+  // names among [parts], never itself, and never in a circle.
+  Map<String, List<String>> needs
+});

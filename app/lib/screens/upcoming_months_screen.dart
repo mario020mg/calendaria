@@ -171,7 +171,7 @@ class _UpcomingMonthsScreenState extends State<UpcomingMonthsScreen> {
     final go = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF13131A),
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => StatefulBuilder(
@@ -203,14 +203,13 @@ class _UpcomingMonthsScreenState extends State<UpcomingMonthsScreen> {
                 ]),
                 const SizedBox(height: 12),
                 Text(l.generateMonthIntro,
-                    style: const TextStyle(
-                        fontSize: 13, color: Color(0xFF9090A8))),
+                    style: TextStyle(fontSize: 13, color: AppColors.onSurface)),
                 const SizedBox(height: 20),
                 Text(l.activationLevel,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF9090A8))),
+                        color: AppColors.onSurface)),
                 const SizedBox(height: 8),
                 ActivationChips(
                   selected: level,
@@ -282,8 +281,8 @@ class _UpcomingMonthsScreenState extends State<UpcomingMonthsScreen> {
     }
   }
 
-  void _showSnack(String text) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(text)));
+  void _showSnack(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   void _pick(DateTime day) {
     if (day.isBefore(_today)) return;
@@ -294,7 +293,7 @@ class _UpcomingMonthsScreenState extends State<UpcomingMonthsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0E0E16),
+        backgroundColor: AppColors.bg,
         elevation: 0,
         title: Text(context.l10n.upcomingTitle),
       ),
@@ -438,8 +437,8 @@ class _MonthSection extends StatelessWidget {
         // The month's name on its own line, never squeezed by the button.
         Text(
           title[0].toUpperCase() + title.substring(1),
-          style:
-              theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          style: theme.textTheme.titleMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 6),
         Row(children: [
@@ -516,8 +515,8 @@ class _MonthSection extends StatelessWidget {
                   child: Icon(Icons.star, size: 18, color: _finishColor)),
             ),
             title: Text(name),
-            subtitle: Text(l.upcomingFinishesOn(
-                DateFormat.MMMEd(dateLocale).format(date))),
+            subtitle: Text(l
+                .upcomingFinishesOn(DateFormat.MMMEd(dateLocale).format(date))),
             onTap: () => onPick(date),
           ),
         if (monthEvents.isEmpty)

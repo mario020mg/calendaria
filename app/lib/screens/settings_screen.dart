@@ -16,6 +16,7 @@ import '../services/event_suggestion_service.dart';
 import '../services/plan_notifications.dart';
 import '../services/setup_guide.dart';
 import '../services/starters.dart';
+import '../services/theme_setting.dart';
 import '../theme/app_theme.dart';
 import '../widgets/activation_chips.dart';
 import '../widgets/starter_chips.dart';
@@ -326,8 +327,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _openChangelog() {
-    Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const ChangelogScreen()));
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const ChangelogScreen()));
   }
 
   void _openFeedback() {
@@ -455,8 +456,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: Text(label),
         trailing: Text(
             '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}',
-            style: const TextStyle(
-                color: Color(0xFFA78BFA), fontWeight: FontWeight.bold)),
+            style: TextStyle(
+                color: AppColors.violet, fontWeight: FontWeight.bold)),
         onTap: () => _pickTime(field),
       );
 
@@ -503,8 +504,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: [
+        // Contact first, so anyone with a problem or an idea finds it at
+        // once: the report form, which also offers plain email.
+        Card(
+          child: ListTile(
+            key: const Key('settingsContact'),
+            leading: Icon(Icons.mail_outline,
+                color: Theme.of(context).colorScheme.primary),
+            title: Text(l.settingsFeedback,
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text(l.settingsContactHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _openFeedback,
+          ),
+        ),
+
         // ── Your day: what every plan is built from ──────────────────────
-        _GroupHeader(l.settingsGroupDay, first: true),
+        _GroupHeader(l.settingsGroupDay),
         // Horas usables
         Card(
             child: Column(children: [
@@ -518,8 +534,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (windowError != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text(windowError,
-                  style: const TextStyle(color: AppColors.error)),
+              child:
+                  Text(windowError, style: TextStyle(color: AppColors.error)),
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -570,7 +586,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           style: const TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 12),
                       Text(l.settingsMaxPerDay(_cfg!.maxContextSwitches),
-                          style: const TextStyle(color: Color(0xFF9090A8))),
+                          style: TextStyle(color: AppColors.onSurface)),
                       Slider(
                         value: _cfg!.maxContextSwitches.toDouble(),
                         min: 2,
@@ -583,7 +599,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Text(
                           l.settingsTransitionBuffer(
                               _cfg!.transitionBufferMinutes),
-                          style: const TextStyle(color: Color(0xFF9090A8))),
+                          style: TextStyle(color: AppColors.onSurface)),
                       Slider(
                         value: _cfg!.transitionBufferMinutes.toDouble(),
                         min: 0,
@@ -750,6 +766,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _GroupHeader(l.settingsGroupApp),
         Card(
             child: Column(children: [
+          // Look: the original dark theme or the light one, applied at once
+          // and saved on this device (services/theme_setting.dart).
+          ValueListenableBuilder<AppThemeChoice>(
+            valueListenable: ThemeSetting.instance.choice,
+            builder: (context, choice, _) => ListTile(
+              title: Text('🎨 ${l.settingsTheme}',
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              trailing: SegmentedButton<AppThemeChoice>(
+                key: const Key('settingsTheme'),
+                showSelectedIcon: false,
+                style: const ButtonStyle(
+                  tapTargetSize: MaterialTapTargetSize.padded,
+                  visualDensity: VisualDensity.standard,
+                ),
+                segments: [
+                  ButtonSegment(
+                    value: AppThemeChoice.dark,
+                    icon: const Icon(Icons.dark_mode_outlined, size: 18),
+                    label: Text(l.settingsThemeDark),
+                  ),
+                  ButtonSegment(
+                    value: AppThemeChoice.light,
+                    icon: const Icon(Icons.light_mode_outlined, size: 18),
+                    label: Text(l.settingsThemeLight),
+                  ),
+                ],
+                selected: {choice},
+                onSelectionChanged: (s) => ThemeSetting.instance.set(s.first),
+              ),
+            ),
+          ),
+          const Divider(height: 1),
           // IA -- provider/API-key/model setup lives on its own screen
           // (cycle #27 split), reachable from here.
           ListTile(
@@ -772,13 +820,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             trailing: const Icon(Icons.chevron_right),
             onTap: _openChangelog,
           ),
-          const Divider(height: 1),
-          ListTile(
-            title: Text('✉️ ${l.settingsFeedback}',
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: _openFeedback,
-          ),
         ])),
         const SizedBox(height: 32),
       ]),
@@ -788,17 +829,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
 /// A small heading above a group of settings cards.
 class _GroupHeader extends StatelessWidget {
-  const _GroupHeader(this.label, {this.first = false});
+  const _GroupHeader(this.label);
   final String label;
-
-  /// The first group sits right under the app bar, with less space above.
-  final bool first;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    // Every group follows a card (the contact card comes first).
     return Padding(
-      padding: EdgeInsets.fromLTRB(4, first ? 0 : 28, 4, 8),
+      padding: const EdgeInsets.fromLTRB(4, 28, 4, 8),
       child: Text(
         label.toUpperCase(),
         style: Theme.of(context).textTheme.labelMedium?.copyWith(

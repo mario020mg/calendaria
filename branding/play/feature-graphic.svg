@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+  <defs>
+    <radialGradient id="glow" cx="0.27" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#3D3880" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0D0F1E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="500" fill="#0D0F1E"/>
+  <rect width="1024" height="500" fill="url(#glow)"/>
+  <!-- The logo's two stars (branding/make_logos.py), scaled. -->
+  <g transform="translate(62 52) scale(0.76)">
+    <path fill="#7C6FF7" d="M 215.0 135.0 Q 231.0 279.0 375.0 295.0 Q 231.0 311.0 215.0 455.0 Q 199.0 311.0 55.0 295.0 Q 199.0 279.0 215.0 135.0 Z"/>
+    <path fill="#2EC4B6" d="M 375.0 67.0 Q 382.8 137.2 453.0 145.0 Q 382.8 152.8 375.0 223.0 Q 367.2 152.8 297.0 145.0 Q 367.2 137.2 375.0 67.0 Z"/>
+  </g>
+  <g font-family="Noto Sans, Ubuntu, DejaVu Sans, sans-serif">
+    <text x="452" y="228" font-size="60" font-weight="400" fill="#E8EAF6">Calendaria</text>
+    <text x="446" y="322" font-size="96" font-weight="700" fill="#7C6FF7">Duastella</text>
+    <rect x="452" y="352" width="110" height="8" rx="4" fill="#2EC4B6"/>
+  </g>
+</svg>

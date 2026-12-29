@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:ai_calendar/db/repository.dart';
 import 'package:ai_calendar/services/calendar_engine/ai_context_builder.dart';
+import 'package:ai_calendar/services/calendar_engine/goal_indicators.dart';
 import 'package:ai_calendar/services/calendar_engine/time_utils.dart';
 import 'package:ai_calendar/services/calendar_engine/objective_difficulty.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,7 @@ import 'upcoming_months_screen.dart';
 // ═══════════════════════════════════════════════════════════════════════════════
 
 /// The goal and indicator a plan block belongs to (through its `metricId`).
-typedef GoalIndicator = ({Objective objective, Metric metric});
+typedef BlockGoal = ({Objective objective, Metric metric});
 
 class TodayScreen extends StatefulWidget {
   final DayPlanDao? dayPlanDao;
@@ -78,7 +79,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   Set<int> _doneBlocks = {}; // indices of completed blocks
   // Indicator id → its goal and indicator, built in _load() from the loaded
   // objectives, so each block's owner is a map lookup (no query per block).
-  Map<int, GoalIndicator> _goalByMetric = const {};
+  Map<int, BlockGoal> _goalByMetric = const {};
   // Meetings from the user's own calendars on _selectedDate, shown read-only
   // in the timeline. Empty while read sync is off.
   List<ExternalBusyBlock> _busy = const [];
@@ -223,9 +224,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   /// Every indicator of every goal, keyed by the indicator's id. A failed
   /// read leaves the timeline without goal names, not without its plan.
-  Future<Map<int, GoalIndicator>> _loadGoalIndex() async {
+  Future<Map<int, BlockGoal>> _loadGoalIndex() async {
     try {
-      final index = <int, GoalIndicator>{};
+      final index = <int, BlockGoal>{};
       for (final o in await _objectiveDao.getObjectives()) {
         for (final m in o.metrics) {
           final id = m.id;
@@ -241,10 +242,34 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   /// The goal and indicator [block] belongs to, or null for a block with no
   /// `metricId` and for a free block.
-  GoalIndicator? _goalFor(DayBlock block) {
+  BlockGoal? _goalFor(DayBlock block) {
     final id = block.metricId;
     if (block.isFree || id == null) return null;
     return _goalByMetric[id];
+  }
+
+  /// [block]'s title, worked out when drawn so old plans read the same: the
+  /// task it works on (its tree part, see GoalIndicators.taskTitle) in place
+  /// of the counter's name, keeping the rep count ("3 × …"). Null keeps the
+  /// saved text.
+  String? _blockTitle(DayBlock block, BlockGoal? goal) {
+    if (goal == null) return null;
+    final title = GoalIndicators.blockTitle(block.description, goal.metric);
+    return title == block.description ? null : title;
+  }
+
+  /// What goes after the goal's name under [block]: its indicator (the part
+  /// right under the goal), when that isn't the task itself, and "behind"
+  /// when the indicator is behind.
+  String? _blockIndicator(BlockGoal? goal) {
+    if (goal == null) return null;
+    final i =
+        GoalIndicators.forMetric(goal.objective, goal.metric, DateTime.now());
+    if (i == null) return null;
+    final own = i.title != GoalIndicators.taskTitle(goal.metric);
+    final behind = i.isBehind ? context.l10n.behind : null;
+    final parts = [if (own) i.title, if (behind != null) behind];
+    return parts.isEmpty ? null : parts.join(' · ');
   }
 
   /// Loads [date]'s meetings for the timeline. busyBlocksFor makes no
@@ -495,7 +520,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     await showModalBottomSheet(
         context: context,
         isScrollControlled: true,
-        backgroundColor: const Color(0xFF13131A),
+        backgroundColor: AppColors.surface,
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
         builder: (ctx) => StatefulBuilder(
@@ -512,7 +537,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                           width: 36,
                           height: 4,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF2E2E40),
+                            color: AppColors.outline,
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -522,11 +547,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF7C6AF7).withAlpha(30),
+                            color: AppColors.violet.withAlpha(30),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Icon(Icons.auto_awesome,
-                              color: Color(0xFF7C6AF7), size: 18),
+                          child: Icon(Icons.auto_awesome,
+                              color: AppColors.violet, size: 18),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -561,7 +586,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                           initialValue: template,
                           decoration: InputDecoration(
                             filled: true,
-                            fillColor: const Color(0xFF1E1E2A),
+                            fillColor: AppColors.surfaceHigh,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                               borderSide: BorderSide.none,
@@ -591,10 +616,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                           decoration: InputDecoration(
                             // Writing here hands the plan to the AI.
                             hintText: l.restrictionsHint,
-                            hintStyle:
-                                const TextStyle(color: Color(0xFF4A4A60)),
                             filled: true,
-                            fillColor: const Color(0xFF1E1E2A),
+                            fillColor: AppColors.surfaceHigh,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                               borderSide: BorderSide.none,
@@ -609,7 +632,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                         height: 50,
                         child: FilledButton(
                           style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF7C6AF7),
+                            backgroundColor: AppColors.violet,
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14)),
                           ),
@@ -926,8 +949,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       // next resume.
       if (await planner.refreshDue() && !await _catchUp()) return;
       if (!mounted) return;
-      final changed = await planner.refreshDaily(
-          locale: Localizations.localeOf(context));
+      final changed =
+          await planner.refreshDaily(locale: Localizations.localeOf(context));
       if (changed && mounted && !_generating) _load();
     } catch (e) {
       debugPrint('TodayScreen._refreshMonths failed: $e');
@@ -978,7 +1001,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       await showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          backgroundColor: const Color(0xFF1A1A26),
+          backgroundColor: AppColors.surface,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text(l.recapTitle),
@@ -988,12 +1011,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l.recapIntro,
-                    style: const TextStyle(color: Color(0xFF9090A8))),
+                    style: TextStyle(color: AppColors.onSurface)),
                 for (final i in items) ...[
                   const SizedBox(height: 14),
                   GoalNameBox(
                     color: i.goalColor,
-                    base: const Color(0xFF1A1A26),
+                    base: AppColors.surface,
                     child: Row(children: [
                       GoalDot(color: i.goalColor),
                       const SizedBox(width: 8),
@@ -1016,14 +1039,14 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                               : l.recapValue(
                                   '${n(i.before!)} → ${n(i.now * t)} ${i.unit}',
                                   '${n(i.target)} ${i.unit}'),
-                          style: const TextStyle(color: Color(0xFF9090A8)),
+                          style: TextStyle(color: AppColors.onSurface),
                         ),
                         Text(
                             i.before == null
                                 ? l.recapCloserIndicator(n(i.closerPct * t))
                                 : l.recapCloser(n(i.closerPct * t)),
-                            style: const TextStyle(
-                                color: Color(0xFF4ADE80),
+                            style: TextStyle(
+                                color: AppColors.success,
                                 fontWeight: FontWeight.w600)),
                         if (i.goalName != null &&
                             n(i.goalBeforePct!) != n(i.goalNowPct!))
@@ -1035,7 +1058,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                                   n(i.goalBeforePct!),
                                   n(i.goalBeforePct! +
                                       (i.goalNowPct! - i.goalBeforePct!) * t)),
-                              style: const TextStyle(color: Color(0xFF9090A8)),
+                              style: TextStyle(color: AppColors.onSurface),
                             ),
                           ),
                       ],
@@ -1049,7 +1072,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             FilledButton(
               style: FilledButton.styleFrom(
                   minimumSize: compactButtonSize,
-                  backgroundColor: const Color(0xFF7C6AF7)),
+                  backgroundColor: AppColors.violet),
               onPressed: () => Navigator.pop(ctx),
               child: Text(l.recapContinue),
             ),
@@ -1155,11 +1178,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A26),
+        backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(l.startOverTitle),
-        content: Text(l.startOverBody,
-            style: const TextStyle(color: Color(0xFF9090A8))),
+        content:
+            Text(l.startOverBody, style: TextStyle(color: AppColors.onSurface)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -1168,7 +1191,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           FilledButton(
             style: FilledButton.styleFrom(
                 minimumSize: compactButtonSize,
-                backgroundColor: const Color(0xFF7C6AF7)),
+                backgroundColor: AppColors.violet),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l.confirm),
           ),
@@ -1215,7 +1238,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   }
 
   Widget _sheetLabel(String text) => Text(text,
-      style: const TextStyle(fontSize: 12, color: Color(0xFF6060A0)));
+      style: TextStyle(
+          fontSize: 12, color: AppColors.onSurface.withValues(alpha: 0.75)));
 
   // ── Progress summary ───────────────────────────────────────────────────────
 
@@ -1238,7 +1262,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0E0E16),
+      backgroundColor: AppColors.bg,
       appBar: _buildAppBar(),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -1253,7 +1277,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     final l = context.l10n;
     final dateLocale = context.dateLocale;
     return AppBar(
-      backgroundColor: const Color(0xFF0E0E16),
+      backgroundColor: AppColors.bg,
       elevation: 0,
       // Tapping the date opens the day picker (today onwards).
       title: InkWell(
@@ -1272,11 +1296,13 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             Row(mainAxisSize: MainAxisSize.min, children: [
               Text(
                 DateFormat.yMMMMd(dateLocale).format(_selectedDate),
-                style: const TextStyle(fontSize: 12, color: Color(0xFF6060A0)),
+                style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.onSurface.withValues(alpha: 0.75)),
               ),
               const SizedBox(width: 4),
-              const Icon(Icons.calendar_today,
-                  size: 12, color: Color(0xFF6060A0)),
+              Icon(Icons.calendar_today,
+                  size: 12, color: AppColors.onSurface.withValues(alpha: 0.75)),
             ]),
           ],
         ),
@@ -1323,15 +1349,14 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          color: const Color(0xFF7C6AF7).withAlpha(25),
+          color: AppColors.violet.withAlpha(25),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-              color: const Color(0xFF7C6AF7).withAlpha(60), width: 1),
+          border: Border.all(color: AppColors.violet.withAlpha(60), width: 1),
         ),
         child: Text(level.localized(context.l10n),
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 11,
-                color: Color(0xFFA78BFA),
+                color: AppColors.violet,
                 fontWeight: FontWeight.w600)),
       ),
     );
@@ -1352,7 +1377,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: const Color(0xFF7C6AF7).withAlpha(20),
+                color: AppColors.violet.withAlpha(20),
                 shape: BoxShape.circle,
               ),
               child: const Center(
@@ -1363,31 +1388,33 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             if (_isViewingToday)
               Text(
                 DateFormat('HH:mm').format(_now),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 48,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF2E2E50),
+                  color: AppColors.onSurface.withValues(alpha: 0.4),
                   letterSpacing: -2,
                 ),
               ),
             const SizedBox(height: 8),
             Text(otherDay == null ? l.noPlanToday : l.noPlanForDate(otherDay),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF9090A8))),
+                    color: AppColors.onSurface)),
             const SizedBox(height: 8),
             Text(l.noPlanHint,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 14, color: Color(0xFF5A5A72))),
+                style: TextStyle(
+                    fontSize: 14,
+                    color: AppColors.onSurface.withValues(alpha: 0.75))),
             const SizedBox(height: 32),
             SizedBox(
               width: double.infinity,
               height: 52,
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF7C6AF7),
+                  backgroundColor: AppColors.violet,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16)),
                 ),
@@ -1426,6 +1453,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             controller: _scrollCtrl,
             padding: const EdgeInsets.only(bottom: 120),
             children: [
+              if (_hasStaleBlocks) _buildStalePlanCard(),
               _buildTimeline(),
               if (_plan!.breakdown?.unplaced.isNotEmpty ?? false)
                 _buildUnplacedCard(),
@@ -1458,9 +1486,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-      decoration: const BoxDecoration(
-        color: Color(0xFF0E0E16),
-        border: Border(bottom: BorderSide(color: Color(0xFF1E1E2A), width: 1)),
+      decoration: BoxDecoration(
+        color: AppColors.bg,
+        border:
+            Border(bottom: BorderSide(color: AppColors.surfaceHigh, width: 1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1470,19 +1499,21 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             children: [
               // Cycle #57: singular for a one-block plan ("1 de 1 bloque").
               Text(l.blocksDone(total, done),
-                  style:
-                      const TextStyle(fontSize: 12, color: Color(0xFF6060A0))),
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.onSurface.withValues(alpha: 0.75))),
               Text(remainingStr,
-                  style:
-                      const TextStyle(fontSize: 12, color: Color(0xFF6060A0))),
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.onSurface.withValues(alpha: 0.75))),
             ],
           ),
           const SizedBox(height: 6),
           AnimatedProgressBar(
             value: pct,
             minHeight: 4,
-            backgroundColor: const Color(0xFF1E1E2A),
-            color: const Color(0xFF7C6AF7),
+            backgroundColor: AppColors.surfaceHigh,
+            color: AppColors.violet,
           ),
         ],
       ),
@@ -1502,18 +1533,18 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 6),
       decoration: BoxDecoration(
-        color: const Color(0xFF13131E),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFF1E1E2E)),
+        border: Border.all(color: AppColors.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l.doesNotFitToday,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white)),
+                  color: AppColors.onBg)),
           const SizedBox(height: 4),
           for (final u in unplaced)
             Padding(
@@ -1534,8 +1565,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         const SizedBox(width: 8),
       ],
       Expanded(
-        child: Text('${u.name} · ${formatDecimal(u.reps)}',
-            style: const TextStyle(fontSize: 13, color: Color(0xFF9090C0))),
+        child: Text(
+            '${goal == null ? u.name : GoalIndicators.taskTitle(goal.metric)}'
+            ' · ${formatDecimal(u.reps)}',
+            style: TextStyle(fontSize: 13, color: AppColors.onSurface)),
       ),
       TextButton(
         onPressed: _addingUnplaced ? null : () => _addUnplaced(u),
@@ -1545,7 +1578,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     if (goal == null) return row;
     return GoalNameBox(
       color: goal.objective.color,
-      base: const Color(0xFF13131E),
+      base: AppColors.surface,
       child: row,
     );
   }
@@ -1614,6 +1647,51 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     }
   }
 
+  // ── Plan made for goals that are gone ──────────────────────────────────────
+
+  /// True when a block still to do belongs to an indicator that no longer
+  /// exists (its goal was deleted or remade after the plan was made). Such
+  /// blocks can't name their goal, and they are work for the old goals.
+  bool get _hasStaleBlocks => _plan!.blocks.any((b) =>
+      !b.isFree &&
+      !b.isDone &&
+      b.metricId != null &&
+      !_goalByMetric.containsKey(b.metricId));
+
+  Widget _buildStalePlanCard() {
+    final l = context.l10n;
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      padding: const EdgeInsets.fromLTRB(14, 12, 8, 4),
+      decoration: BoxDecoration(
+        color: cs.secondaryContainer,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.update, size: 18, color: cs.onSecondaryContainer),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(l.planGoalsChanged,
+                  style:
+                      TextStyle(fontSize: 13, color: cs.onSecondaryContainer)),
+            ),
+          ]),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: _generating ? null : _showGenerateSheet,
+              child: Text(l.planGoalsChangedRemake),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   // ── Warnings banner ────────────────────────────────────────────────────────
 
   Widget _buildWarningsBanner() {
@@ -1631,13 +1709,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 child: Row(children: [
-                  const Icon(Icons.warning_amber_rounded,
-                      size: 16, color: Color(0xFFFC8181)),
+                  Icon(Icons.warning_amber_rounded,
+                      size: 16, color: AppColors.error),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(w,
-                        style: const TextStyle(
-                            fontSize: 12, color: Color(0xFFFC8181))),
+                        style: TextStyle(fontSize: 12, color: AppColors.error)),
                   ),
                 ]),
               )),
@@ -1646,8 +1723,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             child: TextButton(
               onPressed: () => setState(() => _warningsDismissed = true),
               child: Text(context.l10n.discard,
-                  style:
-                      const TextStyle(fontSize: 11, color: Color(0xFFFC8181))),
+                  style: TextStyle(fontSize: 11, color: AppColors.error)),
             ),
           ),
         ],
@@ -1788,7 +1864,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 width: tileWidth,
                 durationHeight: durationHeight,
                 goalName: goal?.objective.name,
-                indicatorName: goal?.metric.name,
+                indicatorName: _blockIndicator(goal),
+                title: _blockTitle(block, goal),
               );
             }).toList());
         _timelineLayout = layout;
@@ -1857,8 +1934,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                     : DecoratedBox(
                         position: DecorationPosition.foreground,
                         decoration: BoxDecoration(
-                          border: Border.all(
-                              color: const Color(0xFFA78BFA), width: 2),
+                          border: Border.all(color: AppColors.violet, width: 2),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: tile,
@@ -1869,11 +1945,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                     block: block,
                     isDone: _doneBlocks.contains(idx),
                     height: height,
-                    goalColor: goal == null
-                        ? null
-                        : goalColorOf(goal.objective.color),
+                    goalColor:
+                        goal == null ? null : goalColorOf(goal.objective.color),
                     goalName: goal?.objective.name,
-                    indicatorName: goal?.metric.name,
+                    indicatorName: _blockIndicator(goal),
+                    title: _blockTitle(block, goal),
                     onToggleDone: () {
                       if (!_isViewingToday) {
                         _showInfo(context.l10n.onlyTodayBlocks);
@@ -1935,9 +2011,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         child: Text(
           // After midnight of a day that runs past it: 00:00, 01:00.
           '${(h % 24).toString().padLeft(2, '0')}:00',
-          style: const TextStyle(
-              fontSize: 10,
-              color: Color(0xFF3A3A55),
+          // Secondary text at full strength: at 40 % the hours were about
+          // 2:1 against the background, too faint to read.
+          style: TextStyle(
+              fontSize: 11,
+              color: AppColors.onSurface,
               fontWeight: FontWeight.w500),
           textAlign: TextAlign.right,
         ),
@@ -1948,7 +2026,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         right: 0,
         child: Container(
           height: 1,
-          color: const Color(0xFF1A1A26),
+          color: AppColors.surface,
         ),
       ));
     }
@@ -1963,9 +2041,9 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF13131E),
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFF1E1E2E), width: 1),
+          border: Border.all(color: AppColors.outline, width: 1),
         ),
         child: Column(
           children: [
@@ -1980,15 +2058,15 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                   const Text('💬', style: TextStyle(fontSize: 14)),
                   const SizedBox(width: 8),
                   Text(context.l10n.howThisScheduleWasMade,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF6060A0))),
+                          color: AppColors.onSurface.withValues(alpha: 0.75))),
                   const Spacer(),
                   Icon(
                     _reasoningExpanded ? Icons.expand_less : Icons.expand_more,
                     size: 18,
-                    color: const Color(0xFF4A4A60),
+                    color: AppColors.onSurface.withValues(alpha: 0.55),
                   ),
                 ]),
               ),
@@ -1998,8 +2076,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
                 child: Text(
                   _plan!.aiReasoning,
-                  style: const TextStyle(
-                      fontSize: 13, color: Color(0xFF7070A0), height: 1.6),
+                  style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.onSurface.withValues(alpha: 0.75),
+                      height: 1.6),
                 ),
               ),
           ],
@@ -2012,7 +2092,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
 
   Widget _buildFAB() {
     return FloatingActionButton.extended(
-      backgroundColor: const Color(0xFF7C6AF7),
+      backgroundColor: AppColors.violet,
       onPressed: _generating ? null : _showAdjustSheet,
       icon: _generating
           ? const SizedBox(
@@ -2032,7 +2112,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF13131A),
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => Padding(
@@ -2047,7 +2127,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2E2E40),
+                  color: AppColors.outline,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -2076,9 +2156,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               style: const TextStyle(fontSize: 14),
               decoration: InputDecoration(
                 hintText: l.adjustHint,
-                hintStyle: const TextStyle(color: Color(0xFF4A4A60)),
                 filled: true,
-                fillColor: const Color(0xFF1E1E2A),
+                fillColor: AppColors.surfaceHigh,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -2091,7 +2170,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
               Expanded(
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFF2E2E40)),
+                    side: BorderSide(color: AppColors.outline),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -2136,10 +2215,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                   Navigator.pop(ctx);
                   _confirmStartOver();
                 },
-                icon: const Icon(Icons.refresh,
-                    size: 16, color: Color(0xFF4A4A60)),
+                icon: Icon(Icons.refresh,
+                    size: 16,
+                    color: AppColors.onSurface.withValues(alpha: 0.55)),
                 label: Text(l.startOver,
-                    style: const TextStyle(color: Color(0xFF4A4A60))),
+                    style: TextStyle(
+                        color: AppColors.onSurface.withValues(alpha: 0.55))),
               ),
             ),
           ],

@@ -1457,6 +1457,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get todayExternalEventLabel => 'Събитие от календара';
 
   @override
+  String get blockEventLabel => 'Събитие';
+
+  @override
   String get todayExternalEventBusy => 'Зает';
 
   @override
@@ -1740,7 +1743,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'Остават $time';
+    return 'Остават $time от плана';
   }
 
   @override
@@ -2605,4 +2608,143 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Новите планове запазват всеки показател в същия час като последния ви подобен ден. Когато един приключи, друг от целта заема мястото му.';
+
+  @override
+  String get settingsTheme => 'Външен вид';
+
+  @override
+  String get settingsThemeDark => 'Тъмен';
+
+  @override
+  String get settingsThemeLight => 'Светъл';
+
+  @override
+  String get settingsContactHint =>
+      'Нещо не работи или имате идея? Чета всяко съобщение.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Предпочитате имейл? Пишете на $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Изпратете по имейл';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Няма приложение за имейл. Адресът $email е копиран.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: обратна връзка';
+
+  @override
+  String get goalTreeTitle => 'Дърво на целта';
+
+  @override
+  String get goalTreeOpen => 'Виж дървото на целта';
+
+  @override
+  String get goalTreeOpenHint => 'Накъде отиваш и какво вече си постигнал';
+
+  @override
+  String get goalTreeStart => 'Начало';
+
+  @override
+  String get goalTreeReached => 'Постигнато';
+
+  @override
+  String get goalTreeHere => 'Тук си';
+
+  @override
+  String get goalTreeAhead => 'Предстои';
+
+  @override
+  String get goalTreeLocked => 'Идва след текущата стъпка';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Показател: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done от $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Остават $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent% от пътя';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Плъзни, за да се движиш, щипни, за да увеличиш. Докосни стъпка, за да я видиш.';
+
+  @override
+  String get goalTreeRecenter => 'Към мястото, където си';
+
+  @override
+  String get goalTreeShowAll => 'Виж цялото дърво';
+
+  @override
+  String get goalTreeNoPath =>
+      'Някои показатели още нямат път, затова клонът им показва само показателя.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Показателите ви още не се обединяват, затова всеки корен води направо към целта.';
+
+  @override
+  String get goalTreeGenerate => 'Създай път';
+
+  @override
+  String get goalTreeGenerated => 'Пътят е създаден';
+
+  @override
+  String get goalTreeRegenerate => 'Създай пътя отново';
+
+  @override
+  String get goalTreeFixHint => 'Подхожда ли ти тази част?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Вече е направено';
+
+  @override
+  String get goalTreeTooVague => 'Твърде неясно, раздели го';
+
+  @override
+  String get goalTreeNotForMe => 'Не е за мен, друг начин';
+
+  @override
+  String get goalTreeUpdated => 'Дървото е обновено';
+
+  @override
+  String get goalTreeRebuildTitle => 'Да се раздели ли целта отново?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'ИИ прави дървото отново, по най-лесния начин, и частите му заменят показателите на тази цел. Записаният напредък по тях се губи.';
+
+  @override
+  String get planGoalsChanged =>
+      'Целите ти са се променили, откакто е направен този план, затова някои блокове са за стъпки, които вече не съществуват.';
+
+  @override
+  String get planGoalsChangedRemake => 'Направи днешния план отново';
+
+  @override
+  String indicatorBy(String date) {
+    return 'до $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'Изоставане $percent%';
+  }
 }

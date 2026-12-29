@@ -64,11 +64,31 @@ jobs:
 
       - run: flutter pub get
 
+      # The version name (what Play and Settings show) is pubspec.yaml's
+      # `version:` before the "+". A release must be a new version: a v* tag
+      # has to match it, and assets/changelog.json (the app's and the
+      # website's "What's new") needs an entry for it.
+      - name: Check the version
+        id: version
+        run: |
+          name=$(grep -E '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*([^+[:space:]]+).*/\1/')
+          echo "Version name: $name"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$name" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match pubspec.yaml version $name. Bump 'version:' or tag v$name."
+            exit 1
+          fi
+          if ! grep -q "\"version\": \"$name\"" assets/changelog.json; then
+            echo "::error::assets/changelog.json has no entry for $name. Add one before releasing."
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
       # Play rejects a versionCode it has already seen, so every run gets a
       # new one. The +100 keeps it above codes you uploaded by hand.
       - name: Build app bundle
         run: |
           flutter build appbundle --release \
+            --build-name=${{ steps.version.outputs.name }} \
             --build-number=$((100 + ${{ github.run_number }})) \
             --dart-define=CALENDARIA_SERVER_URL=https://duastella.com
 

@@ -38,17 +38,16 @@ Widget _title(String text) => Text(text,
 
 Widget _text(String text) => Text(text,
     textAlign: TextAlign.center,
-    style: const TextStyle(fontSize: 16, color: AppColors.onSurface));
+    style: TextStyle(fontSize: 16, color: AppColors.onSurface));
 
 Widget _bigNumber(String value, String caption) => Column(children: [
       Text(value,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 40,
               fontWeight: FontWeight.bold,
               color: AppColors.teal)),
       Text(caption,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: AppColors.onBg)),
+          textAlign: TextAlign.center, style: TextStyle(color: AppColors.onBg)),
     ]);
 
 /// Wake-up time and bedtime, saved on every change, and the hours awake
@@ -135,7 +134,7 @@ class _IntroHoursPageState extends State<IntroHoursPage> {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const SizedBox(height: 16),
-        const Icon(Icons.bedtime_outlined, size: 48, color: AppColors.violet),
+        Icon(Icons.bedtime_outlined, size: 48, color: AppColors.violet),
         const SizedBox(height: 16),
         _title(l.introHoursTitle),
         const SizedBox(height: 12),
@@ -157,14 +156,14 @@ class _IntroHoursPageState extends State<IntroHoursPage> {
           const SizedBox(height: 16),
           Text(l.introHoursNote,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: AppColors.onSurface)),
+              style: TextStyle(fontSize: 13, color: AppColors.onSurface)),
         ],
         if (_error != null)
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: Text(_error!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.error)),
+                style: TextStyle(color: AppColors.error)),
           ),
         const SizedBox(height: 24),
         // What happens to what the user enters from here on.
@@ -187,7 +186,7 @@ class _IntroHoursPageState extends State<IntroHoursPage> {
             const SizedBox(height: 6),
             Text(label,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.onSurface)),
+                style: TextStyle(color: AppColors.onSurface)),
             const SizedBox(height: 4),
             Text(time.format(context),
                 style:
@@ -380,8 +379,7 @@ class _IntroWeekPageState extends State<IntroWeekPage> {
                 Text(l.introGoalNeeds(demo.name, formatMinutes(need)),
                     style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 4),
-                Text(verdict,
-                    style: const TextStyle(color: AppColors.onSurface)),
+                Text(verdict, style: TextStyle(color: AppColors.onSurface)),
               ],
             ),
           ),

@@ -1458,6 +1458,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get todayExternalEventLabel => 'Kalenteritapahtuma';
 
   @override
+  String get blockEventLabel => 'Tapahtuma';
+
+  @override
   String get todayExternalEventBusy => 'Varattu';
 
   @override
@@ -1742,7 +1745,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return '$time jäljellä';
+    return 'Suunnitelmaa jäljellä $time';
   }
 
   @override
@@ -2613,4 +2616,144 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Uudet suunnitelmat pitävät jokaisen mittarin samaan aikaan kuin viime samankaltaisena päivänä. Kun yksi valmistuu, toinen saman tavoitteen mittari tulee sen tilalle.';
+
+  @override
+  String get settingsTheme => 'Ulkoasu';
+
+  @override
+  String get settingsThemeDark => 'Tumma';
+
+  @override
+  String get settingsThemeLight => 'Vaalea';
+
+  @override
+  String get settingsContactHint =>
+      'Eikö jokin toimi, tai onko sinulla idea? Luen jokaisen viestin.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Mieluummin sähköpostilla? Kirjoita osoitteeseen $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Lähetä sähköpostilla';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Sähköpostisovellusta ei löytynyt. Osoite $email kopioitiin.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: palaute';
+
+  @override
+  String get goalTreeTitle => 'Tavoitepuu';
+
+  @override
+  String get goalTreeOpen => 'Näytä tavoitepuu';
+
+  @override
+  String get goalTreeOpenHint =>
+      'Minne olet menossa ja mitä olet jo saavuttanut';
+
+  @override
+  String get goalTreeStart => 'Alku';
+
+  @override
+  String get goalTreeReached => 'Saavutettu';
+
+  @override
+  String get goalTreeHere => 'Olet tässä';
+
+  @override
+  String get goalTreeAhead => 'Tulossa';
+
+  @override
+  String get goalTreeLocked => 'Tulee nykyisen vaiheen jälkeen';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Mittari: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done/$total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return '$left $unit jäljellä';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent % matkasta';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Vedä liikkuaksesi, nipistä zoomataksesi. Napauta vaihetta nähdäksesi sen.';
+
+  @override
+  String get goalTreeRecenter => 'Siirry kohtaan, jossa olet';
+
+  @override
+  String get goalTreeShowAll => 'Näytä koko puu';
+
+  @override
+  String get goalTreeNoPath =>
+      'Joillakin mittareilla ei ole vielä polkua, joten niiden haara näyttää vain mittarin.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Mittarisi eivät vielä yhdisty, joten jokainen juuri johtaa suoraan tavoitteeseen.';
+
+  @override
+  String get goalTreeGenerate => 'Luo polku';
+
+  @override
+  String get goalTreeGenerated => 'Polku luotu';
+
+  @override
+  String get goalTreeRegenerate => 'Luo polku uudelleen';
+
+  @override
+  String get goalTreeFixHint => 'Sopiiko tämä osa sinulle?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Jo tehty';
+
+  @override
+  String get goalTreeTooVague => 'Liian epämääräinen, jaa se';
+
+  @override
+  String get goalTreeNotForMe => 'Ei minulle, toinen tapa';
+
+  @override
+  String get goalTreeUpdated => 'Puu päivitetty';
+
+  @override
+  String get goalTreeRebuildTitle => 'Pilkotaanko tavoite uudelleen?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'Tekoäly tekee puun uudelleen niin helposti kuin voi, ja sen osat korvaavat tavoitteen mittarit. Niihin kirjattu edistyminen katoaa.';
+
+  @override
+  String get planGoalsChanged =>
+      'Tavoitteesi ovat muuttuneet suunnitelman tekemisen jälkeen, joten osa lohkoista kuuluu vaiheisiin, joita ei enää ole.';
+
+  @override
+  String get planGoalsChangedRemake => 'Tee tämän päivän suunnitelma uudelleen';
+
+  @override
+  String indicatorBy(String date) {
+    return '$date mennessä';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return '$percent % jäljessä';
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../models/models.dart';
+import '../services/calendar_engine/goal_indicators.dart';
 import '../services/calendar_engine/objective_pacing.dart';
 import '../theme/app_theme.dart';
 import '../utils/number_input.dart';
@@ -76,15 +77,24 @@ class ObjectiveCard extends StatelessWidget {
   }
 
   /// Speed/acceleration text: 2 decimals below 0.1, 1 below 10, else none,
-  /// with the Spanish decimal comma (cycle #45). Not `formatDecimal`, which
-  /// would round 0.05 up to "0,1".
-  static String _motionText(double absVal) {
-    final text = absVal < 0.1
-        ? absVal.toStringAsFixed(2)
-        : absVal < 10
-            ? absVal.toStringAsFixed(1)
-            : absVal.toStringAsFixed(0);
-    return text.replaceAll('.', ',');
+  /// with the app language's decimal mark (cycle #45). Not `formatDecimal`,
+  /// which would round 0.05 up to "0,1".
+  static String _motionDigits(double absVal) => absVal < 0.1
+      ? absVal.toStringAsFixed(2)
+      : absVal < 10
+          ? absVal.toStringAsFixed(1)
+          : absVal.toStringAsFixed(0);
+
+  /// The signed motion text and its colour. The sign and colour come from
+  /// the value as shown: one that rounds to zero ("0.00") is neutral, never
+  /// a red "−0.00".
+  static (String, Color) _signedMotion(
+      double value, Color up, Color down, Color flat) {
+    final digits = _motionDigits(value.abs());
+    final shown = double.parse(digits);
+    final text = withDecimalMark(digits);
+    if (shown == 0) return (text, flat);
+    return value > 0 ? ('+$text', up) : ('−$text', down);
   }
 
   // ── Deadline label ────────────────────────────────────────────────────
@@ -122,40 +132,35 @@ class ObjectiveCard extends StatelessWidget {
     String? speedLabel;
     Color speedColor = cs.onSurfaceVariant;
     if (speed != null) {
-      final formatted = _motionText(speed.abs());
-      final sign = speed >= 0 ? '+' : '−';
-      speedLabel = l.perDay('$sign$formatted ${objective.unit}');
-      speedColor = speed > 0
-          ? success
-          : speed < 0
-              ? cs.error
-              : cs.onSurfaceVariant;
+      final (text, color) =
+          _signedMotion(speed, success, cs.error, cs.onSurfaceVariant);
+      speedLabel = l.perDay('$text ${objective.unit}');
+      speedColor = color;
     }
 
     // ── Acceleration label + color ──────────────────────────────────────
     String? accelLabel;
     Color accelColor = cs.onSurfaceVariant;
     if (acceleration != null) {
-      final formatted = _motionText(acceleration.abs());
-      final sign = acceleration >= 0 ? '+' : '−';
-      accelLabel = l.perDaySquared('$sign$formatted ${objective.unit}');
-      accelColor = acceleration > 0
-          ? success
-          : acceleration < 0
-              ? cs.error
-              : cs.onSurfaceVariant;
+      final (text, color) =
+          _signedMotion(acceleration, success, cs.error, cs.onSurfaceVariant);
+      accelLabel = l.perDaySquared('$text ${objective.unit}');
+      accelColor = color;
     }
 
     // ── On-track chip ───────────────────────────────────────────────────
-    // Uses ObjectivePacing.isObjectiveOnTrack — the same checkpoint-based
-    // pacing math ObjectiveDetailScreen uses per metric — so this list and
-    // the detail screen never disagree about whether an objective is on
-    // track.
+    // Behind when any of its indicators is (GoalIndicators, the same the
+    // goal's page shows), so the card and the page never disagree. Without
+    // indicators, the goal's own logged value against its deadline.
     // A finished objective shows how it ended (or asks) instead.
     final finished = objective.needsReview || objective.outcome != null;
+    final now = DateTime.now();
+    final behind = GoalIndicators.anyBehind(objective, now);
     final onTrack = finished
         ? null
-        : ObjectivePacing.isObjectiveOnTrack(objective, DateTime.now());
+        : behind != null
+            ? !behind
+            : ObjectivePacing.isObjectiveOnTrack(objective, now);
 
     // One screen-reader node for the whole card: the name, the percent, days
     // left, and the status and indicator chips as text. The chips and the
@@ -206,7 +211,9 @@ class ObjectiveCard extends StatelessWidget {
                           objective.name,
                           style: theme.textTheme.titleSmall
                               ?.copyWith(fontWeight: FontWeight.w600),
-                          maxLines: 1,
+                          // Two lines, so a long name still reads at large
+                          // text scale.
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -270,7 +277,9 @@ class ObjectiveCard extends StatelessWidget {
                   value: '${(pct * 100).toStringAsFixed(0)}%',
                   child: AnimatedProgressBar(
                     value: pct,
-                    backgroundColor: cs.surfaceContainerHighest,
+                    // A shade of the text colour, so the track shows on
+                    // every goal tint in both themes.
+                    backgroundColor: cs.onSurface.withValues(alpha: 0.12),
                   ),
                 ),
 

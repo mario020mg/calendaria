@@ -499,7 +499,8 @@ Pushed on top of a tab:
   deadline), "Métricas accionables" (what one rep is, how many, minutes
   each) and "Pasos" (with dates). The server builds the metrics from the
   attributes of someone who already reached the goal (`METRIC_METHOD` in
-  `server/src/ai.js`, the same method as `AiService._metricMethod`). It ends with `demoSavedForLater`: the goal
+  `server/src/ai.js`, a one-phase version of `AiService._pathMethod` and
+  `_indicatorMethod`). It ends with `demoSavedForLater`: the goal
   waits as the first starter on Objetivos. `onReady(true)` once there is
   an answer, or when the server says the free call was used (`409`,
   `demoUsed`). Errors: network, signed out, or `demoError`, and the user

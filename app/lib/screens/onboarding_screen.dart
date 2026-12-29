@@ -239,7 +239,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         padding: const EdgeInsets.symmetric(vertical: 14),
         child: Text(l.accountSignedInAs(account!.email),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.onSurface)),
+            style: TextStyle(color: AppColors.onSurface)),
       );
     } else if (_index == _aiPage &&
         _aiMode == AiMode.duastella &&
@@ -321,7 +321,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ? '✅ ${l.howtoNotifAllowed}'
                           : l.howtoNotifLater,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.onSurface),
+                      style: TextStyle(color: AppColors.onSurface),
                     ),
                   )
                 else
@@ -356,7 +356,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           const SizedBox(height: 16),
           Text(p.text,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, color: AppColors.onSurface)),
+              style: TextStyle(fontSize: 16, color: AppColors.onSurface)),
         ],
       ),
     );
@@ -510,7 +510,7 @@ class _AiChoiceState extends State<AiChoice> {
         const SizedBox(height: 12),
         Text(l.aiChoiceText,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 16, color: AppColors.onSurface)),
+            style: TextStyle(fontSize: 16, color: AppColors.onSurface)),
         const SizedBox(height: 16),
         for (final mode in AiMode.values) ...[
           AiModeTile(
@@ -566,7 +566,7 @@ class _AiChoiceState extends State<AiChoice> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(_keyMessage!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.onSurface)),
+                style: TextStyle(color: AppColors.onSurface)),
           ),
         const SizedBox(height: 16),
       ]),

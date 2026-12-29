@@ -1452,6 +1452,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayExternalEventLabel => 'Calendar event';
 
   @override
+  String get blockEventLabel => 'Event';
+
+  @override
   String get todayExternalEventBusy => 'Busy';
 
   @override
@@ -1731,7 +1734,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return '$time left';
+    return '$time of plan left';
   }
 
   @override
@@ -2596,4 +2599,144 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'New plans keep each indicator at the same time as your last similar day. When one is finished, another from its goal takes its place.';
+
+  @override
+  String get settingsTheme => 'Appearance';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsContactHint =>
+      'Something not working, or an idea? I read every message.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Prefer email? Write to $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Send by email instead';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'No email app found. The address $email was copied.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: feedback';
+
+  @override
+  String get goalTreeTitle => 'Goal tree';
+
+  @override
+  String get goalTreeOpen => 'See the goal tree';
+
+  @override
+  String get goalTreeOpenHint =>
+      'Where you\'re heading and what you\'ve already got';
+
+  @override
+  String get goalTreeStart => 'Start';
+
+  @override
+  String get goalTreeReached => 'Reached';
+
+  @override
+  String get goalTreeHere => 'You\'re here';
+
+  @override
+  String get goalTreeAhead => 'Coming up';
+
+  @override
+  String get goalTreeLocked => 'Comes after the current step';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Indicator: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done of $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return '$left $unit to go';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent% of the way';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Drag to move around, pinch to zoom. Tap a step to see it.';
+
+  @override
+  String get goalTreeRecenter => 'Go to where you are';
+
+  @override
+  String get goalTreeShowAll => 'See the whole tree';
+
+  @override
+  String get goalTreeNoPath =>
+      'Some indicators don\'t have a path yet, so their branch only shows the indicator.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Your indicators don\'t join up yet, so every root runs straight to the goal.';
+
+  @override
+  String get goalTreeGenerate => 'Generate path';
+
+  @override
+  String get goalTreeGenerated => 'Path created';
+
+  @override
+  String get goalTreeRegenerate => 'Regenerate path';
+
+  @override
+  String get goalTreeFixHint => 'Does this part fit you?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Already done';
+
+  @override
+  String get goalTreeTooVague => 'Too vague, split it';
+
+  @override
+  String get goalTreeNotForMe => 'Not for me, another way';
+
+  @override
+  String get goalTreeUpdated => 'Tree updated';
+
+  @override
+  String get goalTreeRebuildTitle => 'Break the goal down again?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'The AI makes the tree again, the easiest way it can, and its parts replace this goal\'s indicators. Progress logged on them is lost.';
+
+  @override
+  String get planGoalsChanged =>
+      'Your goals changed since this plan was made, so some blocks are for steps that no longer exist.';
+
+  @override
+  String get planGoalsChangedRemake => 'Make today\'s plan again';
+
+  @override
+  String indicatorBy(String date) {
+    return 'by $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'Behind by $percent%';
+  }
 }

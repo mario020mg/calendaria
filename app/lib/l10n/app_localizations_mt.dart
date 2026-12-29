@@ -1461,6 +1461,9 @@ class AppLocalizationsMt extends AppLocalizations {
   String get todayExternalEventLabel => 'Avveniment tal-kalendarju';
 
   @override
+  String get blockEventLabel => 'Avveniment';
+
+  @override
   String get todayExternalEventBusy => 'Okkupat';
 
   @override
@@ -1746,7 +1749,7 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'Fadal $time';
+    return 'Fadal $time mill-pjan';
   }
 
   @override
@@ -2614,4 +2617,143 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Il-pjanijiet il-ġodda jżommu kull indikatur fl-istess ħin bħall-aħħar jum simili tiegħek. Meta wieħed jintemm, ieħor mill-għan tiegħu jieħu postu.';
+
+  @override
+  String get settingsTheme => 'Dehra';
+
+  @override
+  String get settingsThemeDark => 'Skur';
+
+  @override
+  String get settingsThemeLight => 'Ċar';
+
+  @override
+  String get settingsContactHint =>
+      'Xi ħaġa mhix taħdem, jew għandek idea? Naqra kull messaġġ.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Tippreferi l-email? Ikteb lil $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Ibgħat bl-email minflok';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Ma nstabet l-ebda app tal-email. L-indirizz $email ġie kkupjat.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: rispons';
+
+  @override
+  String get goalTreeTitle => 'Siġra tal-għan';
+
+  @override
+  String get goalTreeOpen => 'Ara s-siġra tal-għan';
+
+  @override
+  String get goalTreeOpenHint => 'Fejn sejjer u x\'diġà ksibt';
+
+  @override
+  String get goalTreeStart => 'Bidu';
+
+  @override
+  String get goalTreeReached => 'Milħuq';
+
+  @override
+  String get goalTreeHere => 'Inti hawn';
+
+  @override
+  String get goalTreeAhead => 'Ġej';
+
+  @override
+  String get goalTreeLocked => 'Jiġi wara l-pass attwali';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Indikatur: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done minn $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Fadal $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent% tat-triq';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Kaxkar biex tiċċaqlaq, oqros biex tkabbar. Agħfas pass biex tarah.';
+
+  @override
+  String get goalTreeRecenter => 'Mur fejn inti';
+
+  @override
+  String get goalTreeShowAll => 'Ara s-siġra kollha';
+
+  @override
+  String get goalTreeNoPath =>
+      'Xi indikaturi għad m\'għandhomx triq, għalhekk il-fergħa tagħhom turi biss l-indikatur.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'L-indikaturi tiegħek għadhom ma jingħaqdux, għalhekk kull għerq imur dritt għall-għan.';
+
+  @override
+  String get goalTreeGenerate => 'Oħloq triq';
+
+  @override
+  String get goalTreeGenerated => 'Triq maħluqa';
+
+  @override
+  String get goalTreeRegenerate => 'Erġa\' oħloq it-triq';
+
+  @override
+  String get goalTreeFixHint => 'Din il-parti taqbel miegħek?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Diġà magħmul';
+
+  @override
+  String get goalTreeTooVague => 'Wisq vag, aqsmu';
+
+  @override
+  String get goalTreeNotForMe => 'Mhux għalija, mod ieħor';
+
+  @override
+  String get goalTreeUpdated => 'Siġra aġġornata';
+
+  @override
+  String get goalTreeRebuildTitle => 'Terġa\' taqsam il-għan?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'L-IA terġa\' tagħmel is-siġra, bl-eħfef mod possibbli, u l-partijiet tagħha jieħdu post l-indikaturi ta\' dan il-għan. Il-progress irreġistrat jintilef.';
+
+  @override
+  String get planGoalsChanged =>
+      'L-għanijiet tiegħek inbidlu minn meta sar dan il-pjan, għalhekk xi blokki huma għal passi li m\'għadhomx jeżistu.';
+
+  @override
+  String get planGoalsChangedRemake => 'Erġa\' agħmel il-pjan tal-lum';
+
+  @override
+  String indicatorBy(String date) {
+    return 'sa $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'Lura b\'$percent%';
+  }
 }

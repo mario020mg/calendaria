@@ -1468,6 +1468,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get todayExternalEventLabel => 'Συμβάν ημερολογίου';
 
   @override
+  String get blockEventLabel => 'Εκδήλωση';
+
+  @override
   String get todayExternalEventBusy => 'Απασχολημένος';
 
   @override
@@ -1756,7 +1759,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'Απομένουν $time';
+    return 'Απομένουν $time από το πλάνο';
   }
 
   @override
@@ -2631,4 +2634,143 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Τα νέα πλάνα κρατούν κάθε δείκτη την ίδια ώρα με την τελευταία παρόμοια μέρα σας. Όταν ένας τελειώσει, τη θέση του παίρνει άλλος από τον στόχο.';
+
+  @override
+  String get settingsTheme => 'Εμφάνιση';
+
+  @override
+  String get settingsThemeDark => 'Σκούρο';
+
+  @override
+  String get settingsThemeLight => 'Φωτεινό';
+
+  @override
+  String get settingsContactHint =>
+      'Κάτι δεν λειτουργεί ή έχετε μια ιδέα; Διαβάζω κάθε μήνυμα.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Προτιμάτε email; Γράψτε στο $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Αποστολή με email';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Δεν βρέθηκε εφαρμογή email. Η διεύθυνση $email αντιγράφηκε.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: σχόλια';
+
+  @override
+  String get goalTreeTitle => 'Δέντρο στόχου';
+
+  @override
+  String get goalTreeOpen => 'Δες το δέντρο του στόχου';
+
+  @override
+  String get goalTreeOpenHint => 'Πού πηγαίνεις και τι έχεις ήδη πετύχει';
+
+  @override
+  String get goalTreeStart => 'Αρχή';
+
+  @override
+  String get goalTreeReached => 'Επιτεύχθηκε';
+
+  @override
+  String get goalTreeHere => 'Είσαι εδώ';
+
+  @override
+  String get goalTreeAhead => 'Έρχεται';
+
+  @override
+  String get goalTreeLocked => 'Έρχεται μετά το τρέχον βήμα';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Δείκτης: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done από $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Απομένουν $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent% της διαδρομής';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Σύρε για να κινηθείς, τσίμπησε για ζουμ. Πάτησε ένα βήμα για να το δεις.';
+
+  @override
+  String get goalTreeRecenter => 'Πήγαινε εκεί που είσαι';
+
+  @override
+  String get goalTreeShowAll => 'Δες όλο το δέντρο';
+
+  @override
+  String get goalTreeNoPath =>
+      'Ορισμένοι δείκτες δεν έχουν ακόμη διαδρομή, οπότε το κλαδί τους δείχνει μόνο τον δείκτη.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Οι δείκτες σου δεν ενώνονται ακόμη, οπότε κάθε ρίζα πηγαίνει κατευθείαν στον στόχο.';
+
+  @override
+  String get goalTreeGenerate => 'Δημιουργία διαδρομής';
+
+  @override
+  String get goalTreeGenerated => 'Η διαδρομή δημιουργήθηκε';
+
+  @override
+  String get goalTreeRegenerate => 'Δημιουργία διαδρομής ξανά';
+
+  @override
+  String get goalTreeFixHint => 'Σου ταιριάζει αυτό το κομμάτι;';
+
+  @override
+  String get goalTreeAlreadyDone => 'Έγινε ήδη';
+
+  @override
+  String get goalTreeTooVague => 'Πολύ αόριστο, χώρισέ το';
+
+  @override
+  String get goalTreeNotForMe => 'Όχι για μένα, άλλος τρόπος';
+
+  @override
+  String get goalTreeUpdated => 'Το δέντρο ενημερώθηκε';
+
+  @override
+  String get goalTreeRebuildTitle => 'Να αναλυθεί ξανά ο στόχος;';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'Η ΤΝ φτιάχνει ξανά το δέντρο, όσο πιο εύκολα γίνεται, και τα κομμάτια του αντικαθιστούν τους δείκτες του στόχου. Η καταγεγραμμένη πρόοδος χάνεται.';
+
+  @override
+  String get planGoalsChanged =>
+      'Οι στόχοι σου άλλαξαν από τότε που έγινε αυτό το πλάνο, οπότε κάποια μπλοκ είναι για βήματα που δεν υπάρχουν πια.';
+
+  @override
+  String get planGoalsChangedRemake => 'Φτιάξε ξανά το σημερινό πλάνο';
+
+  @override
+  String indicatorBy(String date) {
+    return 'έως $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'Καθυστέρηση $percent%';
+  }
 }

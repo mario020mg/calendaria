@@ -1470,6 +1470,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get todayExternalEventLabel => 'Eveniment din calendar';
 
   @override
+  String get blockEventLabel => 'Eveniment';
+
+  @override
   String get todayExternalEventBusy => 'Ocupat';
 
   @override
@@ -1755,7 +1758,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'Mai rămân $time';
+    return 'Mai sunt $time din plan';
   }
 
   @override
@@ -2627,4 +2630,143 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Planurile noi păstrează fiecare indicator la aceeași oră ca în ultima zi asemănătoare. Când unul e gata, îi ia locul altul din același obiectiv.';
+
+  @override
+  String get settingsTheme => 'Aspect';
+
+  @override
+  String get settingsThemeDark => 'Întunecat';
+
+  @override
+  String get settingsThemeLight => 'Luminos';
+
+  @override
+  String get settingsContactHint =>
+      'Ceva nu merge sau ai o idee? Citesc fiecare mesaj.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Preferi e-mailul? Scrie la $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Trimite prin e-mail';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Nu s-a găsit nicio aplicație de e-mail. Adresa $email a fost copiată.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: feedback';
+
+  @override
+  String get goalTreeTitle => 'Arborele obiectivului';
+
+  @override
+  String get goalTreeOpen => 'Vezi arborele obiectivului';
+
+  @override
+  String get goalTreeOpenHint => 'Încotro te îndrepți și ce ai obținut deja';
+
+  @override
+  String get goalTreeStart => 'Început';
+
+  @override
+  String get goalTreeReached => 'Atins';
+
+  @override
+  String get goalTreeHere => 'Ești aici';
+
+  @override
+  String get goalTreeAhead => 'Urmează';
+
+  @override
+  String get goalTreeLocked => 'Vine după pasul curent';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Indicator: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done din $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Mai ai $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent% din drum';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Trage pentru a te deplasa, ciupește pentru zoom. Atinge un pas pentru a-l vedea.';
+
+  @override
+  String get goalTreeRecenter => 'Mergi unde ești';
+
+  @override
+  String get goalTreeShowAll => 'Vezi tot arborele';
+
+  @override
+  String get goalTreeNoPath =>
+      'Unii indicatori nu au încă un drum, așa că ramura lor arată doar indicatorul.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Indicatorii tăi nu se unesc încă, așa că fiecare rădăcină duce direct la obiectiv.';
+
+  @override
+  String get goalTreeGenerate => 'Creează drumul';
+
+  @override
+  String get goalTreeGenerated => 'Drum creat';
+
+  @override
+  String get goalTreeRegenerate => 'Creează din nou drumul';
+
+  @override
+  String get goalTreeFixHint => 'Ți se potrivește această parte?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Deja făcut';
+
+  @override
+  String get goalTreeTooVague => 'Prea vag, împarte-l';
+
+  @override
+  String get goalTreeNotForMe => 'Nu e pentru mine, alt mod';
+
+  @override
+  String get goalTreeUpdated => 'Arbore actualizat';
+
+  @override
+  String get goalTreeRebuildTitle => 'Descompui din nou obiectivul?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'IA reface arborele, cât mai simplu, iar părțile lui înlocuiesc indicatorii acestui obiectiv. Progresul înregistrat se pierde.';
+
+  @override
+  String get planGoalsChanged =>
+      'Obiectivele tale s-au schimbat de când a fost făcut acest plan, așa că unele blocuri sunt pentru pași care nu mai există.';
+
+  @override
+  String get planGoalsChangedRemake => 'Refă planul de azi';
+
+  @override
+  String indicatorBy(String date) {
+    return 'până la $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'În urmă cu $percent%';
+  }
 }

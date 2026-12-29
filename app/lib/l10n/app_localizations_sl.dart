@@ -1470,6 +1470,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get todayExternalEventLabel => 'Dogodek v koledarju';
 
   @override
+  String get blockEventLabel => 'Dogodek';
+
+  @override
   String get todayExternalEventBusy => 'Zasedeno';
 
   @override
@@ -1753,7 +1756,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'Ostane $time';
+    return 'Od načrta ostane še $time';
   }
 
   @override
@@ -2623,4 +2626,143 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Novi načrti ohranijo vsak kazalnik ob isti uri kot na vaš zadnji podoben dan. Ko je eden končan, njegovo mesto prevzame drug iz istega cilja.';
+
+  @override
+  String get settingsTheme => 'Videz';
+
+  @override
+  String get settingsThemeDark => 'Temna';
+
+  @override
+  String get settingsThemeLight => 'Svetla';
+
+  @override
+  String get settingsContactHint =>
+      'Nekaj ne deluje ali imate idejo? Preberem vsako sporočilo.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Raje po e-pošti? Pišite na $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Pošlji po e-pošti';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Ni aplikacije za e-pošto. Naslov $email je bil kopiran.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: povratne informacije';
+
+  @override
+  String get goalTreeTitle => 'Drevo cilja';
+
+  @override
+  String get goalTreeOpen => 'Poglej drevo cilja';
+
+  @override
+  String get goalTreeOpenHint => 'Kam greš in kaj si že dosegel';
+
+  @override
+  String get goalTreeStart => 'Začetek';
+
+  @override
+  String get goalTreeReached => 'Doseženo';
+
+  @override
+  String get goalTreeHere => 'Tukaj si';
+
+  @override
+  String get goalTreeAhead => 'Prihaja';
+
+  @override
+  String get goalTreeLocked => 'Pride po trenutnem koraku';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Kazalnik: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done od $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Še $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent % poti';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Povleci za premikanje, uščipni za povečavo. Tapni korak, da ga vidiš.';
+
+  @override
+  String get goalTreeRecenter => 'Pojdi tja, kjer si';
+
+  @override
+  String get goalTreeShowAll => 'Pokaži celo drevo';
+
+  @override
+  String get goalTreeNoPath =>
+      'Nekateri kazalniki še nimajo poti, zato njihova veja kaže samo kazalnik.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Vaši kazalniki se še ne združujejo, zato vsaka korenina vodi naravnost do cilja.';
+
+  @override
+  String get goalTreeGenerate => 'Ustvari pot';
+
+  @override
+  String get goalTreeGenerated => 'Pot ustvarjena';
+
+  @override
+  String get goalTreeRegenerate => 'Znova ustvari pot';
+
+  @override
+  String get goalTreeFixHint => 'Ti ta del ustreza?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Že narejeno';
+
+  @override
+  String get goalTreeTooVague => 'Preveč nejasno, razdeli';
+
+  @override
+  String get goalTreeNotForMe => 'Ni zame, drug način';
+
+  @override
+  String get goalTreeUpdated => 'Drevo posodobljeno';
+
+  @override
+  String get goalTreeRebuildTitle => 'Znova razčleniti cilj?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'UI znova naredi drevo, kar se da preprosto, njegovi deli pa nadomestijo kazalnike tega cilja. Zabeleženi napredek se izgubi.';
+
+  @override
+  String get planGoalsChanged =>
+      'Tvoji cilji so se spremenili, odkar je bil narejen ta načrt, zato so nekateri bloki za korake, ki ne obstajajo več.';
+
+  @override
+  String get planGoalsChangedRemake => 'Znova naredi današnji načrt';
+
+  @override
+  String indicatorBy(String date) {
+    return 'do $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'Zaostanek $percent %';
+  }
 }

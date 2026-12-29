@@ -46,8 +46,8 @@ AppLocalizations l10nFor(Locale? locale) =>
     lookupAppLocalizations(resolveAppLocale(locale == null ? null : [locale]));
 
 /// Texts in the device's language, for code with no [BuildContext].
-AppLocalizations deviceL10n() =>
-    lookupAppLocalizations(resolveAppLocale(PlatformDispatcher.instance.locales));
+AppLocalizations deviceL10n() => lookupAppLocalizations(
+    resolveAppLocale(PlatformDispatcher.instance.locales));
 
 extension L10nContext on BuildContext {
   /// The app's texts in the active language.

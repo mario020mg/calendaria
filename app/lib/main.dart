@@ -13,7 +13,9 @@ import 'services/billing_service.dart';
 import 'services/play_billing.dart';
 import 'services/progress_widget.dart';
 import 'services/sync_service.dart';
+import 'services/theme_setting.dart';
 import 'services/today_widget.dart';
+import 'utils/number_input.dart';
 import 'utils/platform_support.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -24,6 +26,8 @@ void main() async {
   // any screen touches the database.
   AppDatabase.initFactory();
   await initializeDateFormatting();
+  // The light/dark choice before the first frame, so it never flashes.
+  await ThemeSetting.instance.load();
   runApp(const AiCalendarApp());
   _syncPremium();
   _initNotifications();
@@ -115,7 +119,7 @@ class _ErrorFallback extends StatelessWidget {
             l.errorFallback,
             textAlign: TextAlign.center,
             textDirection: TextDirection.ltr,
-            style: const TextStyle(color: AppColors.onBg, fontSize: 15),
+            style: TextStyle(color: AppColors.onBg, fontSize: 15),
           ),
         ),
       ),
@@ -123,20 +127,64 @@ class _ErrorFallback extends StatelessWidget {
   }
 }
 
-class AiCalendarApp extends StatelessWidget {
+/// The app root. Follows [ThemeSetting]: on a change it switches
+/// [AppColors] to the new palette and rebuilds every widget, so screens
+/// that read `AppColors` (not only the theme) redraw too, without losing
+/// their state or the open screen.
+class AiCalendarApp extends StatefulWidget {
   const AiCalendarApp({super.key});
 
   @override
+  State<AiCalendarApp> createState() => _AiCalendarAppState();
+}
+
+class _AiCalendarAppState extends State<AiCalendarApp> {
+  final _theme = ThemeSetting.instance.choice;
+
+  @override
+  void initState() {
+    super.initState();
+    AppColors.use(_theme.value.palette);
+    _theme.addListener(_onThemeChanged);
+  }
+
+  @override
+  void dispose() {
+    _theme.removeListener(_onThemeChanged);
+    super.dispose();
+  }
+
+  void _onThemeChanged() {
+    AppColors.use(_theme.value.palette);
+    void rebuild(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
+    setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final palette = _theme.value.palette;
     return MaterialApp(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: aiCalendarTheme(),
+      theme: aiCalendarTheme(palette),
+      // Switch at once: AppColors already changed, so a cross-fade would
+      // mix new and old colours.
+      themeAnimationDuration: Duration.zero,
       // The device language picks the app language (English if the app
       // doesn't have it).
       localizationsDelegates: kLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      localeListResolutionCallback: (locales, _) => resolveAppLocale(locales),
+      localeListResolutionCallback: (locales, _) {
+        final locale = resolveAppLocale(locales);
+        // Decimal marks (formatDecimal) follow the app language.
+        useNumberLocale(locale.toLanguageTag());
+        return locale;
+      },
       // Android draws edge to edge: without this, the system's back/home/
       // recents buttons cover the bottom of every screen, sheet and dialog.
       // The strip behind them matches the bottom bar (AppColors.surface).
@@ -178,8 +226,8 @@ class _StartGateState extends State<_StartGate> {
           reduceMotion ? Duration.zero : const Duration(milliseconds: 350),
       switchInCurve: Curves.easeOut,
       child: switch (_introDone) {
-        null => const Scaffold(
-            key: ValueKey('splash'), body: SizedBox.shrink()),
+        null =>
+          const Scaffold(key: ValueKey('splash'), body: SizedBox.shrink()),
         false => OnboardingScreen(
             key: const ValueKey('intro'),
             onDone: () => setState(() => _introDone = true)),

@@ -1463,6 +1463,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get todayExternalEventLabel => 'Kalendoriaus įvykis';
 
   @override
+  String get blockEventLabel => 'Įvykis';
+
+  @override
   String get todayExternalEventBusy => 'Užimta';
 
   @override
@@ -1745,7 +1748,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'Liko $time';
+    return 'Plano liko $time';
   }
 
   @override
@@ -2612,4 +2615,143 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Nauji planai kiekvieną rodiklį palieka tuo pačiu laiku kaip paskutinę panašią dieną. Kai vienas baigiamas, jo vietą užima kitas to paties tikslo rodiklis.';
+
+  @override
+  String get settingsTheme => 'Išvaizda';
+
+  @override
+  String get settingsThemeDark => 'Tamsi';
+
+  @override
+  String get settingsThemeLight => 'Šviesi';
+
+  @override
+  String get settingsContactHint =>
+      'Kažkas neveikia ar turite idėją? Perskaitau kiekvieną žinutę.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Mieliau el. paštu? Rašykite $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Siųsti el. paštu';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Nerasta el. pašto programėlė. Adresas $email nukopijuotas.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: atsiliepimas';
+
+  @override
+  String get goalTreeTitle => 'Tikslo medis';
+
+  @override
+  String get goalTreeOpen => 'Peržiūrėti tikslo medį';
+
+  @override
+  String get goalTreeOpenHint => 'Kur eini ir ką jau pasiekei';
+
+  @override
+  String get goalTreeStart => 'Pradžia';
+
+  @override
+  String get goalTreeReached => 'Pasiekta';
+
+  @override
+  String get goalTreeHere => 'Tu čia';
+
+  @override
+  String get goalTreeAhead => 'Laukia';
+
+  @override
+  String get goalTreeLocked => 'Eina po dabartinio žingsnio';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Rodiklis: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done iš $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Liko $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent % kelio';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Vilk, kad judėtum, suimk pirštais, kad priartintum. Paliesk žingsnį, kad jį pamatytum.';
+
+  @override
+  String get goalTreeRecenter => 'Eiti ten, kur esi';
+
+  @override
+  String get goalTreeShowAll => 'Rodyti visą medį';
+
+  @override
+  String get goalTreeNoPath =>
+      'Kai kurie rodikliai dar neturi kelio, todėl jų šaka rodo tik rodiklį.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Jūsų rodikliai dar nesusijungia, todėl kiekviena šaknis eina tiesiai į tikslą.';
+
+  @override
+  String get goalTreeGenerate => 'Sukurti kelią';
+
+  @override
+  String get goalTreeGenerated => 'Kelias sukurtas';
+
+  @override
+  String get goalTreeRegenerate => 'Sukurti kelią iš naujo';
+
+  @override
+  String get goalTreeFixHint => 'Ar ši dalis tau tinka?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Jau padaryta';
+
+  @override
+  String get goalTreeTooVague => 'Per miglota, padalink';
+
+  @override
+  String get goalTreeNotForMe => 'Ne man, kitas būdas';
+
+  @override
+  String get goalTreeUpdated => 'Medis atnaujintas';
+
+  @override
+  String get goalTreeRebuildTitle => 'Vėl išskaidyti tikslą?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'DI vėl sukuria medį kuo paprasčiau, o jo dalys pakeičia šio tikslo rodiklius. Užfiksuota pažanga prarandama.';
+
+  @override
+  String get planGoalsChanged =>
+      'Tavo tikslai pasikeitė nuo šio plano sudarymo, todėl kai kurie blokai skirti žingsniams, kurių nebėra.';
+
+  @override
+  String get planGoalsChangedRemake => 'Sudaryti šiandienos planą iš naujo';
+
+  @override
+  String indicatorBy(String date) {
+    return 'iki $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'Atsilieka $percent %';
+  }
 }

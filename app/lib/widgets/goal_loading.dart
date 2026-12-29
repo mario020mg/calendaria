@@ -78,7 +78,7 @@ class _GoalLoadingState extends State<GoalLoading>
                   angle: 0.25 * math.sin(t * 2 * math.pi),
                   child: Transform.scale(
                     scale: 1 + 0.08 * wave,
-                    child: const Icon(Icons.auto_awesome,
+                    child: Icon(Icons.auto_awesome,
                         size: 48, color: AppColors.violet),
                   ),
                 ),
@@ -102,8 +102,7 @@ class _GoalLoadingState extends State<GoalLoading>
             child: Text(text,
                 key: ValueKey(text),
                 textAlign: TextAlign.center,
-                style:
-                    const TextStyle(fontSize: 15, color: AppColors.onSurface)),
+                style: TextStyle(fontSize: 15, color: AppColors.onSurface)),
           );
         },
       ),

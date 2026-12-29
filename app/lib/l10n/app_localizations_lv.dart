@@ -1452,6 +1452,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get todayExternalEventLabel => 'Kalendāra notikums';
 
   @override
+  String get blockEventLabel => 'Notikums';
+
+  @override
   String get todayExternalEventBusy => 'Aizņemts';
 
   @override
@@ -1733,7 +1736,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String timeRemaining(Object time) {
-    return 'Atlicis $time';
+    return 'No plāna atlicis $time';
   }
 
   @override
@@ -2601,4 +2604,143 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get settingsSameDayHint =>
       'Jaunie plāni katru rādītāju patur tajā pašā laikā kā pēdējā līdzīgajā dienā. Kad viens ir pabeigts, tā vietu ieņem cits tā paša mērķa rādītājs.';
+
+  @override
+  String get settingsTheme => 'Izskats';
+
+  @override
+  String get settingsThemeDark => 'Tumšs';
+
+  @override
+  String get settingsThemeLight => 'Gaišs';
+
+  @override
+  String get settingsContactHint =>
+      'Kaut kas nedarbojas vai jums ir ideja? Es izlasu katru ziņu.';
+
+  @override
+  String feedbackEmailUs(Object email) {
+    return 'Labāk e-pastā? Rakstiet uz $email';
+  }
+
+  @override
+  String get feedbackSendByEmail => 'Sūtīt e-pastā';
+
+  @override
+  String feedbackNoEmailApp(Object email) {
+    return 'Netika atrasta e-pasta lietotne. Adrese $email ir nokopēta.';
+  }
+
+  @override
+  String get feedbackEmailSubject => 'Calendaria: atsauksmes';
+
+  @override
+  String get goalTreeTitle => 'Mērķa koks';
+
+  @override
+  String get goalTreeOpen => 'Skatīt mērķa koku';
+
+  @override
+  String get goalTreeOpenHint => 'Kurp tu ej un ko jau esi sasniedzis';
+
+  @override
+  String get goalTreeStart => 'Sākums';
+
+  @override
+  String get goalTreeReached => 'Sasniegts';
+
+  @override
+  String get goalTreeHere => 'Tu esi šeit';
+
+  @override
+  String get goalTreeAhead => 'Gaidāms';
+
+  @override
+  String get goalTreeLocked => 'Nāk pēc pašreizējā soļa';
+
+  @override
+  String goalTreeIndicator(String name) {
+    return 'Rādītājs: $name';
+  }
+
+  @override
+  String goalTreeProgress(String done, String total, String unit) {
+    return '$done no $total $unit';
+  }
+
+  @override
+  String goalTreeLeft(String left, String unit) {
+    return 'Atlikuši $left $unit';
+  }
+
+  @override
+  String goalTreeGoalProgress(int percent) {
+    return '$percent% no ceļa';
+  }
+
+  @override
+  String get goalTreeHint =>
+      'Velc, lai pārvietotos, savelc pirkstus, lai tuvinātu. Pieskaries solim, lai to redzētu.';
+
+  @override
+  String get goalTreeRecenter => 'Doties uz vietu, kur esi';
+
+  @override
+  String get goalTreeShowAll => 'Skatīt visu koku';
+
+  @override
+  String get goalTreeNoPath =>
+      'Dažiem rādītājiem vēl nav ceļa, tāpēc to zars rāda tikai rādītāju.';
+
+  @override
+  String get goalTreeNoJoins =>
+      'Tavi rādītāji vēl nesavienojas, tāpēc katra sakne ved tieši uz mērķi.';
+
+  @override
+  String get goalTreeGenerate => 'Izveidot ceļu';
+
+  @override
+  String get goalTreeGenerated => 'Ceļš izveidots';
+
+  @override
+  String get goalTreeRegenerate => 'Izveidot ceļu no jauna';
+
+  @override
+  String get goalTreeFixHint => 'Vai šī daļa tev der?';
+
+  @override
+  String get goalTreeAlreadyDone => 'Jau izdarīts';
+
+  @override
+  String get goalTreeTooVague => 'Pārāk neskaidri, sadali';
+
+  @override
+  String get goalTreeNotForMe => 'Nav man, cits veids';
+
+  @override
+  String get goalTreeUpdated => 'Koks atjaunināts';
+
+  @override
+  String get goalTreeRebuildTitle => 'Vai sadalīt mērķi no jauna?';
+
+  @override
+  String get goalTreeRebuildBody =>
+      'MI izveido koku no jauna, cik vien vienkārši var, un tā daļas aizstāj šī mērķa rādītājus. Reģistrētais progress tiek zaudēts.';
+
+  @override
+  String get planGoalsChanged =>
+      'Tavi mērķi ir mainījušies kopš šī plāna izveides, tāpēc daži bloki ir soļiem, kuru vairs nav.';
+
+  @override
+  String get planGoalsChangedRemake => 'Izveidot šodienas plānu no jauna';
+
+  @override
+  String indicatorBy(String date) {
+    return 'līdz $date';
+  }
+
+  @override
+  String indicatorBehindBy(int percent) {
+    return 'Atpalicība $percent%';
+  }
 }

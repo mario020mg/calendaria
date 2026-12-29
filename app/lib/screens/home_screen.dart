@@ -135,12 +135,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 2, 8, 2),
           child: Row(children: [
-            const Icon(Icons.cloud_off, size: 16, color: AppColors.onSurface),
+            Icon(Icons.cloud_off, size: 16, color: AppColors.onSurface),
             const SizedBox(width: 8),
             Expanded(
               child: Text(l.offlineBadge,
-                  style: const TextStyle(
-                      color: AppColors.onSurface, fontSize: 12)),
+                  style: TextStyle(color: AppColors.onSurface, fontSize: 12)),
             ),
             TextButton(
               style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
@@ -214,7 +213,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             children: [
               Row(children: [
                 Text(l.guideStepOf(step.index + 1, GuideStep.values.length),
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppColors.teal,
                         fontSize: 12,
                         fontWeight: FontWeight.bold)),
@@ -233,7 +232,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   style: const TextStyle(
                       fontSize: 16, fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
-              Text(text, style: const TextStyle(color: AppColors.onBg)),
+              Text(text, style: TextStyle(color: AppColors.onBg)),
               Row(children: [
                 TextButton(
                   onPressed: step.index > 0 ? _guide.back : null,

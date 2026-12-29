@@ -21,9 +21,12 @@ const eventsAiProvider = (process.env.EVENTS_AI_PROVIDER || 'anthropic').trim().
   ? 'openai'
   : 'anthropic';
 
-const aiProvider = (process.env.AI_PROVIDER || eventsAiProvider).trim().toLowerCase() === 'openai'
-  ? 'openai'
-  : 'anthropic';
+// `claude-cli`: the signed-in Claude Code CLI on this machine (a personal
+// subscription), for testing by the accounts in AI_CLI_EMAILS only.
+const aiProvider = (() => {
+  const p = (process.env.AI_PROVIDER || eventsAiProvider).trim().toLowerCase();
+  return p === 'openai' || p === 'claude-cli' ? p : 'anthropic';
+})();
 
 const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -75,7 +78,14 @@ const config = {
     || (aiProvider === 'openai' ? process.env.OPENAI_API_KEY : process.env.ANTHROPIC_API_KEY)
     || '',
   aiModel: process.env.AI_MODEL
-    || (aiProvider === 'openai' ? 'gpt-5' : 'claude-sonnet-5-5'),
+    || (aiProvider === 'openai' ? 'gpt-5' : aiProvider === 'claude-cli' ? 'claude-haiku-5-5' : 'claude-sonnet-5-5'),
+  // With AI_PROVIDER=claude-cli: the only accounts (emails, comma-separated)
+  // whose AI calls run on it. Everyone else gets 503, as with no key. The
+  // CLI signs in with CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`).
+  aiCliEmails: (process.env.AI_CLI_EMAILS || '')
+    .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
+  // How many CLI calls run at once; the rest wait their turn.
+  aiCliConcurrency: positiveInt(process.env.AI_CLI_CONCURRENCY, 6),
   // Under the app's own 120 s, so the app gets the server's answer.
   aiTimeoutMs: positiveInt(process.env.AI_TIMEOUT_MS, 110000),
   // Encrypted sync (sync.js): ciphertext stored per account, and push/pull

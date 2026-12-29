@@ -871,6 +871,8 @@
   "settingsCalendarPick": "Calendars to check",
   "settingsCalendarNoAccess": "No access to your calendars. Tap to allow it.",
   "todayExternalEventLabel": "Calendar event",
+  "blockEventLabel": "Event",
+  "@blockEventLabel": {"description": "Line under a Today block that is one of the user's events (it has no goal)."},
   "todayExternalEventBusy": "Busy",
   "settingsCoachMode": "Gentle coach",
   "settingsCoachModeHint": "For when getting started is hard: a heads-up 5 minutes before each block and a \"still on it?\" check when it ends.",
@@ -1037,7 +1039,7 @@
       }
     }
   },
-  "timeRemaining": "{time} left",
+  "timeRemaining": "{time} of plan left",
   "@timeRemaining": {
     "placeholders": {
       "time": {
@@ -1588,5 +1590,111 @@
   "indicatorPriority": "Priority in this goal",
   "indicatorPriorityHint": "It goes before this goal's other indicators and uses the goal's free time first. Other goals are not affected.",
   "settingsSameDay": "Same day every day",
-  "settingsSameDayHint": "New plans keep each indicator at the same time as your last similar day. When one is finished, another from its goal takes its place."
+  "settingsSameDayHint": "New plans keep each indicator at the same time as your last similar day. When one is finished, another from its goal takes its place.",
+  "settingsTheme": "Appearance",
+  "settingsThemeDark": "Dark",
+  "settingsThemeLight": "Light",
+  "settingsContactHint": "Something not working, or an idea? I read every message.",
+  "feedbackEmailUs": "Prefer email? Write to {email}",
+  "@feedbackEmailUs": {
+    "placeholders": {
+      "email": {
+        "type": "Object"
+      }
+    }
+  },
+  "feedbackSendByEmail": "Send by email instead",
+  "feedbackNoEmailApp": "No email app found. The address {email} was copied.",
+  "@feedbackNoEmailApp": {
+    "placeholders": {
+      "email": {
+        "type": "Object"
+      }
+    }
+  },
+  "feedbackEmailSubject": "Calendaria: feedback",
+  "goalTreeTitle": "Goal tree",
+  "goalTreeOpen": "See the goal tree",
+  "goalTreeOpenHint": "Where you're heading and what you've already got",
+  "goalTreeStart": "Start",
+  "goalTreeReached": "Reached",
+  "goalTreeHere": "You're here",
+  "goalTreeAhead": "Coming up",
+  "goalTreeLocked": "Comes after the current step",
+  "goalTreeIndicator": "Indicator: {name}",
+  "@goalTreeIndicator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTreeProgress": "{done} of {total} {unit}",
+  "@goalTreeProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTreeLeft": "{left} {unit} to go",
+  "@goalTreeLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "goalTreeGoalProgress": "{percent}% of the way",
+  "@goalTreeGoalProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "goalTreeHint": "Drag to move around, pinch to zoom. Tap a step to see it.",
+  "goalTreeRecenter": "Go to where you are",
+  "goalTreeShowAll": "See the whole tree",
+  "goalTreeNoPath": "Some indicators don't have a path yet, so their branch only shows the indicator.",
+  "goalTreeNoJoins": "Your indicators don't join up yet, so every root runs straight to the goal.",
+  "goalTreeGenerate": "Generate path",
+  "goalTreeGenerated": "Path created",
+  "goalTreeRegenerate": "Regenerate path",
+  "goalTreeFixHint": "Does this part fit you?",
+  "goalTreeAlreadyDone": "Already done",
+  "goalTreeTooVague": "Too vague, split it",
+  "goalTreeNotForMe": "Not for me, another way",
+  "goalTreeUpdated": "Tree updated",
+  "goalTreeRebuildTitle": "Break the goal down again?",
+  "goalTreeRebuildBody": "The AI makes the tree again, the easiest way it can, and its parts replace this goal's indicators. Progress logged on them is lost.",
+  "planGoalsChanged": "Your goals changed since this plan was made, so some blocks are for steps that no longer exist.",
+  "planGoalsChangedRemake": "Make today's plan again",
+  "indicatorBy": "by {date}",
+  "indicatorBehindBy": "Behind by {percent}%",
+  "@indicatorBy": {
+    "description": "Date an indicator (a part right under the goal) must be done by.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@indicatorBehindBy": {
+    "description": "An indicator behind its pace, by this share of it.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -40,23 +40,27 @@ class EventFinderScreen extends StatefulWidget {
 }
 
 /// OpenStreetMap maps from OpenFreeMap, drawn by MapLibre: free, no key, no
-/// usage limits.
-const _mapStyleUrl = 'https://tiles.openfreemap.org/styles/dark';
+/// usage limits. The style follows the app's light or dark theme.
+String _mapStyleUrl(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark
+        ? 'https://tiles.openfreemap.org/styles/dark'
+        : 'https://tiles.openfreemap.org/styles/positron';
 
 String _hex(Color c) =>
     '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
-/// One colour per goal, in the order of the user's goals.
-const _goalPalette = [
-  AppColors.violet,
-  AppColors.teal,
-  AppColors.amber,
-  Color(0xFFFF7AA2),
-  Color(0xFF5AB0FF),
-  Color(0xFF9BE15D),
-  Color(0xFFFF9F43),
-  Color(0xFFB388FF),
-];
+/// One colour per goal, in the order of the user's goals. The first three
+/// follow the theme's brand colours.
+List<Color> get _goalPalette => [
+      AppColors.violet,
+      AppColors.teal,
+      AppColors.amber,
+      Color(0xFFFF7AA2),
+      Color(0xFF5AB0FF),
+      Color(0xFF9BE15D),
+      Color(0xFFFF9F43),
+      Color(0xFFB388FF),
+    ];
 
 const _radiusOptions = [5, 10, 25, 50, 100];
 
@@ -253,9 +257,12 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
     }
     final objectives = _filters.objectives.isEmpty
         ? _objectives
-        : _objectives.where((o) => _filters.objectives.contains(o.name)).toList();
+        : _objectives
+            .where((o) => _filters.objectives.contains(o.name))
+            .toList();
     if (objectives.isEmpty) {
-      messenger.showSnackBar(SnackBar(content: Text(l.eventsSearchNoObjectives)));
+      messenger
+          .showSnackBar(SnackBar(content: Text(l.eventsSearchNoObjectives)));
       return;
     }
     final language = Localizations.localeOf(context).languageCode;
@@ -336,7 +343,8 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
               from: today, to: DateTime(today.year, today.month + 1, 0));
         default:
           return draft.copyWith(
-              from: today, to: DateTime(today.year, today.month + 3, today.day));
+              from: today,
+              to: DateTime(today.year, today.month + 3, today.day));
       }
     }
 
@@ -389,7 +397,8 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
                       firstDate: today,
                       lastDate: today.add(const Duration(days: 180)),
                       initialDateRange: DateTimeRange(
-                          start: draft.from.isBefore(today) ? today : draft.from,
+                          start:
+                              draft.from.isBefore(today) ? today : draft.from,
                           end: draft.to.isBefore(today) ? today : draft.to),
                     );
                     if (picked != null) {
@@ -453,8 +462,8 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => StatefulBuilder(builder: (ctx, setSheet) {
         return Padding(
-          padding: EdgeInsets.only(
-              bottom: MediaQuery.of(ctx).viewInsets.bottom),
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -600,7 +609,7 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                     child: Text(l.eventsSearching,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12, color: AppColors.onSurface)),
                   ),
                 ],
@@ -624,7 +633,7 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
           padding: const EdgeInsets.all(32),
           child: Text(text,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.onSurface)),
+              style: TextStyle(color: AppColors.onSurface)),
         ),
       );
 
@@ -641,7 +650,8 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
   /// (the goal choice aside); null objective counts every goal.
   int _countFor(String? objective) => _results
       .where((e) =>
-          (objective == null || e.objective == objective) && _matchesWhenWhere(e))
+          (objective == null || e.objective == objective) &&
+          _matchesWhenWhere(e))
       .length;
 
   /// The main choice: one card per goal, with its colour and how many events
@@ -737,8 +747,8 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
           ActionChip(
             visualDensity: VisualDensity.compact,
             avatar: const Icon(Icons.event, size: 16),
-            label: Text(_whenLabel(context),
-                style: const TextStyle(fontSize: 12)),
+            label:
+                Text(_whenLabel(context), style: const TextStyle(fontSize: 12)),
             onPressed: _editWhen,
           ),
           const SizedBox(width: 8),
@@ -766,8 +776,7 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
       // Events of a goal that no longer exists still show.
       ...{
         for (final e in events)
-          if (!_objectives.any((o) => o.name == e.objective))
-            e.objective ?? ''
+          if (!_objectives.any((o) => o.name == e.objective)) e.objective ?? ''
       },
     ];
     if (goals.isEmpty) return _message(l.eventFinderNoMatch);
@@ -789,8 +798,8 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
             child: Text(goal.isEmpty ? l.eventsSuggested : goal,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700, fontSize: 16)),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
           ),
           Text('${mine.length}',
               style: TextStyle(fontWeight: FontWeight.w700, color: color)),
@@ -800,7 +809,7 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
         children.add(Padding(
           padding: const EdgeInsets.fromLTRB(18, 0, 4, 8),
           child: Text(l.eventFinderNoEventsForGoal,
-              style: const TextStyle(color: AppColors.onSurface)),
+              style: TextStyle(color: AppColors.onSurface)),
         ));
       }
       for (final e in mine) {
@@ -855,7 +864,7 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
                       Text(details,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13, color: AppColors.onSurface)),
                       if (showGoal && e.objective != null)
                         Padding(
@@ -881,14 +890,13 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
                   label: Text(l.eventsSuggestedOpenLink),
                 ),
                 added
-                    ? const Padding(
+                    ? Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16),
                         child: Icon(Icons.check_circle,
                             color: AppColors.success, size: 22),
                       )
                     : TextButton.icon(
-                        onPressed:
-                            adding ? null : (onAdd ?? () => _add(e)),
+                        onPressed: adding ? null : (onAdd ?? () => _add(e)),
                         icon: const Icon(Icons.add, size: 16),
                         label: Text(l.eventsSuggestedAdd),
                       ),
@@ -914,16 +922,14 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
     final signature = placed.map((e) => '${e.url}|${e.date}').join(';');
     if (_styleLoaded && signature != _drawnSignature) {
       _drawnSignature = signature;
-      WidgetsBinding.instance
-          .addPostFrameCallback((_) => _drawPins(placed));
+      WidgetsBinding.instance.addPostFrameCallback((_) => _drawPins(placed));
     }
     return Column(
       children: [
         Expanded(
           child: ml.MapLibreMap(
-            styleString: _mapStyleUrl,
-            initialCameraPosition:
-                ml.CameraPosition(target: center, zoom: 11),
+            styleString: _mapStyleUrl(context),
+            initialCameraPosition: ml.CameraPosition(target: center, zoom: 11),
             rotateGesturesEnabled: false,
             compassEnabled: false,
             tiltGesturesEnabled: false,
@@ -966,13 +972,12 @@ class _EventFinderScreenState extends State<EventFinderScreen> {
           padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
           // Rebuilt by the sheet so "Add" turns into the check mark.
           child: StatefulBuilder(
-            builder: (ctx, setSheet) => _eventCard(ctx, e,
-                showDate: true,
-                onAdd: () async {
-                  setSheet(() {});
-                  await _add(e);
-                  if (ctx.mounted) setSheet(() {});
-                }),
+            builder: (ctx, setSheet) =>
+                _eventCard(ctx, e, showDate: true, onAdd: () async {
+              setSheet(() {});
+              await _add(e);
+              if (ctx.mounted) setSheet(() {});
+            }),
           ),
         ),
       ),
